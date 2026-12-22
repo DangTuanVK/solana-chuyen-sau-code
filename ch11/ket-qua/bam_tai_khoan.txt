@@ -1,0 +1,99 @@
+# Bam tai khoan, LtHash theo slot va bam bank: CAI LAI CUA SACH bang Python; tai khoan la SO LIEU MINH HOA co dinh.
+# quy tac: agave:accounts-db/src/accounts_db.rs:3027-3039, :3059-3070; agave:runtime/src/bank/accounts_lt_hash.rs:59-94,
+#          :423-438; agave:runtime/src/bank.rs:5596-5605, :5837-5839; SIMD-0215 dong 96-108, 132-138; SIMD-0220 dong 46
+# ban Python da khop 2 vecto test_hello_world cua agave:lattice-hash/src/lt_hash.rs truoc khi tinh.
+
+## 1. Dau vao bam cua tung phien ban tai khoan
+dia chi: A = Bswb3UyeD1pUTaGiE6WvqwFpJZsQSEY1xhJePCDTHdvp | B = D2ZcUbtpG5sKq7XLeB4YnpNnTGSptKCxTddoNeydzJQq | C = EBBduiozK9vBCemy4FcAjhVkby2FLPstxZxxN7jpgxtr
+chu so huu: System = 11111111111111111111111111111111 | Token = TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA
+A o slot 10: 5000000000 lamport, 0 byte
+   dau vao 73 byte = 8 + 0 + 1 + 32 + 32: lamports 00f2052a01000000 || data (0 byte) || executable 00 || owner 00000000.. || pubkey a1a1a1a1..
+   SHA-256 cua dau vao (de doi chieu byte) = fa44ec04fa7bd959f4ec9fc8cc9f14187ab4d732ffebc9e1710ee0af52e22cde
+   h: 4 phan tu dau = [e1e3, d338, 80b9, 9730], 4 phan tu cuoi = [3d72, 8830, 69f9, c781]; checksum cua h = 37oeiExJfAFgdqeHoQaVzKZdM9tXXkoxcZp3SCanRCcJ
+B o slot 10: 2039280 lamport, 165 byte, byte dau 00
+   dau vao 238 byte = 8 + 165 + 1 + 32 + 32: lamports f01d1f0000000000 || data (165 byte) || executable 00 || owner 06ddf6e1.. || pubkey b2b2b2b2..
+   SHA-256 cua dau vao (de doi chieu byte) = 5ff86ba6cbbc047f7894b9b4f3f5f62e098dec10eeb9b1ab1979e05aa85e850e
+   h: 4 phan tu dau = [0cd5, 7b26, 03e0, e08d], 4 phan tu cuoi = [7d7f, d123, 1dcc, fcd7]; checksum cua h = Ghok23BAJT9pGu15BRvX2Ej8ySFJhoFVa54joBuZ1SpL
+C o slot 10: 1461600 lamport, 82 byte, byte dau 00
+   dau vao 155 byte = 8 + 82 + 1 + 32 + 32: lamports 604d160000000000 || data (82 byte) || executable 00 || owner 06ddf6e1.. || pubkey c3c3c3c3..
+   SHA-256 cua dau vao (de doi chieu byte) = d3174188869d206ad5214579f43950af80e9fa15323dcc76590f655422bf6f4a
+   h: 4 phan tu dau = [aac6, bb0a, 8a2a, f8c6], 4 phan tu cuoi = [f723, 0949, 6a55, 7069]; checksum cua h = CWLDhN8Ppfx6rAhomeFfcn4Uo1cUkGeFww48YZVwyAtY
+A o slot 11: 4000000000 lamport, 0 byte
+   dau vao 73 byte = 8 + 0 + 1 + 32 + 32: lamports 00286bee00000000 || data (0 byte) || executable 00 || owner 00000000.. || pubkey a1a1a1a1..
+   SHA-256 cua dau vao (de doi chieu byte) = 3d2f3d4fef6a4b472c2bf83a16046ece4e25b5ebcd367c63e0a5674803667984
+   h: 4 phan tu dau = [e4c2, 2704, 73f9, ffc3], 4 phan tu cuoi = [c384, 4da9, 4b2b, c75d]; checksum cua h = Ei3FCzt4UuEoRsfjPXfygaatLGoKAmg8omvjRstw45R9
+B o slot 11: 2039280 lamport, 165 byte, byte dau ff
+   dau vao 238 byte = 8 + 165 + 1 + 32 + 32: lamports f01d1f0000000000 || data (165 byte) || executable 00 || owner 06ddf6e1.. || pubkey b2b2b2b2..
+   SHA-256 cua dau vao (de doi chieu byte) = e6800c1ca0cfdc2394d31d1c1d3ad916ea867b24f80d565a501bc846a75da702
+   h: 4 phan tu dau = [c65d, 08c2, 56f4, ad24], 4 phan tu cuoi = [1304, 6892, cdf6, 7b9b]; checksum cua h = 5mHY3g1zvfWRU2F5uYLFsySh84PBvUcHrk9uXy4N1cnt
+A o slot 12: 3000000000 lamport, 0 byte
+   dau vao 73 byte = 8 + 0 + 1 + 32 + 32: lamports 005ed0b200000000 || data (0 byte) || executable 00 || owner 00000000.. || pubkey a1a1a1a1..
+   SHA-256 cua dau vao (de doi chieu byte) = 2bd4e9e5b132061330d82978a72148965707709858bf2d116f0a058597e94e1f
+   h: 4 phan tu dau = [082c, 9650, d202, 5569], 4 phan tu cuoi = [e105, 3141, b0ca, d51c]; checksum cua h = Dserdk3nArAXP7DTKoKpnNDwsyzYaEYn9i1TNongZcr9
+C o slot 12: 0 lamport, 0 byte
+   0 lamport -> phan tu don vi (1.024 so 0), khong goi ham bam
+B o slot 12': 2039280 lamport, 165 byte, byte dau ee
+   dau vao 238 byte = 8 + 165 + 1 + 32 + 32: lamports f01d1f0000000000 || data (165 byte) || executable 00 || owner 06ddf6e1.. || pubkey b2b2b2b2..
+   SHA-256 cua dau vao (de doi chieu byte) = 9dfc6e9e4cedbb6ec8c377717eb0d1d7c2534b000eef5b6199bd2ee2b0287e76
+   h: 4 phan tu dau = [0d20, f24e, 11a5, e087], 4 phan tu cuoi = [a617, f35a, dc64, 4a7e]; checksum cua h = 6rmo7g1Y8e8ws8Y6z1fyqK6X4WZbaBuMfMPCn31BxXzs
+
+## 2. rent_epoch va do dai du lieu khong nam trong dau vao bam
+A slot 10 voi rent_epoch = 0 cho cung ma bam: True
+B slot 10 va B slot 11 (khac 1 byte du lieu) cho ma bam khac: True
+cung noi dung, khac dia chi (A va tai khoan 5 SOL o dia chi C) cho ma bam khac: True
+
+## 3. Lambda sau tung slot: cap nhat gia tang so voi bam lai toan bo
+slot 10:
+   C: prev = khong co; curr = 1461600 lamport, 82 byte, byte dau 00 -> mix_in
+   B: prev = khong co; curr = 2039280 lamport, 165 byte, byte dau 00 -> mix_in
+   A: prev = khong co; curr = 5000000000 lamport, 0 byte -> mix_in
+   Lambda_10: 4 phan tu dau = [997e, 0968, 0ec3, 7083], 4 phan tu cuoi = [b214, 629c, f21a, 34c1]
+   bam lai toan bo ['A', 'B', 'C'] cho cung 1.024 phan tu: True
+   SHA-256 cua 2048 byte Lambda_10 = e761e86a93a5c266db9b99ffedb940b347b1596e1a2214b5c8640a08ef5c6832
+   checksum = 04eaf499893a70ffd89b31087ef8aceec6abdd794527d7c53746bcd3e621dab5
+   checksum Base58 (bam ban chup, phan <hash> cua ten tep) = LCRk5MZLJTXZotJeFWgwCWt1mhWHU9nQmVA9PYYa4nY
+slot 11:
+   B: prev = 2039280 lamport, 165 byte, byte dau 00; curr = 2039280 lamport, 165 byte, byte dau ff -> mix_out, mix_in
+   A: prev = 5000000000 lamport, 0 byte; curr = 4000000000 lamport, 0 byte -> mix_out, mix_in
+   Lambda_11: 4 phan tu dau = [55e5, ead0, 5517, a5ad], 4 phan tu cuoi = [cdab, bf84, 8376, b361]
+   bam lai toan bo ['A', 'B', 'C'] cho cung 1.024 phan tu: True
+   SHA-256 cua 2048 byte Lambda_11 = 00fa1d6e99eb0fde918ae8e9c6905eaf609568e592a5101410396aab34b34db0
+   checksum = 0f922a78ea7efa5b8089643fb0fe74e27b26bd9ab13f099436836f9d44d6724c
+   checksum Base58 (bam ban chup, phan <hash> cua ten tep) = 23nPMGgRKNdGMtuMcvUcMYtWDyar9dkxcYAvVbV4VjuD
+slot 12:
+   C: prev = 1461600 lamport, 82 byte, byte dau 00; curr = khong co -> mix_out, (khong mix_in: da dong)
+   A: prev = 4000000000 lamport, 0 byte; curr = 3000000000 lamport, 0 byte -> mix_out, mix_in
+   Lambda_12: 4 phan tu dau = [ce89, 9f12, 28f6, 028d], 4 phan tu cuoi = [f409, 99d3, 7ec0, 50b7]
+   bam lai toan bo ['A', 'B'] cho cung 1.024 phan tu: True
+   SHA-256 cua 2048 byte Lambda_12 = 589a68f60d04a2d863ebec5b28769431564983a7c3be8d37fb5d1b24f3e541ea
+   checksum = 189140dc84b4fefc80d3555d39c8930f047b3903202f6d903543184e0afa591b
+   checksum Base58 (bam ban chup, phan <hash> cua ten tep) = 2euFMndaBpoKsUhbZo8ZhfMAbmBoC8XBST9ZbzNJ7mxN
+nhanh 12' (con cua 11, chi ghi B):
+   Lambda_12': 4 phan tu dau = [9ca8, d45c, 0fc8, d910]; checksum Base58 = 7wZcFZaDV4zXeqfi5CGmHnzPvWLDrbJj2MPPhygGuN2g
+   bam lai toan bo cho cung ket qua: True; khac Lambda_12: True
+
+## 4. Khu trung trong mot slot: A duoc ghi hai lan o slot 11 (5 -> 4,5 -> 4 ti lamport)
+so cap nhat sau khu trung = 2 (3 lan ghi); Lambda trung voi Lambda_11: True
+tai khoan tao va dong trong cung slot (prev va curr deu khong co): so cap nhat = 0; Lambda khong doi: True
+
+## 5. Bam bank theo hash_internal_state (bam cha, so chu ky, blockhash la GIA TRI DUNG TAY)
+slot 10: bam cha = 1111111111111111111111111111111111111111111111111111111111111111
+   so chu ky = 3 -> 0300000000000000; blockhash cuoi = 2222222222222222222222222222222222222222222222222222222222222222
+   buoc 1: SHA-256(72 byte) = 355e92ed37ee0a93b628d683a7561f3076a5761fc0d20e2272c76e070e320d04
+   buoc 2: SHA-256(buoc 1 || 2048 byte Lambda_10) [2080 byte] = 2d22d63bea42c0908ead215250b7b0a8bd140f27ff2843c5c66d2b328ea92903
+   bam bank Base58 = 43CA4kaCJ3AanFw1Es26YtWv4Mfihss7NgokYgTnYjJS
+   neu bam checksum 32 byte thay cho 2048 byte se ra a1d5693878708478.. (khac: True)
+slot 11: bam cha = 2d22d63bea42c0908ead215250b7b0a8bd140f27ff2843c5c66d2b328ea92903
+   so chu ky = 2 -> 0200000000000000; blockhash cuoi = 3333333333333333333333333333333333333333333333333333333333333333
+   buoc 1: SHA-256(72 byte) = d27dfc0f692669997ce6bf324fa0a411914118d1603390978445cbce3013fc27
+   buoc 2: SHA-256(buoc 1 || 2048 byte Lambda_11) [2080 byte] = 1e65fae544962a849c979e12bcdf0b0aa531b669ef9bdd8a21a8d42216ff2bd2
+   bam bank Base58 = 33fRWgP5iFdKD5gx6Cvpk1tH2di9WS6EvyBTZDWyHrSd
+   neu bam checksum 32 byte thay cho 2048 byte se ra 7b36eea35a80fe54.. (khac: True)
+slot 12: bam cha = 1e65fae544962a849c979e12bcdf0b0aa531b669ef9bdd8a21a8d42216ff2bd2
+   so chu ky = 2 -> 0200000000000000; blockhash cuoi = 4444444444444444444444444444444444444444444444444444444444444444
+   buoc 1: SHA-256(72 byte) = 6523cf7941d8de9b9afad7b43b5ea46ac8f63623329b2b2c04f8e60d54825f52
+   buoc 2: SHA-256(buoc 1 || 2048 byte Lambda_12) [2080 byte] = 646b3bab4e8001efb1411ecd46cef8e982ee870612a19a1c427c1b77feca2613
+   bam bank Base58 = 7kzcDpLLcgnSE7y33bVfEEKEH3yFjVA9Udjcrgq52B5U
+   neu bam checksum 32 byte thay cho 2048 byte se ra 8ff05ebc554244b9.. (khac: True)
+ten tep ban chup day du cua slot 12 trong vi du: snapshot-12-2euFMndaBpoKsUhbZo8ZhfMAbmBoC8XBST9ZbzNJ7mxN.tar.zst
+ten tep ban chup tang dan (goc 10, slot 12): incremental-snapshot-10-12-2euFMndaBpoKsUhbZo8ZhfMAbmBoC8XBST9ZbzNJ7mxN.tar.zst

@@ -1,0 +1,68 @@
+== 1. Hang so
+VOTE_THRESHOLD_DEPTH = 8 (agave:core/src/consensus.rs:161)
+VOTE_THRESHOLD_SIZE = 0.6666666666666666 (f64 cua 2/3; agave:runtime/src/commitment.rs)
+SWITCH_FORK_THRESHOLD = 0.38 (consensus.rs:162)
+SUPERMINORITY_THRESHOLD = 0.3333333333333333 (agave:core/src/replay_stage.rs:135)
+DUPLICATE_LIVENESS_THRESHOLD = 0.1 (replay_stage.rs:137)
+DUPLICATE_THRESHOLD = 1 - SWITCH_FORK_THRESHOLD - DUPLICATE_LIVENESS_THRESHOLD = 0.52 (replay_stage.rs:138)
+phep so cua ma: co_phan as f64 / tong as f64 > nguong (bat dang thuc chat)
+  2/3 > VOTE_THRESHOLD_SIZE: false
+  66/100 > VOTE_THRESHOLD_SIZE: false
+  67/100 > VOTE_THRESHOLD_SIZE: true
+  66666666/100000000 > VOTE_THRESHOLD_SIZE: false
+  66666667/100000000 > VOTE_THRESHOLD_SIZE: true
+  38/100 > SWITCH_FORK_THRESHOLD: false
+  39/100 > SWITCH_FORK_THRESHOLD: true
+  40/100 > SWITCH_FORK_THRESHOLD: true
+  19/50 > SWITCH_FORK_THRESHOLD: false
+  380001/1000000 > SWITCH_FORK_THRESHOLD: true
+  52/100 > DUPLICATE_THRESHOLD: false
+  53/100 > DUPLICATE_THRESHOLD: true
+
+== 2. Tower::check_vote_stake_thresholds: thap da co phieu 1..9, xet phieu slot 10
+sau khi them phieu 10 thap co 10 phieu; phieu o do sau 8 (nth_recent_lockout(8)) la slot 2;
+voted_stakes[2] = co phan da bo phieu cho slot 2 hoac hau due. Tong co phan = 100.
+  {A,B,C}    = 75%: qua nguong do sau 8 ; ket qua = []
+  {A,B,D}    = 70%: qua nguong do sau 8 ; ket qua = []
+  {A,B,E}    = 65%: KHONG qua nguong do sau 8 ; ket qua = [FailedThreshold(8, 65)]
+  {A,C,D}    = 65%: KHONG qua nguong do sau 8 ; ket qua = [FailedThreshold(8, 65)]
+  {B,C,D}    = 60%: KHONG qua nguong do sau 8 ; ket qua = [FailedThreshold(8, 60)]
+  {A,B}      = 55%: KHONG qua nguong do sau 8 ; ket qua = [FailedThreshold(8, 55)]
+  {A,C,D,E}  = 75%: qua nguong do sau 8 ; ket qua = []
+  {A,E}      = 40%: KHONG qua nguong do sau 8 ; ket qua = [FailedThreshold(8, 40)]
+  {A}        = 30%: KHONG qua nguong do sau 8 ; ket qua = [FailedThreshold(4, 30), FailedThreshold(5, 30), FailedThreshold(8, 30)]
+  {E}        = 10%: KHONG qua nguong do sau 8 ; ket qua = [FailedThreshold(4, 10), FailedThreshold(5, 10), FailedThreshold(8, 10)]
+  ranh gioi: 66/99 (dung 2/3) -> [FailedThreshold(8, 66)]; 67/100 -> []; 2/3 -> [FailedThreshold(8, 2)]
+  (FailedThreshold(do sau, co phan quan sat); do sau 4 va 5 voi nguong 38% chi de ghi nhan, khong chan phieu: fork_choice.rs:364)
+  khong co muc voted_stakes nao (chua thay phieu tren nhanh): [FailedThreshold(4, 0), FailedThreshold(5, 0), FailedThreshold(8, 0)]
+  thap moi co 3 phieu, xet slot 4 voi 0% co phan: [] (thap chua du sau: qua)
+  loi tat: thap 1..9, xet slot 12 (chi go phieu 9; phieu do sau 8 la slot 1, conf 9 khong doi) voi 10% co phan: []
+           cung co phan 10% xet slot 10 (conf cua phieu do sau 8 tang): [FailedThreshold(4, 10), FailedThreshold(5, 10), FailedThreshold(8, 10)]
+
+== 3. Nguong bo phieu qua ReplayStage::compute_bank_stats (phieu that trong Bank)
+chuoi 0-1-...-11; nut E (10%) bo phieu 1..8 bang thap rieng (khong ha canh), tap S bo phieu moi slot 1..9;
+phieu slot 9 la phieu thu 9 cua thap, nen phieu o do sau 8 la slot 1: lan dau nguong 2/3 duoc xet.
+simulate_vote(9) tra ve danh sach ly do khong bo phieu duoc (rong = bo phieu duoc).
+  S = {A,B,C}  = 75%: simulate_vote(9) = []; phieu cuoi cua thap = Some(9)
+  S = {A,B,D}  = 70%: simulate_vote(9) = []; phieu cuoi cua thap = Some(9)
+  S = {A,C,D}  = 65%: simulate_vote(9) = [FailedThreshold(9, 8, 65000, 100000)]; phieu cuoi cua thap = Some(8)
+  S = {A,B}    = 55%: simulate_vote(9) = [FailedThreshold(9, 8, 55000, 100000)]; phieu cuoi cua thap = Some(8)
+  S = {A,B,E}  = 65%: simulate_vote(9) = [FailedThreshold(9, 8, 65000, 100000)]; phieu cuoi cua thap = Some(8)
+  (FailedThreshold(slot, do sau, co phan quan sat, tong co phan); don vi lamport, 1% = 1000)
+
+== 4. Nguong doi nhanh 38% (Tower::check_switch_threshold qua simulate_vote)
+cay: 0-1-2-10-11-12-13-14 (nhanh X) va 0-1-2-43-44-45-46-47 (nhanh Y); nut C (20%) da bo phieu slot 14;
+tap S bo phieu slot 46 (ha canh trong khoi 47); C thu bo phieu slot 47.
+  S = {}     =  0%: KHONG doi nhanh ; simulate_vote(47) = [FailedSwitchThreshold(47, 0, 100000)]; phieu cuoi = Some(14)
+  S = {E}    = 10%: KHONG doi nhanh ; simulate_vote(47) = [FailedSwitchThreshold(47, 10000, 100000)]; phieu cuoi = Some(14)
+  S = {A}    = 30%: KHONG doi nhanh ; simulate_vote(47) = [FailedSwitchThreshold(47, 30000, 100000)]; phieu cuoi = Some(14)
+  S = {B,E}  = 35%: KHONG doi nhanh ; simulate_vote(47) = [FailedSwitchThreshold(47, 35000, 100000)]; phieu cuoi = Some(14)
+  S = {A,E}  = 40%: doi nhanh duoc ; simulate_vote(47) = []; phieu cuoi = Some(47)
+  S = {B,D}  = 40%: doi nhanh duoc ; simulate_vote(47) = []; phieu cuoi = Some(47)
+  S = {A,B}  = 55%: doi nhanh duoc ; simulate_vote(47) = []; phieu cuoi = Some(47)
+  S = {D,E}  = 25%: KHONG doi nhanh ; simulate_vote(47) = [FailedSwitchThreshold(47, 25000, 100000)]; phieu cuoi = Some(14)
+  ranh gioi, cum bon nut co phan 38/39/3/20 (nut thu tu da bo phieu slot 14):
+    co phan bo phieu nhanh Y = 38%: simulate_vote(47) = [FailedSwitchThreshold(47, 38000, 100000)]; phieu cuoi = Some(14)
+    co phan bo phieu nhanh Y = 39%: simulate_vote(47) = []; phieu cuoi = Some(47)
+    co phan bo phieu nhanh Y = 41%: simulate_vote(47) = []; phieu cuoi = Some(47)
+  (FailedSwitchThreshold(slot, co phan dang khoa tren nhanh khac, tong co phan); dung 38% chua du: phep so chat)

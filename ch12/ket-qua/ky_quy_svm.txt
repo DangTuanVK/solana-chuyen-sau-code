@@ -1,0 +1,133 @@
+# Chuong trinh ky quy (code/chuong-trinh/ky-quy, no_std, SBPF v3) tren SVM cua Agave v4.5.0
+# cung p-token cua mang chinh (spl_p_token-1.0.0.so, 108600 byte, SBPF v0). So lieu: nguoi ban khoa 100 X, gia 30 Y.
+ky_quy.so: 31656 byte
+## Phep kiem cua tung lenh, theo thu tu trong ma (ma loi tra ve la Custom(n))
+khoi_tao:
+   1. Custom( 8) THIEU_TAI_KHOAN          it hon 6 tai khoan hoac du lieu lenh ngan hon 17 byte
+   2. Custom( 1) NGUOI_BAN_CHUA_KY        seller khong ky
+   3. Custom( 2) CHU_SO_HUU_TRANG_THAI    trang thai khong do chuong trinh ky quy so huu [co bo_owner]
+   4. Custom( 7) SAI_CHUONG_TRINH_TOKEN   tai khoan chuong trinh token khac Tokenkeg [co bo_cpi]
+   5. Custom(11) SAI_DO_DAI_TRANG_THAI    trang thai khong dai 114 byte
+   6. Custom( 3) DA_KHOI_TAO              byte init cua trang thai khac 0
+   7. Custom(10) SAI_TAI_KHOAN_NHAN       kho khong do Token so huu hoac khong dai 165 byte [co bo_owner]
+   8. Custom(10) SAI_TAI_KHOAN_NHAN       mint Y khong do Token so huu hoac khong dai 82 byte
+   9. Custom( 6) SAI_PDA_CHU_QUYEN        khong tim duoc PDA ["authority", trang thai]
+  10. Custom( 6) SAI_PDA_CHU_QUYEN        chu token cua kho khac PDA chuan [co bo_quan_he]
+nhan:
+   1. Custom( 8) THIEU_TAI_KHOAN          it hon 9 tai khoan
+   2. Custom( 2) CHU_SO_HUU_TRANG_THAI    trang thai khong do chuong trinh ky quy so huu [co bo_owner]
+   3. Custom(11) SAI_DO_DAI_TRANG_THAI    trang thai khong dai 114 byte
+   4. Custom( 4) CHUA_KHOI_TAO            byte init khac 1
+   5. Custom( 7) SAI_CHUONG_TRINH_TOKEN   tai khoan chuong trinh token khac Tokenkeg [co bo_cpi]
+   6. Custom( 5) SAI_NGUOI_BAN            seller khac nguoi ban ghi trong trang thai
+   7. Custom(10) SAI_TAI_KHOAN_NHAN       (a) seller_y khong do Token so huu hoac khong dai 165 byte
+   8. Custom(10) SAI_TAI_KHOAN_NHAN       kho khong do Token so huu hoac khong dai 165 byte [co bo_owner]
+   9. Custom(10) SAI_TAI_KHOAN_NHAN       (b) mint cua seller_y khac mint Y trong trang thai [co bo_quan_he]
+  10. Custom(10) SAI_TAI_KHOAN_NHAN       (c) chu token cua seller_y khac nguoi ban [co bo_quan_he]
+  11. Custom(10) SAI_TAI_KHOAN_NHAN       mint cua kho khac mint X trong trang thai [co bo_quan_he]
+  12. Custom( 6) SAI_PDA_CHU_QUYEN        authority khac PDA dan tu bump luu trong trang thai [co bo_bump: bump lay tu du lieu lenh]
+  13. Custom(12) TRAN_SO                  cong lamport khi dong trang thai bi tran
+huy:
+   1. Custom( 8) THIEU_TAI_KHOAN          it hon 6 tai khoan
+   2. Custom( 2) CHU_SO_HUU_TRANG_THAI    trang thai khong do chuong trinh ky quy so huu [co bo_owner]
+   3. Custom(11) SAI_DO_DAI_TRANG_THAI    trang thai khong dai 114 byte
+   4. Custom( 4) CHUA_KHOI_TAO            byte init khac 1
+   5. Custom( 1) NGUOI_BAN_CHUA_KY        seller khong ky [co bo_chu_ky]
+   6. Custom( 5) SAI_NGUOI_BAN            seller khac nguoi ban ghi trong trang thai
+   7. Custom( 7) SAI_CHUONG_TRINH_TOKEN   tai khoan chuong trinh token khac Tokenkeg [co bo_cpi]
+   8. Custom(10) SAI_TAI_KHOAN_NHAN       kho khong do Token so huu hoac khong dai 165 byte [co bo_owner]
+   9. Custom(10) SAI_TAI_KHOAN_NHAN       mint cua kho khac mint X trong trang thai [co bo_quan_he]
+  10. Custom( 6) SAI_PDA_CHU_QUYEN        authority khac PDA dan tu bump luu trong trang thai [co bo_bump]
+  11. Custom(12) TRAN_SO                  cong lamport khi dong trang thai bi tran
+  (loi cua mot CPI khong quay ve chuong trinh: may ao dung va lenh nhan loi cua chuong trinh duoc goi;
+   ma Custom(9) CPI_THAT_BAI chi de phong syscall tra khac 0)
+
+## Kich ban khoi_tao -> nhan
+chuong trinh ky quy = 64vAjavmMNGzTnm4iQTupetDJun6WmVVubzDNWMw2zC2 (0x4B x 32, nhu kich_ban.py)
+nguoi ban = 5AuoNvscEQfgbNb4C484J68qgXNgKGeFA9Gzshkej93P ; nguoi mua = 3LPq77pHXVDYjCx7Upu8TPXmAtSFZPK58gGyeev7CLGz
+trang thai = CDpSkvNPo1ExZ8GMhEg5gLdRRbeQfWXZ2yPQ6Jh5trTJ ; kho = ADNZzRZSwpuxfgosmWmPXe2YVY6wKnZZa3ThXEChsgGk
+PDA chu quyen = PDA(["authority", trang thai], ky quy) = 7JJfMsiWiQS8kHK3ueqXqxnePfrBmnxzPyJjbpNCYtNw (bump 255)
+  token [truoc khoi_tao]: seller_x=100 kho=0 buyer_x=0 seller_y=0 buyer_y=30
+  lamport [truoc khoi_tao]: nguoi ban=2000000000 nguoi mua=2000000000 payer=1999950000 trang thai=0 kho=0
+  [khoi_tao (giao dich 4 lenh: CreateAccount x2, InitializeAccount3, khoi_tao)] Ok ; CU=4095 ; phi=20000 lamport ; tai khoan nap=141408 byte
+    lenh trong: 1 ; do cao ngan xep lenh lon nhat: 2 (lenh muc giao dich = 1)
+    - sinh boi lenh 3 ; do cao 2 ; Token.Transfer so luong 100 ; 3 tai khoan ; du lieu [03, 64, 00, 00, 00, 00, 00, 00, 00]
+    | Program 11111111111111111111111111111111 invoke [1]
+    | Program 11111111111111111111111111111111 success
+    | Program 11111111111111111111111111111111 invoke [1]
+    | Program 11111111111111111111111111111111 success
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [1]
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 233 of 405700 compute units
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    | Program 64vAjavmMNGzTnm4iQTupetDJun6WmVVubzDNWMw2zC2 invoke [1]
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 402189 compute units
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    | Program 64vAjavmMNGzTnm4iQTupetDJun6WmVVubzDNWMw2zC2 consumed 3562 of 405467 compute units
+    | Program 64vAjavmMNGzTnm4iQTupetDJun6WmVVubzDNWMw2zC2 success
+  token [sau khoi_tao]: seller_x=0 kho=100 buyer_x=0 seller_y=0 buyer_y=30
+  lamport [sau khoi_tao]: nguoi ban=2000000000 nguoi mua=2000000000 payer=1998552375 trang thai=623150 kho=754475
+  trang thai (114 byte): init=1 bump=255 nguoi_ban=5AuoNvscEQfgbNb4C484J68qgXNgKGeFA9Gzshkej93P mint_x=EBBduiozK9vBCemy4FcAjhVkby2FLPstxZxxN7jpgxtr mint_y=EF6w42GzuTDQLk2UVYw62aGWr8ET1TZiWydcRVnRSJDZ price_y=30 amount_x=100
+  [nhan] Ok ; CU=6413 ; phi=10000 lamport ; tai khoan nap=141960 byte
+    lenh trong: 3 ; do cao ngan xep lenh lon nhat: 2 (lenh muc giao dich = 1)
+    - sinh boi lenh 0 ; do cao 2 ; Token.Transfer so luong 30 ; 3 tai khoan ; du lieu [03, 1e, 00, 00, 00, 00, 00, 00, 00]
+    - sinh boi lenh 0 ; do cao 2 ; Token.Transfer so luong 100 ; 3 tai khoan ; du lieu [03, 64, 00, 00, 00, 00, 00, 00, 00]
+    - sinh boi lenh 0 ; do cao 2 ; Token.CloseAccount ; 3 tai khoan ; du lieu [09]
+    | Program 64vAjavmMNGzTnm4iQTupetDJun6WmVVubzDNWMw2zC2 invoke [1]
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 196083 compute units
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 194891 compute units
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 118 of 193742 compute units
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    | Program 64vAjavmMNGzTnm4iQTupetDJun6WmVVubzDNWMw2zC2 consumed 6413 of 200000 compute units
+    | Program 64vAjavmMNGzTnm4iQTupetDJun6WmVVubzDNWMw2zC2 success
+  token [sau nhan]: seller_x=0 kho=0 buyer_x=100 seller_y=30 buyer_y=0
+  lamport [sau nhan]: nguoi ban=2001377625 nguoi mua=2000000000 payer=1998542375 trang thai=0 kho=0
+  kho con trong trang thai chuoi: false ; trang thai con: false
+
+## Kich ban khoi_tao -> huy
+chuong trinh ky quy = 64vAjavmMNGzTnm4iQTupetDJun6WmVVubzDNWMw2zC2 (0x4B x 32, nhu kich_ban.py)
+nguoi ban = 5AuoNvscEQfgbNb4C484J68qgXNgKGeFA9Gzshkej93P ; nguoi mua = 3LPq77pHXVDYjCx7Upu8TPXmAtSFZPK58gGyeev7CLGz
+trang thai = CDpSkvNPo1ExZ8GMhEg5gLdRRbeQfWXZ2yPQ6Jh5trTJ ; kho = ADNZzRZSwpuxfgosmWmPXe2YVY6wKnZZa3ThXEChsgGk
+PDA chu quyen = PDA(["authority", trang thai], ky quy) = 7JJfMsiWiQS8kHK3ueqXqxnePfrBmnxzPyJjbpNCYtNw (bump 255)
+  token [truoc khoi_tao]: seller_x=100 kho=0 buyer_x=0 seller_y=0 buyer_y=30
+  lamport [truoc khoi_tao]: nguoi ban=2000000000 nguoi mua=2000000000 payer=1999950000 trang thai=0 kho=0
+  [khoi_tao (giao dich 4 lenh: CreateAccount x2, InitializeAccount3, khoi_tao)] Ok ; CU=4095 ; phi=20000 lamport ; tai khoan nap=141408 byte
+    lenh trong: 1 ; do cao ngan xep lenh lon nhat: 2 (lenh muc giao dich = 1)
+    - sinh boi lenh 3 ; do cao 2 ; Token.Transfer so luong 100 ; 3 tai khoan ; du lieu [03, 64, 00, 00, 00, 00, 00, 00, 00]
+    | Program 11111111111111111111111111111111 invoke [1]
+    | Program 11111111111111111111111111111111 success
+    | Program 11111111111111111111111111111111 invoke [1]
+    | Program 11111111111111111111111111111111 success
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [1]
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 233 of 405700 compute units
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    | Program 64vAjavmMNGzTnm4iQTupetDJun6WmVVubzDNWMw2zC2 invoke [1]
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 402189 compute units
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    | Program 64vAjavmMNGzTnm4iQTupetDJun6WmVVubzDNWMw2zC2 consumed 3562 of 405467 compute units
+    | Program 64vAjavmMNGzTnm4iQTupetDJun6WmVVubzDNWMw2zC2 success
+  token [sau khoi_tao]: seller_x=0 kho=100 buyer_x=0 seller_y=0 buyer_y=30
+  lamport [sau khoi_tao]: nguoi ban=2000000000 nguoi mua=2000000000 payer=1998552375 trang thai=623150 kho=754475
+  trang thai (114 byte): init=1 bump=255 nguoi_ban=5AuoNvscEQfgbNb4C484J68qgXNgKGeFA9Gzshkej93P mint_x=EBBduiozK9vBCemy4FcAjhVkby2FLPstxZxxN7jpgxtr mint_y=EF6w42GzuTDQLk2UVYw62aGWr8ET1TZiWydcRVnRSJDZ price_y=30 amount_x=100
+  [huy] Ok ; CU=4777 ; phi=10000 lamport ; tai khoan nap=141438 byte
+    lenh trong: 2 ; do cao ngan xep lenh lon nhat: 2 (lenh muc giao dich = 1)
+    - sinh boi lenh 0 ; do cao 2 ; Token.Transfer so luong 100 ; 3 tai khoan ; du lieu [03, 64, 00, 00, 00, 00, 00, 00, 00]
+    - sinh boi lenh 0 ; do cao 2 ; Token.CloseAccount ; 3 tai khoan ; du lieu [09]
+    | Program 64vAjavmMNGzTnm4iQTupetDJun6WmVVubzDNWMw2zC2 invoke [1]
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 196530 compute units
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 118 of 195377 compute units
+    | Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    | Program 64vAjavmMNGzTnm4iQTupetDJun6WmVVubzDNWMw2zC2 consumed 4777 of 200000 compute units
+    | Program 64vAjavmMNGzTnm4iQTupetDJun6WmVVubzDNWMw2zC2 success
+  token [sau huy]: seller_x=100 kho=0 buyer_x=0 seller_y=0 buyer_y=30
+  lamport [sau huy]: nguoi ban=2001377625 nguoi mua=2000000000 payer=1998542375 trang thai=0 kho=0
+  kho con trong trang thai chuoi: false ; trang thai con: false

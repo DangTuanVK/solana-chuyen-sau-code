@@ -1,0 +1,218 @@
+== toi_thieu.so nguyen ven
+  kich thuoc 808 byte; e_type=3 e_machine=247 e_entry=0x100000000 e_phoff=64 e_shoff=424 e_flags=3 e_ehsize=64 e_phnum=3
+  program header 0: p_type=0x1 p_flags=4 p_offset=232 p_vaddr=0x0 p_paddr=0x0 p_filesz=8 p_memsz=8
+  program header 1: p_type=0x1 p_flags=1 p_offset=240 p_vaddr=0x100000000 p_paddr=0x100000000 p_filesz=24 p_memsz=24
+  program header 2: p_type=0x0 p_flags=0 p_offset=0 p_vaddr=0x0 p_paddr=0x0 p_filesz=0 p_memsz=0
+  Executable::load: phien_ban=V3 pc_vao=0 so_o_lenh=3
+  vung rodata: dia chi ao 0x0..0x8 (8 byte) = 00 00 00 00 00 00 00 00
+  doan ma: dia chi ao 0x100000000, 24 byte
+  kiem tra tinh: Ok(())
+  pc=0  79 10 00 00 00 00 00 00  ldxdw r0, [r1+0x0]
+  pc=1  67 00 00 00 03 00 00 00  lsh64 r0, 3
+  pc=2  95 00 00 00 00 00 00 00  exit
+  Analysis::disassemble:
+    function_0:
+        ldxdw r0, [r1+0x0]
+        lsh64 r0, 3
+        exit
+  goi tren SVM: Ok(()) cu=3
+  trien khai bang giao dich: Ok(()) cu=2670 | Deployed program 4Yk9HoDSfJv9QcmJbLcXdWVgS7nfvdUqiVcvbSu8VBru
+== cac ban hong: Executable::load va kiem tra tinh (moi truong thuc thi | moi truong trien khai), goi tren SVM, trien khai bang giao dich
+  e_flags = 0
+    thuc thi: nap Err(ValueOutOfBounds) | trien khai: nap Err(UnsupportedSBPFVersion)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Detected sbpf_version required by the executable which are not enabled | Program <ct> failed: invalid account data for instruction
+  e_flags = 1
+    thuc thi: nap Err(ValueOutOfBounds) | trien khai: nap Err(UnsupportedSBPFVersion)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Detected sbpf_version required by the executable which are not enabled | Program <ct> failed: invalid account data for instruction
+  e_flags = 2
+    thuc thi: nap Err(ValueOutOfBounds) | trien khai: nap Err(UnsupportedSBPFVersion)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Detected sbpf_version required by the executable which are not enabled | Program <ct> failed: invalid account data for instruction
+  e_flags = 4
+    nap Err(UnsupportedSBPFVersion) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Detected sbpf_version required by the executable which are not enabled | Program <ct> failed: invalid account data for instruction
+  e_flags = 5
+    nap Err(UnsupportedSBPFVersion) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Detected sbpf_version required by the executable which are not enabled | Program <ct> failed: invalid account data for instruction
+  e_entry + 4 (khong chia het cho 8)
+    nap Err(FailedToParse("invalid file header")) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Failed to parse ELF file: invalid file header | Program <ct> failed: invalid account data for instruction
+  e_entry + 8 (lenh thu hai)
+    nap Ok (pc_vao=1, 3 o lenh), kiem tra tinh Ok (hai moi truong nhu nhau)
+    goi tren SVM: Ok(()) cu=2 | 
+    trien khai: Ok(()) cu=2670 | Deployed program 6kFvAsbgjbNbGe4aWz8VT2qHP8EMpNcSw1dkDCynXY7J
+  e_entry = 0 (ngoai doan ma)
+    nap Err(FailedToParse("invalid file header")) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Failed to parse ELF file: invalid file header | Program <ct> failed: invalid account data for instruction
+  e_entry = cuoi doan ma
+    nap Err(FailedToParse("invalid file header")) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Failed to parse ELF file: invalid file header | Program <ct> failed: invalid account data for instruction
+  e_machine = 62 (x86-64)
+    nap Err(FailedToParse("invalid file header")) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Failed to parse ELF file: invalid file header | Program <ct> failed: invalid account data for instruction
+  e_type = 2 (ET_EXEC; khong duoc kiem)
+    nap Ok (pc_vao=0, 3 o lenh), kiem tra tinh Ok (hai moi truong nhu nhau)
+    goi tren SVM: Ok(()) cu=3 | 
+    trien khai: Ok(()) cu=2670 | Deployed program HfJjhLU71yDz6CTvMQ89f63XwB2nkjpErDbGT1wrrZEc
+  e_shoff = 0xffffffff (khong duoc kiem)
+    nap Ok (pc_vao=0, 3 o lenh), kiem tra tinh Ok (hai moi truong nhu nhau)
+    goi tren SVM: Ok(()) cu=3 | 
+    trien khai: Ok(()) cu=2670 | Deployed program 6W7YmZTKZc5jQezEPwNgua3FDDHjK3DQMWmTowr2Ey6o
+  e_phoff = 72
+    nap Err(FailedToParse("invalid file header")) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Failed to parse ELF file: invalid file header | Program <ct> failed: invalid account data for instruction
+  e_ehsize = 60
+    nap Err(FailedToParse("invalid file header")) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Failed to parse ELF file: invalid file header | Program <ct> failed: invalid account data for instruction
+  ei_class = 1 (32 bit)
+    nap Err(FailedToParse("invalid file header")) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Failed to parse ELF file: invalid file header | Program <ct> failed: invalid account data for instruction
+  ei_data = 2 (big-endian)
+    nap Err(FailedToParse("invalid file header")) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Failed to parse ELF file: invalid file header | Program <ct> failed: invalid account data for instruction
+  e_phnum = 0
+    nap Err(FailedToParse("invalid file header")) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Failed to parse ELF file: invalid file header | Program <ct> failed: invalid account data for instruction
+  e_phnum = 1 (chi con header rodata)
+    nap Err(FailedToParse("invalid file header")) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Failed to parse ELF file: invalid file header | Program <ct> failed: invalid account data for instruction
+  e_phnum = 2 (bo header thu ba)
+    nap Err(InvalidProgramHeader) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Invalid ELF program header | Program <ct> failed: invalid account data for instruction
+  e_phnum = 1000 (bang header vuot tep)
+    nap Err(FailedToParse("invalid file header")) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Failed to parse ELF file: invalid file header | Program <ct> failed: invalid account data for instruction
+  header thu ba: p_type, p_flags, p_vaddr tuy y (khong duoc kiem)
+    nap Ok (pc_vao=0, 3 o lenh), kiem tra tinh Ok (hai moi truong nhu nhau)
+    goi tren SVM: Ok(()) cu=3 | 
+    trien khai: Ok(()) cu=2670 | Deployed program 2mMDG6gYfnBTNjvZVM2QGCLkXQpeETY9uEfksnsmuX6Y
+  rodata: p_vaddr = 8
+    nap Err(InvalidProgramHeader) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Invalid ELF program header | Program <ct> failed: invalid account data for instruction
+  rodata: p_flags = 6 (R+W)
+    nap Err(InvalidProgramHeader) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Invalid ELF program header | Program <ct> failed: invalid account data for instruction
+  rodata: p_type = 2 (PT_DYNAMIC)
+    nap Err(InvalidProgramHeader) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Invalid ELF program header | Program <ct> failed: invalid account data for instruction
+  rodata: p_offset + 8
+    nap Err(InvalidProgramHeader) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Invalid ELF program header | Program <ct> failed: invalid account data for instruction
+  rodata: p_filesz = 4 (khong chia het cho 8)
+    nap Err(InvalidProgramHeader) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Invalid ELF program header | Program <ct> failed: invalid account data for instruction
+  ma: p_vaddr = 0x1_0000_0008
+    nap Err(InvalidProgramHeader) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Invalid ELF program header | Program <ct> failed: invalid account data for instruction
+  ma: p_vaddr = 0x2_0000_0000
+    nap Err(InvalidProgramHeader) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Invalid ELF program header | Program <ct> failed: invalid account data for instruction
+  ma: p_paddr = 0
+    nap Err(InvalidProgramHeader) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Invalid ELF program header | Program <ct> failed: invalid account data for instruction
+  ma: p_flags = 5 (R+X)
+    nap Err(InvalidProgramHeader) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Invalid ELF program header | Program <ct> failed: invalid account data for instruction
+  ma: p_flags = 4 (R)
+    nap Err(InvalidProgramHeader) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Invalid ELF program header | Program <ct> failed: invalid account data for instruction
+  ma: p_filesz = p_memsz = 20 (khong chia het cho 8)
+    nap Err(InvalidProgramHeader) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Invalid ELF program header | Program <ct> failed: invalid account data for instruction
+  ma: p_filesz = p_memsz = 16 (bo lenh exit)
+    nap Ok (pc_vao=0, 2 o lenh), kiem tra tinh Ok (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, ProgramFailedToComplete)) cu=200000 | Program <ct> failed: attempted to execute past the end of the text segment at BPF instruction
+    trien khai: Ok(()) cu=2670 | Deployed program Dq36dJfn1gSHyApGjNwpoVWPj6stwxN6f84UnFENySUG
+  ma: p_memsz = p_filesz + 8
+    nap Err(InvalidProgramHeader) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Invalid ELF program header | Program <ct> failed: invalid account data for instruction
+  ma: p_filesz = p_memsz = 1 << 32 (vuot tep)
+    nap Err(InvalidProgramHeader) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Invalid ELF program header | Program <ct> failed: invalid account data for instruction
+  doi cho hai header rodata va ma
+    nap Err(InvalidProgramHeader) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Invalid ELF program header | Program <ct> failed: invalid account data for instruction
+  cat cut con 0 byte
+    nap Err(ValueOutOfBounds) (hai moi truong nhu nhau)
+    (tep rong: khong dat duoc vao tai khoan bo dem, bo qua hai buoc SVM)
+  cat cut con 32 byte
+    nap Err(ValueOutOfBounds) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Offset or value is out of bounds | Program <ct> failed: invalid account data for instruction
+  cat cut con 63 byte
+    nap Err(ValueOutOfBounds) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Offset or value is out of bounds | Program <ct> failed: invalid account data for instruction
+  cat cut con 64 byte
+    nap Err(FailedToParse("invalid file header")) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Failed to parse ELF file: invalid file header | Program <ct> failed: invalid account data for instruction
+  cat cut con 120 byte
+    nap Err(FailedToParse("invalid file header")) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Failed to parse ELF file: invalid file header | Program <ct> failed: invalid account data for instruction
+  cat cut con 232 byte
+    nap Err(InvalidProgramHeader) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Invalid ELF program header | Program <ct> failed: invalid account data for instruction
+  cat cut con 240 byte
+    nap Err(InvalidProgramHeader) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Invalid ELF program header | Program <ct> failed: invalid account data for instruction
+  cat cut con 256 byte
+    nap Err(InvalidProgramHeader) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Invalid ELF program header | Program <ct> failed: invalid account data for instruction
+  cat cut con 263 byte
+    nap Err(InvalidProgramHeader) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Invalid ELF program header | Program <ct> failed: invalid account data for instruction
+  cat cut con 264 byte (het doan ma, bo bang section)
+    nap Ok (pc_vao=0, 3 o lenh), kiem tra tinh Ok (hai moi truong nhu nhau)
+    goi tren SVM: Ok(()) cu=3 | 
+    trien khai: Ok(()) cu=2670 | Deployed program 7AVBigBGtFyyoXUYapJ4dhpjV2Ec9bg9mgvwry9f6gHS
+  opcode lenh dau = 0xff
+    nap Ok, kiem tra tinh Err(VerifierError(UnknownOpCode(255, 0))) (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, UnsupportedProgramId)) cu=0 | Program is not deployed | Program <ct> failed: Unsupported program id
+    trien khai: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Verifier error: unknown eBPF opcode 0xff (insn #0) | Program <ct> failed: invalid account data for instruction
+  lenh cuoi (exit) doi thanh mov64 r0, 0
+    nap Ok (pc_vao=0, 3 o lenh), kiem tra tinh Ok (hai moi truong nhu nhau)
+    goi tren SVM: Err(InstructionError(0, ProgramFailedToComplete)) cu=200000 | Program <ct> failed: attempted to execute past the end of the text segment at BPF instruction
+    trien khai: Ok(()) cu=2670 | Deployed program Fq2moGVYVeF2pPWcsEf6Lwazqdi8sx5WVfVBtHUAGFnQ
+== ELF SBPF v0 (2304 byte, e_flags=0) duoi tap cong mang chinh (SIMD-0500: disable_sbpf_v0_v1_v2_deployment da bat)
+  moi truong thuc thi: nap Ok (V0, 123 o lenh), kiem tra tinh Ok(())
+  moi truong trien khai: nap Err(UnsupportedSBPFVersion) "Detected sbpf_version required by the executable which are not enabled"
+  goi tren SVM (chuong trinh v0 da co san trong kho): Ok(()) cu=232 | Program log: Memo (len 0) | Program log: 
+  trien khai bang giao dich: Err(InstructionError(1, InvalidAccountData)) cu=2670 | Detected sbpf_version required by the executable which are not enabled | Program <ct> failed: invalid account data for instruction
+== cung ELF v0 khi tat cong disable_sbpf_v0_v1_v2_deployment (gia dinh, truoc slot 479.952.000)
+  trien khai bang giao dich: Ok(()) cu=2670 | Deployed program FR5pWwinRBn35GNhg7bsvw8Q13kRept2pm561DwZCQzT

@@ -1,0 +1,28 @@
+# Chương trình ký quỹ của chương 12, bản dùng macro entrypoint! và AccountInfo của SDK (so với
+# bản no_std tự đọc vùng đầu vào ở ../ky-quy). Cùng ba lệnh, cùng các phép kiểm, cùng bố cục
+# trạng thái 114 byte và hạt giống ["authority", trạng thái]. Dùng các crate SDK đã phát hành.
+[package]
+name = "ky-quy-sdk"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+solana-program-entrypoint = "3.1.1"
+solana-account-info = "3.1.1"
+solana-cpi = "3.1.0"
+solana-instruction = { version = "3.0.0", default-features = false }
+solana-program-error = "3.0.1"
+solana-pubkey = { version = "3.0.0", default-features = false }
+solana-msg = "3.1.0"
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+
+[workspace]

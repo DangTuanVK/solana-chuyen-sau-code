@@ -1,0 +1,145 @@
+##### Kich ban vet_kho (Bank kiem thu: slot 0, 1, 2; flush; doc A hai lan)
+== diem dung 2, lan 1: AccountsDb::do_load, moi lan goi (ky hieu)
+#0  solana_accounts_db::accounts_db::AccountsDb::do_load:: bool>  [agave/accounts-db/src/accounts_db.rs:2630]
+#1  solana_accounts_db::accounts_db::AccountsDb::load:: bool>  [agave/accounts-db/src/accounts_db.rs:2618]
+#2  solana_accounts_db::accounts::Accounts::load  [agave/accounts-db/src/accounts.rs:200]
+#3  kho_thu::bank::Bank::load  [agave/runtime/src/bank.rs:5355]
+#4  kho_thu::bank::Bank::get_account_modified_slot  [agave/runtime/src/bank.rs:5351]
+#5  kho_thu::bank::Bank::get_account  [agave/runtime/src/bank.rs:5331]
+#6  process_genesis_config  [agave/runtime/src/bank.rs:3427]
+#7  new_from_genesis  [agave/runtime/src/bank.rs:1353]
+#8  kho_thu::bank::Bank::new_with_paths_for_tests  [agave/runtime/src/bank.rs:7161]
+#9  bank_goc  [src/sach/bam_bank.rs:81]
+#10 kich_ban  [src/sach/bam_bank.rs:196]
+#11 vet  [src/sach/bam_bank.rs:288]
+#12 ch11::main  [examples/ch11/main.rs:16]
+== diem dung 10, lan 1: Bank::enqueue_off_chain_accounts_lt_hash_updates (ky hieu)
+#0  kho_thu::bank::Bank::enqueue_off_chain_accounts_lt_hash_updates  [agave/runtime/src/bank/accounts_lt_hash.rs:111]
+#1  kho_thu::bank::Bank::store_accounts_without_stakes_cache  [agave/runtime/src/bank.rs:5070]
+#2  kho_thu::bank::Bank::store_account_without_stakes_cache  [agave/runtime/src/bank.rs:5055]
+#3  process_genesis_config  [agave/runtime/src/bank.rs:3431]
+#4  new_from_genesis  [agave/runtime/src/bank.rs:1353]
+#5  kho_thu::bank::Bank::new_with_paths_for_tests  [agave/runtime/src/bank.rs:7161]
+#6  bank_goc  [src/sach/bam_bank.rs:81]
+#7  kich_ban  [src/sach/bam_bank.rs:196]
+#8  vet  [src/sach/bam_bank.rs:288]
+#9  ch11::main  [examples/ch11/main.rs:16]
+== diem dung 1, lan 1: AccountsDb::write_accounts_to_cache (ky hieu)
+#0  solana_accounts_db::accounts_db::AccountsDb::write_accounts_to_cache  [agave/accounts-db/src/accounts_db.rs:4215]
+#1  solana_accounts_db::accounts_db::AccountsDb::store_accounts_unfrozen  [agave/accounts-db/src/accounts_db.rs:3982]
+#2  store_accounts  [agave/accounts-db/src/accounts.rs:534]
+#3  kho_thu::bank::Bank::store_accounts_without_stakes_cache  [agave/runtime/src/bank.rs:5076]
+#4  kho_thu::bank::Bank::store_account_without_stakes_cache  [agave/runtime/src/bank.rs:5055]
+#5  process_genesis_config  [agave/runtime/src/bank.rs:3431]
+#6  new_from_genesis  [agave/runtime/src/bank.rs:1353]
+#7  kho_thu::bank::Bank::new_with_paths_for_tests  [agave/runtime/src/bank.rs:7161]
+#8  bank_goc  [src/sach/bam_bank.rs:81]
+#9  kich_ban  [src/sach/bam_bank.rs:196]
+#10 vet  [src/sach/bam_bank.rs:288]
+#11 ch11::main  [examples/ch11/main.rs:16]
+== diem dung 11, lan 1: AccountsLtHashAsyncProgress::process (accounts_lt_hash.rs:424)
+#0  kho_thu::bank::accounts_lt_hash::AccountsLtHashAsyncProgress::process  [agave/runtime/src/bank/accounts_lt_hash.rs:425]
+#1  {closure#0}  [agave/runtime/src/bank/accounts_lt_hash.rs:384]
+== diem dung 8, lan 1: AccountsDb::lt_hash_account_with_hasher (ky hieu)
+#0  solana_accounts_db::accounts_db::AccountsDb::lt_hash_account_with_hasher  [agave/accounts-db/src/accounts_db.rs:3032]
+#1  solana_accounts_db::accounts_db::AccountsDb::lt_hash_account::::{closure#0}  [agave/accounts-db/src/accounts_db.rs:3021]
+#2  solana_lattice_hash::lt_hash::with_thread_hasher::::{closure#0}  [agave/lattice-hash/src/lt_hash.rs:158]
+#7  solana_lattice_hash::lt_hash::with_thread_hasher  [agave/lattice-hash/src/lt_hash.rs:158]
+#8  solana_accounts_db::accounts_db::AccountsDb::lt_hash_account  [agave/accounts-db/src/accounts_db.rs:3020]
+#9  kho_thu::bank::accounts_lt_hash::AccountsLtHashAsyncProgress::process  [agave/runtime/src/bank/accounts_lt_hash.rs:435]
+#10 {closure#0}  [agave/runtime/src/bank/accounts_lt_hash.rs:384]
+== diem dung 3, lan 1: AccountsDb::do_load, trung bo dem ghi (accounts-db/src/accounts_db.rs:2633)
+#0  solana_accounts_db::accounts_db::AccountsDb::do_load:: bool>  [agave/accounts-db/src/accounts_db.rs:2633]
+#1  solana_accounts_db::accounts_db::AccountsDb::load:: bool>  [agave/accounts-db/src/accounts_db.rs:2618]
+#2  solana_accounts_db::accounts::Accounts::load  [agave/accounts-db/src/accounts.rs:200]
+#3  kho_thu::bank::Bank::load  [agave/runtime/src/bank.rs:5355]
+#4  kho_thu::bank::Bank::get_account_modified_slot  [agave/runtime/src/bank.rs:5351]
+#5  kho_thu::bank::Bank::get_account  [agave/runtime/src/bank.rs:5331]
+#6  kho_thu::bank::Bank::compute_active_feature_set  [agave/runtime/src/bank.rs:6529]
+#7  kho_thu::bank::Bank::compute_and_apply_genesis_features  [agave/runtime/src/bank.rs:6273]
+#8  new_from_genesis  [agave/runtime/src/bank.rs:1355]
+#9  kho_thu::bank::Bank::new_with_paths_for_tests  [agave/runtime/src/bank.rs:7161]
+#10 bank_goc  [src/sach/bam_bank.rs:81]
+#11 kich_ban  [src/sach/bam_bank.rs:196]
+#12 vet  [src/sach/bam_bank.rs:288]
+#13 ch11::main  [examples/ch11/main.rs:16]
+== diem dung 12, lan 1: Bank::finish_accounts_lt_hash_updates (accounts_lt_hash.rs:192)
+#0  finish_accounts_lt_hash_updates  [agave/runtime/src/bank/accounts_lt_hash.rs:192]
+#1  freeze  [agave/runtime/src/bank.rs:3317]
+#2  kho_thu::sach::bam_bank::dong_bang  [src/sach/bam_bank.rs:101]
+#3  kich_ban  [src/sach/bam_bank.rs:200]
+#4  vet  [src/sach/bam_bank.rs:288]
+#5  ch11::main  [examples/ch11/main.rs:16]
+== diem dung 13, lan 1: Bank::hash_internal_state (bank.rs:5593)
+#0  hash_internal_state  [agave/runtime/src/bank.rs:5593]
+#1  freeze  [agave/runtime/src/bank.rs:3318]
+#2  kho_thu::sach::bam_bank::dong_bang  [src/sach/bam_bank.rs:101]
+#3  kich_ban  [src/sach/bam_bank.rs:200]
+#4  vet  [src/sach/bam_bank.rs:288]
+#5  ch11::main  [examples/ch11/main.rs:16]
+== diem dung 9, lan 1: Bank::enqueue_on_chain_accounts_lt_hash_updates (ky hieu)
+#0  kho_thu::bank::Bank::enqueue_on_chain_accounts_lt_hash_updates  [agave/runtime/src/bank/accounts_lt_hash.rs:63]
+#1  commit_transactions  [agave/runtime/src/bank.rs:4664]
+#2  kho_thu::bank::TxExecutionGuard::commit_transactions  [agave/runtime/src/bank.rs:1084]
+#3  kho_thu::bank::Bank::do_load_execute_and_commit_transactions_with_pre_commit_callback:: core::result::Result>  [agave/runtime/src/bank.rs:4887]
+#4  load_execute_and_commit_transactions  [agave/runtime/src/bank.rs:4820]
+#5  kho_thu::bank::Bank::process_transaction_batch  [agave/runtime/src/bank.rs:4953]
+#6  kho_thu::bank::Bank::try_process_entry_transactions  [agave/runtime/src/bank.rs:4945]
+#7  kho_thu::bank::Bank::try_process_transactions  [agave/runtime/src/bank.rs:4935]
+#8  kho_thu::bank::Bank::process_transaction  [agave/runtime/src/bank.rs:4903]
+#9  kho_thu::bank::Bank::transfer  [agave/runtime/src/bank.rs:4971]
+#10 kich_ban  [src/sach/bam_bank.rs:202]
+#11 vet  [src/sach/bam_bank.rs:288]
+#12 ch11::main  [examples/ch11/main.rs:16]
+== diem dung 6, lan 1: AccountsDb::flush_slot_cache (accounts-db/src/accounts_db.rs:3430)
+#0  solana_accounts_db::accounts_db::AccountsDb::flush_slot_cache  [agave/accounts-db/src/accounts_db.rs:3430]
+#1  solana_accounts_db::accounts_db::AccountsDb::flush_rooted_accounts_cache  [agave/accounts-db/src/accounts_db.rs:3258]
+#2  solana_accounts_db::accounts_db::AccountsDb::flush_rooted_accounts_cache_with_clean  [agave/accounts-db/src/accounts_db.rs:3207]
+#3  flush_accounts_cache  [agave/accounts-db/src/accounts_db.rs:3110]
+#4  kho_thu::bank::Bank::force_flush_accounts_cache  [agave/runtime/src/bank.rs:5083]
+#5  vet  [src/sach/bam_bank.rs:290]
+#6  ch11::main  [examples/ch11/main.rs:16]
+== diem dung 7, lan 1: AccountsDb::store_accounts_for_flush (ky hieu)
+#0  solana_accounts_db::accounts_db::AccountsDb::store_accounts_for_flush  [agave/accounts-db/src/accounts_db.rs:4105]
+#1  solana_accounts_db::accounts_db::AccountsDb::do_flush_slot_cache  [agave/accounts-db/src/accounts_db.rs:3380]
+#2  solana_accounts_db::accounts_db::AccountsDb::flush_slot_cache::{closure#0}  [agave/accounts-db/src/accounts_db.rs:3437]
+#4  solana_accounts_db::accounts_db::AccountsDb::flush_slot_cache  [agave/accounts-db/src/accounts_db.rs:3436]
+#5  solana_accounts_db::accounts_db::AccountsDb::flush_rooted_accounts_cache  [agave/accounts-db/src/accounts_db.rs:3258]
+#6  solana_accounts_db::accounts_db::AccountsDb::flush_rooted_accounts_cache_with_clean  [agave/accounts-db/src/accounts_db.rs:3207]
+#7  flush_accounts_cache  [agave/accounts-db/src/accounts_db.rs:3110]
+#8  kho_thu::bank::Bank::force_flush_accounts_cache  [agave/runtime/src/bank.rs:5083]
+#9  vet  [src/sach/bam_bank.rs:290]
+#10 ch11::main  [examples/ch11/main.rs:16]
+== diem dung 5, lan 1: AccountsDb::do_load, qua chi muc va tep (accounts-db/src/accounts_db.rs:2675)
+#0  solana_accounts_db::accounts_db::AccountsDb::do_load:: bool>  [agave/accounts-db/src/accounts_db.rs:2675]
+#1  solana_accounts_db::accounts_db::AccountsDb::load:: bool>  [agave/accounts-db/src/accounts_db.rs:2618]
+#2  solana_accounts_db::accounts::Accounts::load  [agave/accounts-db/src/accounts.rs:200]
+#3  kho_thu::bank::Bank::load  [agave/runtime/src/bank.rs:5355]
+#4  kho_thu::bank::Bank::get_account_modified_slot  [agave/runtime/src/bank.rs:5351]
+#5  kho_thu::bank::Bank::get_account  [agave/runtime/src/bank.rs:5331]
+#6  vet  [src/sach/bam_bank.rs:291]
+#7  ch11::main  [examples/ch11/main.rs:16]
+== diem dung 4, lan 1: AccountsDb::do_load, trung bo dem doc (accounts-db/src/accounts_db.rs:2654)
+#0  solana_accounts_db::accounts_db::AccountsDb::do_load:: bool>  [agave/accounts-db/src/accounts_db.rs:2654]
+#1  solana_accounts_db::accounts_db::AccountsDb::load:: bool>  [agave/accounts-db/src/accounts_db.rs:2618]
+#2  solana_accounts_db::accounts::Accounts::load  [agave/accounts-db/src/accounts.rs:200]
+#3  kho_thu::bank::Bank::load  [agave/runtime/src/bank.rs:5355]
+#4  kho_thu::bank::Bank::get_account_modified_slot  [agave/runtime/src/bank.rs:5351]
+#5  kho_thu::bank::Bank::get_account  [agave/runtime/src/bank.rs:5331]
+#6  vet  [src/sach/bam_bank.rs:292]
+#7  ch11::main  [examples/ch11/main.rs:16]
+== so lan dung:
+  diem dung 1 (AccountsDb::write_accounts_to_cache): 345 lan
+  diem dung 2 (AccountsDb::do_load, moi lan goi): 1060 lan
+  diem dung 3 (AccountsDb::do_load, trung bo dem ghi): 364 lan
+  diem dung 4 (AccountsDb::do_load, trung bo dem doc): 1 lan
+  diem dung 5 (AccountsDb::do_load, qua chi muc va tep): 1 lan
+  diem dung 6 (AccountsDb::flush_slot_cache): 3 lan
+  diem dung 7 (AccountsDb::store_accounts_for_flush): 3 lan
+  [do] diem dung 8 (AccountsDb::lt_hash_account_with_hasher): 358 lan
+  diem dung 9 (Bank::enqueue_on_chain_accounts_lt_hash_updates): 1 lan
+  diem dung 10 (Bank::enqueue_off_chain_accounts_lt_hash_updates): 344 lan
+  [do] diem dung 11 (AccountsLtHashAsyncProgress::process): 349 lan
+  diem dung 12 (Bank::finish_accounts_lt_hash_updates): 3 lan
+  diem dung 13 (Bank::hash_internal_state): 3 lan
+  do_load khong tim thay tai khoan = (2) - (3) - (4) - (5) = 694 lan

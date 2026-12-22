@@ -1,0 +1,23 @@
+# Cay Turbine thu nho: 11 nut da xao tron (vi tri 0..10), do rong 2
+cong thuc (get_retransmit_peers): offset = (i - 1) mod F (bao hoa o 0); anchor = i - offset;
+  buoc = 1 neu i = 0, nguoc lai F; con = anchor*F + offset + 1, cach nhau `buoc`, lay F vi tri (bo vi tri >= N)
+
+ vi tri  offset  anchor  tang  cha   con
+    0      0        0     0     -   [1, 2]
+    1      0        1     1     0   [3, 5]
+    2      1        1     1     0   [4, 6]
+    3      0        3     2     1   [7, 9]
+    4      1        3     2     2   [8, 10]
+    5      0        5     2     1   []
+    6      1        5     2     2   []
+    7      0        7     3     3   []
+    8      1        7     3     4   []
+    9      0        9     3     3   []
+   10      1        9     3     4   []
+
+moi nut khac goc co dung mot cha: True
+so nut moi tang: tang 0: 1, tang 1: 2, tang 2: 4, tang 3: 4
+ghi chu: voi do rong 2, tang 2 gom vi tri 3..6, tang 3 tu vi tri 7 (get_root_distance tra 3 cho moi vi tri > (F+1)*F = 6)
+so chang tu lanh dao toi nut o tang t la t + 1 (lanh dao gui cho goc la chang thu nhat)
+
+kiem tinh chat cay voi cac kich thuoc khac: F=2, N=100: True, F=3, N=50: True, F=200, N=5000: True, F=200, N=45000: True

@@ -1,0 +1,46 @@
+# ban_ghi: dinh dang AppendVec va kieu chi muc cua Agave v4.5.0
+## 1. Kich thuoc luu = u64_align(136 + data_len)
+STORE_META_OVERHEAD = 136
+data_len =          0 (System, 0 byte): luu        136 byte, dem 0 byte
+data_len =        165 (token): luu        304 byte, dem 3 byte
+data_len =         82 (mint): luu        224 byte, dem 6 byte
+data_len =        200 (stake): luu        336 byte, dem 0 byte
+data_len =      1.000 (bai tap 1): luu      1.136 byte, dem 0 byte
+data_len =          1 (1 byte): luu        144 byte, dem 7 byte
+data_len =          8 (8 byte): luu        144 byte, dem 0 byte
+data_len = 10.485.760 (10 MiB): luu 10.485.896 byte, dem 0 byte
+## 2. AccountInfo va offset
+size_of::<AccountInfo>() = 8 byte
+MAX_OFFSET (logic) = 2.147.483.647 = 2^31 - 1
+offset tep lon nhat = MAX_OFFSET x 8 = 17.179.869.176 byte
+MAXIMUM_APPEND_VEC_FILE_SIZE = 17.179.869.184 byte = 16 GiB
+tep 1 GiB: offset logic lon nhat cua mot ban ghi 0 byte du lieu = (2^30 - 136) / 8 = 134.217.711
+tep 1 GiB: so offset logic = 2^30 / 8 = 134.217.728
+AccountInfo::new(AccountsFile(7, 17), false): store_id = 7, offset = 17, is_zero_lamport = false
+AccountInfo::new(AccountsFile(7, MAX_OFFSET), true): offset = 2147483647, is_zero_lamport = true
+## 3. Muc chi muc
+size_of::<AccountMapEntry<AccountInfo>>() = 48 byte (do bang size_of_val tren muc that cua chi muc)
+size_of::<SlotList<AccountInfo>>() = 24 byte (SmallVec<[(Slot, AccountInfo); 1]>)
+size_of::<(Slot, AccountInfo)>() = 16 byte
+BINS_DEFAULT = 8.192
+## 4. Tep AppendVec that chua A, B, C
+tep: <tmp>/kho-thu-ban-ghi/10.0 (kich thuoc cap phat 4.096 byte)
+append_accounts tra ve offsets (logic, don vi 8 byte) = [0, 17, 55], size = 664
+len() sau khi ghi = 664 byte
+doc lai: offset logic   0 (byte   0): A, lamports = 5000000000, data_len = 0, luu 136 byte
+doc lai: offset logic  17 (byte 136): B, lamports = 2039280, data_len = 165, luu 304 byte
+doc lai: offset logic  55 (byte 440): C, lamports = 1461600, data_len = 82, luu 224 byte
+byte tho cua ban ghi B (offset 136), phan dau co dinh 136 byte:
+  [  0..  8) write_version_obsolete       0000000000000000
+  [  8.. 16) data_len                     a500000000000000
+  [ 16.. 48) pubkey                       b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2
+  [ 48.. 56) lamports                     f01d1f0000000000
+  [ 56.. 64) rent_epoch                   ffffffffffffffff
+  [ 64.. 96) owner                        06ddf6e1d765a193d9cbe146ceeb79ac1cb485ed5f5b37913a8cf5857eff00a9
+  [ 96.. 97) executable                   00
+  [ 97..104) dem repr(C)                  00000000000000
+  [104..136) bam cu (ObsoleteAccountHash) 0000000000000000000000000000000000000000000000000000000000000000
+  [136..144) 8 byte du lieu dau          0001020304050607
+  [296..304) 5 byte du lieu cuoi + dem 3 a0a1a2a3a4000000
+ban ghi A: lamports [48..56) = 00f2052a01000000 = 5000000000 (LE)
+du lieu B trong tep trung du lieu goc: true

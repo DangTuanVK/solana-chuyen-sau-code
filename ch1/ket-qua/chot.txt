@@ -1,0 +1,8 @@
+# nguon: https://api.mainnet-beta.solana.com; slot 484501476; epoch 1121; lay luc 22/12/2026 06:37 UTC
+khoi: slot 484.501.477, khoi cha o slot 484.501.476, 204 giao dich, blockTime 22/12/2026 06:33:11 UTC
+blockhash: 7eMBbuG7VtP41ubQcbffCNSyM5586XcYa1CtRjpdTsrK
+ma giao dich: 2GmiP26w2nqme3JeEH7tABHdo1hUGhoRxeWyy4K7nr2kPRBzh8mP8RTBrfKZVjk5z7LGK1xGQHqoQk4o7zktdB8L
+phien ban: legacy; so chu ky: 1; so tai khoan: 3
+chuyen 168.995.835.552 lamport; phi 5.000 lamport; don vi tinh toan da dung: 150
+so du nguoi gui: 168.996.835.552 -> 995.000 lamport
+getSignatureStatuses: {'confirmationStatus': 'finalized', 'confirmations': None, 'err': None, 'slot': 484501477, 'status': {'Ok': None}}

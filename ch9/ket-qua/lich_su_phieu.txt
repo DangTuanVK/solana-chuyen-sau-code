@@ -1,0 +1,481 @@
+== 1. VoteHistory (agave:votor/src/vote_history.rs), goi truc tiep
+ (a) nut A, kich ban 1 nhanh chot cham:
+  ban dau                 : voted=false voted_notar=- skipped=false its_over=false bad_window=false nf(b)=false nf(b')=false skip_fallback=false notarized(b)=false parent_ready(8,p)=false
+  add_parent_ready(8, p) -> true
+  sau ParentReady         : voted=false voted_notar=- skipped=false its_over=false bad_window=false nf(b)=false nf(b')=false skip_fallback=false notarized(b)=false parent_ready(8,p)=true
+  add_parent_ready(8, p) lan hai -> false
+  sau Notarize(b)         : voted=true voted_notar=b skipped=false its_over=false bad_window=false nf(b)=false nf(b')=false skip_fallback=false notarized(b)=false parent_ready(8,p)=true
+  sau BlockNotarized(b)   : voted=true voted_notar=b skipped=false its_over=false bad_window=false nf(b)=false nf(b')=false skip_fallback=false notarized(b)=true parent_ready(8,p)=true
+  sau Finalize(8)         : voted=true voted_notar=b skipped=false its_over=true bad_window=false nf(b)=false nf(b')=false skip_fallback=false notarized(b)=true parent_ready(8,p)=true
+  phieu da bo: Notarize(b), Finalize(8); highest_parent_ready = Some((8, "p"))
+ (b) nut C, kich ban 3 (notarize b', sau do hai phieu du phong):
+  sau Notarize(b')        : voted=true voted_notar=b' skipped=false its_over=false bad_window=false nf(b)=false nf(b')=false skip_fallback=false notarized(b)=false parent_ready(8,p)=true
+  sau NotarizeFallback(b) : voted=true voted_notar=b' skipped=true its_over=false bad_window=true nf(b)=true nf(b')=false skip_fallback=false notarized(b)=false parent_ready(8,p)=true
+  sau SkipFallback(8)     : voted=true voted_notar=b' skipped=true its_over=false bad_window=true nf(b)=true nf(b')=false skip_fallback=true notarized(b)=false parent_ready(8,p)=true
+ (c) nut D, kich ban 3 (skip, sau do notar-fallback):
+  sau Skip(8)             : voted=true voted_notar=- skipped=true its_over=false bad_window=true nf(b)=false nf(b')=false skip_fallback=false notarized(b)=false parent_ready(8,p)=true
+  sau NotarizeFallback(b) : voted=true voted_notar=- skipped=true its_over=false bad_window=true nf(b)=true nf(b')=false skip_fallback=false notarized(b)=false parent_ready(8,p)=true
+ (d) bat bien chong tu mau thuan (moi dong mot VoteHistory moi; phieu truoc -> phieu thu):
+  Notarize(b) -> Notarize(b): panic (assert! trong VoteHistory)
+  Notarize(b) -> Notarize(b'): panic (assert! trong VoteHistory)
+  Skip(8) -> Notarize(b): panic (assert! trong VoteHistory)
+  Notarize(b) -> Skip(8): duoc nhan
+  Skip(8) -> Skip(8): duoc nhan
+  Skip(8) -> Finalize(8): panic (assert! trong VoteHistory)
+  Notarize(b) -> Finalize(8): duoc nhan
+  (chua bo phieu) -> Finalize(8): duoc nhan
+  (chua bo phieu) -> NotarizeFallback(b): panic (assert! trong VoteHistory)
+  (chua bo phieu) -> SkipFallback(8): panic (assert! trong VoteHistory)
+  Notarize(b), Finalize(8) -> NotarizeFallback(b'): panic (assert! trong VoteHistory)
+  Notarize(b), Finalize(8) -> SkipFallback(8): panic (assert! trong VoteHistory)
+  Notarize(b), SkipFallback(8) -> Finalize(8): panic (assert! trong VoteHistory)
+  Notarize(b) -> NotarizeFallback(b): duoc nhan
+  sau set_root(9): root() = 9 (trang thai cua slot duoi goc bi xoa; hoi lai slot duoi goc la loi lap trinh)
+  goc 9 -> voted(8): panic (assert! trong VoteHistory)
+  goc 9 -> Skip(8): panic (assert! trong VoteHistory)
+  goc 9 -> Skip(9): duoc nhan
+  ghi chu: 'duoc nhan' o tang VoteHistory khong co nghia la vong su kien se bo phieu do;
+  try_notar, try_final, try_skip_window kiem dieu kien truoc khi goi add_vote (xem phan 2).
+
+== 2. Nam nut, moi nut mot EventHandler that va mot ConsensusPool that
+moi dong: so thu tu | nut | viec xay ra. 'su kien X -> phieu [...]' la ket qua cua EventHandler::handle_event;
+'Pool nhan ...' la ket qua cua ConsensusPool::add_pool_msg (chi in khi co su kien hoac chung chi moi).
+-- mo dau: moi nut co khoi p (slot 7) va nhan chung chi Notarize(p) [A,B,C]
+  1 A: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu A dan cua so 8: ProduceWindow voi Parent(p)]
+  2 B: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu B dan cua so 8: ProduceWindow voi Parent(p)]
+  3 C: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu C dan cua so 8: ProduceWindow voi Parent(p)]
+  4 D: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu D dan cua so 8: ProduceWindow voi Parent(p)]
+  5 E: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu E dan cua so 8: ProduceWindow voi Parent(p)]
+  6 A: su kien BlockNotarized(p) -> phieu []
+  7 A: su kien ParentReady{slot 8, cha p} -> phieu []
+  8 B: su kien BlockNotarized(p) -> phieu []
+  9 B: su kien ParentReady{slot 8, cha p} -> phieu []
+ 10 C: su kien BlockNotarized(p) -> phieu []
+ 11 C: su kien ParentReady{slot 8, cha p} -> phieu []
+ 12 D: su kien BlockNotarized(p) -> phieu []
+ 13 D: su kien ParentReady{slot 8, cha p} -> phieu []
+ 14 E: su kien BlockNotarized(p) -> phieu []
+ 15 E: su kien ParentReady{slot 8, cha p} -> phieu []
+-- khoi b toi 4 nut dau
+ 16 A: su kien Block(b) -> phieu [Notarize(b)]
+ 17 B: su kien Block(b) -> phieu [Notarize(b)]
+ 18 C: su kien Block(b) -> phieu [Notarize(b)]
+ 19 D: su kien Block(b) -> phieu [Notarize(b)]
+ 20 C: Pool nhan Notarize(b) cua B => chung chi moi: Notarize(b) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(b)
+ 21 D: Pool nhan Notarize(b) cua B => chung chi moi: Notarize(b) [base2: A,B,D] bitmap=0004000b => su kien: BlockNotarized(b)
+ 22 A: Pool nhan Notarize(b) cua C => chung chi moi: Notarize(b) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(b)
+ 23 B: Pool nhan Notarize(b) cua C => chung chi moi: Notarize(b) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(b)
+ 24 D: Pool nhan Notarize(b) cua C => chung chi moi: FinalizeFast(b) [base2: A,B,C,D] bitmap=0004000f => su kien: Finalized(b, nhanh=true) => slot chot cao nhat moi: 8
+ 25 E: Pool nhan Notarize(b) cua C => chung chi moi: Notarize(b) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(b)
+ 26 A: Pool nhan Notarize(b) cua D => chung chi moi: FinalizeFast(b) [base2: A,B,C,D] bitmap=0004000f => su kien: Finalized(b, nhanh=true) => slot chot cao nhat moi: 8
+ 27 B: Pool nhan Notarize(b) cua D => chung chi moi: FinalizeFast(b) [base2: A,B,C,D] bitmap=0004000f => su kien: Finalized(b, nhanh=true) => slot chot cao nhat moi: 8
+ 28 C: Pool nhan Notarize(b) cua D => chung chi moi: FinalizeFast(b) [base2: A,B,C,D] bitmap=0004000f => su kien: Finalized(b, nhanh=true) => slot chot cao nhat moi: 8
+ 29 E: Pool nhan Notarize(b) cua D => chung chi moi: FinalizeFast(b) [base2: A,B,C,D] bitmap=0004000f => su kien: Finalized(b, nhanh=true) => slot chot cao nhat moi: 8
+ 30 C: su kien BlockNotarized(b) -> phieu [Finalize(8)]
+ 31 D: su kien BlockNotarized(b) -> phieu [Finalize(8)]
+ 32 A: su kien BlockNotarized(b) -> phieu [Finalize(8)]
+ 33 B: su kien BlockNotarized(b) -> phieu [Finalize(8)]
+ 34 D: su kien Finalized(b, nhanh=true) -> phieu []
+ 35 E: su kien BlockNotarized(b) -> phieu []
+ 36 A: su kien Finalized(b, nhanh=true) -> phieu []
+ 37 B: su kien Finalized(b, nhanh=true) -> phieu []
+ 38 C: su kien Finalized(b, nhanh=true) -> phieu []
+ 39 E: su kien Finalized(b, nhanh=true) -> phieu []
+ 40 A: Pool nhan Finalize(8) cua D => chung chi moi: Finalize(8) [base2: A,C,D] bitmap=0004000d => su kien: Finalized(b, nhanh=false)
+ 41 B: Pool nhan Finalize(8) cua D => chung chi moi: Finalize(8) [base2: B,C,D] bitmap=0004000e => su kien: Finalized(b, nhanh=false)
+ 42 C: Pool nhan Finalize(8) cua A => chung chi moi: Finalize(8) [base2: A,C,D] bitmap=0004000d => su kien: Finalized(b, nhanh=false)
+ 43 D: Pool nhan Finalize(8) cua A => chung chi moi: Finalize(8) [base2: A,C,D] bitmap=0004000d => su kien: Finalized(b, nhanh=false)
+ 44 E: Pool nhan Finalize(8) cua A => chung chi moi: Finalize(8) [base2: A,C,D] bitmap=0004000d => su kien: Finalized(b, nhanh=false)
+ 45 A: su kien Finalized(b, nhanh=false) -> phieu []
+ 46 B: su kien Finalized(b, nhanh=false) -> phieu []
+ 47 C: su kien Finalized(b, nhanh=false) -> phieu []
+ 48 D: su kien Finalized(b, nhanh=false) -> phieu []
+ 49 E: su kien Finalized(b, nhanh=false) -> phieu []
+-- mo dau: moi nut co khoi p (slot 7) va nhan chung chi Notarize(p) [A,B,C]
+  1 A: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu A dan cua so 8: ProduceWindow voi Parent(p)]
+  2 B: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu B dan cua so 8: ProduceWindow voi Parent(p)]
+  3 C: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu C dan cua so 8: ProduceWindow voi Parent(p)]
+  4 D: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu D dan cua so 8: ProduceWindow voi Parent(p)]
+  5 E: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu E dan cua so 8: ProduceWindow voi Parent(p)]
+  6 A: su kien BlockNotarized(p) -> phieu []
+  7 A: su kien ParentReady{slot 8, cha p} -> phieu []
+  8 B: su kien BlockNotarized(p) -> phieu []
+  9 B: su kien ParentReady{slot 8, cha p} -> phieu []
+ 10 C: su kien BlockNotarized(p) -> phieu []
+ 11 C: su kien ParentReady{slot 8, cha p} -> phieu []
+ 12 D: su kien BlockNotarized(p) -> phieu []
+ 13 D: su kien ParentReady{slot 8, cha p} -> phieu []
+ 14 E: su kien BlockNotarized(p) -> phieu []
+ 15 E: su kien ParentReady{slot 8, cha p} -> phieu []
+-- khoi b toi 3 nut dau
+ 16 A: su kien Block(b) -> phieu [Notarize(b)]
+ 17 B: su kien Block(b) -> phieu [Notarize(b)]
+ 18 C: su kien Block(b) -> phieu [Notarize(b)]
+ 19 C: Pool nhan Notarize(b) cua B => chung chi moi: Notarize(b) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(b)
+ 20 A: Pool nhan Notarize(b) cua C => chung chi moi: Notarize(b) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(b)
+ 21 B: Pool nhan Notarize(b) cua C => chung chi moi: Notarize(b) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(b)
+ 22 D: Pool nhan Notarize(b) cua C => chung chi moi: Notarize(b) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(b)
+ 23 E: Pool nhan Notarize(b) cua C => chung chi moi: Notarize(b) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(b)
+ 24 C: su kien BlockNotarized(b) -> phieu [Finalize(8)]
+ 25 A: su kien BlockNotarized(b) -> phieu [Finalize(8)]
+ 26 B: su kien BlockNotarized(b) -> phieu [Finalize(8)]
+ 27 D: su kien BlockNotarized(b) -> phieu []
+ 28 E: su kien BlockNotarized(b) -> phieu []
+ 29 B: Pool nhan Finalize(8) cua A => chung chi moi: Finalize(8) [base2: A,B,C] bitmap=00030007 => su kien: Finalized(b, nhanh=false) => slot chot cao nhat moi: 8
+ 30 A: Pool nhan Finalize(8) cua B => chung chi moi: Finalize(8) [base2: A,B,C] bitmap=00030007 => su kien: Finalized(b, nhanh=false) => slot chot cao nhat moi: 8
+ 31 C: Pool nhan Finalize(8) cua B => chung chi moi: Finalize(8) [base2: A,B,C] bitmap=00030007 => su kien: Finalized(b, nhanh=false) => slot chot cao nhat moi: 8
+ 32 D: Pool nhan Finalize(8) cua B => chung chi moi: Finalize(8) [base2: A,B,C] bitmap=00030007 => su kien: Finalized(b, nhanh=false) => slot chot cao nhat moi: 8
+ 33 E: Pool nhan Finalize(8) cua B => chung chi moi: Finalize(8) [base2: A,B,C] bitmap=00030007 => su kien: Finalized(b, nhanh=false) => slot chot cao nhat moi: 8
+ 34 B: su kien Finalized(b, nhanh=false) -> phieu []
+ 35 A: su kien Finalized(b, nhanh=false) -> phieu []
+ 36 C: su kien Finalized(b, nhanh=false) -> phieu []
+ 37 D: su kien Finalized(b, nhanh=false) -> phieu []
+ 38 E: su kien Finalized(b, nhanh=false) -> phieu []
+-- mo dau: moi nut co khoi p (slot 7) va nhan chung chi Notarize(p) [A,B,C]
+  1 A: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu A dan cua so 8: ProduceWindow voi Parent(p)]
+  2 B: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu B dan cua so 8: ProduceWindow voi Parent(p)]
+  3 C: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu C dan cua so 8: ProduceWindow voi Parent(p)]
+  4 D: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu D dan cua so 8: ProduceWindow voi Parent(p)]
+  5 A: su kien BlockNotarized(p) -> phieu []
+  6 A: su kien ParentReady{slot 8, cha p} -> phieu []
+  7 B: su kien BlockNotarized(p) -> phieu []
+  8 B: su kien ParentReady{slot 8, cha p} -> phieu []
+  9 C: su kien BlockNotarized(p) -> phieu []
+ 10 C: su kien ParentReady{slot 8, cha p} -> phieu []
+ 11 D: su kien BlockNotarized(p) -> phieu []
+ 12 D: su kien ParentReady{slot 8, cha p} -> phieu []
+-- D het gio truoc khi nhan khoi; A, B, C nhan khoi b
+ 13 D: su kien Timeout(8) -> phieu [Skip(8), Skip(9), Skip(10), Skip(11)]
+ 14 A: su kien Block(b) -> phieu [Notarize(b)]
+ 15 B: su kien Block(b) -> phieu [Notarize(b)]
+ 16 C: su kien Block(b) -> phieu [Notarize(b)]
+ 17 C: Pool nhan Notarize(b) cua B => chung chi moi: Notarize(b) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(b)
+ 18 D: Pool nhan Notarize(b) cua B => su kien: SafeToNotar(b)
+ 19 A: Pool nhan Notarize(b) cua C => chung chi moi: Notarize(b) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(b)
+ 20 B: Pool nhan Notarize(b) cua C => chung chi moi: Notarize(b) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(b)
+ 21 D: Pool nhan Notarize(b) cua C => chung chi moi: Notarize(b) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(b)
+ 22 C: su kien BlockNotarized(b) -> phieu [Finalize(8)]
+ 23 D: su kien SafeToNotar(b) -> phieu [NotarizeFallback(b)]
+ 24 A: su kien BlockNotarized(b) -> phieu [Finalize(8)]
+ 25 B: su kien BlockNotarized(b) -> phieu [Finalize(8)]
+ 26 D: su kien BlockNotarized(b) -> phieu []
+ 27 B: Pool nhan Finalize(8) cua A => chung chi moi: Finalize(8) [base2: A,B,C] bitmap=00030007 => su kien: Finalized(b, nhanh=false) => slot chot cao nhat moi: 8
+ 28 A: Pool nhan Finalize(8) cua B => chung chi moi: Finalize(8) [base2: A,B,C] bitmap=00030007 => su kien: Finalized(b, nhanh=false) => slot chot cao nhat moi: 8
+ 29 C: Pool nhan Finalize(8) cua B => chung chi moi: Finalize(8) [base2: A,B,C] bitmap=00030007 => su kien: Finalized(b, nhanh=false) => slot chot cao nhat moi: 8
+ 30 D: Pool nhan Finalize(8) cua B => chung chi moi: Finalize(8) [base2: A,B,C] bitmap=00030007 => su kien: Finalized(b, nhanh=false) => slot chot cao nhat moi: 8
+ 31 B: su kien Finalized(b, nhanh=false) -> phieu []
+ 32 A: su kien Finalized(b, nhanh=false) -> phieu []
+ 33 C: su kien Finalized(b, nhanh=false) -> phieu []
+ 34 D: su kien Finalized(b, nhanh=false) -> phieu []
+-- D nhan khoi b sau cung
+ 35 D: su kien Block(b) -> phieu []
+-- mo dau: moi nut co khoi p (slot 7) va nhan chung chi Notarize(p) [A,B,C]
+  1 A: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu A dan cua so 8: ProduceWindow voi Parent(p)]
+  2 B: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu B dan cua so 8: ProduceWindow voi Parent(p)]
+  3 C: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu C dan cua so 8: ProduceWindow voi Parent(p)]
+  4 D: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu D dan cua so 8: ProduceWindow voi Parent(p)]
+  5 E: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu E dan cua so 8: ProduceWindow voi Parent(p)]
+  6 A: su kien BlockNotarized(p) -> phieu []
+  7 A: su kien ParentReady{slot 8, cha p} -> phieu []
+  8 B: su kien BlockNotarized(p) -> phieu []
+  9 B: su kien ParentReady{slot 8, cha p} -> phieu []
+ 10 C: su kien BlockNotarized(p) -> phieu []
+ 11 C: su kien ParentReady{slot 8, cha p} -> phieu []
+ 12 D: su kien BlockNotarized(p) -> phieu []
+ 13 D: su kien ParentReady{slot 8, cha p} -> phieu []
+ 14 E: su kien BlockNotarized(p) -> phieu []
+ 15 E: su kien ParentReady{slot 8, cha p} -> phieu []
+-- lanh dao gui b cho A, B va b' cho C; D, E khong nhan khoi nao va het gio
+ 16 A: su kien Block(b) -> phieu [Notarize(b)]
+ 17 B: su kien Block(b) -> phieu [Notarize(b)]
+ 18 C: su kien Block(b') -> phieu [Notarize(b')]
+ 19 D: su kien Timeout(8) -> phieu [Skip(8), Skip(9), Skip(10), Skip(11)]
+ 20 E: su kien Timeout(8) -> phieu [Skip(8), Skip(9), Skip(10), Skip(11)]
+ 21 C: Pool nhan Notarize(b) cua B => su kien: SafeToNotar(b)
+ 22 D: Pool nhan Notarize(b) cua B => su kien: SafeToNotar(b)
+ 23 E: Pool nhan Notarize(b) cua B => su kien: SafeToNotar(b)
+ 24 A: Pool nhan Skip(8) cua E => su kien: SafeToSkip(8)
+ 25 B: Pool nhan Skip(8) cua E => su kien: SafeToSkip(8)
+ 26 C: Pool nhan Skip(8) cua E => su kien: SafeToSkip(8)
+ 27 C: su kien SafeToNotar(b) -> phieu [Skip(9), Skip(10), Skip(11), NotarizeFallback(b)]
+ 28 C: Pool nhan NotarizeFallback(b) cua chinh minh => chung chi moi: NotarizeFallback(b) [base3: chinh A,B | du phong C] bitmap=01030016 => su kien: BlockNotarFallback(b)
+ 29 D: su kien SafeToNotar(b) -> phieu [NotarizeFallback(b)]
+ 30 D: Pool nhan NotarizeFallback(b) cua chinh minh => chung chi moi: NotarizeFallback(b) [base3: chinh A,B | du phong D] bitmap=0104003a => su kien: BlockNotarFallback(b)
+ 31 E: su kien SafeToNotar(b) -> phieu [NotarizeFallback(b)]
+ 32 E: Pool nhan NotarizeFallback(b) cua chinh minh => chung chi moi: NotarizeFallback(b) [base3: chinh A,B | du phong E] bitmap=010500a6 => su kien: BlockNotarFallback(b)
+ 33 A: su kien SafeToSkip(8) -> phieu [Skip(9), Skip(10), Skip(11), SkipFallback(8)]
+ 34 B: su kien SafeToSkip(8) -> phieu [Skip(9), Skip(10), Skip(11), SkipFallback(8)]
+ 35 C: su kien SafeToSkip(8) -> phieu [SkipFallback(8)]
+ 36 A: Pool nhan chung chi NotarizeFallback(b) tu C => chung chi moi: NotarizeFallback(b) [base3: chinh A,B | du phong C] bitmap=01030016 => su kien: BlockNotarFallback(b)
+ 37 B: Pool nhan chung chi NotarizeFallback(b) tu C => chung chi moi: NotarizeFallback(b) [base3: chinh A,B | du phong C] bitmap=01030016 => su kien: BlockNotarFallback(b)
+ 38 C: su kien BlockNotarFallback(b) -> phieu []
+ 39 A: Pool nhan Skip(9) cua C => chung chi moi: Skip(9) [base2: A,C,D,E] bitmap=0005001d
+ 40 B: Pool nhan Skip(9) cua C => chung chi moi: Skip(9) [base2: B,C,D,E] bitmap=0005001e
+ 41 A: Pool nhan Skip(10) cua C => chung chi moi: Skip(10) [base2: A,C,D,E] bitmap=0005001d
+ 42 B: Pool nhan Skip(10) cua C => chung chi moi: Skip(10) [base2: B,C,D,E] bitmap=0005001e
+ 43 A: Pool nhan Skip(11) cua C => chung chi moi: Skip(11) [base2: A,C,D,E] bitmap=0005001d => su kien: ParentReady{slot 12, cha b} [neu A dan cua so 12: ProduceWindow voi Parent(b)]
+ 44 B: Pool nhan Skip(11) cua C => chung chi moi: Skip(11) [base2: B,C,D,E] bitmap=0005001e => su kien: ParentReady{slot 12, cha b} [neu B dan cua so 12: ProduceWindow voi Parent(b)]
+ 45 D: su kien BlockNotarFallback(b) -> phieu []
+ 46 E: su kien BlockNotarFallback(b) -> phieu []
+ 47 C: Pool nhan Skip(9) cua A => chung chi moi: Skip(9) [base2: A,C,D,E] bitmap=0005001d
+ 48 D: Pool nhan Skip(9) cua A => chung chi moi: Skip(9) [base2: A,C,D,E] bitmap=0005001d
+ 49 E: Pool nhan Skip(9) cua A => chung chi moi: Skip(9) [base2: A,C,D,E] bitmap=0005001d
+ 50 C: Pool nhan Skip(10) cua A => chung chi moi: Skip(10) [base2: A,C,D,E] bitmap=0005001d
+ 51 D: Pool nhan Skip(10) cua A => chung chi moi: Skip(10) [base2: A,C,D,E] bitmap=0005001d
+ 52 E: Pool nhan Skip(10) cua A => chung chi moi: Skip(10) [base2: A,C,D,E] bitmap=0005001d
+ 53 C: Pool nhan Skip(11) cua A => chung chi moi: Skip(11) [base2: A,C,D,E] bitmap=0005001d => su kien: ParentReady{slot 12, cha b} [neu C dan cua so 12: ProduceWindow voi Parent(b)]
+ 54 D: Pool nhan Skip(11) cua A => chung chi moi: Skip(11) [base2: A,C,D,E] bitmap=0005001d => su kien: ParentReady{slot 12, cha b} [neu D dan cua so 12: ProduceWindow voi Parent(b)]
+ 55 E: Pool nhan Skip(11) cua A => chung chi moi: Skip(11) [base2: A,C,D,E] bitmap=0005001d => su kien: ParentReady{slot 12, cha b} [neu E dan cua so 12: ProduceWindow voi Parent(b)]
+ 56 B: Pool nhan SkipFallback(8) cua A => chung chi moi: Skip(8) [base3: chinh D,E | du phong A,B] bitmap=01050074 => su kien: ParentReady{slot 12, cha p}
+ 57 C: Pool nhan SkipFallback(8) cua A => chung chi moi: Skip(8) [base3: chinh D,E | du phong A,C] bitmap=01050080 => su kien: ParentReady{slot 12, cha p}
+ 58 A: Pool nhan SkipFallback(8) cua B => chung chi moi: Skip(8) [base3: chinh D,E | du phong A,B] bitmap=01050074 => su kien: ParentReady{slot 12, cha p}
+ 59 D: Pool nhan SkipFallback(8) cua B => chung chi moi: Skip(8) [base3: chinh D,E | du phong A,B] bitmap=01050074 => su kien: ParentReady{slot 12, cha p}
+ 60 E: Pool nhan SkipFallback(8) cua B => chung chi moi: Skip(8) [base3: chinh D,E | du phong A,B] bitmap=01050074 => su kien: ParentReady{slot 12, cha p}
+ 61 A: su kien BlockNotarFallback(b) -> phieu []
+ 62 B: su kien BlockNotarFallback(b) -> phieu []
+ 63 A: su kien ParentReady{slot 12, cha b} -> phieu []
+ 64 B: su kien ParentReady{slot 12, cha b} -> phieu []
+ 65 C: su kien ParentReady{slot 12, cha b} -> phieu []
+ 66 D: su kien ParentReady{slot 12, cha b} -> phieu []
+ 67 E: su kien ParentReady{slot 12, cha b} -> phieu []
+ 68 B: su kien ParentReady{slot 12, cha p} -> phieu []
+ 69 C: su kien ParentReady{slot 12, cha p} -> phieu []
+ 70 A: su kien ParentReady{slot 12, cha p} -> phieu []
+ 71 D: su kien ParentReady{slot 12, cha p} -> phieu []
+ 72 E: su kien ParentReady{slot 12, cha p} -> phieu []
+ tom tat [Kich ban 1, nhanh chot nhanh: A, B, C, D nhan khoi b]:
+  A: phieu [Notarize(b), Finalize(8)] | lenh dat goc [b] | highest_parent_ready (8, p) | Pool: chot cao nhat Some("Fast(8)"), cha cho slot 12 = ParentNotReady
+  B: phieu [Notarize(b), Finalize(8)] | lenh dat goc [b] | highest_parent_ready (8, p) | Pool: chot cao nhat Some("Fast(8)"), cha cho slot 12 = ParentNotReady
+  C: phieu [Notarize(b), Finalize(8)] | lenh dat goc [b] | highest_parent_ready (8, p) | Pool: chot cao nhat Some("Fast(8)"), cha cho slot 12 = ParentNotReady
+  D: phieu [Notarize(b), Finalize(8)] | lenh dat goc [b] | highest_parent_ready (8, p) | Pool: chot cao nhat Some("Fast(8)"), cha cho slot 12 = ParentNotReady
+  E: phieu [] | lenh dat goc [] | highest_parent_ready (8, p) | Pool: chot cao nhat Some("Fast(8)"), cha cho slot 12 = ParentNotReady
+
+ tom tat [Kich ban 1, nhanh chot cham: chi A, B, C nhan khoi b]:
+  A: phieu [Notarize(b), Finalize(8)] | lenh dat goc [b] | highest_parent_ready (8, p) | Pool: chot cao nhat Some("Slow(8)"), cha cho slot 12 = ParentNotReady
+  B: phieu [Notarize(b), Finalize(8)] | lenh dat goc [b] | highest_parent_ready (8, p) | Pool: chot cao nhat Some("Slow(8)"), cha cho slot 12 = ParentNotReady
+  C: phieu [Notarize(b), Finalize(8)] | lenh dat goc [b] | highest_parent_ready (8, p) | Pool: chot cao nhat Some("Slow(8)"), cha cho slot 12 = ParentNotReady
+  D: phieu [] | lenh dat goc [] | highest_parent_ready (8, p) | Pool: chot cao nhat Some("Slow(8)"), cha cho slot 12 = ParentNotReady
+  E: phieu [] | lenh dat goc [] | highest_parent_ready (8, p) | Pool: chot cao nhat Some("Slow(8)"), cha cho slot 12 = ParentNotReady
+
+ tom tat [Kich ban 2: E ngung chay, D bo skip truoc khi nhan khoi]:
+  A: phieu [Notarize(b), Finalize(8)] | lenh dat goc [b] | highest_parent_ready (8, p) | Pool: chot cao nhat Some("Slow(8)"), cha cho slot 12 = ParentNotReady
+  B: phieu [Notarize(b), Finalize(8)] | lenh dat goc [b] | highest_parent_ready (8, p) | Pool: chot cao nhat Some("Slow(8)"), cha cho slot 12 = ParentNotReady
+  C: phieu [Notarize(b), Finalize(8)] | lenh dat goc [b] | highest_parent_ready (8, p) | Pool: chot cao nhat Some("Slow(8)"), cha cho slot 12 = ParentNotReady
+  D: phieu [Skip(8), NotarizeFallback(b), Skip(9), Skip(10), Skip(11)] | lenh dat goc [b] | highest_parent_ready (8, p) | Pool: chot cao nhat Some("Slow(8)"), cha cho slot 12 = ParentNotReady
+  E (ngung): phieu [] | lenh dat goc [] | highest_parent_ready (0, goc0) | Pool: chot cao nhat None, cha cho slot 12 = ParentNotReady
+
+ tom tat [Kich ban 3: lanh dao gui hai khoi b va b']:
+  A: phieu [Notarize(b), SkipFallback(8), Skip(9), Skip(10), Skip(11)] | lenh dat goc [] | highest_parent_ready (12, b) | Pool: chot cao nhat None, cha cho slot 12 = Parent(p)
+  B: phieu [Notarize(b), SkipFallback(8), Skip(9), Skip(10), Skip(11)] | lenh dat goc [] | highest_parent_ready (12, b) | Pool: chot cao nhat None, cha cho slot 12 = Parent(p)
+  C: phieu [Notarize(b'), NotarizeFallback(b), SkipFallback(8), Skip(9), Skip(10), Skip(11)] | lenh dat goc [] | highest_parent_ready (12, b) | Pool: chot cao nhat None, cha cho slot 12 = Parent(p)
+  D: phieu [Skip(8), NotarizeFallback(b), Skip(9), Skip(10), Skip(11)] | lenh dat goc [] | highest_parent_ready (12, b) | Pool: chot cao nhat None, cha cho slot 12 = Parent(p)
+  E: phieu [Skip(8), NotarizeFallback(b), Skip(9), Skip(10), Skip(11)] | lenh dat goc [] | highest_parent_ready (12, b) | Pool: chot cao nhat None, cha cho slot 12 = Parent(p)
+
+-- mo dau: moi nut co khoi p (slot 7) va nhan chung chi Notarize(p) [A,B,C]
+  1 A: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu A dan cua so 8: ProduceWindow voi Parent(p)]
+  2 B: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu B dan cua so 8: ProduceWindow voi Parent(p)]
+  3 C: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu C dan cua so 8: ProduceWindow voi Parent(p)]
+  4 D: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu D dan cua so 8: ProduceWindow voi Parent(p)]
+  5 E: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu E dan cua so 8: ProduceWindow voi Parent(p)]
+  6 A: su kien BlockNotarized(p) -> phieu []
+  7 A: su kien ParentReady{slot 8, cha p} -> phieu []
+  8 B: su kien BlockNotarized(p) -> phieu []
+  9 B: su kien ParentReady{slot 8, cha p} -> phieu []
+ 10 C: su kien BlockNotarized(p) -> phieu []
+ 11 C: su kien ParentReady{slot 8, cha p} -> phieu []
+ 12 D: su kien BlockNotarized(p) -> phieu []
+ 13 D: su kien ParentReady{slot 8, cha p} -> phieu []
+ 14 E: su kien BlockNotarized(p) -> phieu []
+ 15 E: su kien ParentReady{slot 8, cha p} -> phieu []
+-- khong co shred nao cua slot 8..11; cho su kien cua TimerManager that
+ 16 A: su kien TimeoutCrashedLeader(8) -> phieu [Skip(8), Skip(9), Skip(10), Skip(11)]
+ 17 B: su kien TimeoutCrashedLeader(8) -> phieu [Skip(8), Skip(9), Skip(10), Skip(11)]
+ 18 C: su kien TimeoutCrashedLeader(8) -> phieu [Skip(8), Skip(9), Skip(10), Skip(11)]
+ 19 D: su kien TimeoutCrashedLeader(8) -> phieu [Skip(8), Skip(9), Skip(10), Skip(11)]
+ 20 E: su kien TimeoutCrashedLeader(8) -> phieu [Skip(8), Skip(9), Skip(10), Skip(11)]
+ 21 C: Pool nhan Skip(8) cua B => chung chi moi: Skip(8) [base2: A,B,C] bitmap=00030007
+ 22 D: Pool nhan Skip(8) cua B => chung chi moi: Skip(8) [base2: A,B,D] bitmap=0004000b
+ 23 E: Pool nhan Skip(8) cua B => chung chi moi: Skip(8) [base2: A,B,E] bitmap=00050013
+ 24 C: Pool nhan Skip(9) cua B => chung chi moi: Skip(9) [base2: A,B,C] bitmap=00030007
+ 25 D: Pool nhan Skip(9) cua B => chung chi moi: Skip(9) [base2: A,B,D] bitmap=0004000b
+ 26 E: Pool nhan Skip(9) cua B => chung chi moi: Skip(9) [base2: A,B,E] bitmap=00050013
+ 27 C: Pool nhan Skip(10) cua B => chung chi moi: Skip(10) [base2: A,B,C] bitmap=00030007
+ 28 D: Pool nhan Skip(10) cua B => chung chi moi: Skip(10) [base2: A,B,D] bitmap=0004000b
+ 29 E: Pool nhan Skip(10) cua B => chung chi moi: Skip(10) [base2: A,B,E] bitmap=00050013
+ 30 C: Pool nhan Skip(11) cua B => chung chi moi: Skip(11) [base2: A,B,C] bitmap=00030007 => su kien: ParentReady{slot 12, cha p} [neu C dan cua so 12: ProduceWindow voi Parent(p)]
+ 31 D: Pool nhan Skip(11) cua B => chung chi moi: Skip(11) [base2: A,B,D] bitmap=0004000b => su kien: ParentReady{slot 12, cha p} [neu D dan cua so 12: ProduceWindow voi Parent(p)]
+ 32 E: Pool nhan Skip(11) cua B => chung chi moi: Skip(11) [base2: A,B,E] bitmap=00050013 => su kien: ParentReady{slot 12, cha p} [neu E dan cua so 12: ProduceWindow voi Parent(p)]
+ 33 A: Pool nhan Skip(8) cua C => chung chi moi: Skip(8) [base2: A,B,C] bitmap=00030007
+ 34 B: Pool nhan Skip(8) cua C => chung chi moi: Skip(8) [base2: A,B,C] bitmap=00030007
+ 35 A: Pool nhan Skip(9) cua C => chung chi moi: Skip(9) [base2: A,B,C] bitmap=00030007
+ 36 B: Pool nhan Skip(9) cua C => chung chi moi: Skip(9) [base2: A,B,C] bitmap=00030007
+ 37 A: Pool nhan Skip(10) cua C => chung chi moi: Skip(10) [base2: A,B,C] bitmap=00030007
+ 38 B: Pool nhan Skip(10) cua C => chung chi moi: Skip(10) [base2: A,B,C] bitmap=00030007
+ 39 A: Pool nhan Skip(11) cua C => chung chi moi: Skip(11) [base2: A,B,C] bitmap=00030007 => su kien: ParentReady{slot 12, cha p} [neu A dan cua so 12: ProduceWindow voi Parent(p)]
+ 40 B: Pool nhan Skip(11) cua C => chung chi moi: Skip(11) [base2: A,B,C] bitmap=00030007 => su kien: ParentReady{slot 12, cha p} [neu B dan cua so 12: ProduceWindow voi Parent(p)]
+ 41 C: su kien ParentReady{slot 12, cha p} -> phieu []
+ 42 D: su kien ParentReady{slot 12, cha p} -> phieu []
+ 43 E: su kien ParentReady{slot 12, cha p} -> phieu []
+ 44 A: su kien ParentReady{slot 12, cha p} -> phieu []
+ 45 B: su kien ParentReady{slot 12, cha p} -> phieu []
+ 46 A: su kien Timeout(8) -> phieu []
+ 47 B: su kien Timeout(8) -> phieu []
+ 48 C: su kien Timeout(8) -> phieu []
+ 49 D: su kien Timeout(8) -> phieu []
+ 50 E: su kien Timeout(8) -> phieu []
+ 51 A: su kien Timeout(9) -> phieu []
+ 52 B: su kien Timeout(9) -> phieu []
+ 53 C: su kien Timeout(9) -> phieu []
+ 54 D: su kien Timeout(9) -> phieu []
+ 55 E: su kien Timeout(9) -> phieu []
+ 56 A: su kien Timeout(10) -> phieu []
+ 57 B: su kien Timeout(10) -> phieu []
+ 58 C: su kien Timeout(10) -> phieu []
+ 59 D: su kien Timeout(10) -> phieu []
+ 60 E: su kien Timeout(10) -> phieu []
+ 61 A: su kien Timeout(11) -> phieu []
+ 62 B: su kien Timeout(11) -> phieu []
+ 63 C: su kien Timeout(11) -> phieu []
+ 64 D: su kien Timeout(11) -> phieu []
+ 65 E: su kien Timeout(11) -> phieu []
+ tom tat [Lanh dao hong: khong co shred nao]:
+  A: phieu [Skip(8), Skip(9), Skip(10), Skip(11)] | lenh dat goc [] | highest_parent_ready (12, p) | Pool: chot cao nhat None, cha cho slot 12 = Parent(p)
+  B: phieu [Skip(8), Skip(9), Skip(10), Skip(11)] | lenh dat goc [] | highest_parent_ready (12, p) | Pool: chot cao nhat None, cha cho slot 12 = Parent(p)
+  C: phieu [Skip(8), Skip(9), Skip(10), Skip(11)] | lenh dat goc [] | highest_parent_ready (12, p) | Pool: chot cao nhat None, cha cho slot 12 = Parent(p)
+  D: phieu [Skip(8), Skip(9), Skip(10), Skip(11)] | lenh dat goc [] | highest_parent_ready (12, p) | Pool: chot cao nhat None, cha cho slot 12 = Parent(p)
+  E: phieu [Skip(8), Skip(9), Skip(10), Skip(11)] | lenh dat goc [] | highest_parent_ready (12, p) | Pool: chot cao nhat None, cha cho slot 12 = Parent(p)
+ [do] thoi diem TimerManager that phat su kien, tinh tu luc gui ParentReady vao vong su kien (ms, moi nut mot so; khong tat dinh):
+ [do]   TimeoutCrashedLeader(8): [600, 600, 600, 600, 600]
+ [do]   Timeout(8): [600, 600, 600, 600, 600]
+ [do]   Timeout(9): [800, 800, 800, 800, 800]
+ [do]   Timeout(10): [1000, 1000, 1000, 1000, 1000]
+ [do]   Timeout(11): [1200, 1200, 1200, 1200, 1200]
+
+-- mo dau: moi nut co khoi p (slot 7) va nhan chung chi Notarize(p) [A,B,C]
+  1 A: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu A dan cua so 8: ProduceWindow voi Parent(p)]
+  2 B: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu B dan cua so 8: ProduceWindow voi Parent(p)]
+  3 C: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu C dan cua so 8: ProduceWindow voi Parent(p)]
+  4 D: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu D dan cua so 8: ProduceWindow voi Parent(p)]
+  5 E: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu E dan cua so 8: ProduceWindow voi Parent(p)]
+  6 A: su kien BlockNotarized(p) -> phieu []
+  7 A: su kien ParentReady{slot 8, cha p} -> phieu []
+  8 B: su kien BlockNotarized(p) -> phieu []
+  9 B: su kien ParentReady{slot 8, cha p} -> phieu []
+ 10 C: su kien BlockNotarized(p) -> phieu []
+ 11 C: su kien ParentReady{slot 8, cha p} -> phieu []
+ 12 D: su kien BlockNotarized(p) -> phieu []
+ 13 D: su kien ParentReady{slot 8, cha p} -> phieu []
+ 14 E: su kien BlockNotarized(p) -> phieu []
+ 15 E: su kien ParentReady{slot 8, cha p} -> phieu []
+-- moi nut nhan shred dau cua slot 8 (FirstShred), sau do khong co gi them; su kien het gio do vi du dua vao
+ 16 A: su kien FirstShred(8) -> phieu []
+ 17 B: su kien FirstShred(8) -> phieu []
+ 18 C: su kien FirstShred(8) -> phieu []
+ 19 D: su kien FirstShred(8) -> phieu []
+ 20 E: su kien FirstShred(8) -> phieu []
+ 21 A: su kien TimeoutCrashedLeader(8) -> phieu []
+ 22 B: su kien TimeoutCrashedLeader(8) -> phieu []
+ 23 C: su kien TimeoutCrashedLeader(8) -> phieu []
+ 24 D: su kien TimeoutCrashedLeader(8) -> phieu []
+ 25 E: su kien TimeoutCrashedLeader(8) -> phieu []
+ 26 A: su kien Timeout(8) -> phieu [Skip(8), Skip(9), Skip(10), Skip(11)]
+ 27 B: su kien Timeout(8) -> phieu [Skip(8), Skip(9), Skip(10), Skip(11)]
+ 28 C: su kien Timeout(8) -> phieu [Skip(8), Skip(9), Skip(10), Skip(11)]
+ 29 D: su kien Timeout(8) -> phieu [Skip(8), Skip(9), Skip(10), Skip(11)]
+ 30 E: su kien Timeout(8) -> phieu [Skip(8), Skip(9), Skip(10), Skip(11)]
+ 31 C: Pool nhan Skip(8) cua B => chung chi moi: Skip(8) [base2: A,B,C] bitmap=00030007
+ 32 D: Pool nhan Skip(8) cua B => chung chi moi: Skip(8) [base2: A,B,D] bitmap=0004000b
+ 33 E: Pool nhan Skip(8) cua B => chung chi moi: Skip(8) [base2: A,B,E] bitmap=00050013
+ 34 C: Pool nhan Skip(9) cua B => chung chi moi: Skip(9) [base2: A,B,C] bitmap=00030007
+ 35 D: Pool nhan Skip(9) cua B => chung chi moi: Skip(9) [base2: A,B,D] bitmap=0004000b
+ 36 E: Pool nhan Skip(9) cua B => chung chi moi: Skip(9) [base2: A,B,E] bitmap=00050013
+ 37 C: Pool nhan Skip(10) cua B => chung chi moi: Skip(10) [base2: A,B,C] bitmap=00030007
+ 38 D: Pool nhan Skip(10) cua B => chung chi moi: Skip(10) [base2: A,B,D] bitmap=0004000b
+ 39 E: Pool nhan Skip(10) cua B => chung chi moi: Skip(10) [base2: A,B,E] bitmap=00050013
+ 40 C: Pool nhan Skip(11) cua B => chung chi moi: Skip(11) [base2: A,B,C] bitmap=00030007 => su kien: ParentReady{slot 12, cha p} [neu C dan cua so 12: ProduceWindow voi Parent(p)]
+ 41 D: Pool nhan Skip(11) cua B => chung chi moi: Skip(11) [base2: A,B,D] bitmap=0004000b => su kien: ParentReady{slot 12, cha p} [neu D dan cua so 12: ProduceWindow voi Parent(p)]
+ 42 E: Pool nhan Skip(11) cua B => chung chi moi: Skip(11) [base2: A,B,E] bitmap=00050013 => su kien: ParentReady{slot 12, cha p} [neu E dan cua so 12: ProduceWindow voi Parent(p)]
+ 43 A: Pool nhan Skip(8) cua C => chung chi moi: Skip(8) [base2: A,B,C] bitmap=00030007
+ 44 B: Pool nhan Skip(8) cua C => chung chi moi: Skip(8) [base2: A,B,C] bitmap=00030007
+ 45 A: Pool nhan Skip(9) cua C => chung chi moi: Skip(9) [base2: A,B,C] bitmap=00030007
+ 46 B: Pool nhan Skip(9) cua C => chung chi moi: Skip(9) [base2: A,B,C] bitmap=00030007
+ 47 A: Pool nhan Skip(10) cua C => chung chi moi: Skip(10) [base2: A,B,C] bitmap=00030007
+ 48 B: Pool nhan Skip(10) cua C => chung chi moi: Skip(10) [base2: A,B,C] bitmap=00030007
+ 49 A: Pool nhan Skip(11) cua C => chung chi moi: Skip(11) [base2: A,B,C] bitmap=00030007 => su kien: ParentReady{slot 12, cha p} [neu A dan cua so 12: ProduceWindow voi Parent(p)]
+ 50 B: Pool nhan Skip(11) cua C => chung chi moi: Skip(11) [base2: A,B,C] bitmap=00030007 => su kien: ParentReady{slot 12, cha p} [neu B dan cua so 12: ProduceWindow voi Parent(p)]
+ 51 C: su kien ParentReady{slot 12, cha p} -> phieu []
+ 52 D: su kien ParentReady{slot 12, cha p} -> phieu []
+ 53 E: su kien ParentReady{slot 12, cha p} -> phieu []
+ 54 A: su kien ParentReady{slot 12, cha p} -> phieu []
+ 55 B: su kien ParentReady{slot 12, cha p} -> phieu []
+-- mo dau: moi nut co khoi p (slot 7) va nhan chung chi Notarize(p) [A,B,C]
+  1 A: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu A dan cua so 8: ProduceWindow voi Parent(p)]
+  2 B: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu B dan cua so 8: ProduceWindow voi Parent(p)]
+  3 C: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu C dan cua so 8: ProduceWindow voi Parent(p)]
+  4 D: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu D dan cua so 8: ProduceWindow voi Parent(p)]
+  5 E: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu E dan cua so 8: ProduceWindow voi Parent(p)]
+  6 A: su kien BlockNotarized(p) -> phieu []
+  7 A: su kien ParentReady{slot 8, cha p} -> phieu []
+  8 B: su kien BlockNotarized(p) -> phieu []
+  9 B: su kien ParentReady{slot 8, cha p} -> phieu []
+ 10 C: su kien BlockNotarized(p) -> phieu []
+ 11 C: su kien ParentReady{slot 8, cha p} -> phieu []
+ 12 D: su kien BlockNotarized(p) -> phieu []
+ 13 D: su kien ParentReady{slot 8, cha p} -> phieu []
+ 14 E: su kien BlockNotarized(p) -> phieu []
+ 15 E: su kien ParentReady{slot 8, cha p} -> phieu []
+-- mang chia doi {A,B} = 55 % va {C,D,E} = 45 %; moi nut deu nhan khoi b
+ 16 A: su kien Block(b) -> phieu [Notarize(b)]
+ 17 B: su kien Block(b) -> phieu [Notarize(b)]
+ 18 C: su kien Block(b) -> phieu [Notarize(b)]
+ 19 D: su kien Block(b) -> phieu [Notarize(b)]
+ 20 E: su kien Block(b) -> phieu [Notarize(b)]
+-- het gio slot 8, 9 (khong co khoi cua slot 9..11)
+ 21 A: su kien Timeout(8) -> phieu []
+ 22 B: su kien Timeout(8) -> phieu []
+ 23 C: su kien Timeout(8) -> phieu []
+ 24 D: su kien Timeout(8) -> phieu []
+ 25 E: su kien Timeout(8) -> phieu []
+ 26 A: su kien Timeout(9) -> phieu [Skip(9), Skip(10), Skip(11)]
+ 27 B: su kien Timeout(9) -> phieu [Skip(9), Skip(10), Skip(11)]
+ 28 C: su kien Timeout(9) -> phieu [Skip(9), Skip(10), Skip(11)]
+ 29 D: su kien Timeout(9) -> phieu [Skip(9), Skip(10), Skip(11)]
+ 30 E: su kien Timeout(9) -> phieu [Skip(9), Skip(10), Skip(11)]
+-- 10 giay khong co chot moi: ConsensusPoolService phat Standstill(slot chot cao nhat = 0)
+ 31 A: su kien Standstill(0) -> phieu [], lam moi (sap theo slot) [Notarize(b), Skip(9), Skip(10), Skip(11)]
+ 32 B: su kien Standstill(0) -> phieu [], lam moi (sap theo slot) [Notarize(b), Skip(9), Skip(10), Skip(11)]
+ 33 C: su kien Standstill(0) -> phieu [], lam moi (sap theo slot) [Notarize(b), Skip(9), Skip(10), Skip(11)]
+ 34 D: su kien Standstill(0) -> phieu [], lam moi (sap theo slot) [Notarize(b), Skip(9), Skip(10), Skip(11)]
+ 35 E: su kien Standstill(0) -> phieu [], lam moi (sap theo slot) [Notarize(b), Skip(9), Skip(10), Skip(11)]
+-- mo dau: moi nut co khoi p (slot 7) va nhan chung chi Notarize(p) [A,B,C]
+  1 A: Pool nhan chung chi Notarize(p) tu mo dau => chung chi moi: Notarize(p) [base2: A,B,C] bitmap=00030007 => su kien: BlockNotarized(p), ParentReady{slot 8, cha p} [neu A dan cua so 8: ProduceWindow voi Parent(p)]
+  2 A: su kien BlockNotarized(p) -> phieu []
+  3 A: su kien ParentReady{slot 8, cha p} -> phieu []
+-- A: su kien Block(c) (slot 9, cha b) toi truoc Block(b)
+  4 A: su kien Block(c) -> phieu []
+  5 A: su kien Block(b) -> phieu [Notarize(b), Notarize(c)]
+-- A: khoi c' o slot 11 co cha la c (bo qua slot 10): khong ke tiep
+  6 A: su kien Block(11:9f01abe6) -> phieu []
+-- A: het gio slot 10
+  7 A: su kien Timeout(10) -> phieu [Skip(10), Skip(11)]
+ tom tat [Lanh dao gui shred dau cua slot 8 roi ngung]:
+  A: phieu [Skip(8), Skip(9), Skip(10), Skip(11)] | lenh dat goc [] | highest_parent_ready (12, p) | Pool: chot cao nhat None, cha cho slot 12 = Parent(p)
+  B: phieu [Skip(8), Skip(9), Skip(10), Skip(11)] | lenh dat goc [] | highest_parent_ready (12, p) | Pool: chot cao nhat None, cha cho slot 12 = Parent(p)
+  C: phieu [Skip(8), Skip(9), Skip(10), Skip(11)] | lenh dat goc [] | highest_parent_ready (12, p) | Pool: chot cao nhat None, cha cho slot 12 = Parent(p)
+  D: phieu [Skip(8), Skip(9), Skip(10), Skip(11)] | lenh dat goc [] | highest_parent_ready (12, p) | Pool: chot cao nhat None, cha cho slot 12 = Parent(p)
+  E: phieu [Skip(8), Skip(9), Skip(10), Skip(11)] | lenh dat goc [] | highest_parent_ready (12, p) | Pool: chot cao nhat None, cha cho slot 12 = Parent(p)
+
+ tom tat [Mang chia doi 55/45]:
+  A: phieu [Notarize(b), Skip(9), Skip(10), Skip(11)] | lenh dat goc [] | highest_parent_ready (8, p) | Pool: chot cao nhat None, cha cho slot 12 = ParentNotReady
+  B: phieu [Notarize(b), Skip(9), Skip(10), Skip(11)] | lenh dat goc [] | highest_parent_ready (8, p) | Pool: chot cao nhat None, cha cho slot 12 = ParentNotReady
+  C: phieu [Notarize(b), Skip(9), Skip(10), Skip(11)] | lenh dat goc [] | highest_parent_ready (8, p) | Pool: chot cao nhat None, cha cho slot 12 = ParentNotReady
+  D: phieu [Notarize(b), Skip(9), Skip(10), Skip(11)] | lenh dat goc [] | highest_parent_ready (8, p) | Pool: chot cao nhat None, cha cho slot 12 = ParentNotReady
+  E: phieu [Notarize(b), Skip(9), Skip(10), Skip(11)] | lenh dat goc [] | highest_parent_ready (8, p) | Pool: chot cao nhat None, cha cho slot 12 = ParentNotReady
+
+ tom tat [Khoi cho (pending_blocks) o nut A]:
+  A: phieu [Notarize(b), Notarize(c), Skip(10), Skip(11)] | lenh dat goc [] | highest_parent_ready (8, p) | Pool: chot cao nhat None, cha cho slot 12 = ParentNotReady
+  B (ngung): phieu [] | lenh dat goc [] | highest_parent_ready (0, goc0) | Pool: chot cao nhat None, cha cho slot 12 = ParentNotReady
+  C (ngung): phieu [] | lenh dat goc [] | highest_parent_ready (0, goc0) | Pool: chot cao nhat None, cha cho slot 12 = ParentNotReady
+  D (ngung): phieu [] | lenh dat goc [] | highest_parent_ready (0, goc0) | Pool: chot cao nhat None, cha cho slot 12 = ParentNotReady
+  E (ngung): phieu [] | lenh dat goc [] | highest_parent_ready (0, goc0) | Pool: chot cao nhat None, cha cho slot 12 = ParentNotReady
+

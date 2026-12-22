@@ -1,0 +1,21 @@
+heap_cost = 8 CU moi trang 32 KiB sau trang dau; lenh ComputeBudget tinh 150 CU
+== toi-thieu (3 lenh) kem RequestHeapFrame
+  khong co lenh RequestHeapFrame (heap 32 KiB): Ok(()) cu=3 = 3 lenh
+  heap 32 KiB (32768 byte): Ok(()) cu=153 = 150 + 0 + 3 | calculate_heap_cost = (ceil(32768/32768) - 1) x 8 = 0 | khop
+  heap 33 KiB (33792 byte): Ok(()) cu=161 = 150 + 8 + 3 | calculate_heap_cost = (ceil(33792/32768) - 1) x 8 = 8 | khop
+  heap 64 KiB (65536 byte): Ok(()) cu=161 = 150 + 8 + 3 | calculate_heap_cost = (ceil(65536/32768) - 1) x 8 = 8 | khop
+  heap 65 KiB (66560 byte): Ok(()) cu=169 = 150 + 16 + 3 | calculate_heap_cost = (ceil(66560/32768) - 1) x 8 = 16 | khop
+  heap 128 KiB (131072 byte): Ok(()) cu=177 = 150 + 24 + 3 | calculate_heap_cost = (ceil(131072/32768) - 1) x 8 = 24 | khop
+  heap 256 KiB (262144 byte): Ok(()) cu=209 = 150 + 56 + 3 | calculate_heap_cost = (ceil(262144/32768) - 1) x 8 = 56 | khop
+== gia tri khong hop le (phai la boi cua 1024 trong [32 KiB, 256 KiB])
+  heap 31744 byte: Err(InstructionError(0, InvalidInstructionData)) loai=bi-loai cu=0 phi=0
+  heap 32769 byte: Err(InstructionError(0, InvalidInstructionData)) loai=bi-loai cu=0 phi=0
+  heap 263168 byte: Err(InstructionError(0, InvalidInstructionData)) loai=bi-loai cu=0 phi=0
+  heap 0 byte: Err(InstructionError(0, InvalidInstructionData)) loai=bi-loai cu=0 phi=0
+== vung heap thuc su duoc anh xa: ghi 8 byte tai 0x3_0000_0000 + vi_tri (chuong trinh 4 lenh)
+  heap 32 KiB, vi_tri 32760: Ok(()) cu=4 | success
+  heap 32 KiB, vi_tri 32761: Err(InstructionError(0, ProgramFailedToComplete)) cu=200000 | failed: Access violation writing 8 bytes at address 0x300007ff9 (in heap region)
+  heap 64 KiB, vi_tri 65528: Ok(()) cu=162 | success
+  heap 64 KiB, vi_tri 65536: Err(InstructionError(1, ProgramFailedToComplete)) cu=203000 | failed: Access violation writing 8 bytes at address 0x300010000 (in unallocated region)
+  heap 256 KiB, vi_tri 262136: Ok(()) cu=210 | success
+  heap 256 KiB, vi_tri 262144: Err(InstructionError(1, ProgramFailedToComplete)) cu=203000 | failed: Access violation writing 8 bytes at address 0x300040000 (in unallocated region)

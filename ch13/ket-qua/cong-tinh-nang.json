@@ -1,0 +1,2744 @@
+{
+ "nguon": "https://api.mainnet-beta.solana.com",
+ "slot": 484683504,
+ "epoch": 1121,
+ "gio_utc": "22/12/2026 17:34 UTC",
+ "cong": [
+  {
+   "ten": "secp256k1_program_enabled",
+   "dia_chi": "E3PHP7w8kB7np3CTQ1qQ2tW3KCtjRSXBQgW9vM2mWv2Y",
+   "mo_ta": "secp256k1 program",
+   "dong": 386,
+   "trang_thai": "da-bat",
+   "slot": 41040000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "deprecate_rewards_sysvar",
+   "dia_chi": "GaBtBJvmS4Arjj5W1NmFcyvPjsHN38UGYDq2MDwbs9Qu",
+   "mo_ta": "deprecate unused rewards sysvar",
+   "dong": 361,
+   "trang_thai": "da-bat",
+   "slot": 55728001,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "pico_inflation",
+   "dia_chi": "4RWNif6C2WCNiKVW7otP4G7dkmkHGyKQWRpuZ1pxKU5m",
+   "mo_ta": "pico inflation",
+   "dong": 365,
+   "trang_thai": "da-bat",
+   "slot": 57456000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "full_inflation::devnet_and_testnet",
+   "dia_chi": "DT4n6ABDqs6w4bnfwrXT9rsprcPf6cdDga1egctaPkLC",
+   "mo_ta": "full inflation on devnet and testnet",
+   "dong": 370,
+   "trang_thai": "khong-co-tai-khoan",
+   "slot": null,
+   "ghi_chu": ""
+  },
+  {
+   "ten": "spl_token_v2_multisig_fix",
+   "dia_chi": "E5JiFDQCwyC6QfT9REFyMpfK2mHcmv1GUDySU1Ue7TYv",
+   "mo_ta": "spl-token multisig fix",
+   "dong": 390,
+   "trang_thai": "da-bat",
+   "slot": 41040000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "no_overflow_rent_distribution",
+   "dia_chi": "4kpdyrcj5jS47CZb2oJGfVxjYbsMm2Kx97gFyZrxxwXz",
+   "mo_ta": "no overflow rent distribution",
+   "dong": 394,
+   "trang_thai": "da-bat",
+   "slot": 51408000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "filter_stake_delegation_accounts",
+   "dia_chi": "GE7fRxmW46K6EmCD9AMZSbnaJ2e3LfqCZzdHi9hmYAgi",
+   "mo_ta": "filter stake_delegation_accounts #14062",
+   "dong": 398,
+   "trang_thai": "da-bat",
+   "slot": 57888004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "require_custodian_for_locked_stake_authorize",
+   "dia_chi": "D4jsDcXaqdW8tDAWn8H4R25Cdns2YwLneujSL1zvjW6R",
+   "mo_ta": "require custodian to authorize withdrawer change for locked stake",
+   "dong": 402,
+   "trang_thai": "da-bat",
+   "slot": 71712000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "spl_token_v2_self_transfer_fix",
+   "dia_chi": "BL99GYhdjjcv6ys22C9wPgn2aTVERDbPHHo4NbS3hgp7",
+   "mo_ta": "spl-token self-transfer fix",
+   "dong": 406,
+   "trang_thai": "da-bat",
+   "slot": 66528004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "full_inflation::mainnet::certusone::enable",
+   "dia_chi": "7XRJcS5Ud5vxGB54JbK9N2vBZVwnwdBNeJW1ibRgD9gx",
+   "mo_ta": "full inflation enabled by Certus One",
+   "dong": 379,
+   "trang_thai": "da-bat",
+   "slot": 64800004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "full_inflation::mainnet::certusone::vote",
+   "dia_chi": "BzBBveUDymEYoYzcMWNQCx3cd4jQs7puaVFHLtsbB6fm",
+   "mo_ta": "community vote allowing Certus One to enable full inflation",
+   "dong": 376,
+   "trang_thai": "da-bat",
+   "slot": 64800004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "warp_timestamp_again",
+   "dia_chi": "GvDsGDkH5gyzwpDhxNixx8vtx1kwYHH13RiNAPw27zXb",
+   "mo_ta": "warp timestamp again, adjust bounding to 25% fast 80% slow #15204",
+   "dong": 410,
+   "trang_thai": "da-bat",
+   "slot": 66528004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "check_init_vote_data",
+   "dia_chi": "3ccR6QpxGYsAbWyfevEtBNGfWV4xBffxRj2tD6A9i39F",
+   "mo_ta": "check initialized Vote data",
+   "dong": 414,
+   "trang_thai": "da-bat",
+   "slot": 68688000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "secp256k1_recover_syscall_enabled",
+   "dia_chi": "6RvdSWHh8oh72Dp7wMTS2DBkf3fRPtChfNrAo3cZZoXJ",
+   "mo_ta": "secp256k1_recover syscall",
+   "dong": 418,
+   "trang_thai": "da-bat",
+   "slot": 104976000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "system_transfer_zero_check",
+   "dia_chi": "BrTR9hzw4WBGFP65AJMbpAo64DcA3U6jdPSga9fMV5cS",
+   "mo_ta": "perform all checks for transfers of 0 lamports",
+   "dong": 422,
+   "trang_thai": "da-bat",
+   "slot": 93312000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "blake3_syscall_enabled",
+   "dia_chi": "6CSztLtGqDRdqDK5j62DyUPoz3w1yQv2VyPhWvdjJaBF",
+   "mo_ta": "blake3 syscall",
+   "dong": 426,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "dedupe_config_program_signers",
+   "dia_chi": "8kEuAshXLsgkUEdcFVLqrjCGGHVWFW99ZZpxvAzzMtBp",
+   "mo_ta": "dedupe config program signers",
+   "dong": 430,
+   "trang_thai": "da-bat",
+   "slot": 110592000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "verify_tx_signatures_len",
+   "dia_chi": "EVW9B5xD9FFK7vw1SBARwMA4s5eRo5eKJdKpsBikzKBz",
+   "mo_ta": "prohibit extra transaction signatures",
+   "dong": 434,
+   "trang_thai": "da-bat",
+   "slot": 102816004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "vote_stake_checked_instructions",
+   "dia_chi": "BcWknVcgvonN8sL4HE4XFuEVgfcee5MwxWPAgP6ZV89X",
+   "mo_ta": "vote/state program checked instructions #18345",
+   "dong": 438,
+   "trang_thai": "da-bat",
+   "slot": 92448000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "rent_for_sysvars",
+   "dia_chi": "BKCPBQQBZqggVnFso5nQ8rQ4RwwogYwjuUt9biBjxwNF",
+   "mo_ta": "collect rent from accounts owned by sysvars",
+   "dong": 442,
+   "trang_thai": "da-bat",
+   "slot": 104976000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "libsecp256k1_0_5_upgrade_enabled",
+   "dia_chi": "DhsYfRjxfnh2g7HKJYSzT79r74Afa1wbHkAgHndrA1oy",
+   "mo_ta": "upgrade libsecp256k1 to v0.5.0",
+   "dong": 446,
+   "trang_thai": "da-bat",
+   "slot": 110592000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "tx_wide_compute_cap",
+   "dia_chi": "5ekBxc8itEnPv4NzGJtr8BVVQLNMQuLMNQQj7pHoLNZ9",
+   "mo_ta": "transaction wide compute cap",
+   "dong": 450,
+   "trang_thai": "da-bat",
+   "slot": 135216004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "spl_token_v2_set_authority_fix",
+   "dia_chi": "FToKNBYyiF4ky9s8WsmLBXHCht17Ek7RXaLZGHzzQhJ1",
+   "mo_ta": "spl-token set_authority fix",
+   "dong": 454,
+   "trang_thai": "da-bat",
+   "slot": 93312000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "merge_nonce_error_into_system_error",
+   "dia_chi": "21AWDosvp3pBamFW91KB35pNoaoZVTM7ess8nr2nt53B",
+   "mo_ta": "merge NonceError into SystemError",
+   "dong": 458,
+   "trang_thai": "da-bat",
+   "slot": 151632012,
+   "ghi_chu": "lamports=10953520"
+  },
+  {
+   "ten": "disable_fees_sysvar",
+   "dia_chi": "JAN1trEUEtZjgXYzNBYHU9DYd7GnThhXfFP7SzPXkPsG",
+   "mo_ta": "disable fees sysvar",
+   "dong": 462,
+   "trang_thai": "da-bat",
+   "slot": 208656004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "stake_merge_with_unmatched_credits_observed",
+   "dia_chi": "meRgp4ArRPhD3KtCY9c5yAf2med7mBLsjKTPeVUHqBL",
+   "mo_ta": "allow merging active stakes with unmatched credits_observed #18985",
+   "dong": 466,
+   "trang_thai": "da-bat",
+   "slot": 104112000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "zk_token_sdk_enabled",
+   "dia_chi": "3f7zVRmqxhN9Ca76fdt5YiDzpKHoR1o2BzeoD5Wb8Uu9",
+   "mo_ta": "enable Zk Token proof program and syscalls",
+   "dong": 470,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "curve25519_syscall_enabled",
+   "dia_chi": "7rcw5UtqgDTBBv2EcynNfYckgdAaH1MAsCjKgXMkN7Ri",
+   "mo_ta": "enable curve25519 syscalls",
+   "dong": 474,
+   "trang_thai": "da-bat",
+   "slot": 275184000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "versioned_tx_message_enabled",
+   "dia_chi": "3KZZ6Ks1885aGBQ45fwRcPXVBCtzUvxhUTkwKMR41Tca",
+   "mo_ta": "enable versioned transaction message processing",
+   "dong": 482,
+   "trang_thai": "da-bat",
+   "slot": 154656004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "libsecp256k1_fail_on_bad_count",
+   "dia_chi": "52oCWo3U9di8LdfjYFfGqg3ZvaCMLo8QFWxCA1uzPrfc",
+   "mo_ta": "fail libsecp256k1_verify if count appears wrong",
+   "dong": 486,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "libsecp256k1_fail_on_bad_count2",
+   "dia_chi": "54KAoNiUERNoWWUhTWWwXgym94gzoXFVnHyQwPA18V9A",
+   "mo_ta": "fail libsecp256k1_verify if count appears wrong",
+   "dong": 490,
+   "trang_thai": "da-bat",
+   "slot": 200880004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "instructions_sysvar_owned_by_sysvar",
+   "dia_chi": "H3kBSaKdeiUsyHmeHqjJYNc27jesXZ6zWj3zWkowQbkV",
+   "mo_ta": "fix owner for instructions sysvar",
+   "dong": 494,
+   "trang_thai": "da-bat",
+   "slot": 152496000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "stake_program_advance_activating_credits_observed",
+   "dia_chi": "SAdVFw3RZvzbo6DvySbSdBnHN4gkzSTH9dSxesyKKPj",
+   "mo_ta": "Enable advancing credits observed for activation epoch #19309",
+   "dong": 498,
+   "trang_thai": "da-bat",
+   "slot": 104112000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "credits_auto_rewind",
+   "dia_chi": "BUS12ciZ5gCoFafUHWW8qaFMMtwFQGVxjsDheWLdqBE2",
+   "mo_ta": "Auto rewind stake's credits_observed if (accidental) vote recreation is detected #22546",
+   "dong": 502,
+   "trang_thai": "da-bat",
+   "slot": 200448008,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "demote_program_write_locks",
+   "dia_chi": "3E3jV7v9VcdJL8iYZUMax9DiDno8j7EWUVbhm9RtShj2",
+   "mo_ta": "demote program write locks to readonly, except when upgradeable loader present #19593 #20265",
+   "dong": 506,
+   "trang_thai": "da-bat",
+   "slot": 100656000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "ed25519_program_enabled",
+   "dia_chi": "6ppMXNYLhVd7GcsZ5uV11wQEW7spppiMVfqQv5SXhDpX",
+   "mo_ta": "enable builtin ed25519 signature verify program",
+   "dong": 510,
+   "trang_thai": "da-bat",
+   "slot": 117936008,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "return_data_syscall_enabled",
+   "dia_chi": "DwScAzPUjuv65TMbDnFY7AgwmotzWy3xpEJMXM3hZFaB",
+   "mo_ta": "enable sol_{set,get}_return_data syscall",
+   "dong": 514,
+   "trang_thai": "da-bat",
+   "slot": 117936008,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "reduce_required_deploy_balance",
+   "dia_chi": "EBeznQDjcPG8491sFsKZYBi5S5jTVXMpAKNDJMQPS2kq",
+   "mo_ta": "reduce required payer balance for program deploys",
+   "dong": 518,
+   "trang_thai": "da-bat",
+   "slot": 102816004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "sol_log_data_syscall_enabled",
+   "dia_chi": "6uaHcKPGUy4J7emLBgUTeufhJdiwhngW6a1R9B7c2ob9",
+   "mo_ta": "enable sol_log_data syscall",
+   "dong": 522,
+   "trang_thai": "da-bat",
+   "slot": 117936008,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "stakes_remove_delegation_if_inactive",
+   "dia_chi": "HFpdDDNQjvcXnXKec697HDDsyk6tFoWS2o8fkxuhQZpL",
+   "mo_ta": "remove delegations from stakes cache when inactive",
+   "dong": 526,
+   "trang_thai": "da-bat",
+   "slot": 110592000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "do_support_realloc",
+   "dia_chi": "75m6ysz33AfLA5DDEzWM1obBrnPQRSsdVQ2nRmc8Vuu1",
+   "mo_ta": "support account data reallocation",
+   "dong": 530,
+   "trang_thai": "da-bat",
+   "slot": 133920008,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "prevent_calling_precompiles_as_programs",
+   "dia_chi": "4ApgRX3ud6p7LNMJmsuaAcZY5HWctGPr5obAsjB3A54d",
+   "mo_ta": "prevent calling precompiles as programs",
+   "dong": 534,
+   "trang_thai": "da-bat",
+   "slot": 143424004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "optimize_epoch_boundary_updates",
+   "dia_chi": "265hPS8k8xJ37ot82KEgjRunsUp5w4n4Q4VwwiN9i9ps",
+   "mo_ta": "optimize epoch boundary updates",
+   "dong": 538,
+   "trang_thai": "da-bat",
+   "slot": 109728000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "remove_native_loader",
+   "dia_chi": "HTTgmruMYRZEntyL3EdCDdnS6e4D5wRq1FA7kQsb66qq",
+   "mo_ta": "remove support for the native loader",
+   "dong": 542,
+   "trang_thai": "da-bat",
+   "slot": 117072004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "send_to_tpu_vote_port",
+   "dia_chi": "C5fh68nJ7uyKAuYZg2x9sEQ5YrVf3dkW6oojNBSc3Jvo",
+   "mo_ta": "send votes to the tpu vote port",
+   "dong": 546,
+   "trang_thai": "da-bat",
+   "slot": 101088000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "requestable_heap_size",
+   "dia_chi": "CCu4boMmfLuqcmfTLPHQiUo22ZdUsXjgzPAURYaWt1Bw",
+   "mo_ta": "Requestable heap frame size",
+   "dong": 550,
+   "trang_thai": "da-bat",
+   "slot": 135216004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "disable_fee_calculator",
+   "dia_chi": "2jXx2yDmGysmBKfKYNgLj2DQyAQv6mMk2BPh4eSbyB4H",
+   "mo_ta": "deprecate fee calculator",
+   "dong": 554,
+   "trang_thai": "da-bat",
+   "slot": 147744004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "add_compute_budget_program",
+   "dia_chi": "4d5AKtxoh93Dwm1vHXUU3iRATuMndx1c431KgT2td52r",
+   "mo_ta": "Add compute_budget_program",
+   "dong": 558,
+   "trang_thai": "da-bat",
+   "slot": 117072004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "nonce_must_be_writable",
+   "dia_chi": "BiCU7M5w8ZCMykVSyhZ7Q3m2SWoR2qrEQ86ERcDX77ME",
+   "mo_ta": "nonce must be writable",
+   "dong": 562,
+   "trang_thai": "da-bat",
+   "slot": 136944004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "spl_token_v3_3_0_release",
+   "dia_chi": "Ftok2jhqAqxUWEiCVRrfRs9DPppWP8cgTB7NQNKL88mS",
+   "mo_ta": "spl-token v3.3.0 release",
+   "dong": 566,
+   "trang_thai": "da-bat",
+   "slot": 117072004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "leave_nonce_on_success",
+   "dia_chi": "E8MkiWZNNPGU6n55jkGzyj8ghUmjCHRmDFdYYFYHxWhQ",
+   "mo_ta": "leave nonce as is on success",
+   "dong": 570,
+   "trang_thai": "da-bat",
+   "slot": 133056012,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "reject_empty_instruction_without_program",
+   "dia_chi": "9kdtFSrXHQg3hKkbXkQ6trJ3Ja1xpJ22CTFSNAciEwmL",
+   "mo_ta": "fail instructions which have native_loader as program_id directly",
+   "dong": 574,
+   "trang_thai": "da-bat",
+   "slot": 137376016,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "fixed_memcpy_nonoverlapping_check",
+   "dia_chi": "36PRUK2Dz6HWYdG9SpjeAsF5F3KxnFCakA2BZMbtMhSb",
+   "mo_ta": "use correct check for nonoverlapping regions in memcpy syscall",
+   "dong": 578,
+   "trang_thai": "da-bat",
+   "slot": 137808012,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "reject_non_rent_exempt_vote_withdraws",
+   "dia_chi": "7txXZZD6Um59YoLMF7XUNimbMjsqsWhc7g2EniiTrmp1",
+   "mo_ta": "fail vote withdraw instructions which leave the account non-rent-exempt",
+   "dong": 582,
+   "trang_thai": "da-bat",
+   "slot": 117072004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "evict_invalid_stakes_cache_entries",
+   "dia_chi": "EMX9Q7TVFAmQ9V1CggAkhMzhXSg8ECp7fHrWQX2G1chf",
+   "mo_ta": "evict invalid stakes cache entries on epoch boundaries",
+   "dong": 586,
+   "trang_thai": "da-bat",
+   "slot": 117072004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "allow_votes_to_directly_update_vote_state",
+   "dia_chi": "Ff8b1fBeB86q8cjq47ZhsQLgv5EkHu3G1C99zjUfAzrq",
+   "mo_ta": "enable direct vote state update",
+   "dong": 590,
+   "trang_thai": "da-bat",
+   "slot": 212112000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "max_tx_account_locks",
+   "dia_chi": "CBkDroRDqm8HwHe6ak9cguPjUomrASEkfmxEaZ5CNNxz",
+   "mo_ta": "enforce max number of locked accounts per transaction",
+   "dong": 594,
+   "trang_thai": "da-bat",
+   "slot": 140400004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "require_rent_exempt_accounts",
+   "dia_chi": "BkFDxiJQWZXGTZaJQxH7wVEHkAmwCgSEVkrvswFfRJPD",
+   "mo_ta": "require all new transaction accounts with data to be rent-exempt",
+   "dong": 598,
+   "trang_thai": "da-bat",
+   "slot": 133488000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "filter_votes_outside_slot_hashes",
+   "dia_chi": "3gtZPqvPpsbXZVCx6hceMfWxtsmrjMzmg8C7PLKSxS2d",
+   "mo_ta": "filter vote slots older than the slot hashes history",
+   "dong": 602,
+   "trang_thai": "da-bat",
+   "slot": 157680012,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "update_syscall_base_costs",
+   "dia_chi": "2h63t332mGCCsWK2nqqqHhN4U9ayyqhLVFvczznHDoTZ",
+   "mo_ta": "update syscall base costs",
+   "dong": 606,
+   "trang_thai": "da-bat",
+   "slot": 138672000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "stake_deactivate_delinquent_instruction",
+   "dia_chi": "437r62HoAdUb63amq3D7ENnBLDhHT2xY8eFkLJYVKK4x",
+   "mo_ta": "enable the deactivate delinquent stake instruction #23932",
+   "dong": 610,
+   "trang_thai": "da-bat",
+   "slot": 198720004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "vote_withdraw_authority_may_change_authorized_voter",
+   "dia_chi": "AVZS3ZsN4gi6Rkx2QUibYuSJG3S6QHib7xCYhG6vGJxU",
+   "mo_ta": "vote account withdraw authority may change the authorized voter #22521",
+   "dong": 614,
+   "trang_thai": "da-bat",
+   "slot": 138672000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "spl_associated_token_account_v1_0_4",
+   "dia_chi": "FaTa4SpiaSNH44PGC4z8bnGVTkSRYaWvrBs3KTu8XQQq",
+   "mo_ta": "SPL Associated Token Account Program release version 1.0.4, tied to token 3.3.0 #22648",
+   "dong": 618,
+   "trang_thai": "da-bat",
+   "slot": 130464000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "reject_vote_account_close_unless_zero_credit_epoch",
+   "dia_chi": "ALBk3EWdeAg2WAGf6GPDUf1nynyNqCdEVmgouG7rpuCj",
+   "mo_ta": "fail vote account withdraw to 0 unless account earned 0 credits in last completed epoch",
+   "dong": 622,
+   "trang_thai": "da-bat",
+   "slot": 170640000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "add_get_processed_sibling_instruction_syscall",
+   "dia_chi": "CFK1hRCNy8JJuAAY8Pb2GjLFNdCThS2qwZNe3izzBMgn",
+   "mo_ta": "add add_get_processed_sibling_instruction_syscall",
+   "dong": 626,
+   "trang_thai": "da-bat",
+   "slot": 134352008,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "bank_transaction_count_fix",
+   "dia_chi": "Vo5siZ442SaZBKPXNocthiXysNviW4UYPwRFggmbgAp",
+   "mo_ta": "fixes Bank::transaction_count to include all committed transactions, not just successful ones",
+   "dong": 630,
+   "trang_thai": "da-bat",
+   "slot": 171072012,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "disable_bpf_deprecated_load_instructions",
+   "dia_chi": "3XgNukcZWf9o3HdA3fpJbm94XFc4qpvTXc8h1wxYwiPi",
+   "mo_ta": "disable ldabs* and ldind* SBF instructions",
+   "dong": 634,
+   "trang_thai": "da-bat",
+   "slot": 139104000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "disable_bpf_unresolved_symbols_at_runtime",
+   "dia_chi": "4yuaYAj2jGMGTh1sSmi4G2eFscsDq8qjugJXZoBN6YEa",
+   "mo_ta": "disable reporting of unresolved SBF symbols at runtime",
+   "dong": 638,
+   "trang_thai": "da-bat",
+   "slot": 139104000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "record_instruction_in_transaction_context_push",
+   "dia_chi": "3aJdcZqxoLpSBxgeYGjPwaYS1zzcByxUDqJkbzWAH1Zb",
+   "mo_ta": "move the CPI stack overflow check to the end of push",
+   "dong": 642,
+   "trang_thai": "da-bat",
+   "slot": 141696000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "syscall_saturated_math",
+   "dia_chi": "HyrbKftCdJ5CrUfEti6x26Cj7rZLNe32weugk7tLcWb8",
+   "mo_ta": "syscalls use saturated math",
+   "dong": 646,
+   "trang_thai": "da-bat",
+   "slot": 150768000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "check_physical_overlapping",
+   "dia_chi": "nWBqjr3gpETbiaVj3CBJ3HFC5TMdnJDGt21hnvSTvVZ",
+   "mo_ta": "check physical overlapping regions",
+   "dong": 650,
+   "trang_thai": "da-bat",
+   "slot": 142560008,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "limit_secp256k1_recovery_id",
+   "dia_chi": "7g9EUwj4j7CS21Yx1wvgWLjSZeh5aPq8x9kpoPwXM8n8",
+   "mo_ta": "limit secp256k1 recovery id",
+   "dong": 654,
+   "trang_thai": "da-bat",
+   "slot": 142560008,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "disable_deprecated_loader",
+   "dia_chi": "GTUMCZ8LTNxVfxdrw7ZsDFTxXb7TutYkzJnFwinpE6dg",
+   "mo_ta": "disable the deprecated BPF loader",
+   "dong": 658,
+   "trang_thai": "da-bat",
+   "slot": 167184008,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "check_slice_translation_size",
+   "dia_chi": "GmC19j9qLn2RFk5NduX6QXaDhVpGncVVBzyM8e9WMz2F",
+   "mo_ta": "check size when translating slices",
+   "dong": 662,
+   "trang_thai": "da-bat",
+   "slot": 207792008,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "stake_split_uses_rent_sysvar",
+   "dia_chi": "FQnc7U4koHqWgRvFaBJjZnV8VPg6L6wWK33yJeDp4yvV",
+   "mo_ta": "stake split instruction uses rent sysvar",
+   "dong": 666,
+   "trang_thai": "da-bat",
+   "slot": 203904008,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "add_get_minimum_delegation_instruction_to_stake_program",
+   "dia_chi": "St8k9dVXP97xT6faW24YmRSYConLbhsMJA4TJTBLmMT",
+   "mo_ta": "add GetMinimumDelegation instruction to stake program",
+   "dong": 670,
+   "trang_thai": "da-bat",
+   "slot": 199584000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "error_on_syscall_bpf_function_hash_collisions",
+   "dia_chi": "8199Q2gMD2kwgfopK5qqVWuDbegLgpuFUFHCcUJQDN8b",
+   "mo_ta": "error on bpf function hash collisions",
+   "dong": 674,
+   "trang_thai": "da-bat",
+   "slot": 280800004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "reject_callx_r10",
+   "dia_chi": "3NKRSwpySNwD3TvP5pHnRmkAQRsdkXWRr1WaQh8p4PWX",
+   "mo_ta": "Reject bpf callx r10 instructions",
+   "dong": 678,
+   "trang_thai": "da-bat",
+   "slot": 279072000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "drop_redundant_turbine_path",
+   "dia_chi": "4Di3y24QFLt5QEUPZtbnjyfQKfm6ZMTfa6Dw1psfoMKU",
+   "mo_ta": "drop redundant turbine path",
+   "dong": 682,
+   "trang_thai": "da-bat",
+   "slot": 199152000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "executables_incur_cpi_data_cost",
+   "dia_chi": "7GUcYgq4tVtaqNCKT3dho9r4665Qp5TxCZ27Qgjx3829",
+   "mo_ta": "Executables incur CPI data costs",
+   "dong": 686,
+   "trang_thai": "da-bat",
+   "slot": 139536000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "fix_recent_blockhashes",
+   "dia_chi": "6iyggb5MTcsvdcugX7bEKbHV8c6jdLbpHwkncrgLMhfo",
+   "mo_ta": "stop adding hashes for skipped slots to recent blockhashes",
+   "dong": 690,
+   "trang_thai": "da-bat",
+   "slot": 204768000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "update_rewards_from_cached_accounts",
+   "dia_chi": "28s7i3htzhahXQKqmS2ExzbEoUypg9krwvtK2M9UWXh9",
+   "mo_ta": "update rewards from cached accounts",
+   "dong": 694,
+   "trang_thai": "da-bat",
+   "slot": 206064004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "spl_token_v3_4_0",
+   "dia_chi": "Ftok4njE8b7tDffYkC5bAbCaQv5sL6jispYrprzatUwN",
+   "mo_ta": "SPL Token Program version 3.4.0 release #24740",
+   "dong": 702,
+   "trang_thai": "da-bat",
+   "slot": 144288004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "spl_associated_token_account_v1_1_0",
+   "dia_chi": "FaTa17gVKoqbh38HcfiQonPsAaQViyDCCSg71AubYZw8",
+   "mo_ta": "SPL Associated Token Account Program version 1.1.0 release #24741",
+   "dong": 706,
+   "trang_thai": "da-bat",
+   "slot": 144288004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "default_units_per_instruction",
+   "dia_chi": "J2QdYx8crLbTVK8nur1jeLsmc3krDbfjoxoea2V1Uy5Q",
+   "mo_ta": "Default max tx-wide compute units calculated per instruction",
+   "dong": 710,
+   "trang_thai": "da-bat",
+   "slot": 141264004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "stake_allow_zero_undelegated_amount",
+   "dia_chi": "sTKz343FM8mqtyGvYWvbLpTThw3ixRM4Xk8QvZ985mw",
+   "mo_ta": "Allow zero-lamport undelegated amount for initialized stakes #24670",
+   "dong": 714,
+   "trang_thai": "da-bat",
+   "slot": 200016004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "require_static_program_ids_in_transaction",
+   "dia_chi": "8FdwgyHFEjhAdjWfV2vfqk7wA1g9X3fQpKH7SBpEv3kC",
+   "mo_ta": "require static program ids in versioned transactions",
+   "dong": 718,
+   "trang_thai": "da-bat",
+   "slot": 153360000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "stake_raise_minimum_delegation_to_1_sol",
+   "dia_chi": "9onWzzvCzNC2jfhxxeqRgs5q7nFAAKpCUvkj6T6GJK9i",
+   "mo_ta": "Raise minimum stake delegation to 1.0 SOL #24357",
+   "dong": 723,
+   "trang_thai": "khong-co-tai-khoan",
+   "slot": null,
+   "ghi_chu": ""
+  },
+  {
+   "ten": "add_set_compute_unit_price_ix",
+   "dia_chi": "98std1NSHqXi9WYvFShfVepRdCoq1qvsp8fsR2XZtG8g",
+   "mo_ta": "add compute budget ix for setting a compute unit price",
+   "dong": 727,
+   "trang_thai": "da-bat",
+   "slot": 142128000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "disable_deploy_of_alloc_free_syscall",
+   "dia_chi": "79HWsX9rpnnJBPcdNURVqygpMAfxdrAirzAGAVmf92im",
+   "mo_ta": "disable new deployments of deprecated sol_alloc_free_ syscall",
+   "dong": 731,
+   "trang_thai": "da-bat",
+   "slot": 209088008,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "include_account_index_in_rent_error",
+   "dia_chi": "2R72wpcQ7qV7aTJWUumdn8u5wmmTyXbK7qzEy7YSAgyY",
+   "mo_ta": "include account index in rent tx error #25190",
+   "dong": 735,
+   "trang_thai": "da-bat",
+   "slot": 154224000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "add_shred_type_to_shred_seed",
+   "dia_chi": "Ds87KVeqhbv7Jw8W6avsS1mqz3Mw5J3pRTpPoDQ2QdiJ",
+   "mo_ta": "add shred-type to shred seed #25556",
+   "dong": 739,
+   "trang_thai": "da-bat",
+   "slot": 137376016,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "warp_timestamp_with_a_vengeance",
+   "dia_chi": "3BX6SBeEBibHaVQXywdkcgyUk6evfYZkHdztXiDtEpFS",
+   "mo_ta": "warp timestamp again, adjust bounding to 150% slow #25666",
+   "dong": 743,
+   "trang_thai": "da-bat",
+   "slot": 136512012,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "separate_nonce_from_blockhash",
+   "dia_chi": "Gea3ZkK2N4pHuVZVxWcnAtS6UEDdyumdYt4pFcKjA3ar",
+   "mo_ta": "separate durable nonce and blockhash domains #25744",
+   "dong": 747,
+   "trang_thai": "da-bat",
+   "slot": 138240000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enable_durable_nonce",
+   "dia_chi": "4EJQtF2pkRyawwcTVfQutzq4Sa5hRhibF6QAK1QXhtEX",
+   "mo_ta": "enable durable nonce #25744",
+   "dong": 751,
+   "trang_thai": "da-bat",
+   "slot": 138240000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "vote_state_update_credit_per_dequeue",
+   "dia_chi": "CveezY6FDLVBToHDcvJRmtMouqzsmj4UXYh5ths5G5Uv",
+   "mo_ta": "Calculate vote credits for VoteStateUpdate per vote dequeue to match credit awards for Vote instruction",
+   "dong": 755,
+   "trang_thai": "da-bat",
+   "slot": 212112000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "quick_bail_on_panic",
+   "dia_chi": "DpJREPyuMZ5nDfU6H3WTqSqUFSXAfw8u7xqmWtEwJDcP",
+   "mo_ta": "quick bail on panic",
+   "dong": 759,
+   "trang_thai": "da-bat",
+   "slot": 140400004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "nonce_must_be_authorized",
+   "dia_chi": "HxrEu1gXuH7iD3Puua1ohd5n4iUKJyFNtNxk9DVJkvgr",
+   "mo_ta": "nonce must be authorized",
+   "dong": 763,
+   "trang_thai": "da-bat",
+   "slot": 138240000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "nonce_must_be_advanceable",
+   "dia_chi": "3u3Er5Vc2jVcwz4xr2GJeSAXT3fAj6ADHZ4BJMZiScFd",
+   "mo_ta": "durable nonces must be advanceable",
+   "dong": 767,
+   "trang_thai": "da-bat",
+   "slot": 138240000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "vote_authorize_with_seed",
+   "dia_chi": "6tRxEYKuy2L5nnv5bgn7iT28MxUbYxp5h7F3Ncf1exrT",
+   "mo_ta": "An instruction you can use to change a vote accounts authority when the current authority is a derived key #25860",
+   "dong": 771,
+   "trang_thai": "da-bat",
+   "slot": 148608004,
+   "ghi_chu": "lamports=958520"
+  },
+  {
+   "ten": "preserve_rent_epoch_for_rent_exempt_accounts",
+   "dia_chi": "HH3MUYReL2BvqqA3oEcAa7txju5GY6G4nxJ51zvsEjEZ",
+   "mo_ta": "preserve rent epoch for rent exempt accounts #26479",
+   "dong": 775,
+   "trang_thai": "da-bat",
+   "slot": 156384000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enable_bpf_loader_extend_program_ix",
+   "dia_chi": "8Zs9W7D9MpSEtUWSQdGniZk2cNmV22y6FLJwCx53asme",
+   "mo_ta": "enable bpf upgradeable loader ExtendProgram instruction #25234",
+   "dong": 779,
+   "trang_thai": "da-bat",
+   "slot": 229824000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "skip_rent_rewrites",
+   "dia_chi": "CGB2jM8pwZkeeiXQ66kBMyBR6Np61mggL7XUsmLjVcrw",
+   "mo_ta": "SIMD-0183: Skip rent rewrites",
+   "dong": 787,
+   "trang_thai": "da-bat",
+   "slot": 326160000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enable_early_verification_of_account_modifications",
+   "dia_chi": "7Vced912WrRnfjaiKRiNBcbuFw7RrnLv3E3z95Y4GTNc",
+   "mo_ta": "enable early verification of account modifications #25899",
+   "dong": 783,
+   "trang_thai": "da-bat",
+   "slot": 222048008,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "disable_rehash_for_rent_epoch",
+   "dia_chi": "DTVTkmw3JSofd8CJVJte8PXEbxNQ2yZijvVr3pe2APPj",
+   "mo_ta": "on accounts hash calculation, do not try to rehash accounts #28934",
+   "dong": 855,
+   "trang_thai": "da-bat",
+   "slot": 204336000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "account_hash_ignore_slot",
+   "dia_chi": "SVn36yVApPLYsa8koK3qUcy14zXDnqkNYWyUh1f4oK1",
+   "mo_ta": "ignore slot when calculating an account hash #28420",
+   "dong": 823,
+   "trang_thai": "da-bat",
+   "slot": 225504004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "set_exempt_rent_epoch_max",
+   "dia_chi": "5wAGiy15X1Jb2hkHnPDCM8oB9V42VNA9ftNVFK84dEgv",
+   "mo_ta": "set rent epoch to Epoch::MAX for rent-exempt accounts #28683",
+   "dong": 827,
+   "trang_thai": "da-bat",
+   "slot": 246240000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "on_load_preserve_rent_epoch_for_rent_exempt_accounts",
+   "dia_chi": "CpkdQmspsaZZ8FVAouQTtTWZkc8eeQ7V3uj7dWz543rZ",
+   "mo_ta": "on bank load account, do not try to fix up rent_epoch #28541",
+   "dong": 819,
+   "trang_thai": "da-bat",
+   "slot": 204336000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "prevent_crediting_accounts_that_end_rent_paying",
+   "dia_chi": "812kqX67odAp5NFwM8D2N24cku7WTm9CHUTFUXaDkWPn",
+   "mo_ta": "prevent crediting rent paying accounts #26606",
+   "dong": 791,
+   "trang_thai": "da-bat",
+   "slot": 161136000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "cap_bpf_program_instruction_accounts",
+   "dia_chi": "9k5ijzTbYPtjzu8wj2ErH9v45xecHzQ1x4PMYMMxFgdM",
+   "mo_ta": "enforce max number of accounts per bpf program instruction #26628",
+   "dong": 795,
+   "trang_thai": "da-bat",
+   "slot": 205200004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "loosen_cpi_size_restriction",
+   "dia_chi": "GDH5TVdbTPUpRnXaRyQqiKUa7uZAbZ28Q2N9bhbKoMLm",
+   "mo_ta": "loosen cpi size restrictions #26641",
+   "dong": 799,
+   "trang_thai": "da-bat",
+   "slot": 312768000,
+   "ghi_chu": "lamports=953526"
+  },
+  {
+   "ten": "use_default_units_in_fee_calculation",
+   "dia_chi": "8sKQrMQoUHtQSUP83SPG4ta2JDjSAiWs7t5aJ9uEd6To",
+   "mo_ta": "use default units per instruction in fee calculation #26785",
+   "dong": 803,
+   "trang_thai": "da-bat",
+   "slot": 206496008,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "compact_vote_state_updates",
+   "dia_chi": "86HpNqzutEZwLcPxS6EHDcMNYWk6ikhteg9un7Y2PBKE",
+   "mo_ta": "Compact vote state updates to lower block size",
+   "dong": 807,
+   "trang_thai": "da-bat",
+   "slot": 212112000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "incremental_snapshot_only_incremental_hash_calculation",
+   "dia_chi": "25vqsfjk7Nv1prsQJmA4Xu1bN61s8LXCBGUPp8Rfy1UF",
+   "mo_ta": "only hash accounts in incremental snapshot during incremental snapshot creation #26799",
+   "dong": 811,
+   "trang_thai": "da-bat",
+   "slot": 243648004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "disable_cpi_setting_executable_and_rent_epoch",
+   "dia_chi": "B9cdB55u4jQsDNsdTK525yE9dmSc5Ga7YBaBrDFvEhM9",
+   "mo_ta": "disable setting is_executable and_rent_epoch in CPI #26987",
+   "dong": 815,
+   "trang_thai": "da-bat",
+   "slot": 225936004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "relax_authority_signer_check_for_lookup_table_creation",
+   "dia_chi": "FKAcEvNgSY79RpqsPNUV5gDyumopH4cEHqUxyfm8b8Ap",
+   "mo_ta": "relax authority signer check for lookup table creation #27205",
+   "dong": 831,
+   "trang_thai": "da-bat",
+   "slot": 249264000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "stop_sibling_instruction_search_at_parent",
+   "dia_chi": "EYVpEP7uzH1CoXzbD6PubGhYmnxRXPeq3PPsm1ba3gpo",
+   "mo_ta": "stop the search in get_processed_sibling_instruction when the parent instruction is reached #27289",
+   "dong": 835,
+   "trang_thai": "da-bat",
+   "slot": 236304016,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "vote_state_update_root_fix",
+   "dia_chi": "G74BkWBzmsByZ1kxHy44H3wjwp5hp7JbrGRuDpco22tY",
+   "mo_ta": "fix root in vote state updates #27361",
+   "dong": 839,
+   "trang_thai": "da-bat",
+   "slot": 202176000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "cap_accounts_data_allocations_per_transaction",
+   "dia_chi": "9gxu85LYRAcZL38We8MYJ4A9AwgBBPtVBAqebMcT1241",
+   "mo_ta": "cap accounts data allocations per transaction #27375",
+   "dong": 843,
+   "trang_thai": "da-bat",
+   "slot": 224640020,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "epoch_accounts_hash",
+   "dia_chi": "5GpmAKxaGsWWbPp4bNXFLJxZVvG92ctxf7jQnzTQjF3n",
+   "mo_ta": "enable epoch accounts hash calculation #27539",
+   "dong": 847,
+   "trang_thai": "da-bat",
+   "slot": 228528004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "remove_deprecated_request_unit_ix",
+   "dia_chi": "EfhYd3SafzGT472tYQDUc4dPd2xdEfKs5fwkowUgVt4W",
+   "mo_ta": "remove support for RequestUnitsDeprecated instruction #27500",
+   "dong": 851,
+   "trang_thai": "da-bat",
+   "slot": 233280000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "limit_max_instruction_trace_length",
+   "dia_chi": "GQALDaC48fEhZGWRj9iL5Q889emJKcj3aCvHF7VCbbF4",
+   "mo_ta": "limit max instruction trace length #27939",
+   "dong": 859,
+   "trang_thai": "da-bat",
+   "slot": 224208000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "check_syscall_outputs_do_not_overlap",
+   "dia_chi": "3uRVPBpyEJRo1emLCrq38eLRFGcu6uKSpUXqGvU8T7SZ",
+   "mo_ta": "check syscall outputs do_not overlap #28600",
+   "dong": 863,
+   "trang_thai": "da-bat",
+   "slot": 174096000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enable_bpf_loader_set_authority_checked_ix",
+   "dia_chi": "5x3825XS7M2A3Ekbn5VGGkvFoAg5qrRWkTrY4bARP1GL",
+   "mo_ta": "enable bpf upgradeable loader SetAuthorityChecked instruction #28424",
+   "dong": 867,
+   "trang_thai": "da-bat",
+   "slot": 251424000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enable_alt_bn128_syscall",
+   "dia_chi": "A16q37opZdQMCbe5qJ6xpBB9usykfv8jZaMkxvZQi4GJ",
+   "mo_ta": "add alt_bn128 syscalls #27961",
+   "dong": 871,
+   "trang_thai": "da-bat",
+   "slot": 275616000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "simplify_alt_bn128_syscall_error_codes",
+   "dia_chi": "JDn5q3GBeqzvUa7z67BbmVHVdE3EbUAjvFep3weR3jxX",
+   "mo_ta": "SIMD-0129: simplify alt_bn128 syscall error codes",
+   "dong": 875,
+   "trang_thai": "da-bat",
+   "slot": 274320000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enable_program_redeployment_cooldown",
+   "dia_chi": "J4HFT8usBxpcF63y46t1upYobJgChmKyZPm5uTBRg25Z",
+   "mo_ta": "enable program redeployment cooldown #29135",
+   "dong": 887,
+   "trang_thai": "da-bat",
+   "slot": 228960012,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "commission_updates_only_allowed_in_first_half_of_epoch",
+   "dia_chi": "noRuG2kzACwgaY7TVmLRnUNPLKNVQE1fb7X55YWBehp",
+   "mo_ta": "validator commission updates are only allowed in the first half of an epoch #29362",
+   "dong": 891,
+   "trang_thai": "da-bat",
+   "slot": 210384016,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enable_turbine_fanout_experiments",
+   "dia_chi": "D31EFnLgdiysi84Woo3of4JMu7VmasUS3Z7j9HYXCeLY",
+   "mo_ta": "enable turbine fanout experiments #29393",
+   "dong": 895,
+   "trang_thai": "da-bat",
+   "slot": 247104008,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "disable_turbine_fanout_experiments",
+   "dia_chi": "turbnbNRp22nwZCmgVVXFSshz7H7V23zMzQgA46YpmQ",
+   "mo_ta": "disable turbine fanout experiments #29393",
+   "dong": 899,
+   "trang_thai": "da-bat",
+   "slot": 380160000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "move_serialized_len_ptr_in_cpi",
+   "dia_chi": "74CoWuBmt3rUVUrCb2JiSTvh6nXyBWUsK4SaMj3CtE3T",
+   "mo_ta": "cpi ignore serialized_len_ptr #29592",
+   "dong": 903,
+   "trang_thai": "da-bat",
+   "slot": 202608000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "update_hashes_per_tick",
+   "dia_chi": "3uFHb9oKdGfgZGJK9EHaAXN4USvnQtAFC13Fh5gGFS5B",
+   "mo_ta": "Update desired hashes per tick on epoch boundary",
+   "dong": 907,
+   "trang_thai": "da-bat",
+   "slot": 232848000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enable_big_mod_exp_syscall",
+   "dia_chi": "AYZjUfsbjAnFmSAypngzFpYkHr6DbNU5WrJC6RXr6uDx",
+   "mo_ta": "SIMD-0529: big_integer mod_exp syscall",
+   "dong": 911,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "disable_builtin_loader_ownership_chains",
+   "dia_chi": "4UDcAfQ6EcA6bdcadkeHpkarkhZGJ7Bpq7wTAiRMjkoi",
+   "mo_ta": "disable builtin loader ownership chains #29956",
+   "dong": 915,
+   "trang_thai": "da-bat",
+   "slot": 207360004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "cap_transaction_accounts_data_size",
+   "dia_chi": "DdLwVYuvDz26JohmgSbA7mjpJFgX5zP2dkp8qsF2C33V",
+   "mo_ta": "cap transaction accounts data size up to a limit #27839",
+   "dong": 919,
+   "trang_thai": "da-bat",
+   "slot": 230256020,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "remove_congestion_multiplier_from_fee_calculation",
+   "dia_chi": "A8xyMHZovGXFkorFqEmVH2PKGLiBip5JD7jt4zsUWo4H",
+   "mo_ta": "Remove congestion multiplier from transaction fee calculation #29881",
+   "dong": 923,
+   "trang_thai": "da-bat",
+   "slot": 236736000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enable_request_heap_frame_ix",
+   "dia_chi": "Hr1nUA9b7NJ6eChS26o7Vi8gYYDDwWD3YeBfzJkTbU86",
+   "mo_ta": "Enable transaction to request heap frame using compute budget instruction #30076",
+   "dong": 927,
+   "trang_thai": "da-bat",
+   "slot": 217296000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "prevent_rent_paying_rent_recipients",
+   "dia_chi": "Fab5oP3DmsLYCiQZXdjyqT3ukFFPrsmqhXU4WU1AWVVF",
+   "mo_ta": "prevent recipients of rent rewards from ending in rent-paying state #30151",
+   "dong": 931,
+   "trang_thai": "da-bat",
+   "slot": 234144000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "delay_visibility_of_program_deployment",
+   "dia_chi": "GmuBvtFb2aHfSfMXpuFeWZGHyDeCLPS79s48fmCWCfM5",
+   "mo_ta": "delay visibility of program upgrades #30085",
+   "dong": 935,
+   "trang_thai": "da-bat",
+   "slot": 228960012,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "apply_cost_tracker_during_replay",
+   "dia_chi": "2ry7ygxiYURULZCrypHhveanvP5tzZ4toRwVp89oCNSj",
+   "mo_ta": "apply cost tracker to blocks during replay #29595",
+   "dong": 939,
+   "trang_thai": "da-bat",
+   "slot": 329616000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "add_set_tx_loaded_accounts_data_size_instruction",
+   "dia_chi": "G6vbf1UBok8MWb8m25ex86aoQHeKTzDKzuZADHkShqm6",
+   "mo_ta": "add compute budget instruction for setting account data size per transaction #30366",
+   "dong": 955,
+   "trang_thai": "da-bat",
+   "slot": 231984004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "switch_to_new_elf_parser",
+   "dia_chi": "Cdkc8PPTeTNUPoZEfCY5AyetUrEdkZtNPMgz58nqyaHD",
+   "mo_ta": "switch to new ELF parser #30497",
+   "dong": 959,
+   "trang_thai": "da-bat",
+   "slot": 273888000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "round_up_heap_size",
+   "dia_chi": "CE2et8pqgyQMP2mQRg3CgvX8nJBKUArMu3wfiQiQKY1y",
+   "mo_ta": "round up heap size when calculating heap cost #30679",
+   "dong": 963,
+   "trang_thai": "da-bat",
+   "slot": 235440004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "remove_bpf_loader_incorrect_program_id",
+   "dia_chi": "2HmTkCj9tXuPE4ueHzdD7jPeMf9JGCoZh5AsyoATiWEe",
+   "mo_ta": "stop incorrectly throwing IncorrectProgramId in bpf_loader #30747",
+   "dong": 967,
+   "trang_thai": "da-bat",
+   "slot": 237168000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "include_loaded_accounts_data_size_in_fee_calculation",
+   "dia_chi": "EaQpmC6GtRssaZ3PCUM5YksGqUdMLeZ46BQXYtHYakDS",
+   "mo_ta": "include transaction loaded accounts data size in base fee calculation #30657",
+   "dong": 971,
+   "trang_thai": "khong-co-tai-khoan",
+   "slot": null,
+   "ghi_chu": ""
+  },
+  {
+   "ten": "native_programs_consume_cu",
+   "dia_chi": "8pgXCMNXC8qyEFypuwpXyRxLXZdpM4Qo72gJ6k87A6wL",
+   "mo_ta": "Native program should consume compute units #30620",
+   "dong": 975,
+   "trang_thai": "da-bat",
+   "slot": 240624008,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "simplify_writable_program_account_check",
+   "dia_chi": "5ZCcFAzJ1zsFKe1KSZa9K92jhx7gkcKj97ci2DBo1vwj",
+   "mo_ta": "Simplify checks performed for writable upgradeable program accounts #30559",
+   "dong": 979,
+   "trang_thai": "da-bat",
+   "slot": 241056004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "stop_truncating_strings_in_syscalls",
+   "dia_chi": "16FMCmgLzCNNz6eTwGanbyN2ZxvTBSLuQ6DZhgeMshg",
+   "mo_ta": "Stop truncating strings in syscalls #31029",
+   "dong": 983,
+   "trang_thai": "da-bat",
+   "slot": 240192004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "clean_up_delegation_errors",
+   "dia_chi": "Bj2jmUsM2iRhfdLLDSTkhM5UQRQvQHm57HSmPibPtEyu",
+   "mo_ta": "Return InsufficientDelegation instead of InsufficientFunds or InsufficientStake where applicable #31206",
+   "dong": 987,
+   "trang_thai": "da-bat",
+   "slot": 211680000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "vote_state_add_vote_latency",
+   "dia_chi": "7axKe5BTYBDD87ftzWbk5DfzWMGyRvqmWTduuo22Yaqy",
+   "mo_ta": "replace Lockout with LandedVote (including vote latency) in vote state #31264",
+   "dong": 991,
+   "trang_thai": "da-bat",
+   "slot": 252720000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "checked_arithmetic_in_fee_validation",
+   "dia_chi": "5Pecy6ie6XGm22pc9d4P9W5c31BugcFBuy6hsP2zkETv",
+   "mo_ta": "checked arithmetic in fee validation #31273",
+   "dong": 995,
+   "trang_thai": "da-bat",
+   "slot": 234576004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "syscall_parameter_address_restrictions",
+   "dia_chi": "EDGMC5kxFxGk4ixsNkGt8bW7QL5hDMXnbwaZvYMwNfzF",
+   "mo_ta": "SIMD-0459: Syscall Parameter Address Restrictions",
+   "dong": 943,
+   "trang_thai": "da-bat",
+   "slot": 429840000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "virtual_address_space_adjustments",
+   "dia_chi": "7VgiehxNxu53KdxgLspGQY8myE6f7UokaWa4jsGcaSz",
+   "mo_ta": "SIMD-0460: Virtual Address Space Adjustments",
+   "dong": 947,
+   "trang_thai": "da-bat",
+   "slot": 473472000,
+   "ghi_chu": "lamports=695960"
+  },
+  {
+   "ten": "account_data_direct_mapping",
+   "dia_chi": "CR3dVN2Yoo95Y96kLSTaziWDAQT2MNEpiWh5cqVq2pNE",
+   "mo_ta": "enable account data direct mapping",
+   "dong": 951,
+   "trang_thai": "da-bat",
+   "slot": 473904000,
+   "ghi_chu": "lamports=695960"
+  },
+  {
+   "ten": "last_restart_slot_sysvar",
+   "dia_chi": "HooKD5NC9QNxk25QuzCssB8ecrEzGt6eXEPBUxWp1LaR",
+   "mo_ta": "SIMD-0047: Enable new sysvar last_restart_slot",
+   "dong": 999,
+   "trang_thai": "da-bat",
+   "slot": 282096004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "reduce_stake_warmup_cooldown",
+   "dia_chi": "GwtDQBghCTBgmX2cpEGNPxTEBUTQRaDMGTr5qychdGMj",
+   "mo_ta": "reduce stake warmup cooldown from 25% to 9%",
+   "dong": 1003,
+   "trang_thai": "da-bat",
+   "slot": 244080000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "revise_turbine_epoch_stakes",
+   "dia_chi": "BTWmtJC8U5ZLMbBUUA1k6As62sYjPEjAiNAT55xYGdJU",
+   "mo_ta": "revise turbine epoch stakes",
+   "dong": 1007,
+   "trang_thai": "da-bat",
+   "slot": 244944000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enable_poseidon_syscall",
+   "dia_chi": "FL9RsQA6TVUoh5xJQ9d936RHSebA1NLQqe3Zv9sXZRpr",
+   "mo_ta": "Enable Poseidon syscall",
+   "dong": 1011,
+   "trang_thai": "da-bat",
+   "slot": 278208000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "timely_vote_credits",
+   "dia_chi": "tvcF6b1TRz353zKuhBjinZkKzjmihXmBAHJdjNYw1sQ",
+   "mo_ta": "use timeliness of votes in determining credits to award",
+   "dong": 1015,
+   "trang_thai": "da-bat",
+   "slot": 303696000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "remaining_compute_units_syscall_enabled",
+   "dia_chi": "69bSxfXrYacbC6zCSf4D9iAqtyQsSVC2mRGbFV3q6Pkd",
+   "mo_ta": "enable the remaining_compute_units syscall",
+   "dong": 1019,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "enable_loader_v4",
+   "dia_chi": "LoaderV4WasAbandoned11111111111111111111111",
+   "mo_ta": "SIMD-0167: Enable Loader-v4",
+   "dong": 1023,
+   "trang_thai": "khong-co-tai-khoan",
+   "slot": null,
+   "ghi_chu": ""
+  },
+  {
+   "ten": "require_rent_exempt_split_destination",
+   "dia_chi": "D2aip4BBr8NPWtU9vLrwrBvbuaQ8w1zV38zFLxx4pfBV",
+   "mo_ta": "Require stake split destination account to be rent exempt",
+   "dong": 1027,
+   "trang_thai": "da-bat",
+   "slot": 254016004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "better_error_codes_for_tx_lamport_check",
+   "dia_chi": "Ffswd3egL3tccB6Rv3XY6oqfdzn913vUcjCSnpvCKpfx",
+   "mo_ta": "better error codes for tx lamport check #33353",
+   "dong": 1031,
+   "trang_thai": "da-bat",
+   "slot": 222480020,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enable_alt_bn128_compression_syscall",
+   "dia_chi": "EJJewYSddEEtSZHiqugnvhQHiWyZKjkFDQASd7oKSagn",
+   "mo_ta": "add alt_bn128 compression syscalls",
+   "dong": 879,
+   "trang_thai": "da-bat",
+   "slot": 276912000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "update_hashes_per_tick2",
+   "dia_chi": "EWme9uFqfy1ikK1jhJs8fM5hxWnK336QJpbscNtizkTU",
+   "mo_ta": "Update desired hashes per tick to 2.8M",
+   "dong": 1035,
+   "trang_thai": "da-bat",
+   "slot": 253584001,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "update_hashes_per_tick3",
+   "dia_chi": "8C8MCtsab5SsfammbzvYz65HHauuUYdbY2DZ4sznH6h5",
+   "mo_ta": "Update desired hashes per tick to 4.4M",
+   "dong": 1039,
+   "trang_thai": "da-bat",
+   "slot": 255312004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "update_hashes_per_tick4",
+   "dia_chi": "8We4E7DPwF2WfAN8tRTtWQNhi98B99Qpuj7JoZ3Aikgg",
+   "mo_ta": "Update desired hashes per tick to 7.6M",
+   "dong": 1043,
+   "trang_thai": "da-bat",
+   "slot": 255744008,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "update_hashes_per_tick5",
+   "dia_chi": "BsKLKAn1WM4HVhPRDsjosmqSg2J8Tq5xP2s2daDS6Ni4",
+   "mo_ta": "Update desired hashes per tick to 9.2M",
+   "dong": 1047,
+   "trang_thai": "da-bat",
+   "slot": 257040000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "update_hashes_per_tick6",
+   "dia_chi": "FKu1qYwLQSiehz644H6Si65U5ZQ2cp9GxsyFUfYcuADv",
+   "mo_ta": "Update desired hashes per tick to 10M",
+   "dong": 1051,
+   "trang_thai": "da-bat",
+   "slot": 257904000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "validate_fee_collector_account",
+   "dia_chi": "prpFrMtgNmzaNzkPJg9o753fVvbHKqNrNTm76foJ2wm",
+   "mo_ta": "validate fee collector account #33888",
+   "dong": 1055,
+   "trang_thai": "da-bat",
+   "slot": 258336004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "disable_rent_fees_collection",
+   "dia_chi": "CJzY83ggJHqPGDq8VisV3U91jDJLuEaALZooBrXtnnLU",
+   "mo_ta": "SIMD-0084: Disable rent fees collection",
+   "dong": 1059,
+   "trang_thai": "da-bat",
+   "slot": 326592000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enable_zk_transfer_with_fee",
+   "dia_chi": "zkNLP7EQALfC1TYeB3biDU7akDckj8iPkvh9y2Mt2K3",
+   "mo_ta": "enable Zk Token proof program transfer with fee",
+   "dong": 1063,
+   "trang_thai": "khong-co-tai-khoan",
+   "slot": null,
+   "ghi_chu": ""
+  },
+  {
+   "ten": "drop_legacy_shreds",
+   "dia_chi": "GV49KKQdBNaiv2pgqhS2Dy3GWYJGXMTVYbYkdk91orRy",
+   "mo_ta": "drops legacy shreds #34328",
+   "dong": 1067,
+   "trang_thai": "da-bat",
+   "slot": 259200004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "allow_commission_decrease_at_any_time",
+   "dia_chi": "decoMktMcnmiq6t3u7g5BfgcQu91nKZr6RvMYf9z1Jb",
+   "mo_ta": "Allow commission decrease at any time in epoch #33843",
+   "dong": 1071,
+   "trang_thai": "da-bat",
+   "slot": 304128000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "consume_blockstore_duplicate_proofs",
+   "dia_chi": "6YsBCejwK96GZCkJ6mkZ4b68oP63z2PLoQmWjC7ggTqZ",
+   "mo_ta": "consume duplicate proofs from blockstore in consensus #34372",
+   "dong": 1079,
+   "trang_thai": "da-bat",
+   "slot": 260064000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "add_new_reserved_account_keys",
+   "dia_chi": "8U4skmMVnF6k2kMvrWbQuRUT3qQSiTYpSjqmhmgfthZu",
+   "mo_ta": "SIMD-0105: Maintain Dynamic Set of Reserved Account Keys",
+   "dong": 1075,
+   "trang_thai": "da-bat",
+   "slot": 320976000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "index_erasure_conflict_duplicate_proofs",
+   "dia_chi": "dupPajaLy2SSn8ko42aZz4mHANDNrLe8Nw8VQgFecLa",
+   "mo_ta": "generate duplicate proofs for index and erasure conflicts #34360",
+   "dong": 1083,
+   "trang_thai": "da-bat",
+   "slot": 260496000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "merkle_conflict_duplicate_proofs",
+   "dia_chi": "mrkPjRg79B2oK2ZLgd7S3AfEJaX9B6gAF3H9aEykRUS",
+   "mo_ta": "generate duplicate proofs for merkle root conflicts #34270",
+   "dong": 1087,
+   "trang_thai": "da-bat",
+   "slot": 283824004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "disable_bpf_loader_instructions",
+   "dia_chi": "7WeS1vfPRgeeoXArLh7879YcB9mgE9ktjPDtajXeWfXn",
+   "mo_ta": "disable bpf loader management instructions #34194",
+   "dong": 1091,
+   "trang_thai": "da-bat",
+   "slot": 259632004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enable_zk_proof_from_account",
+   "dia_chi": "zkiTNuzBKxrCLMKehzuQeKZyLtX2yvFcEKMML8nExU8",
+   "mo_ta": "Enable zk token proof program to read proof from accounts instead of instruction data #34750",
+   "dong": 1095,
+   "trang_thai": "khong-co-tai-khoan",
+   "slot": null,
+   "ghi_chu": ""
+  },
+  {
+   "ten": "curve25519_restrict_msm_length",
+   "dia_chi": "eca6zf6JJRjQsYYPkBHF3N32MTzur4n2WL4QiiacPCL",
+   "mo_ta": "restrict curve25519 multiscalar multiplication vector lengths #34763",
+   "dong": 478,
+   "trang_thai": "da-bat",
+   "slot": 262224008,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "cost_model_requested_write_lock_cost",
+   "dia_chi": "wLckV1a64ngtcKPRGU4S4grVTestXjmNjxBjaKZrAcn",
+   "mo_ta": "cost model uses number of requested write locks #34819",
+   "dong": 1099,
+   "trang_thai": "da-bat",
+   "slot": 312336000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enable_gossip_duplicate_proof_ingestion",
+   "dia_chi": "FNKCMBzYUdjhHyPdsKG2LSmdzH8TCHXn3ytj8RNBS4nG",
+   "mo_ta": "enable gossip duplicate proof ingestion #32963",
+   "dong": 1103,
+   "trang_thai": "da-bat",
+   "slot": 284688004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enable_chained_merkle_shreds",
+   "dia_chi": "7uZBkJXJ1HkuP6R3MJfZs7mLwymBcDbKdqbF51ZWLier",
+   "mo_ta": "Enable chained Merkle shreds #34916",
+   "dong": 1111,
+   "trang_thai": "da-bat",
+   "slot": 306720000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "remove_rounding_in_fee_calculation",
+   "dia_chi": "BtVN7YjDzNE6Dk7kTT7YTDgMNUZTNgiSJgsdzAeTg2jF",
+   "mo_ta": "Removing unwanted rounding in fee calculation #34982",
+   "dong": 1115,
+   "trang_thai": "da-bat",
+   "slot": 317088000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "deprecate_unused_legacy_vote_plumbing",
+   "dia_chi": "6Uf8S75PVh91MYgPQSHnjRAPQq6an5BDv9vomrCwDqLe",
+   "mo_ta": "Deprecate unused legacy vote tx plumbing",
+   "dong": 1123,
+   "trang_thai": "da-bat",
+   "slot": 283392000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enable_tower_sync_ix",
+   "dia_chi": "tSynMCspg4xFiCj1v3TDb4c7crMR5tSBhLz4sF7rrNA",
+   "mo_ta": "Enable tower sync vote instruction",
+   "dong": 1119,
+   "trang_thai": "da-bat",
+   "slot": 323568000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "chained_merkle_conflict_duplicate_proofs",
+   "dia_chi": "91LeCvGYAknA55ebadzKF8FjkESpwcXzNiDg8oKYogSg",
+   "mo_ta": "generate duplicate proofs for chained merkle root conflicts",
+   "dong": 1107,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "reward_full_priority_fee",
+   "dia_chi": "3opE3EzAKnUftUDURkzMgwpNgimBAypW1mNDYH4x4Zg7",
+   "mo_ta": "SIMD-0096: Reward full priority fee to validators",
+   "dong": 1127,
+   "trang_thai": "da-bat",
+   "slot": 320112000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "abort_on_invalid_curve",
+   "dia_chi": "FuS3FPfJDKSNot99ECLXtp3rueq36hMNStJkPJwWodLh",
+   "mo_ta": "SIMD-0137: Abort when elliptic curve syscalls invoked on invalid curve id",
+   "dong": 1135,
+   "trang_thai": "da-bat",
+   "slot": 311904000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "get_sysvar_syscall_enabled",
+   "dia_chi": "CLCoTADvV64PSrnR6QXty6Fwrt9Xc6EdxSJE4wLRePjq",
+   "mo_ta": "SIMD-0127: Enable syscall for fetching Sysvar bytes",
+   "dong": 1131,
+   "trang_thai": "da-bat",
+   "slot": 321840000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "migrate_feature_gate_program_to_core_bpf",
+   "dia_chi": "4eohviozzEeivk1y9UbrnekbAFMDQyJz5JjA9Y6gyvky",
+   "mo_ta": "SIMD-0089: Migrate Feature Gate program to Core BPF (programify)",
+   "dong": 1139,
+   "trang_thai": "da-bat",
+   "slot": 324864000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "vote_only_full_fec_sets",
+   "dia_chi": "ffecLRhhakKSGhMuc6Fz2Lnfq4uT9q3iu9ZsNaPLxPc",
+   "mo_ta": "vote only full fec sets",
+   "dong": 1143,
+   "trang_thai": "da-bat",
+   "slot": 332208000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "migrate_config_program_to_core_bpf",
+   "dia_chi": "2Fr57nzzkLYXW695UdDxDeR5fhnZWSttZeZYemrnpGFV",
+   "mo_ta": "SIMD-0140: Migrate Config program to Core BPF",
+   "dong": 1147,
+   "trang_thai": "da-bat",
+   "slot": 325296000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enable_get_epoch_stake_syscall",
+   "dia_chi": "FKe75t4LXxGaQnVHdUKM6DSFifVVraGZ8LyNo7oPwy1Z",
+   "mo_ta": "SIMD-0133: Enable syscall: sol_get_epoch_stake",
+   "dong": 1151,
+   "trang_thai": "da-bat",
+   "slot": 330912000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "migrate_address_lookup_table_program_to_core_bpf",
+   "dia_chi": "C97eKZygrkU4JxJsZdjgbUY7iQR7rKTr4NyDWo2E5pRm",
+   "mo_ta": "SIMD-0128: Migrate Address Lookup Table program to Core BPF",
+   "dong": 1155,
+   "trang_thai": "da-bat",
+   "slot": 329184000,
+   "ghi_chu": "lamports=2157600"
+  },
+  {
+   "ten": "zk_elgamal_proof_program_enabled",
+   "dia_chi": "zkhiy5oLowR7HY4zogXjCjeMXyruLqBwSWH21qcFtnv",
+   "mo_ta": "SIMD-0153: Enable ZkElGamalProof program",
+   "dong": 1159,
+   "trang_thai": "da-bat",
+   "slot": 315792000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "verify_retransmitter_signature",
+   "dia_chi": "CLQ19gqzFSdHougKg3EQ7fRvajXrJWiqMQ4HAwzmDsHB",
+   "mo_ta": "Verify retransmitter signature #1840",
+   "dong": 1163,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "move_stake_and_move_lamports_ixs",
+   "dia_chi": "7bTK6Jis8Xpfrs8ZoUfiMDPazTcdPcTWheZFJTA5Z6X4",
+   "mo_ta": "Enable MoveStake and MoveLamports stake program instructions #1610",
+   "dong": 1167,
+   "trang_thai": "da-bat",
+   "slot": 314064000,
+   "ghi_chu": "lamports=10953520"
+  },
+  {
+   "ten": "ed25519_precompile_verify_strict",
+   "dia_chi": "ed9tNscbWLYBooxWA7FE2B5KHWs8A6sxfY8EzezEcoo",
+   "mo_ta": "SIMD-0152: Use strict verification in ed25519 precompile",
+   "dong": 1171,
+   "trang_thai": "da-bat",
+   "slot": 308448000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "vote_only_retransmitter_signed_fec_sets",
+   "dia_chi": "BpyAbnf4QeGuwZ4PWk7GLudMdwPYJdsfDVeJCQyj5gfG",
+   "mo_ta": "vote only on retransmitter signed fec sets",
+   "dong": 1175,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "move_precompile_verification_to_svm",
+   "dia_chi": "9ypxGLzkMxi89eDerRKXWDXe44UY2z4hBig4mDhNq5Dp",
+   "mo_ta": "SIMD-0159: Move precompile verification into SVM",
+   "dong": 1179,
+   "trang_thai": "da-bat",
+   "slot": 328320000,
+   "ghi_chu": "lamports=1001622"
+  },
+  {
+   "ten": "relax_transaction_loading_constraints",
+   "dia_chi": "PaymEPK2oqwT9TXAVfadjztH2H6KfLEB9Hhd5Q5frvP",
+   "mo_ta": "SIMD-0191: Relax Transaction Loading Constraints",
+   "dong": 1183,
+   "trang_thai": "da-bat",
+   "slot": 327024000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "deprecate_legacy_vote_ixs",
+   "dia_chi": "56mCtPL5Lfedyzpt1P7MLNNVP1WkYLbKi9wGZKyw8r1b",
+   "mo_ta": "Deprecate legacy vote instructions",
+   "dong": 1187,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "partitioned_epoch_rewards_superfeature",
+   "dia_chi": "PERzQrt5gBD1XEe2c9XdFWqwgHY3mr7cYWbm5V772V8",
+   "mo_ta": "SIMD-0118: replaces enable_partitioned_epoch_reward to enable partitioned rewards at epoch boundary",
+   "dong": 698,
+   "trang_thai": "da-bat",
+   "slot": 305424000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "disable_sbpf_v0_execution",
+   "dia_chi": "TestFeature11111111111111111111111111111111",
+   "mo_ta": "SIMD-0161: Disables execution of SBPFv0 programs",
+   "dong": 1191,
+   "trang_thai": "khong-co-tai-khoan",
+   "slot": null,
+   "ghi_chu": ""
+  },
+  {
+   "ten": "reenable_sbpf_v0_execution",
+   "dia_chi": "TestFeature21111111111111111111111111111111",
+   "mo_ta": "Re-enables execution of SBPFv0 programs",
+   "dong": 1195,
+   "trang_thai": "khong-co-tai-khoan",
+   "slot": null,
+   "ghi_chu": ""
+  },
+  {
+   "ten": "enable_sbpf_v1_deployment_and_execution",
+   "dia_chi": "JE86WkYvTrzW8HgNmrHY7dFYpCmSptUpKupbo2AdQ9cG",
+   "mo_ta": "SIMD-0166: Enable deployment and execution of SBPFv1 programs",
+   "dong": 1199,
+   "trang_thai": "da-bat",
+   "slot": 349488000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enable_sbpf_v2_deployment_and_execution",
+   "dia_chi": "F6UVKh1ujTEFK3en2SyAL3cdVnqko1FVEXWhmdLRu6WP",
+   "mo_ta": "SIMD-0173 and SIMD-0174: Enable deployment and execution of SBPFv2 programs",
+   "dong": 1203,
+   "trang_thai": "da-bat",
+   "slot": 356400000,
+   "ghi_chu": "lamports=39297520"
+  },
+  {
+   "ten": "enable_sbpf_v3_deployment_and_execution",
+   "dia_chi": "5cC3foj77CWun58pC51ebHFUWavHWKarWyR5UUik7dnC",
+   "mo_ta": "SIMD-0178, SIMD-0189 and SIMD-0377: Enable deployment and execution of SBPFv3 programs",
+   "dong": 1207,
+   "trang_thai": "da-bat",
+   "slot": 428976000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "disable_sbpf_v0_v1_v2_deployment",
+   "dia_chi": "B8JJXCy5amZyWG9r7EnUYLwzXSXTxG7GZ1qZ1qggo83g",
+   "mo_ta": "SIMD-0500: Disable deployment of SBPF v0, v1 and v2 programs",
+   "dong": 1211,
+   "trang_thai": "da-bat",
+   "slot": 479952000,
+   "ghi_chu": "lamports=10352775"
+  },
+  {
+   "ten": "remove_accounts_executable_flag_checks",
+   "dia_chi": "FXs1zh47QbNnhXcnB6YiAQoJ4sGB91tKF3UFHLcKT7PM",
+   "mo_ta": "SIMD-0162: Remove checks of accounts is_executable flag",
+   "dong": 1215,
+   "trang_thai": "da-bat",
+   "slot": 350352004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "disable_account_loader_special_case",
+   "dia_chi": "EQUMpNFr7Nacb1sva56xn1aLfBxppEoSBH8RRVdkcD1x",
+   "mo_ta": "Disable account loader special case #3513",
+   "dong": 1219,
+   "trang_thai": "da-bat",
+   "slot": 314496000,
+   "ghi_chu": "lamports=19278139"
+  },
+  {
+   "ten": "accounts_lt_hash",
+   "dia_chi": "LTHasHQX6661DaDD4S6A2TFi6QBuiwXKv66fB1obfHq",
+   "mo_ta": "SIMD-0215: enables lattice-based accounts hash",
+   "dong": 1227,
+   "trang_thai": "da-bat",
+   "slot": 347328000,
+   "ghi_chu": "lamports=1058520"
+  },
+  {
+   "ten": "snapshots_lt_hash",
+   "dia_chi": "LTsNAP8h1voEVVToMNBNqoiNQex4aqfUrbFhRH3mSQ2",
+   "mo_ta": "SIMD-0220: snapshots use lattice-based accounts hash",
+   "dong": 1231,
+   "trang_thai": "da-bat",
+   "slot": 353376000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "remove_accounts_delta_hash",
+   "dia_chi": "LTdLt9Ycbyoipz5fLysCi1NnDnASsZfmJLJXts5ZxZz",
+   "mo_ta": "SIMD-0223: removes accounts delta hash",
+   "dong": 1235,
+   "trang_thai": "da-bat",
+   "slot": 348624000,
+   "ghi_chu": "lamports=224042169"
+  },
+  {
+   "ten": "enable_secp256r1_precompile",
+   "dia_chi": "srremy31J5Y25FrAApwVb9kZcfXbusYMMsvTK9aWv5q",
+   "mo_ta": "SIMD-0075: Enable secp256r1 precompile",
+   "dong": 1223,
+   "trang_thai": "da-bat",
+   "slot": 345600000,
+   "ghi_chu": "lamports=3253520"
+  },
+  {
+   "ten": "migrate_stake_program_to_core_bpf",
+   "dia_chi": "6M4oQ6eXneVhtLoiAr4yRYQY43eVLjrKbiDZDJc892yk",
+   "mo_ta": "SIMD-0196: Migrate Stake program to Core BPF #3655",
+   "dong": 1239,
+   "trang_thai": "da-bat",
+   "slot": 355536000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "deplete_cu_meter_on_vm_failure",
+   "dia_chi": "B7H2caeia4ZFcpE3QcgMqbiWiBtWrdBRBSJ1DY6Ktxbq",
+   "mo_ta": "SIMD-0182: Deplete compute meter for vm errors #3993",
+   "dong": 1243,
+   "trang_thai": "da-bat",
+   "slot": 327888000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "reserve_minimal_cus_for_builtin_instructions",
+   "dia_chi": "C9oAhLxDBm3ssWtJx1yBGzPY55r2rArHmN1pbQn6HogH",
+   "mo_ta": "SIMD-0170: Reserve minimal CUs for builtin instructions #2562",
+   "dong": 1247,
+   "trang_thai": "da-bat",
+   "slot": 327456000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "raise_block_limits_to_50m",
+   "dia_chi": "5oMCU3JPaFLr8Zr4ct7yFA7jdk6Mw1RmB8K4u9ZbS42z",
+   "mo_ta": "SIMD-0207: Raise block limit to 50M",
+   "dong": 1251,
+   "trang_thai": "da-bat",
+   "slot": 332640000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "fix_alt_bn128_multiplication_input_length",
+   "dia_chi": "bn2puAyxUx6JUabAxYdKdJ5QHbNNmKw8dCGuGCyRrFN",
+   "mo_ta": "SIMD-0222: fix alt_bn128 multiplication input length #3686",
+   "dong": 883,
+   "trang_thai": "da-bat",
+   "slot": 361152000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "drop_unchained_merkle_shreds",
+   "dia_chi": "5KLGJSASDVxKPjLCDWNtnABLpZjsQSrYZ8HKwcEdAMC8",
+   "mo_ta": "drops unchained Merkle shreds #2149",
+   "dong": 1255,
+   "trang_thai": "da-bat",
+   "slot": 354672000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "relax_intrabatch_account_locks",
+   "dia_chi": "4WeHX6QoXCCwqbSFgi6dxnB6QsPo6YApaNTH7P4MLQ99",
+   "mo_ta": "SIMD-0083: Allow batched transactions to read/write and write/write the same accounts",
+   "dong": 1259,
+   "trang_thai": "da-bat",
+   "slot": 411696000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "disable_partitioned_rent_collection",
+   "dia_chi": "2B2SBNbUcr438LtGXNcJNBP2GBSxjx81F945SdSkUSfC",
+   "mo_ta": "SIMD-0175: Disable partitioned rent collection #4562",
+   "dong": 1263,
+   "trang_thai": "da-bat",
+   "slot": 349056000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enable_vote_address_leader_schedule",
+   "dia_chi": "5JsG4NWH8Jbrqdd8uL6BNwnyZK3dQSoieRXG5vmofj9y",
+   "mo_ta": "SIMD-0180: Enable vote address leader schedule #4573",
+   "dong": 1267,
+   "trang_thai": "da-bat",
+   "slot": 363312000,
+   "ghi_chu": "lamports=1197193"
+  },
+  {
+   "ten": "require_static_nonce_account",
+   "dia_chi": "7VVhpg5oAjAmnmz1zCcSHb2Z9ecZB2FQqpnEwReka9Zm",
+   "mo_ta": "SIMD-0242: Static Nonce Account Only",
+   "dong": 1271,
+   "trang_thai": "da-bat",
+   "slot": 384480000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "raise_block_limits_to_60m",
+   "dia_chi": "6oMCUgfY6BzZ6jwB681J6ju5Bh6CjVXbd7NeWYqiXBSu",
+   "mo_ta": "SIMD-0256: Raise block limit to 60M",
+   "dong": 1275,
+   "trang_thai": "da-bat",
+   "slot": 355104000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "mask_out_rent_epoch_in_vm_serialization",
+   "dia_chi": "RENtePQcDLrAbxAsP3k8dwVcnNYQ466hi2uKvALjnXx",
+   "mo_ta": "SIMD-0267: Sets rent_epoch to a constant in the VM",
+   "dong": 1279,
+   "trang_thai": "da-bat",
+   "slot": 346032000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enable_extend_program_checked",
+   "dia_chi": "ExtendProgCheckedWi11BeDe1eted11111111111111",
+   "mo_ta": "Enable ExtendProgramChecked instruction",
+   "dong": 1283,
+   "trang_thai": "khong-co-tai-khoan",
+   "slot": null,
+   "ghi_chu": ""
+  },
+  {
+   "ten": "formalize_loaded_transaction_data_size",
+   "dia_chi": "DeS7sR48ZcFTUmt5FFEVDr1v1bh73aAbZiZq3SYr8Eh8",
+   "mo_ta": "SIMD-0186: Loaded transaction data size specification",
+   "dong": 1287,
+   "trang_thai": "da-bat",
+   "slot": 381888000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "alpenglow",
+   "dia_chi": "A1pengvuM6JEcyNuTnMqepBKhwHE3N6PmUrdATGawhJS",
+   "mo_ta": "SIMD-0326: Alpenglow: new consensus algorithm",
+   "dong": 1291,
+   "trang_thai": "da-bat",
+   "slot": 459648000,
+   "ghi_chu": "lamports=12932462"
+  },
+  {
+   "ten": "reduce_slot_time_to_350ms",
+   "dia_chi": "iBRL5RuWhw4yqaAZu96RUULHckHTZAoe2b77qaV38JZ",
+   "mo_ta": "SIMD-0525: Reduce slot time to 350ms",
+   "dong": 1508,
+   "trang_thai": "da-bat",
+   "slot": 440208000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "reduce_slot_time_to_300ms",
+   "dia_chi": "iBRLL3k18HST852F1Mf3Lv83waTNQmmqvKDxvYGwQFL",
+   "mo_ta": "SIMD-0525: Reduce slot time to 300ms",
+   "dong": 1512,
+   "trang_thai": "da-bat",
+   "slot": 441936000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "reduce_slot_time_to_250ms",
+   "dia_chi": "iBRLMc81UjRa8fn8A6eE8bJTnRbgQoPTynM51akENCV",
+   "mo_ta": "SIMD-0525: Reduce slot time to 250ms",
+   "dong": 1516,
+   "trang_thai": "da-bat",
+   "slot": 447552000,
+   "ghi_chu": "lamports=695960"
+  },
+  {
+   "ten": "reduce_slot_time_to_200ms",
+   "dia_chi": "iBRLjhJnkmDZgNoZRDMW11d8ZV7HvsL3vAyRjZB5npW",
+   "mo_ta": "SIMD-0525: Reduce slot time to 200ms",
+   "dong": 1520,
+   "trang_thai": "da-bat",
+   "slot": 454464000,
+   "ghi_chu": "lamports=695960"
+  },
+  {
+   "ten": "disable_zk_elgamal_proof_program",
+   "dia_chi": "zkdoVwnSFnSLtGJG7irJPEYUpmb4i7sGMGcnN6T9rnC",
+   "mo_ta": "Disables zk-elgamal-proof program",
+   "dong": 1295,
+   "trang_thai": "da-bat",
+   "slot": 347760000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "reenable_zk_elgamal_proof_program",
+   "dia_chi": "zkexuyPRdyTVbZqEAREueqL2xvvoBhRgth9xGSc1tMN",
+   "mo_ta": "Re-enables zk-elgamal-proof program",
+   "dong": 1299,
+   "trang_thai": "da-bat",
+   "slot": 424224000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "raise_block_limits_to_100m",
+   "dia_chi": "P1BCUMpAC7V2GRBRiJCNUgpMyWZhoqt3LKo712ePqsz",
+   "mo_ta": "SIMD-0286: Raise block limit to 100M",
+   "dong": 1303,
+   "trang_thai": "da-bat",
+   "slot": 435888000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "raise_account_cu_limit",
+   "dia_chi": "htsptAwi2yRoZH83SKaUXykeZGtZHgxkS2QwW1pssR8",
+   "mo_ta": "SIMD-0306: Raise account CU limit to 40% max",
+   "dong": 1307,
+   "trang_thai": "da-bat",
+   "slot": 379296000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "raise_cpi_nesting_limit_to_8",
+   "dia_chi": "5mT3JqdhEGvkwQWJo7ZhdDyBybq4tQ4paVuy88EQbXUG",
+   "mo_ta": "SIMD-0268: Raise CPI nesting limit from 4 to 8",
+   "dong": 1315,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "enforce_fixed_fec_set",
+   "dia_chi": "fixfecLZYMfkGzwq6NJA11Yw6KYztzXiK9QcL3K78in",
+   "mo_ta": "SIMD-0317: Enforce 32 data + 32 coding shreds",
+   "dong": 1319,
+   "trang_thai": "da-bat",
+   "slot": 403920000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enforce_correct_proof_size",
+   "dia_chi": "turbzzBJLGMJJikLvgCCJu9e1hTmfxwarrbLndYAsK5",
+   "mo_ta": "SIMD-0317: Enforce the Merkle proof size of a fixed 32:32 FEC set",
+   "dong": 1323,
+   "trang_thai": "da-bat",
+   "slot": 476928000,
+   "ghi_chu": "lamports=10695960"
+  },
+  {
+   "ten": "stricter_shred_validation",
+   "dia_chi": "eQawdFmPYtusoXybbD8yMAh2rK7ZtaFseYYTfeEvzK5",
+   "mo_ta": "SIMD-0504: Stricter shred validation",
+   "dong": 1327,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "provide_instruction_data_offset_in_vm_r2",
+   "dia_chi": "5xXZc66h4UdB6Yq7FzdBxBiRAFMMScMLwHxk2QZDaNZL",
+   "mo_ta": "SIMD-0321: Provide instruction data offset in VM r2",
+   "dong": 1331,
+   "trang_thai": "da-bat",
+   "slot": 410400000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "create_account_allow_prefund",
+   "dia_chi": "6sPDzwyARRExKH52LECxcGoqziH8G7SZofwuxi8Ja331",
+   "mo_ta": "SIMD-0312: Enable CreateAccountAllowPrefund system program instruction",
+   "dong": 1335,
+   "trang_thai": "da-bat",
+   "slot": 422928004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "static_instruction_limit",
+   "dia_chi": "64ixypL1HPu8WtJhNSMb9mSgfFaJvsANuRkTbHyuLfnx",
+   "mo_ta": "SIMD-0160: static instruction limit",
+   "dong": 1339,
+   "trang_thai": "da-bat",
+   "slot": 404352000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "discard_unexpected_data_complete_shreds",
+   "dia_chi": "disCA4efguFL6Wqa4pGdG7jpjC7C5uiKzKnhEBqchBe",
+   "mo_ta": "SIMD-0337: Markers for Alpenglow Fast Leader Handover, DATA_COMPLETE_SHRED placement rules",
+   "dong": 1343,
+   "trang_thai": "da-bat",
+   "slot": 434160000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "vote_state_v4",
+   "dia_chi": "Gx4XFcrVMt4HUvPzTpTSVkdDVgcDSjKhDN1RqRS6KDuZ",
+   "mo_ta": "SIMD-0185: Vote State v4",
+   "dong": 1347,
+   "trang_thai": "da-bat",
+   "slot": 409968000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "switch_to_chacha8_turbine",
+   "dia_chi": "CHaChatUnR3s6cPyPMMGNJa3VdQQ8PNH2JqdD4LpCKnB",
+   "mo_ta": "SIMD-0332: Reduce ChaCha rounds for Turbine from 20 to 8",
+   "dong": 1355,
+   "trang_thai": "da-bat",
+   "slot": 408672000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "delay_commission_updates",
+   "dia_chi": "76dHtohc2s5dR3ahJyBxs7eJJVipFkaPdih9CLgTTb4B",
+   "mo_ta": "SIMD-0249: Delay Commission Updates",
+   "dong": 1311,
+   "trang_thai": "da-bat",
+   "slot": 428112000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "increase_cpi_account_info_limit",
+   "dia_chi": "H6iVbVaDZgDphcPbcZwc5LoznMPWQfnJ1AM7L1xzqvt5",
+   "mo_ta": "SIMD-0339: Increase CPI Account Infos Limit",
+   "dong": 1359,
+   "trang_thai": "da-bat",
+   "slot": 403056000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "deprecate_rent_exemption_threshold",
+   "dia_chi": "rent6iVy6PDoViPBeJ6k5EJQrkj62h7DPyLbWGHwjrC",
+   "mo_ta": "SIMD-0194: Deprecate rent exemption threshold",
+   "dong": 1363,
+   "trang_thai": "da-bat",
+   "slot": 407376000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "poseidon_enforce_padding",
+   "dia_chi": "poUdAqRXXsNmfqAZ6UqpjbeYgwBygbfQLEvWSqVhSnb",
+   "mo_ta": "SIMD-0359: Enforce padding in Poseidon hash inputs",
+   "dong": 1367,
+   "trang_thai": "da-bat",
+   "slot": 406080000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "fix_alt_bn128_pairing_length_check",
+   "dia_chi": "bnYzodLwmybj7e1HAe98yZrdJTd7we69eMMLgCXqKZm",
+   "mo_ta": "SIMD-0334: Fix alt_bn128_pairing length check",
+   "dong": 1371,
+   "trang_thai": "da-bat",
+   "slot": 406944000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "replace_spl_token_with_p_token",
+   "dia_chi": "ptokFjwyJtrwCa9Kgo9xoDS59V4QccBGEaRFnRPnSdP",
+   "mo_ta": "SIMD-0266: Efficient Token program",
+   "dong": 1377,
+   "trang_thai": "da-bat",
+   "slot": 419472000,
+   "ghi_chu": "lamports=100953520"
+  },
+  {
+   "ten": "alt_bn128_little_endian",
+   "dia_chi": "bn2oPgpkzQPT3tohMaAsMVGjhDmmDa4jCaVPqCFmtxM",
+   "mo_ta": "SIMD-0284: Add little-endian compatibility for alt_bn128",
+   "dong": 1387,
+   "trang_thai": "da-bat",
+   "slot": 425088000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "bls_pubkey_management_in_vote_account",
+   "dia_chi": "AnAP9zPV4KL7czAPQbFhpDKV2tx7g4UGNbK9wvXwjaRo",
+   "mo_ta": "SIMD-0387: BLS Pubkey Management in Vote Account",
+   "dong": 1391,
+   "trang_thai": "da-bat",
+   "slot": 431568000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "relax_programdata_account_check_migration",
+   "dia_chi": "rexav5eNTUSNT1K2N7cfRjnthwhcP5BC25v2tA4rW4h",
+   "mo_ta": "SIMD-0444: Relax program data account check in migration",
+   "dong": 1395,
+   "trang_thai": "da-bat",
+   "slot": 412992000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enable_alt_bn128_g2_syscalls",
+   "dia_chi": "bn1hKNURMGQaQoEVxahcEAcqiX3NwRs6hgKKNSLeKxH",
+   "mo_ta": "SIMD-0302: Add alt_bn128 G2 syscalls",
+   "dong": 1399,
+   "trang_thai": "da-bat",
+   "slot": 425520000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "commission_rate_in_basis_points",
+   "dia_chi": "Eg7tXEwMZzS98xaZ1YHUbdRHsaYZiCsSaR6sKgxreoaj",
+   "mo_ta": "SIMD-0291: Commission Rate in Basis Points",
+   "dong": 1403,
+   "trang_thai": "da-bat",
+   "slot": 433296000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "custom_commission_collector",
+   "dia_chi": "3HcSrCTGXTUnrTueHi4DAwNuMxZSsm5xui2Ax3mgxHqf",
+   "mo_ta": "SIMD-0232: Custom Commission Collector",
+   "dong": 1407,
+   "trang_thai": "da-bat",
+   "slot": 445392000,
+   "ghi_chu": "lamports=867621"
+  },
+  {
+   "ten": "enable_bls12_381_syscall",
+   "dia_chi": "b1sgUiJ3qu7hYm3tNDyyqZNQd6gLGJmJppnLNa93PCQ",
+   "mo_ta": "SIMD-0388: BLS12-381 syscalls",
+   "dong": 1411,
+   "trang_thai": "da-bat",
+   "slot": 425952004,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "set_lamports_per_byte_to_6333",
+   "dia_chi": "4a6f7o7iTcA8hRDCrPLkSatnt5Ykxiu36wo5p1Tt12wC",
+   "mo_ta": "SIMD-0437-1: Set lamports per byte to 6333",
+   "dong": 1416,
+   "trang_thai": "da-bat",
+   "slot": 444096000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "set_lamports_per_byte_to_5080",
+   "dia_chi": "61BtM7BkDEE8Yq5fskEVAQT9mYA8qCejJWoLe5apqg81",
+   "mo_ta": "SIMD-0437-2: Set lamports per byte to 5080",
+   "dong": 1422,
+   "trang_thai": "da-bat",
+   "slot": 446256000,
+   "ghi_chu": "lamports=867621"
+  },
+  {
+   "ten": "set_lamports_per_byte_to_2575",
+   "dia_chi": "rntCigrTppP5JdZz7K8TyN9sMzLdAcXp8SejYpVpX6D",
+   "mo_ta": "SIMD-0437-3: Set lamports per byte to 2575",
+   "dong": 1428,
+   "trang_thai": "da-bat",
+   "slot": 479520000,
+   "ghi_chu": "lamports=1895960"
+  },
+  {
+   "ten": "set_lamports_per_byte_to_1322",
+   "dia_chi": "4FHGMQnBFgEQWE9YVqPQq1gdNUNJGWUC2xkHRgaiQGx6",
+   "mo_ta": "SIMD-0437-4: Set lamports per byte to 1322",
+   "dong": 1434,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "set_lamports_per_byte_to_696",
+   "dia_chi": "4u5Ax8mtSGzGSQsG1cX8XKpizhocnmUTTdZyuxUfKgME",
+   "mo_ta": "SIMD-0437-5: Set lamports per byte to 696",
+   "dong": 1440,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "remove_simple_vote_from_cost_model",
+   "dia_chi": "2GCrNXbzmt4xrwdcKS2RdsLzsgu4V5zHAemW57pcHT6a",
+   "mo_ta": "SIMD-0458: Stop using static SimpleVote transaction cost",
+   "dong": 1446,
+   "trang_thai": "da-bat",
+   "slot": 423792000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "limit_instruction_accounts",
+   "dia_chi": "6aHuNsUmwSzCEMjrBzBCYaxHAyAcQBjVES92JigHBDuC",
+   "mo_ta": "SIMD-0406: Maximum instruction accounts",
+   "dong": 1450,
+   "trang_thai": "da-bat",
+   "slot": 432000000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "block_revenue_sharing",
+   "dia_chi": "BSJU9mabq6RAZb9cYsunqts1LfZ4Fp9GDAZxFWwevumX",
+   "mo_ta": "SIMD-0123: Block Revenue Sharing",
+   "dong": 1454,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "vote_account_initialize_v2",
+   "dia_chi": "VoteAccount1nitia1izeV211111111111111111111",
+   "mo_ta": "SIMD-0464: Vote Account Initialize V2",
+   "dong": 1458,
+   "trang_thai": "khong-co-tai-khoan",
+   "slot": null,
+   "ghi_chu": ""
+  },
+  {
+   "ten": "validate_chained_block_id",
+   "dia_chi": "vcmrbYbiMVKaq1snKP6eCacNDcr6qZvpCNUjmk6gxvZ",
+   "mo_ta": "SIMD-0340: Validate chained block ID",
+   "dong": 1462,
+   "trang_thai": "da-bat",
+   "slot": 428544000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "validator_admission_ticket",
+   "dia_chi": "VAT9huvhPjRN9cyrPytq9rwvEJ3J4ADtjdncgZRyANJ",
+   "mo_ta": "SIMD-0357: Alpenglow VAT implementation",
+   "dong": 1470,
+   "trang_thai": "da-bat",
+   "slot": 434592000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "direct_account_pointers_in_program_input",
+   "dia_chi": "ptr9umikaeAS7ZBBp2fsfRhie16F1V2jCKA2y6gXNAK",
+   "mo_ta": "SIMD-0449: Direct Account Pointers in Program Input",
+   "dong": 1474,
+   "trang_thai": "da-bat",
+   "slot": 476064000,
+   "ghi_chu": "lamports=695960"
+  },
+  {
+   "ten": "upgrade_bpf_stake_program_to_v5",
+   "dia_chi": "STk5Xj8hdAx3sTzmtJ3QysKkq6X2A3yj73JtxttiRyk",
+   "mo_ta": "SIMD-0490: Upgrade BPF Stake Program to v5.0.0",
+   "dong": 1482,
+   "trang_thai": "da-bat",
+   "slot": 427248000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "loader_v3_minimum_extend_program_size",
+   "dia_chi": "YbbRLkvenrocjGPGyoQE4wjnvYzTgfsk38NFmcYK7a5",
+   "mo_ta": "SIMD-0431: Loader V3 minimum extend program size",
+   "dong": 1478,
+   "trang_thai": "da-bat",
+   "slot": 432864000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enable_sha512_syscall",
+   "dia_chi": "s512oDwgx8hjMnaQjXfqqrZroVj4HvC6TkN3iSSWXCh",
+   "mo_ta": "SIMD-0512: SHA512 Syscall",
+   "dong": 1486,
+   "trang_thai": "da-bat",
+   "slot": 476496000,
+   "ghi_chu": "lamports=695960"
+  },
+  {
+   "ten": "relax_post_exec_min_balance_check",
+   "dia_chi": "BY4JhHLahVzS9ynfDz4exzGPbVXhFmJvEyMWsXbDBqME",
+   "mo_ta": "SIMD-0392: Relaxation of post-execution min_balance check",
+   "dong": 1490,
+   "trang_thai": "da-bat",
+   "slot": 443664000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "enable_tx_v1",
+   "dia_chi": "txv1aq4pp281K9um3tnPgkfX8UqtFT6wcVW3hNezGLL",
+   "mo_ta": "SIMD-0385: Transaction V1",
+   "dong": 1494,
+   "trang_thai": "da-bat",
+   "slot": 447120000,
+   "ghi_chu": "lamports=10695960"
+  },
+  {
+   "ten": "define_ltds_fee_only_semantics",
+   "dia_chi": "LTDSzjZKFJMKHYpNycG1FrWwGGTaFFwqEFjB5GGLNVD",
+   "mo_ta": "SIMD-0186 Amendment: Define fee-only semantics",
+   "dong": 1498,
+   "trang_thai": "da-bat",
+   "slot": 435456000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "set_lamports_per_byte_to_6960",
+   "dia_chi": "FKHykrPqQnrgc2NEmgRC3TTH62TAW7MkmHNmdcoL5CzM",
+   "mo_ta": "SIMD-0438: Reset lamports per byte to legacy value of 6960",
+   "dong": 1502,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "validate_chained_block_id_2",
+   "dia_chi": "vcmrw431aNM8ngQ46derkZXipoTGQdbHkEygBDh12dA",
+   "mo_ta": "SIMD-0340: Encompassing check for validate chained block ID",
+   "dong": 1466,
+   "trang_thai": "da-bat",
+   "slot": 428544000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "upgrade_bpf_stake_program_to_v5_1",
+   "dia_chi": "s51VGwCAgebo2745DSUris72RavoLkXGUmVJosESCXr",
+   "mo_ta": "SIMD-0391: Upgrade BPF Stake Program to v5.1.0 (fixed-point warmup/cooldown)",
+   "dong": 1524,
+   "trang_thai": "da-bat",
+   "slot": 443232000,
+   "ghi_chu": "lamports=953520"
+  },
+  {
+   "ten": "alpenglow_fast_leader_handover",
+   "dia_chi": "FExvq8oXh3wk3n4vDzLQUFhYWzbyiyhrKSQDmNfucoBN",
+   "mo_ta": "SIMD-0326: Alpenglow fast leader handover",
+   "dong": 1528,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "relax_fee_payer_constraint",
+   "dia_chi": "2nMPTaaS3Y2DJAyfMxzYskvn3r16zduat8gHuDfhbgRf",
+   "mo_ta": "SIMD-0290: Relax block constraint requiring valid fee-payer",
+   "dong": 1532,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "double_disinflation_rate",
+   "dia_chi": "3jcLEDNBGKmoMcr92WadR7ZWKHqX52im2V7vRrrStz7v",
+   "mo_ta": "SIMD-0550: Double disinflation rate",
+   "dong": 1536,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "remove_inactive_stakes",
+   "dia_chi": "RMsTKfD6hZnBhhNvgGBeKNrqCNkeoP3DYYxNtcuWtRg",
+   "mo_ta": "SIMD-0599: Remove inactive stakes from stake delegations",
+   "dong": 1542,
+   "trang_thai": "da-bat",
+   "slot": 477360000,
+   "ghi_chu": "lamports=695960"
+  },
+  {
+   "ten": "loader_v3_set_program_data_to_elf_length",
+   "dia_chi": "EhisBfVtGvEA8bVCVN5VMaYEaX6iTfoUrmcDi8LY7Kxy",
+   "mo_ta": "SIMD-0433: Loader V3 Set Program Data to ELF Length",
+   "dong": 1546,
+   "trang_thai": "da-bat",
+   "slot": 480384000,
+   "ghi_chu": "lamports=1352775"
+  },
+  {
+   "ten": "early_instruction_trace_overflow_detection",
+   "dia_chi": "4nQLW3YLbGYpB4q5FHsG7q7HWin2JBJWkPcFdny8woc6",
+   "mo_ta": "SIMD-0582: Early detection of instruction trace overflow",
+   "dong": 1550,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "unbound_loader_v3_instruction_data",
+   "dia_chi": "4HTm1B9tzg93rPyNdTBuaYXGE23zKuLQgaKKXbjYG3rf",
+   "mo_ta": "SIMD-0648: Unbound LoaderV3 Instruction Data",
+   "dong": 1554,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "pass_input_metadata_in_vm_r3_r5",
+   "dia_chi": "3CUTmmop2yyFh4EEib8VPtefzjxmaytx1ZBgG8cNHyYw",
+   "mo_ta": "SIMD-0683: Pass ABIv1 input metadata via registers r3-r5",
+   "dong": 1558,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "secp256r1_syscall_enabled",
+   "dia_chi": "9zGxwrbGA4BUxBPYFiwHWqGLG1D5W48SrT9V5PRBqMtv",
+   "mo_ta": "SIMD-0565: Enable secp256r1 syscalls",
+   "dong": 1562,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "single_program_runtime_environment",
+   "dia_chi": "5wHPF2JdpG8rW9JLJmahXRDWs3sf1xu1ckotLMWnWEQ1",
+   "mo_ta": "SIMD-0688: Single Program Runtime Environment",
+   "dong": 1566,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "loader_v3_allow_prefunded_programdata",
+   "dia_chi": "Dv7YVfbXb3FLm5s4nK2KgU1V39D5tCPU8QGLVfn1L599",
+   "mo_ta": "SIMD-0684: Loader V3 Allow Prefunded ProgramData",
+   "dong": 1570,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "core_bpf_hash_validation",
+   "dia_chi": "D7AQ88Bo1vGMrnWubZUe66MGHPdfH6irbSSrcCDrxA8C",
+   "mo_ta": "SIMD-0690: Hash validation in Core BPF program migrations and upgrades",
+   "dong": 1574,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "loader_v3_remove_extend_program",
+   "dia_chi": "646WmqJeuJ8HTPyt7dZ6nVsYPGm2ZtF7gC6K9WWdFtMY",
+   "mo_ta": "SIMD-0685: Loader V3 Remove ExtendProgram",
+   "dong": 1578,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "remove_runtime_float_ops",
+   "dia_chi": "CJytyQPpbdLUwqyDHdDYxWK4p8opzVd1mXS1gP5NZgAX",
+   "mo_ta": "SIMD-0607: Remove floating point from runtime inflation",
+   "dong": 1582,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "replace_ata_with_p_ata",
+   "dia_chi": "7rRBtF8bufLcKdLQ4ZvGhtkSpxMXGs9EHSMavkkXAAqF",
+   "mo_ta": "SIMD-0567: CU-optimized ATA program",
+   "dong": 1588,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "increase_tx_v1_account_lock_limit",
+   "dia_chi": "28mfE1G1NQXsPZCEFSUe2YdX35v3ZVSKvqZBKQfq7HFp",
+   "mo_ta": "SIMD-0596: Increase transaction v1 account lock limit to 96",
+   "dong": 1605,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "invoke_signed_v2",
+   "dia_chi": "GzNCNwQRTZdmHuhgfQ7PYFYX57Sd6Y2is1f5JeDDJTeZ",
+   "mo_ta": "SIMD-0670: ABIv1 invoke signed v2 syscall",
+   "dong": 1609,
+   "trang_thai": "chua-dang-ky",
+   "slot": null,
+   "ghi_chu": "owner=11111111111111111111111111111111 len=0 lamports=695960"
+  },
+  {
+   "ten": "loaderv3_programdata_size_floor",
+   "dia_chi": "8whkDenELnfwYLirBc4Wb4H2Z1z5K7tiykpdxJS7cWg1",
+   "mo_ta": "Apply a minimum loaded data size to loader-v3 ProgramData accounts",
+   "dong": 1613,
+   "trang_thai": "da-bat",
+   "slot": 466128000,
+   "ghi_chu": "lamports=695960"
+  }
+ ],
+ "moi_tai_khoan_feature": {
+  "tong": 323,
+  "trong_danh_sach": 262,
+  "ngoai_da_bat": 59,
+  "ngoai_da_bat_slot_lon_nhat": 152928008,
+  "ngoai_cho_bat": [
+   [
+    "2SLL2KLakB83YAnF1TwFb1hpycrWeHAfHYyLhwk2JRGn",
+    953520,
+    "000000000000000000"
+   ],
+   [
+    "8FyEA6ABYiMxX7Az6AopQN3mavLD8Rz3N4bvKnbbBFFq",
+    953520,
+    "000000000000000000"
+   ]
+  ]
+ }
+}

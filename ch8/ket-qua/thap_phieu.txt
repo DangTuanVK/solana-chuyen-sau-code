@@ -1,0 +1,109 @@
+# Thap phieu TowerBFT (Python mo phong cua sach; chep tower_vote_state.rs:36-84 cua Agave v4.5.0)
+MAX_LOCKOUT_HISTORY = 31 (sdk:vote-interface/src/state/mod.rs:36); INITIAL_LOCKOUT = 2 (sdk:vote-interface/src/state/mod.rs:37)
+phieu viet (slot, conf); khoa = 2^conf slot; het han = slot + khoa; phieu con khoa tai slot s khi het han >= s
+
+## 1. Phieu 1, 2, 3, 4 va 9
+phieu 1: khong go phieu nao; khong phieu nao tang conf -> [(1,1)], goc = None
+  vi tri  slot  conf   khoa  het han
+       0     1     1      2        3
+phieu 2: khong go phieu nao; tang conf o vi tri [0] -> [(1,2),(2,1)], goc = None
+  vi tri  slot  conf   khoa  het han
+       0     1     2      4        5
+       1     2     1      2        4
+phieu 3: khong go phieu nao; tang conf o vi tri [0, 1] -> [(1,3),(2,2),(3,1)], goc = None
+  vi tri  slot  conf   khoa  het han
+       0     1     3      8        9
+       1     2     2      4        6
+       2     3     1      2        5
+phieu 4: khong go phieu nao; tang conf o vi tri [0, 1, 2] -> [(1,4),(2,3),(3,2),(4,1)], goc = None
+  vi tri  slot  conf   khoa  het han
+       0     1     4     16       17
+       1     2     3      8       10
+       2     3     2      4        7
+       3     4     1      2        6
+phieu 9: go [4, 3]; khong phieu nao tang conf -> [(1,4),(2,3),(9,1)], goc = None
+  vi tri  slot  conf   khoa  het han
+       0     1     4     16       17
+       1     2     3      8       10
+       2     9     1      2       11
+giai thich phieu 9: phieu 4 het han tai 6 < 9 va phieu 3 het han tai 7 < 9 bi go; phieu 2 het han tai 10 >= 9 con lai;
+  do sau 3: vi tri 0: 3 > 0 + 4 sai; vi tri 1: 3 > 1 + 3 sai; vi tri 2: 3 > 2 + 1 sai -> khong phieu nao tang conf
+
+## 2. Bai tap 2: tu thap [(1,4),(2,3),(3,2),(4,1)] bo phieu 5, 6, 7, 8
+phieu 5: khong go phieu nao; tang conf o vi tri [0, 1, 2, 3] -> [(1,5),(2,4),(3,3),(4,2),(5,1)], goc = None
+  phieu day: slot 1, conf 5, het han 33
+phieu 6: khong go phieu nao; tang conf o vi tri [0, 1, 2, 3, 4] -> [(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)], goc = None
+  phieu day: slot 1, conf 6, het han 65
+phieu 7: khong go phieu nao; tang conf o vi tri [0, 1, 2, 3, 4, 5] -> [(1,7),(2,6),(3,5),(4,4),(5,3),(6,2),(7,1)], goc = None
+  phieu day: slot 1, conf 7, het han 129
+phieu 8: khong go phieu nao; tang conf o vi tri [0, 1, 2, 3, 4, 5, 6] -> [(1,8),(2,7),(3,6),(4,5),(5,4),(6,3),(7,2),(8,1)], goc = None
+  phieu day: slot 1, conf 8, het han 257
+  vi tri  slot  conf   khoa  het han
+       0     1     8    256      257
+       1     2     7    128      130
+       2     3     6     64       67
+       3     4     5     32       36
+       4     5     4     16       21
+       5     6     3      8       14
+       6     7     2      4       11
+       7     8     1      2       10
+
+## 3. Doi chieu bang cua docs.anza.xyz (src/implemented-proposals/tower-bft.md:53-95): phieu 1, 2, 3, 4, 9, 10, 11, 18
+phieu 9: go [4, 3]; khong phieu nao tang conf -> [(1,4),(2,3),(9,1)], goc = None
+phieu 10: khong go phieu nao; tang conf o vi tri [2] -> [(1,4),(2,3),(9,2),(10,1)], goc = None
+phieu 11: khong go phieu nao; tang conf o vi tri [0, 1, 2, 3] -> [(1,5),(2,4),(9,3),(10,2),(11,1)], goc = None
+phieu 18: go [11, 10, 9]; khong phieu nao tang conf -> [(1,5),(2,4),(18,1)], goc = None
+  khop bang cuoi cua tai lieu: slot 18 khoa 2 het han 20; slot 2 khoa 16 het han 18; slot 1 khoa 32 het han 33
+
+## 4. 32 phieu lien tiep
+sau phieu 31: 31 phieu, goc = None; day (slot 1, conf 31), dinh (slot 31, conf 1)
+phieu 32: goc moi = 1; thap con 31 phieu; day (slot 2, conf 31, khoa 2^31 = 2147483648), dinh (slot 32, conf 1)
+phieu 33: goc moi = 2; day (slot 3, conf 31)
+slot s thanh goc khi trinh xac thuc bo phieu cho slot s + 31 (phieu thu 32 ke tu s)
+phieu o do sau 8 (nth_recent_lockout(8), dem tu 0 o dinh) cua thap nay: slot 25, conf 9, khoa 512 slot
+
+## 5. Bai toan 1: da bo phieu 1, 2, 3, 4; nhanh khac tach tu slot 2
+thap: [(1,4),(2,3),(3,2),(4,1)]; het han: [17, 10, 7, 6]
+nhanh moi: cac khoi co to tien {1, 2}, khong chua slot 3 va 4
+  slot  5 tren nhanh moi: thap thu = [(1,5),(2,4),(3,3),(4,2),(5,1)]      -> bi khoa
+  slot  6 tren nhanh moi: thap thu = [(1,5),(2,4),(3,3),(4,2),(6,1)]      -> bi khoa
+  slot  7 tren nhanh moi: thap thu = [(1,4),(2,3),(3,2),(7,1)]            -> bi khoa
+  slot  8 tren nhanh moi: thap thu = [(1,4),(2,3),(8,1)]                  -> khong bi khoa
+slot som nhat duoc bo phieu tren nhanh moi: 8 (phieu 4 het han tai 6, phieu 3 het han tai 7; can slot > 7)
+thap sau phieu 8: [(1,4),(2,3),(8,1)]; het han: [17, 10, 10]
+  vi tri  slot  conf   khoa  het han
+       0     1     4     16       17
+       1     2     3      8       10
+       2     8     1      2       10
+ghi chu: khong bi khoa moi la mot trong bon dieu kien; doi nhanh con can bang chung co hon 38% co phan bi khoa tren nhanh khac
+  (make_check_switch_threshold_decision, agave:core/src/consensus.rs:963) va nguong 2/3 o do sau 8
+neu nhanh moi tach tu slot 1 (to tien {1}): slot som nhat = 11 (phieu 2 het han tai 10)
+
+## 6. Vote credit theo do tre (credits_for_vote_at_index)
+VOTE_CREDITS_GRACE_SLOTS = 2 (sdk:vote-interface/src/state/mod.rs:46); VOTE_CREDITS_MAXIMUM_PER_SLOT = 16 (sdk:vote-interface/src/state/mod.rs:49)
+do tre = slot cua khoi chua phieu - slot duoc bo phieu, chan tren 255 (compute_vote_latency, handler.rs:691-693)
+do tre | credit
+     0 |  1
+     1 | 16
+     2 | 16
+     3 | 15
+     4 | 14
+     5 | 13
+     6 | 12
+     7 | 11
+     8 | 10
+     9 |  9
+    10 |  8
+    11 |  7
+    12 |  6
+    13 |  5
+    14 |  4
+    15 |  3
+    16 |  2
+    17 |  1
+    18 |  1
+    19 |  1
+    20 |  1
+   255 |  1
+do tre 0 chi co o phieu luu tu phien ban chua ghi do tre: 1 credit
+mot epoch 432.000 slot, bo phieu moi slot voi do tre 1 hoac 2: toi da 6.912.000 credit

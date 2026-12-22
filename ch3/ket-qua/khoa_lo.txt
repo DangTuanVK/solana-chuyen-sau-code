@@ -1,0 +1,61 @@
+# Mo phong cua sach theo agave/accounts-db/src/account_locks.rs (Agave v4.5.0); khong phai ma Agave chay.
+
+== 1. Hai giao dich cung lo cung ghi A; lo sau ghi A khi lo truoc chua nha khoa
+lo 1:
+  T1: ghi A doc P                -> Ok
+  T2: ghi A ghi B doc P          -> Ok
+  sau lo: khoa ghi {A:2, B:1}  khoa doc {P:2}
+lo 2 (lo 1 con giu khoa):
+  T3: ghi A                      -> AccountInUse
+  T4: doc A                      -> AccountInUse
+  T5: ghi C doc P                -> Ok
+  T6: ghi P                      -> AccountInUse
+  sau lo: khoa ghi {A:2, B:1, C:1}  khoa doc {P:3}
+  T3: ghi-ghi voi lo 1; T4: doc-ghi voi lo 1; T5: doc-doc tren P duoc phep; T6: ghi-doc tren P
+nha khoa lo 1: khoa ghi {C:1}  khoa doc {P:1}
+lo 3 (lo 1 da nha, lo 2 con giu C va P):
+  T3: ghi A                      -> Ok
+  T6: ghi P                      -> AccountInUse
+  sau lo: khoa ghi {A:1, C:1}  khoa doc {P:1}
+nha khoa lo 2: khoa ghi {A:1}  khoa doc {-}
+nha khoa lo 3: khoa ghi {-}  khoa doc {-}
+
+== 2. Bon to hop doc/ghi: cung lo va khac lo
+giao dich truoc  giao dich sau  cung lo                khac lo (lo truoc con giu khoa)
+doc X            doc X          Ok, Ok                 Ok
+doc X            ghi X          Ok, Ok                 AccountInUse
+ghi X            doc X          Ok, Ok                 AccountInUse
+ghi X            ghi X          Ok, Ok                 AccountInUse
+Trong cung lo, moi to hop deu khoa duoc; thu tu thuc thi trong lo giu tinh dung (chuong 4).
+
+== 3. Mot giao dich bi tu choi khong anh huong giao dich khac cua lo
+lo a:
+  U1: ghi A                      -> Ok
+  sau lo: khoa ghi {A:1}  khoa doc {-}
+lo b:
+  U2: ghi A ghi D                -> AccountInUse
+  U3: ghi D                      -> Ok
+  U4: doc D                      -> Ok
+  sau lo: khoa ghi {A:1, D:1}  khoa doc {D:1}
+  U2 bi tu choi vi A; U2 khong de lai khoa nao tren D (pha khoa chi chay cho giao dich qua pha kiem).
+
+== 4. Gioi han so tai khoan va khoa trung (validate_account_locks)
+giao dich 64 tai khoan, gioi han 64: Ok
+giao dich 65 tai khoan, gioi han 64: TooManyAccountLocks
+giao dich lap lai mot khoa (ghi A doc B doc A): AccountLoadedTwice
+giao dich 65 muc co khoa trung: TooManyAccountLocks (dem truoc, kiem trung sau)
+giao dich V1 co 80 dia chi (qua duoc sanitize vi toi da 96): gioi han 64 hien hanh -> TooManyAccountLocks; gioi han 96 neu cong SIMD-0596 bat -> Ok
+lo co mot giao dich vuot gioi han:
+  Q1: ghi K0 .. K64 (65 khoa)    -> TooManyAccountLocks
+  Q2: ghi K0                     -> Ok
+  sau lo: khoa ghi {K0:1}  khoa doc {-}
+
+== 5. Bo dem: 3 giao dich cung lo cung ghi A va cung doc P
+lo:
+  W1: ghi A ghi X1 doc P         -> Ok
+  W2: ghi A ghi X2 doc P         -> Ok
+  W3: ghi A ghi X3 doc P         -> Ok
+  sau lo: khoa ghi {A:3, X1:1, X2:1, X3:1}  khoa doc {P:3}
+  nha W1: khoa ghi {A:2, X2:1, X3:1}  khoa doc {P:2}
+  nha W2: khoa ghi {A:1, X3:1}  khoa doc {P:1}
+  nha W3: khoa ghi {-}  khoa doc {-}

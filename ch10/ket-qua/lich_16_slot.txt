@@ -1,0 +1,57 @@
+# Lich lanh dao: MO PHONG CUA SACH (Python) cua stake_weighted_slot_leaders; so cua vi du A-E la so minh hoa.
+# quy tac: agave:leader-schedule/src/lib.rs:44-64, agave:random/src/weighted.rs:46-50, agave:random/src/range.rs:37-41 va :53-66
+# doi chieu: 17/17 truong hop cua test_stake_leader_schedule_exact_order (tung vi tri) va 13/13 truong hop cua test_long_leader_schedule_hashed (ma bam SHA-256) trong agave:leader-schedule/src/lib.rs:156-252 deu TRUNG
+
+## 1. Vi du thu nho: A-E co co phan [30, 25, 20, 15, 10], W = 100; epoch 16 slot = 4 lan lay mau x 4 slot
+thu tu sau sort_stakes: A, B, C, D, E (giam dan theo co phan); tong tien to [30, 55, 75, 90] (bo phan tu cuoi 100)
+zone = u64::MAX - ((2^64 - 100) mod 100) = 18446744073709551599 = 2^64 - 1 - 16; so bi loai neu phan thap cua tich > zone (xac suat 16/2^64)
+
+epoch 0: hat giong = 0000000000000000 + 24 byte 0
+  lan     u (u64 tu ChaCha20)   x = floor(u x 100 / 2^64)   phan thap <= zone  lanh dao  slot
+    1    10393729187455219830                          56                True         C  0-3
+    2     2935650227004792128                          15                True         A  4-7
+    3     1940362735889535677                          10                True         A  8-11
+    4    14343251830567286440                          77                True         D  12-15
+  lich 16 slot: CCCC AAAA AAAA DDDD
+
+epoch 1: hat giong = 0100000000000000 + 24 byte 0
+  lan     u (u64 tu ChaCha20)   x = floor(u x 100 / 2^64)   phan thap <= zone  lanh dao  slot
+    1    10597511851372368837                          57                True         C  0-3
+    2     9609124134916180088                          52                True         B  4-7
+    3     6166705676165771586                          33                True         B  8-11
+    4    13644755190629147368                          73                True         C  12-15
+  lich 16 slot: CCCC BBBB BBBB CCCC
+
+epoch 2: hat giong = 0200000000000000 + 24 byte 0
+  lan     u (u64 tu ChaCha20)   x = floor(u x 100 / 2^64)   phan thap <= zone  lanh dao  slot
+    1     4142360511309225834                          22                True         A  0-3
+    2    17654497129118898498                          95                True         E  4-7
+    3    12218006855304899749                          66                True         C  8-11
+    4     6870464444243061191                          37                True         B  12-15
+  lich 16 slot: AAAA EEEE CCCC BBBB
+
+epoch 3: hat giong = 0300000000000000 + 24 byte 0
+  lan     u (u64 tu ChaCha20)   x = floor(u x 100 / 2^64)   phan thap <= zone  lanh dao  slot
+    1    16185336815585874304                          87                True         D  0-3
+    2     2044047066529548933                          11                True         A  4-7
+    3     6018681190734534718                          32                True         B  8-11
+    4     1974959400465649556                          10                True         A  12-15
+  lich 16 slot: DDDD AAAA BBBB AAAA
+
+epoch 1121: hat giong = 6104000000000000 + 24 byte 0
+  lan     u (u64 tu ChaCha20)   x = floor(u x 100 / 2^64)   phan thap <= zone  lanh dao  slot
+    1    14364277503474380994                          77                True         D  0-3
+    2     3289298766589627645                          17                True         A  4-7
+    3      745058300746525087                           4                True         A  8-11
+    4     8818636437065719166                          47                True         B  12-15
+  lich 16 slot: DDDD AAAA AAAA BBBB
+
+## 2. Tan suat dai han (epoch dai 432.000 slot = 108.000 lan lay mau, epoch = 1121)
+  A: 129.220 slot = 29.912% (co phan 30%); lech -95 lan lay mau (do lech chuan sqrt(108000 x p x (1 - p)) = 151)
+  B: 107.216 slot = 24.819% (co phan 25%); lech -196 lan lay mau (do lech chuan sqrt(108000 x p x (1 - p)) = 142)
+  C: 86.764 slot = 20.084% (co phan 20%); lech +91 lan lay mau (do lech chuan sqrt(108000 x p x (1 - p)) = 131)
+  D: 65.156 slot = 15.082% (co phan 15%); lech +89 lan lay mau (do lech chuan sqrt(108000 x p x (1 - p)) = 117)
+  E: 43.644 slot = 10.103% (co phan 10%); lech +111 lan lay mau (do lech chuan sqrt(108000 x p x (1 - p)) = 99)
+
+## 3. Hoa co phan: hai tai khoan cung co phan duoc xep giam dan theo dia chi (byte)
+  dau vao (dia chi byte dau, co phan): (1, 10), (2, 10), (3, 30) -> thu tu: (3, 30), (2, 10), (1, 10)

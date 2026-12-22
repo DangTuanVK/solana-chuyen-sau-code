@@ -1,0 +1,59 @@
+# Dich dia chi ao theo sbpf v0.27.0 src/memory_region.rs (anh xa khong can, tim nhi phan Eytzinger)
+
+## 1. Bai toan 2: nam vung co dia chi dau 0, 1, 2, 3, 4 (don vi 4 GiB)
+  (do dai vi du: rodata 64, bytecode 48, stack 262.144, heap 32.768, input 1.024 byte; vung 'bytecode' o day la gia dinh cua bai toan: chuong trinh V3 that khong co vung o 0x1_0000_0000)
+  mang Eytzinger region_addresses (don vi 4 GiB): [3, 1, 4, 0, 2]
+  region_index_lookup: [3, 1, 4, 0, 2]
+  Load  0x00300000040 len 8: index 1: 0x300000000 <= v la dung -> 3; index 3: 0x400000000 <= v la sai -> 6; index >>= 1 + 1 -> 1
+        => Ok: heap + 0x40
+  Store 0x00300000040 len 8: index 1: 0x300000000 <= v la dung -> 3; index 3: 0x400000000 <= v la sai -> 6; index >>= 1 + 1 -> 1
+        => Ok: heap + 0x40
+  Load  0x00000000010 len 8: index 1: 0x300000000 <= v la sai -> 2; index 2: 0x100000000 <= v la sai -> 4; index 4: 0x0 <= v la dung -> 9; index >>= 0 + 1 -> 4
+        => Ok: rodata + 0x10
+  Store 0x00000000010 len 8: index 1: 0x300000000 <= v la sai -> 2; index 2: 0x100000000 <= v la sai -> 4; index 4: 0x0 <= v la dung -> 9; index >>= 0 + 1 -> 4
+        => Err: AccessViolation(Store, 0x10, 8, "allocated")   (rodata chi doc)
+  Load  0x00400000000 len 1: index 1: 0x300000000 <= v la dung -> 3; index 3: 0x400000000 <= v la dung -> 7; index >>= 0 + 1 -> 3
+        => Ok: input + 0x0
+  Load  0x00500000000 len 8: index 1: 0x300000000 <= v la dung -> 3; index 3: 0x400000000 <= v la dung -> 7; index >>= 0 + 1 -> 3
+        => Err: AccessViolation(Load, 0x500000000, 8, "unallocated")   (tim thay vung input nhung dia chi vuot do dai)
+  Load  0x00300007ff9 len 8: index 1: 0x300000000 <= v la dung -> 3; index 3: 0x400000000 <= v la sai -> 6; index >>= 1 + 1 -> 1
+        => Err: AccessViolation(Load, 0x300007ff9, 8, "heap")   (8 byte vat qua cuoi heap 32 KiB)
+  Load  0x00300007ff8 len 8: index 1: 0x300000000 <= v la dung -> 3; index 3: 0x400000000 <= v la sai -> 6; index >>= 1 + 1 -> 1
+        => Ok: heap + 0x7ff8   (8 byte cuoi cung cua heap)
+
+## 2. Ngan xep lien tuc (mang chinh tu khi bat virtual_address_space_adjustments)
+  r10 luc vao chuong trinh (V0, V3) = 0x200001000; frame dau la [0x200000000, 0x200001000)
+  Store 0x00200000ff8 len 8: index 1: 0x300000000 <= v la sai -> 2; index 2: 0x100000000 <= v la dung -> 5; index 5: 0x200000000 <= v la dung -> 11; index >>= 0 + 1 -> 5
+        => Ok: stack + 0xff8   (r10 - 8 cua frame dau)
+  Store 0x0020003fff8 len 8: index 1: 0x300000000 <= v la sai -> 2; index 2: 0x100000000 <= v la dung -> 5; index 5: 0x200000000 <= v la dung -> 11; index >>= 0 + 1 -> 5
+        => Ok: stack + 0x3fff8   (8 byte cuoi cua ngan xep)
+  Store 0x0020003fff9 len 8: index 1: 0x300000000 <= v la sai -> 2; index 2: 0x100000000 <= v la dung -> 5; index 5: 0x200000000 <= v la dung -> 11; index >>= 0 + 1 -> 5
+        => Err: StackAccessViolation(Store, 0x20003fff9, 8, 63)   (vat qua cuoi ngan xep)
+  Store 0x00200040000 len 8: index 1: 0x300000000 <= v la sai -> 2; index 2: 0x100000000 <= v la dung -> 5; index 5: 0x200000000 <= v la dung -> 11; index >>= 0 + 1 -> 5
+        => Err: StackAccessViolation(Store, 0x200040000, 8, 64)   (ngay sau ngan xep: frame 64)
+  Load  0x001ffffffff len 1: index 1: 0x300000000 <= v la sai -> 2; index 2: 0x100000000 <= v la dung -> 5; index 5: 0x200000000 <= v la sai -> 10; index >>= 1 + 1 -> 2
+        => Err: StackAccessViolation(Load, 0x1ffffffff, 1, 0)   (duoi ngan xep 1 byte: phep chia cat ve 0 cho frame 0)
+  Store 0x00200001000 len 8: index 1: 0x300000000 <= v la sai -> 2; index 2: 0x100000000 <= v la dung -> 5; index 5: 0x200000000 <= v la dung -> 11; index >>= 0 + 1 -> 5
+        => Ok: stack + 0x1000   (dau frame 1: ghi duoc vi khong con khoang trong)
+  r10 sau k loi goi long nhau o V3 (moi loi goi cong 4.096): k=0: 0x200001000, k=1: 0x200002000, k=2: 0x200003000, k=62: 0x20003f000
+  loi goi thu 64 lam call_depth = 64 = max_call_depth -> CallDepthExceeded (interpreter.rs:171-174); r10 lon nhat dat duoc = 0x200040000 = dinh ngan xep
+
+## 3. Ngan xep co khoang trong (truoc SIMD-0460; V0 voi enable_stack_frame_gaps, khoang trong 4.096, shift = 12)
+  vm_gap_shift = 12; khoang dia chi cua vung = [0x200000000, 0x200080000) (gap doi 262.144 byte)
+  0x200002010: begin = 0x2010, bit 12 = 0, (begin & mat_na) >> 1 | (begin & ~mat_na) = 0x1010 -> offset may chu 0x1010   (frame 1)
+  0x200001010: begin = 0x1010, bit 12 = 1, (begin & mat_na) >> 1 | (begin & ~mat_na) = 0x810 -> StackAccessViolation(Store, 0x200001010, 8, 1)   (trong khoang trong)
+  0x200000ff8: begin = 0xff8, bit 12 = 0, (begin & mat_na) >> 1 | (begin & ~mat_na) = 0xff8 -> offset may chu 0xff8   (frame 0)
+  0x200000ff9: begin = 0xff9, bit 12 = 0, (begin & mat_na) >> 1 | (begin & ~mat_na) = 0xff9 -> offset may chu 0xff9   (8 byte vat tu frame 0 sang khoang trong: offset 0xff9..0x1001 van nam trong bo dem)
+  r10 o V0 co khoang trong tang 2 x 4.096 = 8.192 moi loi goi (interpreter.rs:178-187)
+
+## 4. Ban do cua mot chuong trinh V3 that (khong co vung o 0x1_0000_0000)
+  vung: rodata (0, dai 0 nhu tong_n va toi_thieu), stack, heap, input (16 byte, vi du)
+  Load  0x00100000000 len 8: index 1: 0x300000000 <= v la sai -> 2; index 2: 0x200000000 <= v la sai -> 4; index 4: 0x0 <= v la dung -> 9; index >>= 0 + 1 -> 4
+        => Err: AccessViolation(Load, 0x100000000, 8, "unallocated")   (du doan theo ma: doc bytecode cua chinh minh o V3)
+  Load  0x00000000000 len 8: index 1: 0x300000000 <= v la sai -> 2; index 2: 0x200000000 <= v la sai -> 4; index 4: 0x0 <= v la dung -> 9; index >>= 0 + 1 -> 4
+        => Err: AccessViolation(Load, 0x0, 8, "unallocated")   (rodata rong)
+
+## 5. Phi heap: calculate_heap_cost (agave:program-runtime/src/vm.rs:36-47), gia 8 CU moi trang 32 KiB
+  heap  32 KiB =  32.768 byte: (1 - 1) x 8 =  0 CU
+  heap  64 KiB =  65.536 byte: (2 - 1) x 8 =  8 CU
+  heap 256 KiB = 262.144 byte: (8 - 1) x 8 = 56 CU

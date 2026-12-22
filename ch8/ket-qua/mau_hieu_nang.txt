@@ -1,0 +1,14 @@
+# nguon: https://api.mainnet-beta.solana.com; slot 484593477; epoch 1121; lay luc 22/12/2026 12:09 UTC
+# getRecentPerformanceSamples(720): 409 mau
+chu ky moi mau: [60] giay; slot cua mau moi nhat 484.593.350, cu nhat 484.480.229; tong thoi gian 6.8 gio
+so slot moi mau: nho nhat 267, trung vi 277, lon nhat 286, trung binh 277.3
+thoi gian slot trung binh = 24540 giay / 113.400 slot = 216.4 ms (muc tieu 200 ms -> 300 slot moi 60 giay)
+so mau co it hon 285 slot (cham hon 5%): 401; it hon 150 slot: 0
+giao dich moi mau: trung vi 81.954, trung binh 82.711 = 1.379 giao dich/giay
+so mau co numTransactions == numNonVoteTransactions: 400/409
+tong numTransactions - numNonVoteTransactions tren moi mau = 10 tren 33.828.959 giao dich
+  mau lech (slot, hieu), toi da 8: [(484592514, 1), (484590839, 1), (484542885, 1), (484541214, 2), (484527339, 1), (484527064, 1), (484494056, 1), (484492950, 1)]
+ba mau moi nhat (slot, numSlots, numTransactions, numNonVoteTransactions):
+  484.593.350  282  85.606  85.606
+  484.593.068  279  88.099  88.099
+  484.592.789  275  96.314  96.314

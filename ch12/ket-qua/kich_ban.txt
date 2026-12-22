@@ -1,0 +1,22 @@
+# Dia chi co dinh cua kich ban chuong 12 (so lieu minh hoa cua sach; 32 byte lap mot gia tri)
+# ten | byte lap | Base58
+NGUOI_BAN | 0xA1 x 32 | Bswb3UyeD1pUTaGiE6WvqwFpJZsQSEY1xhJePCDTHdvp
+NGUOI_MUA | 0xB2 x 32 | D2ZcUbtpG5sKq7XLeB4YnpNnTGSptKCxTddoNeydzJQq
+MINT_X | 0xC3 x 32 | EBBduiozK9vBCemy4FcAjhVkby2FLPstxZxxN7jpgxtr
+MINT_Y | 0xC4 x 32 | EF6w42GzuTDQLk2UVYw62aGWr8ET1TZiWydcRVnRSJDZ
+UY_QUYEN_D | 0xD4 x 32 | FKofLqjANDy2aC2bUL9ngacikfbfnUYqTWJ7MaW1PdNs
+TK_A | 0x0A x 32 | gBxS1f6uyyGPuW5MzGBukidSb71jdsCb5fZaoSzULE5
+TK_B | 0x0B x 32 | k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn
+TK_Y_MUA | 0x0C x 32 | p2Yicb86aZig616Eav2VWG9vuXR5mEqhtzshZYBxzsV
+TK_Y_BAN | 0x0D x 32 | swqrv48gsrwpBFbftEwnP2vB4jckpvfGJfXkwaniLCC
+DA_KY | 0xE5 x 32 | GURgmxeLRJ1swjHDtQhQdTjguNB6EZDmxSdGM3GC6Hrt
+KY_1 | 0xE1 x 32 | GCkWCknJ46pyPNHC9DPjTxedvjLHYJUVioxe7X5o6xa4
+KY_2 | 0xE2 x 32 | GGfoM4FJeQ8CXTXhaWiekqRQAtYVDNAKHDdJAu8PrHtm
+KY_3 | 0xE3 x 32 | GLb6VMiKEhRRfYnD1p3a3iCAR3kgtRr8qdHxEHAzbdDU
+NGUOI_LA | 0xF6 x 32 | Hd3iD5ZWUN4jKGXrJVF2aLrf44kWgdtiTNxRLW2NnxLu
+KY_QUY | 0x4B x 32 | 64vAjavmMNGzTnm4iQTupetDJun6WmVVubzDNWMw2zC2
+TOKEN | (dia chi that) | TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA
+TOKEN_2022 | (dia chi that) | TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb
+HE_THONG | 0x00 x 32 | 11111111111111111111111111111111
+INCINERATOR | (dia chi that) | 1nc1nerator11111111111111111111111111111111
+ATA | (dia chi that) | ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL

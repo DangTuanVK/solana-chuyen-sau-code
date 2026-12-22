@@ -1,0 +1,48 @@
+# Ví dụ shred và Turbine của chương 7, sách "Solana chuyên sâu": gọi thẳng các crate của
+# Agave v4.5.0 (commit 889c59a6) qua đường dẫn tới ../../../code-solana/agave và crate
+# reed-solomon-erasure 6.0.0 mà Agave ghim. Cargo.lock chép từ workspace Agave. Xem README.md.
+[package]
+name = "shred-thu"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[dependencies]
+agave-feature-set = { path = "../../../code-solana/agave/feature-set", features = ["agave-unstable-api"] }
+agave-shred-wire-format = { path = "../../../code-solana/agave/shred/wire-format", features = ["agave-unstable-api"] }
+solana-entry = { path = "../../../code-solana/agave/entry", features = ["agave-unstable-api"] }
+solana-ledger = { path = "../../../code-solana/agave/ledger", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-runtime = { path = "../../../code-solana/agave/runtime", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-gossip = { path = "../../../code-solana/agave/gossip", features = ["agave-unstable-api"] }
+solana-net-utils = { path = "../../../code-solana/agave/net-utils", features = ["agave-unstable-api"] }
+solana-turbine = { path = "../../../code-solana/agave/turbine", features = ["agave-unstable-api"] }
+agave-votor-messages = { path = "../../../code-solana/agave/votor-messages", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-perf = { path = "../../../code-solana/agave/perf", features = ["agave-unstable-api", "dev-context-only-utils"] }
+
+rand = "0.9.4"
+rand_chacha = "0.9.0"
+reed-solomon-erasure = { version = "=6.0.0", features = ["simd-accel"] }
+solana-clock = "4.0.0"
+solana-cluster-type = "3.2.1"
+solana-hash = "4.7.0"
+solana-keypair = "4.0.0"
+solana-packet = "4.4.1"
+solana-pubkey = "4.4.0"
+solana-sha256-hasher = "3.1.0"
+solana-signature = { version = "3.6.0", features = ["verify"] }
+solana-signer = "4.0.0"
+solana-time-utils = "3.0.0"
+tempfile = "3.27.0"
+
+# Chỉ giữ bảng số dòng trong thông tin gỡ lỗi: đủ cho ngăn xếp của gdb (vet_shred.sh) và
+# giảm dung lượng thư mục biên dịch.
+[profile.dev]
+debug = "line-tables-only"
+
+# Như [patch.crates-io] của Agave, để Cargo.lock trùng phiên bản với workspace Agave.
+[patch.crates-io]
+blstrs = { git = "https://github.com/anza-xyz/blstrs", rev = "a1faffa3420bdaf4102425c43f00cdd815d4f145" }
+crossbeam-epoch = { git = "https://github.com/anza-xyz/crossbeam", rev = "5ee1c6ec671d94db14ed9238eb99e59a84555aad" }
+librocksdb-sys = { git = "https://github.com/anza-xyz/rust-rocksdb", rev = "4dba80dfe9434e595a971f5b2985ff9ba4fb31e7" }
+rocksdb = { git = "https://github.com/anza-xyz/rust-rocksdb", rev = "4dba80dfe9434e595a971f5b2985ff9ba4fb31e7" }

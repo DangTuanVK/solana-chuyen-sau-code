@@ -1,0 +1,75 @@
+# Rotor: con so TINH TAY (phan so chinh xac). Khong co ma Rotor trong Agave v4.5.0 / Firedancer v26.11.3; khong phai so do.
+# quy tac: sach trang Alpenglow v1.1, Dinh nghia 6, Bo de 7, 9, Dinh nghia 45, 46 (alpenglow-v1.1.txt dong
+# 823-841, 869-886, 1912-1945); gamma = 32, Gamma = 64 la tham so MO PHONG cua sach trang (Bang 10, dong 2153-2155).
+
+== 1. Tham so va ky vong (Bo de 7)
+gamma = 32, Gamma = 64, kappa = Gamma / gamma = 2; nguong cua Bo de 7: kappa > 5/3 = 1,6667: thoa
+ty le relay loi toi da theo Bo de 7: 40% (20% Byzantine + 20% ngung chay)
+ky vong so relay dung: (1 - 0,4) x 64 = 38,4 >= gamma = 32: True
+tai nguong kappa = 5/3: Gamma = 5 gamma / 3, ky vong = 0,6 x 5 gamma / 3 = gamma (bang dung gamma, nen can kappa > 5/3)
+
+== 2. VI DU MINH HOA: xac suat nhan du gamma trong Gamma manh khi moi relay loi DOC LAP voi xac suat f
+   (gia thiet doc lap la cua sach, khong phai cua sach trang; so relay dung X ~ Bin(Gamma, 1 - f))
+f = 0,4, gamma = 32, Gamma = 64: P[X >= 32] = 0,959762; xac suat that bai mot slice = 4,024e-02
+
+bang: xac suat that bai mot slice, gamma = 32 (cot: Gamma; hang: f)
+f \ Gamma | 48 (kappa 1,50) | 54 (kappa 1,69) | 64 (kappa 2,00) | 80 (kappa 2,50) | 96 (kappa 3,00) | 128 (kappa 4,00) | 256 (kappa 8,00) | 320 (kappa 10,00)
+0,2 | 9,319e-03 | 1,314e-04 | 1,949e-08 | 9,425e-16 | 6,049e-24 | 8,305e-42 | 4,580e-121 | 1,252e-162
+0,3 | 2,505e-01 | 3,346e-02 | 2,504e-04 | 7,311e-09 | 2,967e-14 | 1,697e-26 | 3,125e-83 | 1,581e-113
+0,4 | 7,856e-01 | 3,981e-01 | 4,024e-02 | 1,003e-04 | 3,809e-08 | 2,052e-16 | 3,515e-57 | 1,748e-79
+0,5 | 9,853e-01 | 8,898e-01 | 4,503e-01 | 2,833e-02 | 3,374e-04 | 2,078e-09 | 8,284e-38 | 6,483e-54
+ghi chu: Gamma = 54 la so nguyen nho nhat co kappa > 5/3 voi gamma = 32 (5 x 32 / 3 = 53,33); voi f = 0,4 ky vong la 32,4 > 32
+ca khoi (sach trang, Hinh 9, gia thiet 64 slice moi khoi, khoi thanh cong khi moi slice thanh cong): f = 0,4, Gamma = 64: 1 - 0,959762^64 = 0,9278
+   => duoi gia thiet doc lap va f = 0,4, mot khoi 64 slice voi tham so (32, 64) that bai voi xac suat tren 90%.
+      Bo de 7 chi khang dinh khi gamma -> vo cung; Hinh 9 cua sach trang ve xac suat that bai cua PS-P, FA1-IID,
+      lay mau theo co phan va Turbine, nhung ban van ban khong co gia tri so cua cac duong.
+
+== 3. Bai tap 2: ty le relay loi lon nhat ma ky vong con khong nho hon gamma
+(1 - f) x Gamma >= gamma  <=>  f <= 1 - gamma / Gamma = 1 - 1 / kappa
+gamma = 32, Gamma = 64: f <= 1/2 = 0,5000
+gamma = 32, Gamma = 54: f <= 11/27 = 0,4074
+gamma = 3, Gamma = 5: f <= 2/5 = 0,4000
+gamma = 32, Gamma = 96: f <= 2/3 = 0,6667
+gamma = 32, Gamma = 320: f <= 9/10 = 0,9000
+voi (32, 64): f = 1/2, ky vong = 0,5 x 64 = 32 = gamma. Tai f = 0,5 xac suat nhan du chi la P[Bin(64, 1/2) >= 32] = 0,5497: ky vong bang nguong khong bao dam thanh cong.
+
+== 4. PS-P thu nho: Gamma = 4, co phan (0,4; 0,3; 0,2; 0,1) (Dinh nghia 46)
+1/Gamma = 0,25
+buoc 1 (nut | rho | rho > 1/Gamma | floor(rho x Gamma) bin nguyen | phan con lai rho')
+v1 | 0,40 | co | 1 | 0,15
+v2 | 0,30 | co | 1 | 0,05
+v3 | 0,20 | khong | 0 | 0,20
+v4 | 0,10 | khong | 0 | 0,10
+buoc 2: k = Gamma - tong so bin nguyen = 4 - 2 = 2 bin; tong phan con lai = 0,50 = k / Gamma; moi bin chua 0,25 co phan goc (1/k cua phan con lai)
+phan hoach kieu 'xep cac nut theo thu tu v1, v2, v3, v4 va cat sau moi 1/k':
+bin | noi dung (nut: co phan) | buoc 3: xac suat chon tung nut
+1 | v1: 0,25 | v1: 1
+2 | v2: 0,25 | v2: 1
+3 | v1: 0,15, v2: 0,05, v3: 0,05 | v1: 3/5, v2: 1/5, v3: 1/5
+4 | v3: 0,15, v4: 0,10 | v3: 3/5, v4: 2/5
+ky vong so lan moi nut duoc chon (Bo de 9: Gamma x rho_i):
+v1: 1,6 = 4 x 0,4: True
+v2: 1,2 = 4 x 0,3: True
+v3: 0,8 = 4 x 0,2: True
+v4: 0,4 = 4 x 0,1: True
+
+so sanh voi lay mau doc lap theo co phan (IID), gamma = 2 (kappa = 2): Rotor that bai khi tap nut loi A duoc chon
+it nhat Gamma - gamma + 1 = 3 lan trong 4. Xac suat A duoc chon >= 3 lan (tap A | rho_A | IID | PS-P thu tu mac dinh |
+PS-P nho nhat va lon nhat tren 24 thu tu xep nut):
+{v1} | 0,4 | 0,1792 | 0,0000 | 0,0000 .. 0,0800
+{v2} | 0,3 | 0,0837 | 0,0000 | 0,0000 .. 0,0000
+{v3} | 0,2 | 0,0272 | 0,0000 | 0,0000 .. 0,0000
+{v4} | 0,1 | 0,0037 | 0,0000 | 0,0000 .. 0,0000
+{v3, v4} | 0,3 | 0,0837 | 0,0000 | 0,0000 .. 0,0000
+{v2, v4} | 0,4 | 0,1792 | 0,0800 | 0,0000 .. 0,0800
+{v2, v3} | 0,5 | 0,3125 | 0,2400 | 0,0000 .. 0,2400
+{v1, v4} | 0,5 | 0,3125 | 0,2400 | 0,0000 .. 0,2400
+   (trong vi du nay PS-P khong lon hon IID o moi dong va moi thu tu. Sach trang chung minh dieu do so voi IID khi moi
+    rho_i < 1/Gamma (Bo de 47) va so voi FA1-IID trong truong hop tong quat (Dinh ly 3); bang nay khong phai chung minh)
+phan bo so lan v1 duoc chon, PS-P: P[1] = 0,40, P[2] = 0,60
+   IID: P[v1 khong duoc chon lan nao] = 0,6^4 = 0,1296; PS-P: 0 (v1 giu tron mot bin)
+
+== 5. Dat canh Turbine (chuong 7)
+Turbine: cay do rong F = 200 (agave:turbine/src/cluster_nodes.rs:46); goc + 200 + 200^2 = 40.201 nut trong ba tang; mot shred di toi da 3 chang (lanh dao -> goc -> tang 1 -> tang 2).
+Rotor: moi manh di 2 chang (lanh dao -> relay -> moi nut); mot relay gui cho n - 2 nut (n = 1.500 cua sach trang: 1.498 goi moi manh).
+so goi tin moi slice: Rotor Gamma x (1 + n - 2) = 64 x 1.499 = 95.936 voi n = 1.500 (tinh tay tu mo ta, khong tinh cac goi gui lai)

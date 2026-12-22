@@ -1,0 +1,22 @@
+# Dia chi tai khoan token lien ket (ATA) va PDA: TINH TAY bang hashlib, doi chieu solders 0.29.0 va tai khoan that.
+# nguon: token:clients/js/src/generated/pdas/associatedToken.ts:35-42; hat giong = (vi, chuong trinh token, mint);
+#        chuong trinh dan xuat ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL. Quy uoc cua he sinh thai.
+## 1. Vi du cua sach (dia chi minh hoa cua kich_ban.py)
+# vi | chuong trinh token | mint | ATA | bump | so lan thu
+NGUOI_BAN | TOKEN | MINT_X | CbVoUqhzqtKbhviPpDTz9KgwUgJrRD1jFNYHFUrRjsn8 | 255 | 1
+NGUOI_BAN | TOKEN | MINT_Y | Cex1ZL5B84GFiYGv9TQ5RuMxzyyCB4AhQTKWuPVyu5xi | 253 | 3
+NGUOI_MUA | TOKEN | MINT_X | 63SdFHPYkG3K8JFh63eD8TnJ6KQgZBndmWB2nma3cGKG | 255 | 1
+NGUOI_MUA | TOKEN | MINT_Y | An3RExPJo2HeyhrpKttCZRLJPSsnpxq1SgF3X2w195Nx | 255 | 1
+NGUOI_BAN | TOKEN_2022 | MINT_X | EcR4iu6GowPcpJkAEvdYAf6sD54JLkmyATWnc5XDTTG2 | 255 | 1
+cung vi va mint nhung khac chuong trinh token cho dia chi khac: hat giong thu hai phan biet Token va Token-2022.
+## 2. PDA cua chuong trinh ky quy (DE XUAT cua phan Python: chuong trinh KY_QUY = 32 byte 0x4B; phan Rust co the doi)
+# hat giong | PDA | bump | so lan thu
+["ky-quy", NGUOI_BAN] (tai khoan trang thai) | AZDE2SBbYGjGeDVHa28M2XEnb3uuPxXyZJPjqrDCYHu9 | 255 | 1
+["kho", trang thai] (kho giu 100 X) | DYXNnGyv6EePCwmzVwF9HL1Ngt6WV9HQRwDsfdbePZaB | 254 | 2
+cung hat giong ["ky-quy", NGUOI_BAN], bump chuan 255; hai bump hop le ke tiep cho DIA CHI KHAC: bump 253 -> 2cDMkFMH6rGEQ6FohqxbMnVZcnQjosCcRMyMR9eLtBpp; bump 252 -> 6HGeoJbDhDKUrvgEY8W6ikB5trNYci9PGmUjCngQqvYd
+trong 256 gia tri bump cua bo hat giong nay co 119 gia tri cho dia chi ngoai duong cong (moi gia tri mot PDA khac nhau).
+## 3. Doi chieu voi tai khoan that tren mang chinh (du lieu cua giai_ma_token.json)
+# nguon: https://api.mainnet-beta.solana.com; slot 484665571; epoch 1121; lay luc 22/12/2026 16:29 UTC
+# tai khoan | owner trong du lieu | mint | chuong trinh so huu | ATA dan xuat | bump | ket qua
+7dQmths1cyCQ4xaC5KcVfXz4BvVWtnHc3hcgnfnE1PBx | H8sMJSCQxfKiFTCfDR3DUMLPwcRbM61LGFJ8N4dK3WjS | EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v | TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA | 7dQmths1cyCQ4xaC5KcVfXz4BvVWtnHc3hcgnfnE1PBx | 254 | TRUNG dia chi tai khoan
+FELzjYS4MXATQJNaKtKGJYizUyHkS9a7xmiJUfzaUj53 | H8sMJSCQxfKiFTCfDR3DUMLPwcRbM61LGFJ8N4dK3WjS | 2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo | TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb | FELzjYS4MXATQJNaKtKGJYizUyHkS9a7xmiJUfzaUj53 | 252 | TRUNG dia chi tai khoan

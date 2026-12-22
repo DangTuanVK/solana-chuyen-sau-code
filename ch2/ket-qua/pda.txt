@@ -1,0 +1,49 @@
+# PDA thuan Python; doi chieu solders 0.29.0
+MAX_SEEDS = 16 ; MAX_SEED_LEN = 32 ; PDA_MARKER = b'ProgramDerivedAddress' (21 byte)
+
+== 1. seed b"vault", program_id = System Program 11111111111111111111111111111111
+bump 255: dau vao bam = 7661756c74ff || program_id || marker
+          SHA-256 = 3386ddfa792bbde22586f83533b49c587c7c15641135e795971ec33b402b071e
+          TREN duong cong -> InvalidSeeds
+bump 254: dau vao bam = 7661756c74fe || program_id || marker
+          SHA-256 = 3d467e29e4663a956c3aa851857d888f6032c4d7606825a4ab75f2e0a932a0d2
+          NGOAI duong cong -> nhan
+PDA = 58CDQ9Qgw1ZPedjaTtwrR2MSG4EmmguHSPE2bFtyfinD ; bump = 254 ; so lan thu = 2 ; CU cua syscall = 3000
+solders.find_program_address = 58CDQ9Qgw1ZPedjaTtwrR2MSG4EmmguHSPE2bFtyfinD 254 | khop: True
+solders.create_program_address voi bump 254 khop: True
+solders voi bump 255: loi PubkeyError
+
+== 2. Cac seed noi lien, khong co dau phan cach
+["ab","c"] -> CXXm41uDe3UKztC2SinVv48Ecu4UtCWoLBqUNdCWSgRo bump 255
+["a","bc"] -> CXXm41uDe3UKztC2SinVv48Ecu4UtCWoLBqUNdCWSgRo bump 255
+trung dia chi: True | solders: True
+
+== 3. Gioi han seed
+create_program_address, 16 seed rong: nhan | solders: nhan
+create_program_address, 17 seed rong: loi MaxSeedLengthExceeded | solders: loi PubkeyError
+create_program_address, mot seed 32 byte: loi InvalidSeeds | solders: loi PubkeyError
+create_program_address, mot seed 33 byte: loi MaxSeedLengthExceeded | solders: loi PubkeyError
+try_find_program_address voi 16 seed (ban SDK ngoai chuoi): None
+syscall sol_try_find_program_address voi 16 seed (doc ma agave/syscalls/src/lib.rs:859-900, chua chay): 1 + 255 lan tru 1500 CU = 384000 CU, tra ve 1
+bump 0 voi seed "vault" (find khong bao gio thu): ngoai duong cong, create_program_address nhan EQAjaEk8PJP775kYXgjHEbaWGZVUrSU992FjNkba1oFF
+
+== 4. Ti le bam roi ngoai duong cong, 2000 mau SHA-256(b'mau-' || i)
+ngoai duong cong: 990/2000 = 49,5%
+so mau lech voi solders.is_on_curve: 0; so mau co y >= p: 0
+
+== 5. So lan thu cua find_program_address, 2000 seed [b'vault', i (8 byte LE)], i = 0..1999
+lech voi solders (200 seed dau): 0
+ 1 lan thu (bump 255): 1051 seed = 52,55%
+ 2 lan thu (bump 254):  481 seed = 24,05%
+ 3 lan thu (bump 253):  253 seed = 12,65%
+ 4 lan thu (bump 252):   98 seed = 4,90%
+ 5 lan thu (bump 251):   58 seed = 2,90%
+ 6 lan thu (bump 250):   29 seed = 1,45%
+ 7 lan thu (bump 249):   13 seed = 0,65%
+ 8 lan thu (bump 248):    7 seed = 0,35%
+ 9 lan thu (bump 247):    7 seed = 0,35%
+10 lan thu (bump 246):    2 seed = 0,10%
+13 lan thu (bump 243):    1 seed = 0,05%
+trung binh 1,935 lan thu = 2903 CU; lon nhat 13 lan = 19500 CU
+so seed can hon 5 lan thu: 59/2000 (mo hinh xac suat 1/2: 2^-5 = 3,1%)
+bai tap 1: seed b'vault' || 1 (8 byte LE) -> F6e7ftVqMj3vHdKJPEt7xWm9PJBd6ntLGqwDyBsuZbyH bump 255 sau 1 lan thu

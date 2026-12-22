@@ -1,0 +1,97 @@
+== hang so tu crate agave-shred-wire-format (shred/wire-format/src/constants.rs)
+PACKET_DATA_SIZE (solana-packet)        = 1232
+SIZE_OF_NONCE                           = 4
+SIZE_OF_SIGNATURE                       = 64
+SIZE_OF_COMMON_HEADER                   = 19
+SIZE_OF_DATA_HEADER                     = 5
+SIZE_OF_CODE_HEADER                     = 6
+SIZE_OF_MERKLE_ROOT                     = 32
+SIZE_OF_MERKLE_PROOF_ENTRY              = 20
+MERKLE_PROOF_ENTRIES                    = 6
+SIZE_OF_MERKLE_PROOF                    = 120
+SIZE_OF_TRAILER                         = 152
+SIZE_OF_TRAILER_RESIGNED                = 216
+DATA_SHREDS / CODE_SHREDS / SHARDS      = 32 / 32 / 64
+SIZE_OF_DATA_PAYLOAD                    = 1203
+SIZE_OF_CODE_PAYLOAD                    = 1228
+Data::SIZE_OF_HEADERS / Code::          = 88 / 89
+Data::SIZE_OF_BODY / Code::             = 963 / 987
+Data::SIZE_OF_BODY_RESIGNED / Code::    = 899 / 923
+Data::ERASURE_SHARD_START / Code::      = 64 / 89
+
+== offset cua tung truong
+OFFSET_OF_VARIANT        = 64
+OFFSET_OF_SLOT           = 65
+OFFSET_OF_INDEX          = 73
+OFFSET_OF_VERSION        = 77
+OFFSET_OF_FEC_SET_INDEX  = 79
+OFFSET_OF_PARENT_OFFSET  = 83   (data)
+OFFSET_OF_FLAGS          = 85   (data)
+OFFSET_OF_DATA_SIZE      = 86   (data)
+OFFSET_OF_NUM_DATA_SHREDS= 83   (code)
+OFFSET_OF_NUM_CODE_SHREDS= 85   (code)
+OFFSET_OF_POSITION       = 87   (code)
+
+== cac vung cua payload (sections_with_proof_entries, [dau, cuoi) va do dai)
+-- data, proof 6
+   signature                [   0,   64)    64 byte
+   headers                  [  64,   88)    24 byte
+   body                     [  88, 1051)   963 byte
+   chained_merkle_root      [1051, 1083)    32 byte
+   merkle_proof             [1083, 1203)   120 byte
+   merkle_leaf (vung bam)   [  64, 1083)  1019 byte
+   erasure_shard (vung RS)  [  64, 1051)   987 byte
+-- code, proof 6
+   signature                [   0,   64)    64 byte
+   headers                  [  64,   89)    25 byte
+   body                     [  89, 1076)   987 byte
+   chained_merkle_root      [1076, 1108)    32 byte
+   merkle_proof             [1108, 1228)   120 byte
+   merkle_leaf (vung bam)   [  64, 1108)  1044 byte
+   erasure_shard (vung RS)  [  89, 1076)   987 byte
+-- data, proof 6, resigned
+   signature                [   0,   64)    64 byte
+   headers                  [  64,   88)    24 byte
+   body                     [  88,  987)   899 byte
+   chained_merkle_root      [ 987, 1019)    32 byte
+   merkle_proof             [1019, 1139)   120 byte
+   retransmitter_signature  [1139, 1203)    64 byte
+   merkle_leaf (vung bam)   [  64, 1019)   955 byte
+   erasure_shard (vung RS)  [  64,  987)   923 byte
+-- code, proof 6, resigned
+   signature                [   0,   64)    64 byte
+   headers                  [  64,   89)    25 byte
+   body                     [  89, 1012)   923 byte
+   chained_merkle_root      [1012, 1044)    32 byte
+   merkle_proof             [1044, 1164)   120 byte
+   retransmitter_signature  [1164, 1228)    64 byte
+   merkle_leaf (vung bam)   [  64, 1044)   980 byte
+   erasure_shard (vung RS)  [  89, 1012)   923 byte
+proof 15 (toi da cua 4 bit): data = Some(783)
+
+== hang so tu crate solana-ledger (ledger/src/shred.rs, shred/filter.rs, shred/merkle_tree.rs)
+DATA_SHREDS_PER_FEC_BLOCK               = 32
+CODING_SHREDS_PER_FEC_BLOCK             = 32
+SHREDS_PER_FEC_BLOCK                    = 64
+SIZE_OF_DATA_SHRED_HEADERS              = 88
+MAX_DATA_SHREDS_PER_SLOT                = 32768
+MAX_CODE_SHREDS_PER_SLOT                = 32768
+MAX_FEC_SETS_PER_SLOT                   = 1024
+get_data_shred_bytes_per_batch_typical()= 30816
+ShredData::capacity(6, false)           = 963
+ShredData::capacity(6, true)            = 899
+ShredCode::capacity(6, false)           = 987
+PROOF_ENTRIES_FOR_32_32_BATCH           = 6
+get_proof_size(64) / (4) / (3)          = 6 / 2 / 2
+get_merkle_tree_size(64) / (4) / (3)    = 127 / 7 / 6
+MAX_SHRED_SLOT_DISTANCE_FROM_ROOT       = 30000
+RETRANSMIT_SHRED_BATCH_SIZE             = 16
+ShredType::Data / Code (byte trong hat giong Turbine) = 0xa5 / 0x5a
+
+== phep tinh doi chieu
+64 + 19 + 5 + 963 + 32 + 120            = 1203
+64 + 19 + 6 + 987 + 32 + 120            = 1228
+32 x 963                                = 30816
+32 x 1203 + 32 x 1228 (byte mot nhom)  = 77792
+ghi chu: DATA_PLANE_FANOUT = 200 va MAX_NUM_TURBINE_HOPS = 4 (turbine/src/cluster_nodes.rs:46-47) la pub(crate),
+         khong doc duoc tu ngoai crate; vi du turbine_agave truyen do rong qua tham so fanout.

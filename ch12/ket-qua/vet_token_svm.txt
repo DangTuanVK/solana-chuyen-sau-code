@@ -1,0 +1,72 @@
+
+[cpi_common #1]
+   #0  solana_program_runtime[6a88fa74d788cabf]::cpi::cpi_common::  [agave/program-runtime/src/cpi.rs:994]
+   #1  ::rust  [src/cpi.rs:63]
+   #2  ::vm::{closure#0}  [solana-sbpf-0.27.0/src/program.rs:573]
+   #3  with_vm  [solana-sbpf-0.27.0/src/vm.rs:572]
+   #4  ::vm  [solana-sbpf-0.27.0/src/program.rs:572]
+   #5  (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #6  (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #7  (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #8  (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+
+[cpi_common #2]
+   #0  solana_program_runtime[6a88fa74d788cabf]::cpi::cpi_common::  [agave/program-runtime/src/cpi.rs:994]
+   #1  ::rust  [src/cpi.rs:63]
+   #2  ::vm::{closure#0}  [solana-sbpf-0.27.0/src/program.rs:573]
+   #3  with_vm  [solana-sbpf-0.27.0/src/vm.rs:572]
+   #4  ::vm  [solana-sbpf-0.27.0/src/program.rs:572]
+   #5  (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #6  (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #7  (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #8  (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+
+[cpi_common #3]
+   #0  solana_program_runtime[6a88fa74d788cabf]::cpi::cpi_common::  [agave/program-runtime/src/cpi.rs:994]
+   #1  ::rust  [src/cpi.rs:63]
+   #2  ::vm::{closure#0}  [solana-sbpf-0.27.0/src/program.rs:573]
+   #3  with_vm  [solana-sbpf-0.27.0/src/vm.rs:572]
+   #4  ::vm  [solana-sbpf-0.27.0/src/program.rs:572]
+   #5  (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #6  (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #7  (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #8  (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #9  (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #10 (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #11 (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #12 (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #13 (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #14 (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #15 (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #16 (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #17 invoke  [solana-sbpf-0.27.0/src/jit.rs:95]
+   #18 (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #19 (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+
+[cpi_common #4]
+   #0  solana_program_runtime[6a88fa74d788cabf]::cpi::cpi_common::  [agave/program-runtime/src/cpi.rs:994]
+   #1  ::rust  [src/cpi.rs:63]
+   #2  ::vm::{closure#0}  [solana-sbpf-0.27.0/src/program.rs:573]
+   #3  with_vm  [solana-sbpf-0.27.0/src/vm.rs:572]
+   #4  ::vm  [solana-sbpf-0.27.0/src/program.rs:572]
+   #5  (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #6  (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #7  (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #8  (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #9  (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #10 (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #11 (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #12 (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #13 (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #14 (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #15 (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #16 (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #17 invoke  [solana-sbpf-0.27.0/src/jit.rs:95]
+   #18 (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+   #19 (ma JIT cua chuong trinh SBPF; gdb khong lan nguoc tiep)
+
+== so lan cham: cpi_common = 4; process_executable_chain = 17
+ghi chu: khoi_tao goi 1 CPI; nhan goi 3 CPI (hai Token.Transfer, mot Token.CloseAccount) -> cpi_common 4 lan.
+process_executable_chain cham cho MOI lenh muc giao dich va MOI lan mot chuong trinh chay o tang CPI
+(ca cac giao dich dung mint/tai khoan). Duong di giua cpi_common va luc Token chay nam trong ma JIT,
+gdb khong doc duoc; xem nhat ky va CU o ky_quy_svm.txt. Du an dung line-tables-only nen khong in bien cuc bo.

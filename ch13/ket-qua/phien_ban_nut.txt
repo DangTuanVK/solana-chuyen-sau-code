@@ -1,0 +1,94 @@
+# Phan mem cua cac nut mang chinh theo mot diem RPC cong khai. SO DO qua RPC (chi doc): getClusterNodes, getVoteAccounts.
+# nguon: https://api.mainnet-beta.solana.com; slot 484681002; epoch 1121; lay luc 22/12/2026 17:25 UTC
+# GIOI HAN: version, featureSet, clientId la gia tri nut TU KHAI qua gossip (khong duoc kiem chung); ten clientId do
+# diem RPC doi tu so 16 bit theo agave:version/src/client_ids.rs:4-18; day la goc nhin cua MOT diem RPC tai mot thoi
+# diem; co phan ghep theo nodePubkey cua getVoteAccounts (current + delinquent). Khong phai so lieu chinh thuc.
+so nut trong getClusterNodes: 3.756
+tai khoan phieu: 640 current + 48 delinquent; co phan: 413.479.936 + 152.300 = 413.632.236 SOL (delinquent 0,04%)
+nut co tai khoan phieu nhung khong co trong gossip cua diem RPC: 38 nut, 118.981 SOL (0,03%)
+
+== theo clientId (gia tri | so nut | so nut co tai khoan phieu | co phan SOL | % co phan)
+AgaveBam | 338 | 337 | 157.860.104 | 38,16
+JitoLabs | 826 | 111 | 91.851.998 | 22,21
+HarmonicAgave | 117 | 58 | 79.661.641 | 19,26
+HarmonicFiredancer | 52 | 42 | 45.621.403 | 11,03
+Firedancer | 160 | 27 | 13.683.284 | 3,31
+FireBAM | 29 | 29 | 13.399.792 | 3,24
+Agave | 2.177 | 23 | 5.845.427 | 1,41
+Rakurai | 8 | 5 | 2.767.660 | 0,67
+Unknown(17) | 12 | 12 | 1.131.193 | 0,27
+Unknown(16) | 2 | 2 | 1.017.504 | 0,25
+Raiku | 6 | 1 | 413.704 | 0,10
+Unknown(11039) | 1 | 1 | 259.345 | 0,06
+Unknown(18511) | 1 | 1 | 104 | 0,00
+Unknown(19534) | 1 | 1 | 90 | 0,00
+Unknown(65535) | 12 | 0 | 0 | 0,00
+Unknown(15) | 4 | 0 | 0 | 0,00
+Unknown(61453) | 4 | 0 | 0 | 0,00
+Frankendancer | 2 | 0 | 0 | 0,00
+Unknown(28263) | 2 | 0 | 0 | 0,00
+Unknown(19542) | 1 | 0 | 0 | 0,00
+Unknown(19785) | 1 | 0 | 0 | 0,00
+
+== theo chuoi phien ban (15 gia tri co nhieu co phan nhat) (gia tri | so nut | so nut co tai khoan phieu | co phan SOL | % co phan)
+4.5.1 | 1.274 | 277 | 288.966.821 | 69,86
+26.11.4 | 114 | 57 | 46.321.438 | 11,20
+4.5.0 | 930 | 221 | 39.740.742 | 9,61
+26.11.2 | 37 | 22 | 14.062.099 | 3,40
+26.11.3 | 36 | 15 | 8.933.620 | 2,16
+4.4.2 | 259 | 14 | 4.711.124 | 1,14
+0.1.1 | 34 | 6 | 2.682.896 | 0,65
+4.5.0-rc.1 | 71 | 11 | 2.369.236 | 0,57
+26.12.0 | 12 | 8 | 1.830.313 | 0,44
+4.5.2 | 8 | 2 | 1.809.407 | 0,44
+0.0.0 | 10 | 1 | 1.015.986 | 0,25
+4.4.1 | 255 | 6 | 469.471 | 0,11
+5.0.0-alpha.2 | 21 | 4 | 466.988 | 0,11
+4.4.0 | 60 | 1 | 126.088 | 0,03
+26.11.1 | 5 | 2 | 5.305 | 0,00
+(43 gia tri con lai) | 630 | 3 | 1.712 | 0,00
+
+== theo featureSet (10 gia tri co nhieu co phan nhat) (gia tri | so nut | so nut co tai khoan phieu | co phan SOL | % co phan)
+1114245175 | 2.230 | 498 | 328.707.564 | 79,47
+1990184613 | 185 | 94 | 69.317.158 | 16,76
+2681577653 | 540 | 22 | 5.308.203 | 1,28
+3459797742 | 22 | 12 | 4.213.209 | 1,02
+1591744305 | 52 | 11 | 2.369.236 | 0,57
+3542326233 | 8 | 2 | 1.809.407 | 0,44
+0 | 218 | 2 | 1.016.077 | 0,25
+3755342391 | 4 | 2 | 348.514 | 0,08
+4134978500 | 3 | 2 | 300.000 | 0,07
+3240411232 | 5 | 1 | 59.405 | 0,01
+(34 gia tri con lai) | 489 | 4 | 64.478 | 0,02
+
+== clientId x phien ban, rieng nhom Firedancer (clientId Firedancer, HarmonicFiredancer, FireBAM) (gia tri | so nut | so nut co tai khoan phieu | co phan SOL | % co phan)
+HarmonicFiredancer 26.11.4 | 27 | 22 | 32.061.035 | 7,75
+Firedancer 26.11.4 | 67 | 15 | 11.433.282 | 2,76
+HarmonicFiredancer 26.11.2 | 18 | 15 | 10.706.827 | 2,59
+FireBAM 26.11.3 | 10 | 10 | 5.765.947 | 1,39
+FireBAM 26.11.2 | 7 | 7 | 3.355.271 | 0,81
+HarmonicFiredancer 26.11.3 | 5 | 3 | 2.403.497 | 0,58
+FireBAM 0.1.1 | 1 | 1 | 1.932.874 | 0,47
+FireBAM 26.11.4 | 8 | 8 | 1.695.927 | 0,41
+Firedancer 26.12.0 | 9 | 5 | 1.180.542 | 0,29
+Firedancer 26.11.3 | 21 | 2 | 764.176 | 0,18
+FireBAM 26.12.0 | 3 | 3 | 649.770 | 0,16
+HarmonicFiredancer 0.1.1 | 1 | 1 | 450.001 | 0,11
+Firedancer 0.1.1 | 32 | 4 | 300.020 | 0,07
+Firedancer 26.11.1 | 4 | 1 | 5.263 | 0,00
+HarmonicFiredancer 26.11.1 | 1 | 1 | 41 | 0,00
+Firedancer 26.11.2 | 12 | 0 | 0 | 0,00
+Firedancer 26.10.6 | 5 | 0 | 0 | 0,00
+Firedancer 1.0.0 | 4 | 0 | 0 | 0,00
+Firedancer 26.11.0 | 3 | 0 | 0 | 0,00
+Firedancer 26.10.8 | 2 | 0 | 0 | 0,00
+Firedancer 26.10.4 | 1 | 0 | 0 | 0,00
+
+== gop nhom theo clientId (gia tri | so nut | so nut co tai khoan phieu | co phan SOL | % co phan)
+con lai | 3.513 | 552 | 340.808.774 | 82,39
+nhom Firedancer | 241 | 98 | 72.704.480 | 17,58
+nhom Frankendancer | 2 | 0 | 0 | 0,00
+
+tom tat: 241 nut tu khai clientId thuoc nhom Firedancer, trong do 98 nut co tai khoan phieu, giu 17,58% co phan dang hoat dong tai slot 484681002 (theo gossip tu khai, xem GIOI HAN).
+   dang chuoi phien ban cua nhom Firedancer (phan truoc dau cham dau tien | so nut): 0: 34, 1: 4, 26: 203
+   nut co chuoi phien ban dang YY.MM.PATCH (so dau >= 6) nhung clientId ngoai nhom Firedancer: Unknown(17): 12

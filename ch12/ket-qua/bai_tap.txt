@@ -1,0 +1,49 @@
+# Loi giai bai toan va bai tap cua chuong 12. Bai toan 1, bai tap 1, 2: TINH TAY kiem bang Python; bai toan 2, bai tap 3:
+# MO PHONG cua sach; bai tap 4: UOC LUONG (so do do phan Rust ghi). Nguon quy tac ghi o tung chuong trinh duoc nhap.
+## Bai toan co loi giai 1: offset phan dau tai khoan thu ba cua TransferChecked (165, 82, 165 byte)
+  tai khoan 1 o 8: 8 + 88 + 165 + 10.240 = 10.501; lam tron boi 8 = 10.504; + 8 = 10.512 = 0x2910
+  tai khoan 2 o 10.512: 10.512 + 88 + 82 + 10.240 = 20.922; lam tron boi 8 = 20.928; + 8 = 20.936 = 0x51c8
+  ket qua 0x51c8; hang IX12_ACCOUNT3_HEADER_OFFSET trong ma = 0x51c8 [token:pinocchio/program/src/entrypoint.rs:58]: khop
+## Bai toan co loi giai 2: chuong trinh ky quy bo phep kiem chu so huu cua tai khoan kho (MO HINH Python)
+  kho that: 165 byte, chu so huu TOKEN, mint MINT_X, amount 100
+  kho gia : 165 byte, chu so huu la chuong trinh cua ke tan cong (NGUOI_LA), cung 165 byte du lieu
+  hai vung du lieu giong nhau tung byte: True
+  kho that, ban LOI (bo kiem owner): chap nhan: kho co 100 X, nguoi mua tra 30 Y cho nguoi ban
+  kho that, ban DUNG (co kiem owner): chap nhan: kho co 100 X, nguoi mua tra 30 Y cho nguoi ban
+  kho gia, ban LOI (bo kiem owner): chap nhan: kho co 100 X, nguoi mua tra 30 Y cho nguoi ban
+  kho gia, ban DUNG (co kiem owner): tu choi: ProgramError::IllegalOwner (kho khong do chuong trinh Token so huu)
+  lenh chi DOC kho gia nen runtime khong chan (chi viec ghi vao tai khoan cua chuong trinh khac moi bi tu choi).
+  dong can them: so sanh chu so huu cua tai khoan kho voi dia chi chuong trinh Token truoc khi doc du lieu; trong p-token phep kiem tuong ung la check_account_owner (token:pinocchio/program/src/processor/mod.rs:91-97).
+  p-token gap dung tinh huong nay khi khong ghi: loi ProgramError::IncorrectProgramId (dung san 7)
+## Bai tap 1: do dai mint co TransferFeeConfig
+  gia tri TransferFeeConfig = 32 + 32 + 8 + 2 x (8 + 8 + 2) = 108 byte; mint = 165 + 1 + (2 + 2 + 108) = 278 byte
+  tai khoan token cua mint do: 165 + 1 + (4 + 8) = 178 byte (them ImmutableOwner 4 byte khi tao qua chuong trinh ATA: 182)
+  mang chinh, mint PYUSD 2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo (slot 484.665.575): 165 + 1 + (4 + 32) + (4 + 32) + (4 + 108) + (4 + 65) + (4 + 129) + (4 + 64) + (4 + 64) + (4 + 174) = 866; du lieu that 866 byte: khop
+  mang chinh, ATA cua PYUSD FELzjYS4MXATQJNaKtKGJYizUyHkS9a7xmiJUfzaUj53 (slot 484.665.577): 165 + 1 + (4 + 0) + (4 + 8) + (4 + 1) = 187; du lieu that 187 byte: khop
+## Bai tap 2: multisig 3-trong-5, cac danh sach tai khoan ky khien validate_owner tra loi
+  moi khoa o mot trong ba trang thai (vang, co mat va ky, co mat khong ky): 3^5 = 243 danh sach
+    211 danh sach: loi ProgramError::MissingRequiredSignature (dung san 8) (co khoa khong ky: loi ngay o mod.rs:137)
+    16 danh sach: loi ProgramError::MissingRequiredSignature (dung san 8) (thieu chu ky: mod.rs:145)
+    16 danh sach: dat
+  dat khi khong co khoa nao co mat ma khong ky va so khoa ky >= 3: C(5,3) + C(5,4) + C(5,5) = 16
+  cac loi khac khong phu thuoc danh sach ky: tai khoan quyen khac khoa mong doi -> TokenError::OwnerMismatch (Custom 4); multisig chua khoi tao -> ProgramError::UninitializedAccount (dung san 10); is_initialized > 1 -> ProgramError::InvalidAccountData (dung san 4)
+  lap mot khoa da ky nhieu lan khong tang num_signers (mang matched); thu tu tai khoan khong doi ket qua, tru viec loi nao bao truoc.
+## Bai tap 3: dong tai khoan trang thai trong lenh huy va chong hoi sinh (MO PHONG; phan Rust viet lai tren svm-thu)
+  buoc dong dung (nhu p-token close_account.rs:24-58 va Anchor lang/src/common.rs:11-27): (1) dich khac nguon; (2) chuyen het lamport; (3) dat do dai du lieu ve 0; (4) gan chu so huu ve System Program.
+  mo phong p-token: dong TK_Y_BAN -> thanh cong; sau do: TK_Y_BAN: 0 byte, chu HE_THONG, 0 lamport
+  nap lai lamport trong cung giao dich, goi tiep mot lenh doc tai khoan: loi ProgramError::InvalidAccountData (dung san 4)
+  phep kiem chong hoi sinh o lenh doc: (a) chu so huu la chuong trinh; (b) do dai du lieu dung; (c) discriminator/co khoi tao. Tai khoan da dong dung cach truot (a) va (b). Neu chi rut lamport ma khong xoa du lieu va khong doi chu, tai khoan con nguyen du lieu toi het giao dich va lenh ke tiep van doc duoc.
+## Bai tap 4: UOC LUONG CU tiet kiem khi goi p-token hai lan qua Batch thay cho hai loi goi cheo
+  cong thuc (Chuong 5, eq:ch5-phi-cpi): 946 + floor(b/250) + floor(34m/250) + floor(80q/250) + tong floor(|a|/250)
+  mot Transfer qua CPI: b = 9, m = 3, q = 3, du lieu 165, 165, 0 byte -> 946 CU cho loi goi (neu chuong trinh goi truyen them AccountInfo cua chuong trinh Token, q = 4: 947 CU)
+  mot Batch hai Transfer: b = 23, m = 6, q = 6 -> 946 + 0 + 0 + floor(480/250) + 0 = 947 CU (q = 7: 948 CU)
+  voi so mau cua SIMD-0266 (Transfer 76 CU, khong log): hai CPI = 2 x (946 + 76) = 2044 CU; Batch = 947 + 2 x 76 + v = 1099 + v CU, v la phan vong lap va giai tuan tu hoa cua duong thuong
+  tiet kiem ~ 945 - v CU; lenh con trong Batch khong di duong nhanh cua entrypoint (batch.rs:98 goi inner_process_instruction), nen chi phi moi lenh con co the khac so mau 76. So do: ket-qua/ptoken_cu.txt (phan Rust).
+  neu dung chi phi co so 1.000 CU nhu SIMD-0266 dong 69 (truoc SIMD-0339): tiet kiem ~ 1.000 - v; gia tri dang chay la 946.
+## Kiem cheo giua cac chuong trinh
+  vung_dau_vao + du_lieu_lenh: Transfer [A, B, D] di duong nhanh, 8 byte so luong doc duoc = 30: dung
+  vung_dau_vao + mo_phong_token: 165 byte cua A trong vung dau vao trung du lieu cua mo phong, amount = 100: dung
+  du_lieu_lenh + mo_phong_token: Batch mau tach thanh 2 lenh con, mo phong chay 2 lenh con: dung
+  tlv + giai_ma_token: hai muc dau cua tai khoan PYUSD that (ImmutableOwner dai 0, TransferFeeAmount dai 8) trung day mau cua chuong: dung
+  phi_chuyen + tlv: phi cua 1.001 = 26 = withheld_amount ghi trong day mau: dung
+  discriminator: global:initialize = af af 6d 1f 0d 98 9b ed: dung

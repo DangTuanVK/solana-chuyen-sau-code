@@ -1,0 +1,247 @@
+# Hang so va bo cuc cua chuong 12, doc lai tu ma nguon (token ba7df652, token-2022 bb1cb315, anchor v1.2.2,
+# Agave v4.5.0; solana-sdk theo the Agave ghim). Day la gia tri doc tu ma, khong phai so do.
+# Moi dong: ten = gia tri   [tep:dong]   y nghia. Tien to kho: token, t22 (token-2022), anchor, sdk, agave.
+COption (the) = 4   [token:pinocchio/interface/src/state/mod.rs:21]   byte cua the COption; chi byte dau co nghia (0 = None, 1 = Some), 3 byte dem
+Mint::LEN = 82   [token:pinocchio/interface/src/state/mint.rs:13-33]   byte cua Mint; mint_authority@0+36, supply@36+8, decimals@44+1, is_initialized@45+1, freeze_authority@46+36
+Account::LEN = 165   [token:pinocchio/interface/src/state/account.rs:24-55]   byte cua Account; mint@0+32, owner@32+32, amount@64+8, delegate@72+36, state@108+1, is_native@109+4, native_amount@113+8, delegated_amount@121+8, close_authority@129+36
+Multisig::LEN = 355   [token:pinocchio/interface/src/state/multisig.rs:14-26]   byte cua Multisig; m@0+1, n@1+1, is_initialized@2+1, signers@3+352
+Mint::LEN (SPL goc) = 82   [token:interface/src/state.rs:38]   Pack::LEN cua Mint, ban SPL goc
+Account::LEN (SPL goc) = 165   [token:interface/src/state.rs:132]   Pack::LEN cua Account, ban SPL goc
+Multisig::LEN (SPL goc) = 355   [token:interface/src/state.rs:218]   Pack::LEN cua Multisig, ban SPL goc
+MIN_SIGNERS = 1   [token:pinocchio/interface/src/state/multisig.rs:7]   so khoa toi thieu cua multisig
+MAX_SIGNERS = 11   [token:pinocchio/interface/src/state/multisig.rs:10]   so khoa toi da cua multisig; 3 + 11 x 32 = 355
+AccountState = 0/1/2   [token:pinocchio/interface/src/state/account_state.rs:5-17]   Uninitialized / Initialized / Frozen (byte 108 cua Account)
+TokenInstruction = 28 lenh: 0..24, 38, 45, 255   [token:pinocchio/interface/src/instruction.rs:9-641]   so lenh (byte dau cua du lieu lenh); 38 WithdrawExcessLamports, 45 UnwrapLamports, 255 Batch
+IX_HEADER_SIZE = 2   [token:pinocchio/program/src/processor/batch.rs:12]   byte dau moi lenh con cua Batch: so tai khoan (u8) + do dai du lieu (u8)
+TokenError = 20 ma: 0..19   [token:pinocchio/interface/src/error.rs:7-58]   ProgramError::Custom(n); 1 InsufficientFunds, 3 MintMismatch, 4 OwnerMismatch, 11 NonNativeHasBalance, 12 InvalidInstruction, 17 AccountFrozen, 18 MintDecimalsMismatch
+ProgramError::InvalidArgument = 2   [sdk:program-error/src/lib.rs:23]   ma dung san; gia tri tra ve qua r0 la n << 32
+ProgramError::InvalidInstructionData = 3   [sdk:program-error/src/lib.rs:24]   ma dung san; gia tri tra ve qua r0 la n << 32
+ProgramError::InvalidAccountData = 4   [sdk:program-error/src/lib.rs:25]   ma dung san; gia tri tra ve qua r0 la n << 32
+ProgramError::InsufficientFunds = 6   [sdk:program-error/src/lib.rs:27]   ma dung san; gia tri tra ve qua r0 la n << 32
+ProgramError::IncorrectProgramId = 7   [sdk:program-error/src/lib.rs:28]   ma dung san; gia tri tra ve qua r0 la n << 32
+ProgramError::MissingRequiredSignature = 8   [sdk:program-error/src/lib.rs:29]   ma dung san; gia tri tra ve qua r0 la n << 32
+ProgramError::AccountAlreadyInitialized = 9   [sdk:program-error/src/lib.rs:30]   ma dung san; gia tri tra ve qua r0 la n << 32
+ProgramError::UninitializedAccount = 10   [sdk:program-error/src/lib.rs:31]   ma dung san; gia tri tra ve qua r0 la n << 32
+ProgramError::NotEnoughAccountKeys = 11   [sdk:program-error/src/lib.rs:32]   ma dung san; gia tri tra ve qua r0 la n << 32
+ProgramError::InvalidSeeds = 14   [sdk:program-error/src/lib.rs:35]   ma dung san; gia tri tra ve qua r0 la n << 32
+ProgramError::IllegalOwner = 18   [sdk:program-error/src/lib.rs:39]   ma dung san; gia tri tra ve qua r0 la n << 32
+ProgramError::InvalidAccountOwner = 23   [sdk:program-error/src/lib.rs:44]   ma dung san; gia tri tra ve qua r0 la n << 32
+NON_DUP_MARKER = 255   [sdk:program-entrypoint/src/lib.rs:42]   byte dau cua mot tai khoan khong trung
+BPF_ALIGN_OF_U128 = 8   [sdk:program-entrypoint/src/lib.rs:380]   moc can cua vung dau vao
+MAX_PERMITTED_DATA_INCREASE = 10.240   [sdk:account-info/src/lib.rs:23]   byte du tru sau du lieu moi tai khoan
+HEAP_LENGTH = 32.768   [sdk:program-entrypoint/src/lib.rs:39]   heap mac dinh
+HEAP_START_ADDRESS = 12.884.901.888   [sdk:program-entrypoint/src/lib.rs:37]   dia chi ao dau heap
+SUCCESS = 0   [sdk:program-entrypoint/src/lib.rs:34]   gia tri tra ve khi thanh cong
+RuntimeAccount = 88   [sdk:account-view/src/lib.rs:37-77]   byte cua RuntimeAccount; borrow_state@0+1, is_signer@1+1, is_writable@2+1, executable@3+1, padding@4+4, address@8+32, owner@40+32, lamports@72+8, data_len@80+8
+ACCOUNT1_HEADER_OFFSET = 0x0008 (8)   [token:pinocchio/program/src/entrypoint.rs:41]   offset duong nhanh cua entrypoint p-token
+ACCOUNT1_DATA_LEN = 0x0058 (88)   [token:pinocchio/program/src/entrypoint.rs:45]   offset duong nhanh cua entrypoint p-token
+ACCOUNT2_HEADER_OFFSET = 0x2910 (10.512)   [token:pinocchio/program/src/entrypoint.rs:48]   offset duong nhanh cua entrypoint p-token
+ACCOUNT2_DATA_LEN = 0x2960 (10.592)   [token:pinocchio/program/src/entrypoint.rs:53]   offset duong nhanh cua entrypoint p-token
+IX12_ACCOUNT3_HEADER_OFFSET = 0x51c8 (20.936)   [token:pinocchio/program/src/entrypoint.rs:58]   offset duong nhanh cua entrypoint p-token
+IX12_ACCOUNT3_DATA_LEN = 0x5218 (21.016)   [token:pinocchio/program/src/entrypoint.rs:62]   offset duong nhanh cua entrypoint p-token
+IX12_ACCOUNT4_HEADER_OFFSET = 0x7ad0 (31.440)   [token:pinocchio/program/src/entrypoint.rs:65]   offset duong nhanh cua entrypoint p-token
+IX12_ACCOUNT4_DATA_LEN = 0x7b20 (31.520)   [token:pinocchio/program/src/entrypoint.rs:71]   offset duong nhanh cua entrypoint p-token
+IX12_EXPECTED_INSTRUCTION_DATA_LEN_OFFSET = 0xa330 (41.776)   [token:pinocchio/program/src/entrypoint.rs:77]   offset duong nhanh cua entrypoint p-token
+IX3_ACCOUNT3_HEADER_OFFSET = 0x5218 (21.016)   [token:pinocchio/program/src/entrypoint.rs:86]   offset duong nhanh cua entrypoint p-token
+IX3_ACCOUNT3_DATA_LEN = 0x5268 (21.096)   [token:pinocchio/program/src/entrypoint.rs:92]   offset duong nhanh cua entrypoint p-token
+IX3_INSTRUCTION_DATA_LEN_OFFSET = 0x7a78 (31.352)   [token:pinocchio/program/src/entrypoint.rs:98]   offset duong nhanh cua entrypoint p-token
+duong nhanh TransferChecked: do dai du lieu toi thieu = 10   [token:pinocchio/program/src/entrypoint.rs:132]   1 + 8 + 1 byte
+duong nhanh Transfer: do dai du lieu toi thieu = 9   [token:pinocchio/program/src/entrypoint.rs:183]   1 + 8 byte
+Token-2022 (dia chi trong p-token) = TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb   [token:pinocchio/program/src/processor/mod.rs:79]   multisig do Token-2022 so huu cung duoc validate_owner nhan
+DEFAULT_INVOCATION_COST = 946   [agave:program-runtime/src/execution_budget.rs:21]   CU co so cua mot loi goi cheo (sau SIMD-0339; truoc do 1.000)
+cpi_bytes_per_unit = 250   [agave:program-runtime/src/execution_budget.rs:239]   byte du lieu chuyen qua loi goi cheo cho moi CU
+CLOSE_CONTEXT_STATE_COMPUTE_UNITS = 3.300   [agave:programs/zk-elgamal-proof/src/lib.rs:20]   CU cua mot lenh cua chuong trinh ZK ElGamal Proof
+VERIFY_ZERO_CIPHERTEXT_COMPUTE_UNITS = 6.000   [agave:programs/zk-elgamal-proof/src/lib.rs:21]   CU cua mot lenh cua chuong trinh ZK ElGamal Proof
+VERIFY_CIPHERTEXT_CIPHERTEXT_EQUALITY_COMPUTE_UNITS = 8.000   [agave:programs/zk-elgamal-proof/src/lib.rs:22]   CU cua mot lenh cua chuong trinh ZK ElGamal Proof
+VERIFY_CIPHERTEXT_COMMITMENT_EQUALITY_COMPUTE_UNITS = 6.400   [agave:programs/zk-elgamal-proof/src/lib.rs:23]   CU cua mot lenh cua chuong trinh ZK ElGamal Proof
+VERIFY_PUBKEY_VALIDITY_COMPUTE_UNITS = 2.600   [agave:programs/zk-elgamal-proof/src/lib.rs:24]   CU cua mot lenh cua chuong trinh ZK ElGamal Proof
+VERIFY_PERCENTAGE_WITH_CAP_COMPUTE_UNITS = 6.500   [agave:programs/zk-elgamal-proof/src/lib.rs:25]   CU cua mot lenh cua chuong trinh ZK ElGamal Proof
+VERIFY_BATCHED_RANGE_PROOF_U64_COMPUTE_UNITS = 111.000   [agave:programs/zk-elgamal-proof/src/lib.rs:26]   CU cua mot lenh cua chuong trinh ZK ElGamal Proof
+VERIFY_BATCHED_RANGE_PROOF_U128_COMPUTE_UNITS = 200.000   [agave:programs/zk-elgamal-proof/src/lib.rs:27]   CU cua mot lenh cua chuong trinh ZK ElGamal Proof
+VERIFY_BATCHED_RANGE_PROOF_U256_COMPUTE_UNITS = 368.000   [agave:programs/zk-elgamal-proof/src/lib.rs:28]   CU cua mot lenh cua chuong trinh ZK ElGamal Proof
+VERIFY_GROUPED_CIPHERTEXT_2_HANDLES_VALIDITY_COMPUTE_UNITS = 6.400   [agave:programs/zk-elgamal-proof/src/lib.rs:29]   CU cua mot lenh cua chuong trinh ZK ElGamal Proof
+VERIFY_BATCHED_GROUPED_CIPHERTEXT_2_HANDLES_VALIDITY_COMPUTE_UNITS = 13.000   [agave:programs/zk-elgamal-proof/src/lib.rs:30]   CU cua mot lenh cua chuong trinh ZK ElGamal Proof
+VERIFY_GROUPED_CIPHERTEXT_3_HANDLES_VALIDITY_COMPUTE_UNITS = 8.100   [agave:programs/zk-elgamal-proof/src/lib.rs:31]   CU cua mot lenh cua chuong trinh ZK ElGamal Proof
+VERIFY_BATCHED_GROUPED_CIPHERTEXT_3_HANDLES_VALIDITY_COMPUTE_UNITS = 16.400   [agave:programs/zk-elgamal-proof/src/lib.rs:32]   CU cua mot lenh cua chuong trinh ZK ElGamal Proof
+AccountType = 0/1/2   [t22:interface/src/extension/mod.rs:1056]   Uninitialized / Mint / Account; byte o offset 165 cua tai khoan co phan mo rong
+ExtensionType = 29 gia tri: 0..28 (0 = Uninitialized)   [t22:interface/src/extension/mod.rs:1074-1154]   so loai trong muc TLV (u16 LE); 28 loai phan mo rong that
+get_account_type = 19 mint / 9 account   [t22:interface/src/extension/mod.rs:1254-1291]   phan mo rong gan vao mint hay vao tai khoan token
+kich thuoc phan mo rong = 25 struct doc tu ma   [t22:interface/src/extension/]   xem bang ExtensionType o cuoi tep ket qua
+Length (TLV) = U16   [t22:interface/src/extension/mod.rs:100]   do dai trong muc TLV la u16 LE
+BASE_ACCOUNT_LENGTH = Account::LEN   [t22:interface/src/extension/mod.rs:311]   TLV bat dau sau byte 165 + 1 byte AccountType, ke ca voi mint (dem 0 tu byte 82)
+Account::LEN (Token-2022) = 165   [t22:interface/src/state.rs:147]   
+Multisig::LEN (Token-2022) = 355   [t22:interface/src/state.rs:236]   do dai bi cam cho tai khoan co phan mo rong
+MAX_FEE_BASIS_POINTS = 10.000   [t22:interface/src/extension/transfer_fee/mod.rs:26]   100% tinh bang diem co ban
+PENDING_BALANCE_LO_BIT_LENGTH = 16   [t22:interface/src/extension/confidential_transfer/mod.rs:23]   so bit cua nua thap khi tach so tien bao mat
+MAXIMUM_DEPOSIT_TRANSFER_AMOUNT = 281.474.976.710.655   [t22:interface/src/extension/confidential_transfer/mod.rs:20]   so tien toi da mot lan nap/chuyen bao mat = 2^48 - 1
+DEFAULT_MAXIMUM_PENDING_BALANCE_CREDIT_COUNTER = 65.536   [t22:interface/src/extension/confidential_transfer/mod.rs:26]   so lan cong vao so du cho truoc khi phai ap dung
+TokenError (Token-2022) = 69 ma: 0..68   [t22:interface/src/error.rs:14-271]   20 ma dau trung Token; 31 MintRequiredForTransfer, 32 FeeMismatch, 37 NonTransferable, 42 CpiGuardTransferBlocked, 48 ExtensionNotFound, 67 MintPaused
+SIGHASH_GLOBAL_NAMESPACE = global   [anchor:lang/syn/src/codegen/program/common.rs:5]   khong gian ten cua discriminator lenh
+do dai discriminator = 8   [anchor:lang/syn/src/codegen/program/common.rs:14]   byte dau cua SHA-256(namespace:name)
+ERROR_CODE_OFFSET = 6.000   [anchor:lang/error/src/lib.rs:31]   ma loi do nguoi dung khai bao bat dau tu day
+EVENT_IX_TAG = 2.133.240.923.048.723.940   [anchor:lang/src/event.rs:2]   the cua lenh event-CPI
+ErrorCode (Anchor) = 82 ma   [anchor:lang/error/src/lib.rs:53-324]   2000.. rang buoc; 3000.. tai khoan; 4100 DeclaredProgramIdMismatch; xem bang cuoi tep ket qua
+
+# Bo cuc tung truong (ten | offset | byte | tep:dong)
+## Mint
+mint_authority | 0 | 36 | token:pinocchio/interface/src/state/mint.rs:18
+supply | 36 | 8 | token:pinocchio/interface/src/state/mint.rs:21
+decimals | 44 | 1 | token:pinocchio/interface/src/state/mint.rs:24
+is_initialized | 45 | 1 | token:pinocchio/interface/src/state/mint.rs:27
+freeze_authority | 46 | 36 | token:pinocchio/interface/src/state/mint.rs:32
+## Account
+mint | 0 | 32 | token:pinocchio/interface/src/state/account.rs:26
+owner | 32 | 32 | token:pinocchio/interface/src/state/account.rs:29
+amount | 64 | 8 | token:pinocchio/interface/src/state/account.rs:32
+delegate | 72 | 36 | token:pinocchio/interface/src/state/account.rs:36
+state | 108 | 1 | token:pinocchio/interface/src/state/account.rs:39
+is_native | 109 | 4 | token:pinocchio/interface/src/state/account.rs:42
+native_amount | 113 | 8 | token:pinocchio/interface/src/state/account.rs:48
+delegated_amount | 121 | 8 | token:pinocchio/interface/src/state/account.rs:51
+close_authority | 129 | 36 | token:pinocchio/interface/src/state/account.rs:54
+## Multisig
+m | 0 | 1 | token:pinocchio/interface/src/state/multisig.rs:16
+n | 1 | 1 | token:pinocchio/interface/src/state/multisig.rs:19
+is_initialized | 2 | 1 | token:pinocchio/interface/src/state/multisig.rs:22
+signers | 3 | 352 | token:pinocchio/interface/src/state/multisig.rs:25
+## RuntimeAccount (88 byte dau moi tai khoan)
+borrow_state | 0 | 1 | sdk:account-view/src/lib.rs:48
+is_signer | 1 | 1 | sdk:account-view/src/lib.rs:51
+is_writable | 2 | 1 | sdk:account-view/src/lib.rs:54
+executable | 3 | 1 | sdk:account-view/src/lib.rs:57
+padding | 4 | 4 | sdk:account-view/src/lib.rs:64
+address | 8 | 32 | sdk:account-view/src/lib.rs:67
+owner | 40 | 32 | sdk:account-view/src/lib.rs:70
+lamports | 72 | 8 | sdk:account-view/src/lib.rs:73
+data_len | 80 | 8 | sdk:account-view/src/lib.rs:76
+
+# So lenh cua chuong trinh Token (ten | so | tep:dong)
+InitializeMint | 0 | token:pinocchio/interface/src/instruction.rs:29
+InitializeAccount | 1 | token:pinocchio/interface/src/instruction.rs:49
+InitializeMultisig | 2 | token:pinocchio/interface/src/instruction.rs:86
+Transfer | 3 | token:pinocchio/interface/src/instruction.rs:112
+Approve | 4 | token:pinocchio/interface/src/instruction.rs:136
+Revoke | 5 | token:pinocchio/interface/src/instruction.rs:155
+SetAuthority | 6 | token:pinocchio/interface/src/instruction.rs:180
+MintTo | 7 | token:pinocchio/interface/src/instruction.rs:204
+Burn | 8 | token:pinocchio/interface/src/instruction.rs:228
+CloseAccount | 9 | token:pinocchio/interface/src/instruction.rs:248
+FreezeAccount | 10 | token:pinocchio/interface/src/instruction.rs:268
+ThawAccount | 11 | token:pinocchio/interface/src/instruction.rs:287
+TransferChecked | 12 | token:pinocchio/interface/src/instruction.rs:321
+ApproveChecked | 13 | token:pinocchio/interface/src/instruction.rs:353
+MintToChecked | 14 | token:pinocchio/interface/src/instruction.rs:383
+BurnChecked | 15 | token:pinocchio/interface/src/instruction.rs:414
+InitializeAccount2 | 16 | token:pinocchio/interface/src/instruction.rs:431
+SyncNative | 17 | token:pinocchio/interface/src/instruction.rs:454
+InitializeAccount3 | 18 | token:pinocchio/interface/src/instruction.rs:467
+InitializeMultisig2 | 19 | token:pinocchio/interface/src/instruction.rs:482
+InitializeMint2 | 20 | token:pinocchio/interface/src/instruction.rs:496
+GetAccountDataSize | 21 | token:pinocchio/interface/src/instruction.rs:507
+InitializeImmutableOwner | 22 | token:pinocchio/interface/src/instruction.rs:522
+AmountToUiAmount | 23 | token:pinocchio/interface/src/instruction.rs:540
+UiAmountToAmount | 24 | token:pinocchio/interface/src/instruction.rs:559
+WithdrawExcessLamports | 38 | token:pinocchio/interface/src/instruction.rs:580
+UnwrapLamports | 45 | token:pinocchio/interface/src/instruction.rs:607
+Batch | 255 | token:pinocchio/interface/src/instruction.rs:637
+
+# TokenError (so | ten | tep:dong)
+0 | NotRentExempt | token:pinocchio/interface/src/error.rs:10
+1 | InsufficientFunds | token:pinocchio/interface/src/error.rs:12
+2 | InvalidMint | token:pinocchio/interface/src/error.rs:14
+3 | MintMismatch | token:pinocchio/interface/src/error.rs:16
+4 | OwnerMismatch | token:pinocchio/interface/src/error.rs:18
+5 | FixedSupply | token:pinocchio/interface/src/error.rs:22
+6 | AlreadyInUse | token:pinocchio/interface/src/error.rs:24
+7 | InvalidNumberOfProvidedSigners | token:pinocchio/interface/src/error.rs:26
+8 | InvalidNumberOfRequiredSigners | token:pinocchio/interface/src/error.rs:28
+9 | UninitializedState | token:pinocchio/interface/src/error.rs:33
+10 | NativeNotSupported | token:pinocchio/interface/src/error.rs:37
+11 | NonNativeHasBalance | token:pinocchio/interface/src/error.rs:39
+12 | InvalidInstruction | token:pinocchio/interface/src/error.rs:41
+13 | InvalidState | token:pinocchio/interface/src/error.rs:43
+14 | Overflow | token:pinocchio/interface/src/error.rs:45
+15 | AuthorityTypeNotSupported | token:pinocchio/interface/src/error.rs:49
+16 | MintCannotFreeze | token:pinocchio/interface/src/error.rs:51
+17 | AccountFrozen | token:pinocchio/interface/src/error.rs:53
+18 | MintDecimalsMismatch | token:pinocchio/interface/src/error.rs:55
+19 | NonNativeNotSupported | token:pinocchio/interface/src/error.rs:57
+
+# ExtensionType cua Token-2022 (so | ten | gan vao | byte gia tri | do dai tai khoan chi co phan mo rong nay | nguon)
+0 | Uninitialized | Uninitialized | 0 | - | -
+1 | TransferFeeConfig | Mint | 108 | 278 | t22:interface/src/extension/transfer_fee/mod.rs:135
+2 | TransferFeeAmount | Account | 8 | 178 | t22:interface/src/extension/transfer_fee/mod.rs:178
+3 | MintCloseAuthority | Mint | 32 | 202 | t22:interface/src/extension/mint_close_authority.rs:18
+4 | ConfidentialTransferMint | Mint | 65 | 235 | t22:interface/src/extension/confidential_transfer/mod.rs:39
+5 | ConfidentialTransferAccount | Account | 295 | 465 | t22:interface/src/extension/confidential_transfer/mod.rs:157
+6 | DefaultAccountState | Mint | 1 | 171 | t22:interface/src/extension/default_account_state/mod.rs:16
+7 | ImmutableOwner | Account | 0 | 170 | t22:interface/src/extension/immutable_owner.rs:13
+8 | MemoTransfer | Account | 1 | 171 | t22:interface/src/extension/memo_transfer/mod.rs:17
+9 | NonTransferable | Mint | 0 | 170 | t22:interface/src/extension/non_transferable.rs:13
+10 | InterestBearingConfig | Mint | 52 | 222 | t22:interface/src/extension/interest_bearing_mint/mod.rs:44
+11 | CpiGuard | Account | 1 | 171 | t22:interface/src/extension/cpi_guard/mod.rs:20
+12 | PermanentDelegate | Mint | 32 | 202 | t22:interface/src/extension/permanent_delegate.rs:18
+13 | NonTransferableAccount | Account | 0 | 170 | t22:interface/src/extension/non_transferable.rs:21
+14 | TransferHook | Mint | 64 | 234 | t22:interface/src/extension/transfer_hook/mod.rs:30
+15 | TransferHookAccount | Account | 1 | 171 | t22:interface/src/extension/transfer_hook/mod.rs:45
+16 | ConfidentialTransferFeeConfig | Mint | 129 | 299 | t22:interface/src/extension/confidential_transfer_fee/mod.rs:26
+17 | ConfidentialTransferFeeAmount | Account | 64 | 234 | t22:interface/src/extension/confidential_transfer_fee/mod.rs:53
+18 | MetadataPointer | Mint | 64 | 234 | t22:interface/src/extension/metadata_pointer/mod.rs:21
+19 | TokenMetadata | Mint | thay doi | - | do dai thay doi (sized() = false)
+20 | GroupPointer | Mint | 64 | 234 | t22:interface/src/extension/group_pointer/mod.rs:21
+21 | TokenGroup | Mint | 80 | 250 | crate ngoai spl-token-group-interface 0.7.2, src/state.rs:17
+22 | GroupMemberPointer | Mint | 64 | 234 | t22:interface/src/extension/group_member_pointer/mod.rs:21
+23 | TokenGroupMember | Mint | 72 | 242 | crate ngoai spl-token-group-interface 0.7.2, src/state.rs:68
+24 | ConfidentialMintBurn | Mint | 196 | 366 | t22:interface/src/extension/confidential_mint_burn/mod.rs:63
+25 | ScaledUiAmount | Mint | 56 | 226 | t22:interface/src/extension/scaled_ui_amount/mod.rs:53
+26 | Pausable | Mint | 33 | 203 | t22:interface/src/extension/pausable/mod.rs:22
+27 | PausableAccount | Account | 0 | 170 | t22:interface/src/extension/pausable/mod.rs:35
+28 | PermissionedBurn | Mint | 32 | 202 | t22:interface/src/extension/permissioned_burn/mod.rs:21
+
+# ErrorCode cua Anchor dung trong chuong (so | ten | tep:dong)
+101 | InstructionFallbackNotFound | anchor:lang/error/src/lib.rs:60
+102 | InstructionDidNotDeserialize | anchor:lang/error/src/lib.rs:63
+2000 | ConstraintMut | anchor:lang/error/src/lib.rs:87
+2001 | ConstraintHasOne | anchor:lang/error/src/lib.rs:90
+2002 | ConstraintSigner | anchor:lang/error/src/lib.rs:93
+2003 | ConstraintRaw | anchor:lang/error/src/lib.rs:96
+2004 | ConstraintOwner | anchor:lang/error/src/lib.rs:99
+2005 | ConstraintRentExempt | anchor:lang/error/src/lib.rs:102
+2006 | ConstraintSeeds | anchor:lang/error/src/lib.rs:105
+2007 | ConstraintExecutable | anchor:lang/error/src/lib.rs:108
+2009 | ConstraintAssociated | anchor:lang/error/src/lib.rs:114
+2011 | ConstraintClose | anchor:lang/error/src/lib.rs:120
+2012 | ConstraintAddress | anchor:lang/error/src/lib.rs:123
+2013 | ConstraintZero | anchor:lang/error/src/lib.rs:126
+2014 | ConstraintTokenMint | anchor:lang/error/src/lib.rs:129
+2015 | ConstraintTokenOwner | anchor:lang/error/src/lib.rs:132
+2040 | ConstraintDuplicateMutableAccount | anchor:lang/error/src/lib.rs:213
+3001 | AccountDiscriminatorNotFound | anchor:lang/error/src/lib.rs:259
+3002 | AccountDiscriminatorMismatch | anchor:lang/error/src/lib.rs:262
+3003 | AccountDidNotDeserialize | anchor:lang/error/src/lib.rs:265
+3005 | AccountNotEnoughKeys | anchor:lang/error/src/lib.rs:271
+3007 | AccountOwnedByWrongProgram | anchor:lang/error/src/lib.rs:277
+3008 | InvalidProgramId | anchor:lang/error/src/lib.rs:280
+3009 | InvalidProgramExecutable | anchor:lang/error/src/lib.rs:283
+3010 | AccountNotSigner | anchor:lang/error/src/lib.rs:286
+3012 | AccountNotInitialized | anchor:lang/error/src/lib.rs:292
+4100 | DeclaredProgramIdMismatch | anchor:lang/error/src/lib.rs:312
+
+# Cong tinh nang tren mang chinh (ten | slot kich hoat | epoch); nguon phan-tich/cong-tinh-nang.txt, slot 484.308.550
+replace_spl_token_with_p_token | 419.472.000 | 971
+provide_instruction_data_offset_in_vm_r2 | 410.400.000 | 950
+create_account_allow_prefund | 422.928.004 | 979
+direct_account_pointers_in_program_input | 476.064.000 | 1102
+increase_cpi_account_info_limit | 403.056.000 | 933
+zk_elgamal_proof_program_enabled | 315.792.000 | 731
+disable_zk_elgamal_proof_program | 347.760.000 | 805
+reenable_zk_elgamal_proof_program | 424.224.000 | 982
+virtual_address_space_adjustments | 473.472.000 | 1096
+account_data_direct_mapping | 473.904.000 | 1097
+enable_sbpf_v3_deployment_and_execution | 428.976.000 | 993
+disable_sbpf_v0_v1_v2_deployment | 479.952.000 | 1111
+replace_ata_with_p_ata | chua bat | -
+raise_cpi_nesting_limit_to_8 | chua bat | -
+zk_token_sdk_enabled | chua bat | -
+pass_input_metadata_in_vm_r3_r5 | chua bat | -
+invoke_signed_v2 | chua bat | -

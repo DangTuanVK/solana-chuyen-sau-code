@@ -1,0 +1,117 @@
+chuong trinh S = 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P (sua_trai_phep.so, 2152 byte); chu cua Z = 6k78AbasGMFFrhG95Pj6jQbqkVt7FQMhVgemxJovWKR6
+X, Y, W: chu S; Z: chu khac; moi tai khoan 1000000 lamport, 8 byte du lieu (W toan 0)
+gioi han CU mac dinh cua giao dich: 200000 (mot lenh khong phai builtin)
+tep trong cot 'noi sinh loi': vm.rs, serialization.rs thuoc agave/program-runtime/src; instruction_accounts.rs, transaction.rs thuoc agave/transaction-context/src
+[a] sua du lieu Z (khong so huu, ghi): InstructionError(0, ExternalAccountDataModified), CU = 200000
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P invoke [1]
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P consumed 61 of 200000 compute units
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P failed: instruction modified data of an account it does not own
+  Z: lamport 1000000 -> 1000000, du lieu 8 byte (byte 0: 0x01 -> 0x01), chu khac -> khac (khong doi)
+  phi 5000 lamport; tai khoan duoc ghi lai: 1
+[b] giam 1 lamport cua Z (khong so huu, ghi), cong vao X: InstructionError(0, ExternalAccountLamportSpend), CU = 96
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P invoke [1]
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P consumed 96 of 200000 compute units
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P failed: instruction spent from the balance of an account it does not own
+  Z: lamport 1000000 -> 1000000, du lieu 8 byte (byte 0: 0x01 -> 0x01), chu khac -> khac (khong doi)
+  X: lamport 1000000 -> 1000000, du lieu 8 byte (byte 0: 0x01 -> 0x01), chu S -> S (khong doi)
+  phi 5000 lamport; tai khoan duoc ghi lai: 1
+[b2] giam 1 lamport cua Z (khong so huu, chi doc), cong vao X: InstructionError(0, ExternalAccountLamportSpend), CU = 96
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P invoke [1]
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P consumed 96 of 200000 compute units
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P failed: instruction spent from the balance of an account it does not own
+  Z: lamport 1000000 -> 1000000, du lieu 8 byte (byte 0: 0x01 -> 0x01), chu khac -> khac (khong doi)
+  X: lamport 1000000 -> 1000000, du lieu 8 byte (byte 0: 0x01 -> 0x01), chu S -> S (khong doi)
+  phi 5000 lamport; tai khoan duoc ghi lai: 1
+[b3] tang 1 lamport cua Z (khong so huu, ghi), tru o X: Ok, CU = 96
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P invoke [1]
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P consumed 96 of 200000 compute units
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P success
+  Z: lamport 1000000 -> 1000001, du lieu 8 byte (byte 0: 0x01 -> 0x01), chu khac -> khac
+  X: lamport 1000000 -> 999999, du lieu 8 byte (byte 0: 0x01 -> 0x01), chu S -> S
+  phi 5000 lamport; tai khoan duoc ghi lai: 3
+[c] tang 1 lamport cua Y (so huu, chi doc), tru o X: InstructionError(0, ReadonlyLamportChange), CU = 96
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P invoke [1]
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P consumed 96 of 200000 compute units
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P failed: instruction changed the balance of a read-only account
+  Y: lamport 1000000 -> 1000000, du lieu 8 byte (byte 0: 0x01 -> 0x01), chu S -> S (khong doi)
+  X: lamport 1000000 -> 1000000, du lieu 8 byte (byte 0: 0x01 -> 0x01), chu S -> S (khong doi)
+  phi 5000 lamport; tai khoan duoc ghi lai: 1
+[d] tru 10 lamport o X, cong 9 vao Y (deu so huu, ghi): InstructionError(0, UnbalancedInstruction), CU = 96
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P invoke [1]
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P consumed 96 of 200000 compute units
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P success
+  X: lamport 1000000 -> 1000000, du lieu 8 byte (byte 0: 0x01 -> 0x01), chu S -> S (khong doi)
+  Y: lamport 1000000 -> 1000000, du lieu 8 byte (byte 0: 0x01 -> 0x01), chu S -> S (khong doi)
+  phi 5000 lamport; tai khoan duoc ghi lai: 1
+[e] sua du lieu Y (so huu, chi doc): InstructionError(0, ReadonlyDataModified), CU = 200000
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P invoke [1]
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P consumed 61 of 200000 compute units
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P failed: instruction modified data of a read-only account
+  Y: lamport 1000000 -> 1000000, du lieu 8 byte (byte 0: 0x01 -> 0x01), chu S -> S (khong doi)
+  phi 5000 lamport; tai khoan duoc ghi lai: 1
+[f] doi chu X (so huu, ghi, du lieu khac 0): InstructionError(0, ModifiedProgramId), CU = 68
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P invoke [1]
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P consumed 68 of 200000 compute units
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P failed: instruction illegally modified the program id of an account
+  X: lamport 1000000 -> 1000000, du lieu 8 byte (byte 0: 0x01 -> 0x01), chu S -> S (khong doi)
+  phi 5000 lamport; tai khoan duoc ghi lai: 1
+[f2] doi chu W (so huu, ghi, du lieu toan 0): Ok, CU = 68
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P invoke [1]
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P consumed 68 of 200000 compute units
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P success
+  W: lamport 1000000 -> 1000000, du lieu 8 byte (byte 0: 0x00 -> 0x00), chu S -> khac
+  phi 5000 lamport; tai khoan duoc ghi lai: 2
+[f3] doi chu Z (khong so huu, ghi): InstructionError(0, ModifiedProgramId), CU = 68
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P invoke [1]
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P consumed 68 of 200000 compute units
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P failed: instruction illegally modified the program id of an account
+  Z: lamport 1000000 -> 1000000, du lieu 8 byte (byte 0: 0x01 -> 0x01), chu khac -> khac (khong doi)
+  phi 5000 lamport; tai khoan duoc ghi lai: 1
+[g] tang co du lieu X them 10.241 byte: InstructionError(0, InvalidRealloc), CU = 63
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P invoke [1]
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P consumed 63 of 200000 compute units
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P failed: Failed to reallocate account data
+  X: lamport 1000000 -> 1000000, du lieu 8 byte (byte 0: 0x01 -> 0x01), chu S -> S (khong doi)
+  phi 5000 lamport; tai khoan duoc ghi lai: 1
+[g2] tang co du lieu X them 10.240 byte: InsufficientFundsForRent { account_index: 1 }, CU = 63
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P invoke [1]
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P consumed 63 of 200000 compute units
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P success
+  X: lamport 1000000 -> 1000000, du lieu 8 byte (byte 0: 0x01 -> 0x01), chu S -> S (khong doi)
+  phi 5000 lamport; tai khoan duoc ghi lai: 1
+[g3] tang co du lieu Z (khong so huu, ghi) them 1 byte: InstructionError(0, ExternalAccountDataModified), CU = 63
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P invoke [1]
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P consumed 63 of 200000 compute units
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P failed: instruction modified data of an account it does not own
+  Z: lamport 1000000 -> 1000000, du lieu 8 byte (byte 0: 0x01 -> 0x01), chu khac -> khac (khong doi)
+  phi 5000 lamport; tai khoan duoc ghi lai: 1
+[h] tru 10 lamport o X, cong 10 vao Y (doi chung): Ok, CU = 96
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P invoke [1]
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P consumed 96 of 200000 compute units
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P success
+  X: lamport 1000000 -> 999990, du lieu 8 byte (byte 0: 0x01 -> 0x01), chu S -> S
+  Y: lamport 1000000 -> 1000010, du lieu 8 byte (byte 0: 0x01 -> 0x01), chu S -> S
+  phi 5000 lamport; tai khoan duoc ghi lai: 3
+[i] sua du lieu X (so huu, ghi; doi chung): Ok, CU = 66
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P invoke [1]
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P consumed 66 of 200000 compute units
+  | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P success
+  X: lamport 1000000 -> 1000000, du lieu 8 byte (byte 0: 0x01 -> 0xfe), chu S -> S
+  phi 5000 lamport; tai khoan duoc ghi lai: 2
+== bang tong hop (moi truong hop deu co ket cuc thuc-thi va mat 5000 lamport phi)
+   | thao tac                                                 | loi                                               |     CU | noi sinh loi
+a  | sua du lieu Z (khong so huu, ghi)                        | InstructionError(0, ExternalAccountDataModified)  | 200000 | may ao: vi pham truy cap, doi ma o vm.rs:424-476 (tieu het CU: vm.rs:399-415)
+b  | giam 1 lamport cua Z (khong so huu, ghi), cong vao X     | InstructionError(0, ExternalAccountLamportSpend)  |     96 | set_lamports, instruction_accounts.rs:122-124
+b2 | giam 1 lamport cua Z (khong so huu, chi doc), cong vao X | InstructionError(0, ExternalAccountLamportSpend)  |     96 | set_lamports, instruction_accounts.rs:122-124
+b3 | tang 1 lamport cua Z (khong so huu, ghi), tru o X        | Ok                                                |     96 | -
+c  | tang 1 lamport cua Y (so huu, chi doc), tru o X          | InstructionError(0, ReadonlyLamportChange)        |     96 | set_lamports, instruction_accounts.rs:126-128
+d  | tru 10 lamport o X, cong 9 vao Y (deu so huu, ghi)       | InstructionError(0, UnbalancedInstruction)        |     96 | TransactionContext::pop, transaction.rs:641-649
+e  | sua du lieu Y (so huu, chi doc)                          | InstructionError(0, ReadonlyDataModified)         | 200000 | may ao: vi pham truy cap, doi ma o vm.rs:424-476 (tieu het CU: vm.rs:399-415)
+f  | doi chu X (so huu, ghi, du lieu khac 0)                  | InstructionError(0, ModifiedProgramId)            |     68 | set_owner, instruction_accounts.rs:101-103
+f2 | doi chu W (so huu, ghi, du lieu toan 0)                  | Ok                                                |     68 | -
+f3 | doi chu Z (khong so huu, ghi)                            | InstructionError(0, ModifiedProgramId)            |     68 | set_owner, instruction_accounts.rs:93-95
+g  | tang co du lieu X them 10.241 byte                       | InstructionError(0, InvalidRealloc)               |     63 | deserialize_parameters_for_abiv1, serialization.rs:678-682
+g2 | tang co du lieu X them 10.240 byte                       | InsufficientFundsForRent { account_index: 1 }     |     63 | muc giao dich: verify_changes, svm/src/rent_calculator.rs:172-174
+g3 | tang co du lieu Z (khong so huu, ghi) them 1 byte        | InstructionError(0, ExternalAccountDataModified)  |     63 | can_data_be_resized, instruction_accounts.rs:358-364
+h  | tru 10 lamport o X, cong 10 vao Y (doi chung)            | Ok                                                |     96 | -
+i  | sua du lieu X (so huu, ghi; doi chung)                   | Ok                                                |     66 | -

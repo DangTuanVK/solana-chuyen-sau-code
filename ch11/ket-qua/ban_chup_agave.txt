@@ -1,0 +1,80 @@
+# ban_chup: cac thanh phan cua ban chup tren Bank kiem thu (may khong co io_uring)
+## 1. Chuan bi nhu bank_to_full_snapshot_archive: squash, rehash, flush, clean (slot 2)
+bam bank khong doi sau rehash: true
+latest_full_snapshot_slot = Some(2)
+get_snapshot_storages(None):
+  3 tep tai khoan, tong 228.920 byte
+    accounts/0.0 (AppendVec): 70.024 byte, 324 ban ghi (0 ban 0 lamport), song 70.024 byte
+    accounts/1.1 (AppendVec): 408 byte, 3 ban ghi (0 ban 0 lamport), song 408 byte
+    accounts/2.2 (AppendVec): 158.488 byte, 5 ban ghi (0 ban 0 lamport), song 158.488 byte
+SnapshotHash = 9gHCZipnt1M5qMcVG7mHCeRB2TmmtA3ZvrCByvoWNktu ; checksum LtHash = 9gHCZipnt1M5qMcVG7mHCeRB2TmmtA3ZvrCByvoWNktu ; bang nhau: true
+ZstdConfig::default().compression_level = 0
+SnapshotVersion::default() = "1.2.0"
+ten tep ban chup day du: snapshot-2-9gHCZipnt1M5qMcVG7mHCeRB2TmmtA3ZvrCByvoWNktu.tar.zst
+## 2. Tep bank snapshots/2/2 (serialize_bank_snapshot_into, wincode)
+kich thuoc: 15.148 byte
+2.048 byte LtHash nam o offset Some(13067); sau no con 33 byte (the Option + block_id 32 byte)
+byte ngay truoc LtHash (the Some): 0x01; 33 byte cuoi tep: 010000000000000000000000000000000000000000000000000000000000000000
+bam bank (32 byte) xuat hien trong tep o offset Some(289)
+checksum 32 byte cua LtHash xuat hien trong tep: false
+doc lai bang fields_from_stream: slot = 2, hash = ZKh4LoqgAiS8umYeWzPswhNAeMdtDA4XY2P5PTsidJF, parent_hash = 82TqF91L12feVF3dVEy1bHwp3LicM26vxt3VX9bnQgow, signature_count = 0, capitalization = 1.704.539.841.831
+  hash doc lai == bank.hash(): true; accounts_lt_hash doc lai == LtHash cua bank: true
+tep snapshots/status_cache (serialize_status_cache_into): 155 byte, 3 slot delta
+## 3. Goi ham that cua Agave
+io_uring_supported() = false
+SnapshotConfig mac dinh: use_direct_io = true, use_registered_io_uring_buffers = true
+bank_to_full_snapshot_archive(mac dinh)            -> Err: I/O error: Function not implemented (os error 38)
+bank_to_full_snapshot_archive(khong direct I/O)    -> Err: I/O error: Function not implemented (os error 38)
+tep con lai trong thu muc ban chup sau hai lan goi: []
+agave_fs::dirs::remove_dir_all(thu muc rong)       -> panic tai agave/fs/src/dirs.rs:12: assertion failed: io_uring_supported()
+storage_file_buf_reader (dung khi dung lai chi muc) -> Err: Function not implemented (os error 38)
+## 4. Phep kiem luc khoi dong: verify_snapshot_bank (verify_accounts + verify_hash)
+tep nguyen ven: true (so dong error!: 0)
+calculate_accounts_lt_hash_at_startup_from_index == LtHash cua bank: true
+dao 1 bit o byte 136 cua ban ghi B (byte du lieu dau): verify_snapshot_bank = false
+    error!: Verifying accounts failed: accounts lattice hashes do not match, expected: 9gHCZipnt1M5qMcVG7mHCeRB2TmmtA3ZvrCByvoWNktu, calculated: G2PCXBxkNkW5vgqvLzWxDtYYWANkroHpT5sx9Jqi7zhE
+dao 1 bit o byte  48 cua ban ghi B (lamports): verify_snapshot_bank = false
+    error!: Verifying accounts failed: accounts lattice hashes do not match, expected: 9gHCZipnt1M5qMcVG7mHCeRB2TmmtA3ZvrCByvoWNktu, calculated: E3pyoa2tzLD5AFiwxRMvHb8WHkCV7rLRHzfs1WpPPqsY
+dao 1 bit o byte  64 cua ban ghi B (owner): verify_snapshot_bank = false
+    error!: Verifying accounts failed: accounts lattice hashes do not match, expected: 9gHCZipnt1M5qMcVG7mHCeRB2TmmtA3ZvrCByvoWNktu, calculated: 63vuL8BaZUZtTF1BajZ7KGTFXSaaJSCubonCwfNSW1uH
+dao 1 bit o byte  16 cua ban ghi B (pubkey; chi muc dang song van giu khoa dung): verify_snapshot_bank = true
+dao 1 bit o byte  96 cua ban ghi B (executable): verify_snapshot_bank = false
+    error!: Verifying accounts failed: accounts lattice hashes do not match, expected: 9gHCZipnt1M5qMcVG7mHCeRB2TmmtA3ZvrCByvoWNktu, calculated: D6H5MX3pjxNQMzn834CkUVExW8EBM1hn2C2Yg4ESVM6H
+dao 1 bit o byte   8 cua ban ghi B (data_len): verify_snapshot_bank = false
+    error!: Verifying accounts failed: accounts lattice hashes do not match, expected: 9gHCZipnt1M5qMcVG7mHCeRB2TmmtA3ZvrCByvoWNktu, calculated: 4U28oFQLzH8yNVDKKcciPP2HXGMWzq3aG7cnSzAzTaDL
+dao 1 bit o byte  56 cua ban ghi B (rent_epoch): verify_snapshot_bank = true
+dao 1 bit o byte   0 cua ban ghi B (write_version_obsolete): verify_snapshot_bank = true
+dao 1 bit o byte 104 cua ban ghi B (bam cu 32 byte): verify_snapshot_bank = true
+dao 1 bit o byte 300 cua ban ghi B (byte du lieu cuoi): verify_snapshot_bank = false
+    error!: Verifying accounts failed: accounts lattice hashes do not match, expected: 9gHCZipnt1M5qMcVG7mHCeRB2TmmtA3ZvrCByvoWNktu, calculated: Snt9gxfWzgGiCQZ61vhNAHbsNEE9sEczVU9hidQonkg
+dao 1 bit o byte 302 cua ban ghi B (byte dem cuoi ban ghi): verify_snapshot_bank = true
+sau khi tra lai cac byte: true
+## 5. Ban chup tang dan: slot 3 (dong B, mint chuyen 1 lamport cho A), goc day du = slot 2
+get_snapshot_storages(Some(2)):
+  1 tep tai khoan, tong 158.728 byte
+    accounts/3.3 (AppendVec): 158.728 byte, 8 ban ghi (1 ban 0 lamport), song 158.728 byte
+ban ghi cua B trong tep slot 3: [(0, 0)]
+get_account(B) o slot 3: None
+ten tep ban chup tang dan: incremental-snapshot-2-3-wknkPrHCp5KFw6tCC1atY2JLjdNAXQr8RHVLdGHocUJ.tar.zst
+de so sanh, get_snapshot_storages(None) o slot 3:
+  2 tep tai khoan, tong 228.752 byte
+    accounts/0.0 (AppendVec): 70.024 byte, 324 ban ghi (0 ban 0 lamport), song 70.024 byte
+    accounts/3.3 (AppendVec): 158.728 byte, 8 ban ghi (1 ban 0 lamport), song 158.728 byte
+verify_snapshot_bank o slot 3: true
+## 6. [sach] Tep tar.zst dong bang ma cua sach theo bo cuc cua archive_snapshot
+day du, slot 2: 6 muc, tong noi dung 244.228 byte
+    version                              5 byte
+    snapshots/2/2                   15.148 byte
+    snapshots/status_cache             155 byte
+    accounts/0.0                    70.024 byte
+    accounts/1.1                       408 byte
+    accounts/2.2                   158.488 byte
+    [do] kich thuoc sau khi nen zstd muc 0: 14.866 byte
+tang dan, slot 3: 4 muc, tong noi dung 174.205 byte
+    version                              5 byte
+    snapshots/3/3                   15.204 byte
+    snapshots/status_cache             268 byte
+    accounts/3.3                   158.728 byte
+    [do] kich thuoc sau khi nen zstd muc 0: 3.457 byte
+(phep kiem o muc 4 chay tren chi muc dang song: byte pubkey trong tep khong duoc doc lai. Khi nap ban chup that,
+ generate_index doc pubkey tu tep va tinh LtHash tu noi dung tep, nen pubkey sai cung lam lech LtHash.)

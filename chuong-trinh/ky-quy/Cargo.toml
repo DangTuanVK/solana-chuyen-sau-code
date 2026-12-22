@@ -1,0 +1,28 @@
+# Chương trình ký quỹ (escrow) của chương 12, bản no_std tự đọc vùng đầu vào (SBPF v3).
+# Không dùng thư viện nào. Sáu cờ tính năng dựng các BẢN LỖI để minh họa tấn công (chương 12,
+# mục 12.2.4 và 12.4); bản mặc định (không cờ) là bản đúng. Mỗi cờ bỏ đúng một phép kiểm.
+[package]
+name = "ky-quy"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[features]
+default = []
+bo_owner = []    # bỏ kiểm chủ sở hữu (tầng runtime) của tài khoản trạng thái và của kho
+bo_chu_ky = []   # bỏ kiểm chữ ký người bán ở lệnh huy -> lỗi "thiếu kiểm chữ ký"
+bo_bump = []     # nhận bump từ dữ liệu lệnh thay cho bump chuẩn lưu trong trạng thái
+bo_cpi = []      # bỏ kiểm chương trình đích của CPI (gọi chương trình token bất kỳ)
+bo_xoa = []      # đóng tài khoản nhưng không xóa dữ liệu -> hồi sinh
+bo_quan_he = []  # nhan: bỏ kiểm quan hệ mint/chủ của seller_y và kho -> trả bằng mint vô giá trị
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+
+[workspace]

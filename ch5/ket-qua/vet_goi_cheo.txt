@@ -1,0 +1,88 @@
+== diem dung 1, lan 1: execute_loaded_transaction (transaction_processor.rs:1115)
+#0  solana_svm::transaction_processor::TransactionBatchProcessor::execute_loaded_transaction  [agave/svm/src/transaction_processor.rs:1115]
+#1  solana_svm::transaction_processor::TransactionBatchProcessor::load_and_execute_sanitized_transactions  [agave/svm/src/transaction_processor.rs:629]
+#2  svm_thu::MoiTruong::thuc_thi_byte  [src/lib.rs:623]
+#3  svm_thu::MoiTruong::thuc_thi_phien_ban  [src/lib.rs:578]
+#4  svm_thu::MoiTruong::thuc_thi  [src/lib.rs:573]
+#5  goi_cheo::main::{closure#0}  [examples/goi_cheo.rs:54]
+#6  goi_cheo::main  [examples/goi_cheo.rs:57]
+== diem dung 2, lan 1: process_executable_chain (invoke_context.rs:635)
+#0  solana_program_runtime::invoke_context::InvokeContext::process_executable_chain  [src/invoke_context.rs:635]
+#1  solana_program_runtime::invoke_context::InvokeContext::process_instruction  [src/invoke_context.rs:606]
+#2  solana_program_runtime::invoke_context::InvokeContext::process_message  [agave/program-runtime/src/invoke_context.rs:518]
+#3  solana_svm::transaction_processor::TransactionBatchProcessor::execute_loaded_transaction  [agave/svm/src/transaction_processor.rs:1190]
+#4  solana_svm::transaction_processor::TransactionBatchProcessor::load_and_execute_sanitized_transactions  [agave/svm/src/transaction_processor.rs:629]
+#5  svm_thu::MoiTruong::thuc_thi_byte  [src/lib.rs:623]
+#6  svm_thu::MoiTruong::thuc_thi_phien_ban  [src/lib.rs:578]
+#7  svm_thu::MoiTruong::thuc_thi  [src/lib.rs:573]
+#8  goi_cheo::main::{closure#0}  [examples/goi_cheo.rs:54]
+#9  goi_cheo::main  [examples/goi_cheo.rs:57]
+   do_sau=1 instruction_stack=[0] do_dai_vet=2 cu_con_lai=200000
+== diem dung 3, lan 1: JitProgram::invoke, vao ma JIT cua simple-transfer (jit.rs:83)
+#0  solana_sbpf::program::JitProgram::invoke  [solana-sbpf-0.27.0/src/jit.rs:84]
+#1  solana_sbpf::vm::EbpfVm::execute_program  [solana-sbpf-0.27.0/src/vm.rs:442]
+#2  solana_program_runtime::vm::execute  [src/vm.rs:348]
+#3  solana_bpf_loader_program::process_instruction_inner  [src/lib.rs:174]
+#4  solana_bpf_loader_program::{impl#0}::rust  [src/lib.rs:112]
+#5  solana_sbpf::program::BuiltinFunctionDefinition::vm::{closure#0}  [solana-sbpf-0.27.0/src/program.rs:573]
+#6  solana_sbpf::vm::EncryptedHostAddressToEbpfVm::with_vm  [solana-sbpf-0.27.0/src/vm.rs:572]
+#7  solana_sbpf::program::BuiltinFunctionDefinition::vm  [solana-sbpf-0.27.0/src/program.rs:572]
+#8  solana_sbpf::vm::EbpfVm::invoke_function  [solana-sbpf-0.27.0/src/vm.rs:492]
+#9  solana_program_runtime::invoke_context::InvokeContext::process_executable_chain  [src/invoke_context.rs:698]
+#10 solana_program_runtime::invoke_context::InvokeContext::process_instruction  [src/invoke_context.rs:606]
+#11 solana_program_runtime::invoke_context::InvokeContext::process_message  [agave/program-runtime/src/invoke_context.rs:518]
+#12 solana_svm::transaction_processor::TransactionBatchProcessor::execute_loaded_transaction  [agave/svm/src/transaction_processor.rs:1190]
+#13 solana_svm::transaction_processor::TransactionBatchProcessor::load_and_execute_sanitized_transactions  [agave/svm/src/transaction_processor.rs:629]
+#14 svm_thu::MoiTruong::thuc_thi_byte  [src/lib.rs:623]
+#15 svm_thu::MoiTruong::thuc_thi_phien_ban  [src/lib.rs:578]
+#16 svm_thu::MoiTruong::thuc_thi  [src/lib.rs:573]
+#17 goi_cheo::main::{closure#0}  [examples/goi_cheo.rs:54]
+#18 goi_cheo::main  [examples/goi_cheo.rs:57]
+== diem dung 4, lan 1: cpi_common (cpi.rs:994)
+#0  solana_program_runtime::cpi::cpi_common  [agave/program-runtime/src/cpi.rs:994]
+#1  solana_syscalls::cpi::{impl#0}::rust  [src/cpi.rs:23]
+#2  solana_sbpf::program::BuiltinFunctionDefinition::vm::{closure#0}  [solana-sbpf-0.27.0/src/program.rs:573]
+#3  solana_sbpf::vm::EncryptedHostAddressToEbpfVm::with_vm  [solana-sbpf-0.27.0/src/vm.rs:572]
+#4  solana_sbpf::program::BuiltinFunctionDefinition::vm  [solana-sbpf-0.27.0/src/program.rs:572]
+#5  (ma may do JIT sinh; gdb khong lan nguoc tiep duoc)
+   do_sau=1 instruction_stack=[0] do_dai_vet=2 cu_con_lai=198885
+   account_infos_len=3 signers_seeds_len=0
+== diem dung 2, lan 2: process_executable_chain (invoke_context.rs:635)
+#0  solana_program_runtime::invoke_context::InvokeContext::process_executable_chain  [src/invoke_context.rs:635]
+#1  solana_program_runtime::invoke_context::InvokeContext::process_instruction  [src/invoke_context.rs:606]
+#2  solana_program_runtime::cpi::cpi_common  [agave/program-runtime/src/cpi.rs:1045]
+#3  solana_syscalls::cpi::{impl#0}::rust  [src/cpi.rs:23]
+#4  solana_sbpf::program::BuiltinFunctionDefinition::vm::{closure#0}  [solana-sbpf-0.27.0/src/program.rs:573]
+#5  solana_sbpf::vm::EncryptedHostAddressToEbpfVm::with_vm  [solana-sbpf-0.27.0/src/vm.rs:572]
+#6  solana_sbpf::program::BuiltinFunctionDefinition::vm  [solana-sbpf-0.27.0/src/program.rs:572]
+#7  (ma may do JIT sinh; gdb khong lan nguoc tiep duoc)
+   do_sau=2 instruction_stack=[0, 1] do_dai_vet=3 cu_con_lai=197939
+== diem dung 5, lan 1: than diem vao cua System Program (system_processor.rs:320)
+#0  solana_system_program::system_processor::{impl#6}::rust::process_instruction_inner  [src/system_processor.rs:320]
+#1  solana_system_program::system_processor::{impl#6}::rust::{closure#0}  [agave/program-runtime/src/invoke_context.rs:93]
+#3  solana_system_program::system_processor::{impl#6}::rust  [src/system_processor.rs:319]
+#4  solana_sbpf::program::BuiltinFunctionDefinition::vm::{closure#0}  [solana-sbpf-0.27.0/src/program.rs:573]
+#5  solana_sbpf::vm::EncryptedHostAddressToEbpfVm::with_vm  [solana-sbpf-0.27.0/src/vm.rs:572]
+#6  solana_sbpf::program::BuiltinFunctionDefinition::vm  [solana-sbpf-0.27.0/src/program.rs:572]
+#7  solana_sbpf::vm::EbpfVm::invoke_function  [solana-sbpf-0.27.0/src/vm.rs:492]
+#8  solana_program_runtime::invoke_context::InvokeContext::process_executable_chain  [src/invoke_context.rs:698]
+#9  solana_program_runtime::invoke_context::InvokeContext::process_instruction  [src/invoke_context.rs:606]
+#10 solana_program_runtime::cpi::cpi_common  [agave/program-runtime/src/cpi.rs:1045]
+#11 solana_syscalls::cpi::{impl#0}::rust  [src/cpi.rs:23]
+#12 solana_sbpf::program::BuiltinFunctionDefinition::vm::{closure#0}  [solana-sbpf-0.27.0/src/program.rs:573]
+#13 solana_sbpf::vm::EncryptedHostAddressToEbpfVm::with_vm  [solana-sbpf-0.27.0/src/vm.rs:572]
+#14 solana_sbpf::program::BuiltinFunctionDefinition::vm  [solana-sbpf-0.27.0/src/program.rs:572]
+#15 (ma may do JIT sinh; gdb khong lan nguoc tiep duoc)
+   do_sau=2 instruction_stack=[0, 1] do_dai_vet=3 cu_con_lai=197789
+ghi chu: duong dan src/... tinh tu thu muc crate cua ham (agave/program-runtime, agave/programs/system,
+         agave/programs/bpf_loader, agave/syscalls); cac khung core:: va alloc:: da luoc (so khung giu nguyen cua gdb).
+         solana_syscalls::cpi::{impl#0} la impl BuiltinFunctionDefinition for SyscallInvokeSignedRust;
+         solana_system_program::system_processor::{impl#6} va solana_bpf_loader_program::{impl#0} la diem vao
+         Entrypoint do macro declare_process_instruction! sinh ra.
+         Ngan xep day du o tang 2 = ngan xep cua diem dung 5 (toi khung ma JIT) noi voi ngan xep cua diem dung 3.
+== so lan dung:
+  diem dung 1: 1 lan
+  diem dung 2: 2 lan
+  diem dung 3: 1 lan
+  diem dung 4: 1 lan
+  diem dung 5: 1 lan

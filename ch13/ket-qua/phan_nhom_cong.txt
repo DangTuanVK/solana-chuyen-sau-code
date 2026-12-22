@@ -1,0 +1,57 @@
+# Phan nhom cong chua bat. Trang thai la SO DO qua RPC; nhom la phan loai cua sach (tinh tay tren tep ket qua).
+# nguon trang thai: https://api.mainnet-beta.solana.com; slot 484683504; epoch 1121; lay luc 22/12/2026 17:34 UTC
+da ghi ket-qua/cong_chua_bat.tsv: 40 cong
+
+nhom | so cong | chua-dang-ky | khong-co-tai-khoan | cho-bat | Firedancer implemented 1 / 0 / khong co muc
+thuc thi va syscall | 12 | 10 | 2 | 0 | 4 / 3 / 5
+loader | 6 | 4 | 2 | 0 | 2 / 1 / 3
+phi, tien ky gui va gioi han giao dich | 6 | 5 | 1 | 0 | 4 / 1 / 1
+shred va dong thuan | 7 | 6 | 1 | 0 | 3 / 4 / 0
+kinh te | 5 | 3 | 2 | 0 | 4 / 1 / 0
+token va ZK | 4 | 2 | 2 | 0 | 2 / 2 / 0
+tong | 40 | 30 | 10 | 0 |
+
+so cong co so SIMD trong mo ta: 25 / 40
+so cong theo chuong: {2: 1, 3: 6, 4: 1, 5: 3, 6: 14, 7: 4, 8: 1, 10: 6, 12: 4}
+
+nhom | ten | trang thai | SIMD | chuong | Firedancer | hang so
+thuc thi va syscall | blake3_syscall_enabled | chua-dang-ky | - | 6 | implemented 0 | -
+thuc thi va syscall | libsecp256k1_fail_on_bad_count | chua-dang-ky | - | 2 | implemented 1 | -
+thuc thi va syscall | enable_big_mod_exp_syscall | chua-dang-ky | 0529 | 6 | implemented 1 | -
+thuc thi va syscall | remaining_compute_units_syscall_enabled | chua-dang-ky | - | 6 | implemented 0 | -
+thuc thi va syscall | disable_sbpf_v0_execution | khong-co-tai-khoan | 0161 | 6 | khong co muc | -
+thuc thi va syscall | reenable_sbpf_v0_execution | khong-co-tai-khoan | - | 6 | implemented 1 | -
+thuc thi va syscall | raise_cpi_nesting_limit_to_8 | chua-dang-ky | 0268 | 5 | implemented 0 | MAX_INSTRUCTION_STACK_DEPTH 5 -> 9
+thuc thi va syscall | early_instruction_trace_overflow_detection | chua-dang-ky | 0582 | 5 | khong co muc | -
+thuc thi va syscall | pass_input_metadata_in_vm_r3_r5 | chua-dang-ky | 0683 | 6 | khong co muc | -
+thuc thi va syscall | secp256r1_syscall_enabled | chua-dang-ky | 0565 | 6 | implemented 1 | -
+thuc thi va syscall | single_program_runtime_environment | chua-dang-ky | 0688 | 6 | khong co muc | -
+thuc thi va syscall | invoke_signed_v2 | chua-dang-ky | 0670 | 5 | khong co muc | -
+loader | enable_loader_v4 | khong-co-tai-khoan | 0167 | 6 | implemented 1 | -
+loader | enable_extend_program_checked | khong-co-tai-khoan | - | 6 | implemented 0 | -
+loader | unbound_loader_v3_instruction_data | chua-dang-ky | 0648 | 6 | khong co muc | -
+loader | loader_v3_allow_prefunded_programdata | chua-dang-ky | 0684 | 6 | khong co muc | -
+loader | core_bpf_hash_validation | chua-dang-ky | 0690 | 6 | implemented 1 | -
+loader | loader_v3_remove_extend_program | chua-dang-ky | 0685 | 6 | khong co muc | -
+phi, tien ky gui va gioi han giao dich | include_loaded_accounts_data_size_in_fee_calculation | khong-co-tai-khoan | - | 3 | implemented 0 | -
+phi, tien ky gui va gioi han giao dich | set_lamports_per_byte_to_1322 | chua-dang-ky | 0437-4 | 3 | implemented 1 | lamport/byte 2575 -> 1322
+phi, tien ky gui va gioi han giao dich | set_lamports_per_byte_to_696 | chua-dang-ky | 0437-5 | 3 | implemented 1 | lamport/byte -> 696
+phi, tien ky gui va gioi han giao dich | set_lamports_per_byte_to_6960 | chua-dang-ky | 0438 | 3 | implemented 1 | lamport/byte -> 6960
+phi, tien ky gui va gioi han giao dich | relax_fee_payer_constraint | chua-dang-ky | 0290 | 3 | implemented 1 | -
+phi, tien ky gui va gioi han giao dich | increase_tx_v1_account_lock_limit | chua-dang-ky | 0596 | 3 | khong co muc | khoa tai khoan V1 64 -> 96
+shred va dong thuan | chained_merkle_conflict_duplicate_proofs | chua-dang-ky | - | 7 | implemented 0 | -
+shred va dong thuan | verify_retransmitter_signature | chua-dang-ky | - | 7 | implemented 1 | -
+shred va dong thuan | vote_only_retransmitter_signed_fec_sets | chua-dang-ky | - | 7 | implemented 0 | -
+shred va dong thuan | deprecate_legacy_vote_ixs | chua-dang-ky | - | 8 | implemented 1 | -
+shred va dong thuan | stricter_shred_validation | chua-dang-ky | 0504 | 7 | implemented 1 | -
+shred va dong thuan | vote_account_initialize_v2 | khong-co-tai-khoan | 0464 | 10 | implemented 0 | -
+shred va dong thuan | alpenglow_fast_leader_handover | chua-dang-ky | 0337 (mo ta trong ma ghi 0326) | 4 | implemented 0 | dau UpdateParent 54 byte trong khoi
+kinh te | full_inflation::devnet_and_testnet | khong-co-tai-khoan | - | 10 | implemented 1 | -
+kinh te | stake_raise_minimum_delegation_to_1_sol | khong-co-tai-khoan | - | 10 | implemented 0 | -
+kinh te | block_revenue_sharing | chua-dang-ky | 0123 | 10 | implemented 1 | -
+kinh te | double_disinflation_rate | chua-dang-ky | 0550 | 10 | implemented 1 | taper 0.15 -> 0.30
+kinh te | remove_runtime_float_ops | chua-dang-ky | 0607 | 10 | implemented 1 | -
+token va ZK | zk_token_sdk_enabled | chua-dang-ky | - | 12 | implemented 1 | -
+token va ZK | enable_zk_transfer_with_fee | khong-co-tai-khoan | - | 12 | implemented 0 | -
+token va ZK | enable_zk_proof_from_account | khong-co-tai-khoan | - | 12 | implemented 0 | -
+token va ZK | replace_ata_with_p_ata | chua-dang-ky | 0567 | 12 | implemented 1 | -

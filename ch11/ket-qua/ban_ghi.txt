@@ -1,0 +1,52 @@
+# Ban ghi AppendVec: TINH TAY bang struct cua Python; tep ba ban ghi do SACH TU DUNG theo bo cuc cua ma, khong phai
+# tep cua trinh xac thuc. Tai khoan la so lieu minh hoa co dinh (kich_ban.py).
+# quy tac: agave:accounts-db/src/append_vec.rs:54; agave:accounts-db/src/append_vec/meta.rs:11-35; agave:accounts-db/src/append_vec.rs:820-821, :1057, :1074-1134; agave:accounts-db/src/account_info.rs:16
+
+## 1. Kich thuoc luu = lam tron len boi cua 8 cua (136 + so byte du lieu)
+tai khoan khong du lieu: 0 byte du lieu -> 136 + 0 = 136 -> 136 byte (0 byte dem; phan co dinh chiem 100.0%)
+tai khoan token: 165 byte du lieu -> 136 + 165 = 301 -> 304 byte (3 byte dem; phan co dinh chiem 44.7%)
+mint: 82 byte du lieu -> 136 + 82 = 218 -> 224 byte (6 byte dem; phan co dinh chiem 60.7%)
+tai khoan stake: 200 byte du lieu -> 136 + 200 = 336 -> 336 byte (0 byte dem; phan co dinh chiem 40.5%)
+bai tap 1: 1000 byte du lieu -> 136 + 1000 = 1136 -> 1.136 byte (0 byte dem; phan co dinh chiem 12.0%)
+lon nhat 10 MiB: 10485760 byte du lieu -> 136 + 10485760 = 10485896 -> 10.485.896 byte (0 byte dem; phan co dinh chiem 0.0%)
+
+## 2. Bo cuc 136 byte co dinh (offset, so byte, truong)
+     0   8  write_version_obsolete (luon 0)
+     8   8  data_len
+    16  32  pubkey
+    48   8  lamports
+    56   8  rent_epoch
+    64  32  owner
+    96   1  executable
+    97   7  dem cua repr(C)
+   104  32  bam tung tai khoan kieu cu (luon 0)
+dinh dang struct: <QQ32sQQ32sB7x32s -> 136 byte; hai truong chet chiem 8 + 32 = 40 byte moi ban ghi
+
+## 3. Tep cua slot 10 trong vi du: ba ban ghi A, B, C
+A: offset tep 0, offset logic 0 (= 0 / 8), kich thuoc luu 136
+B: offset tep 136, offset logic 17 (= 136 / 8), kich thuoc luu 304
+C: offset tep 440, offset logic 55 (= 440 / 8), kich thuoc luu 224
+tong = 136 + 304 + 224 = 664 byte; SHA-256 cua tep = 30249f5931ca49293b7c7c8914e38baa24ead03179dbbfdb570132060134828b
+136 byte dau (ban ghi A), 16 byte moi dong:
+     0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+    16: a1 a1 a1 a1 a1 a1 a1 a1 a1 a1 a1 a1 a1 a1 a1 a1
+    32: a1 a1 a1 a1 a1 a1 a1 a1 a1 a1 a1 a1 a1 a1 a1 a1
+    48: 00 f2 05 2a 01 00 00 00 ff ff ff ff ff ff ff ff
+    64: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+    80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+    96: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+   112: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+   128: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+
+## 4. Ghi ra tep tam va doc lai
+ten tep theo quy uoc {slot}.{id}: 10.0; kich thuoc tren dia 664 byte
+offset 0: pubkey Bswb3Uye.. (A), 5000000000 lamport, data_len 0, owner 11111111.., rent_epoch 18446744073709551615, write_version 0, bam cu toan 0: True; khop ban goc: True
+offset 136: pubkey D2ZcUbtp.. (B), 2039280 lamport, data_len 165, owner Tokenkeg.., rent_epoch 18446744073709551615, write_version 0, bam cu toan 0: True; khop ban goc: True
+offset 440: pubkey EBBduioz.. (C), 1461600 lamport, data_len 82, owner Tokenkeg.., rent_epoch 18446744073709551615, write_version 0, bam cu toan 0: True; khop ban goc: True
+so ban ghi doc duoc = 3; ban ghi dau o offset 0 (tep khong co tieu de)
+
+## 5. Offset logic va tran 16 GiB
+offset logic toi da = 2^31 - 1 = 2.147.483.647; x 8 = offset tep 17.179.869.176
+tran tep = 2^31 x 8 = 17.179.869.184 byte = 16 GiB
+tep 1 GiB (bai tap 1): ban ghi cuoi cung co the bat dau o offset tep 1.073.741.688 (ban ghi 136 byte), offset logic 134.217.711; so offset logic cua tep = 134.217.728 = 2^27
+so ban ghi 304 byte (tai khoan token) vua mot tep 16 GiB: 56.512.727

@@ -1,0 +1,150 @@
+phi moi giao dich = 5000 lamport; so du toi thieu cua tai khoan 0 byte = 329600
+
+== 1. A (1 SOL) chuyen cho B (chua ton tai) hai lan trong mot lo: 10.000.000 va 20.000.000
+[T1: A->B 10.000.000] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du_sau: A=989995000 B=10000000
+[T2: A->B 20.000.000] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du_sau: A=969990000 B=30000000
+  kho sau ca lo: A=969990000 B=30000000 C=0
+
+== 2. A co 15.000.000: du cho lan dau (10.000.000), khong du cho lan hai (6.000.000)
+[T1: A->B 10.000.000] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du_sau: A=4995000 B=10000000
+[T2: A->B 6.000.000] loai=thuc-thi trang_thai=Err(InstructionError(0, Custom(1)))
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Transfer: insufficient lamports 4990000, need 6000000
+  | Program 11111111111111111111111111111111 failed: custom program error: 0x1
+  so_du_sau: A=4990000
+  kho sau ca lo: A=4990000 B=10000000 C=0
+-- 2'. cung hai giao dich, thu tu nguoc lai trong lo
+[T2: A->B 6.000.000] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du_sau: A=8995000 B=6000000
+[T1: A->B 10.000.000] loai=thuc-thi trang_thai=Err(InstructionError(0, Custom(1)))
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Transfer: insufficient lamports 8990000, need 10000000
+  | Program 11111111111111111111111111111111 failed: custom program error: 0x1
+  so_du_sau: A=8990000
+  kho sau ca lo: A=8990000 B=6000000 C=0
+-- 2''. cung hai giao dich, moi giao dich mot lo (hai loi goi SVM)
+[T1: A->B 10.000.000] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du_sau: A=4995000 B=10000000
+[T2: A->B 6.000.000] loai=thuc-thi trang_thai=Err(InstructionError(0, Custom(1)))
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Transfer: insufficient lamports 4990000, need 6000000
+  | Program 11111111111111111111111111111111 failed: custom program error: 0x1
+  so_du_sau: A=4990000
+  kho sau ca lo: A=4990000 B=10000000 C=0
+
+== 3. A co 10.005.000: T1 chuyen het (10.000.000 + phi), T2 khong con nguoi tra phi
+[T1: A->B 10.000.000] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du_sau: A=0 B=10000000
+[T2: A->B 1] loai=bi-loai trang_thai=Err(InvalidAccountForFee)
+  don_vi_tinh_toan=0 phi_chu_ky=0 phi_uu_tien=0 tai_khoan_nap=0 byte
+  so_du_sau: (khong co)
+  kho sau ca lo: A=0 B=10000000 C=0
+
+== 4. Hai nguoi gui A va C cung chuyen cho B (chua ton tai): A->B 400.000, C->B 100
+[T1: A->B 400.000] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du_sau: A=999595000 B=400000
+[T2: C->B 100] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du_sau: C=999994900 B=400100
+  kho sau ca lo: A=999595000 B=400100 C=999994900
+-- 4'. thu tu nguoc lai: C->B 100 dung truoc
+[T2: C->B 100] loai=thuc-thi trang_thai=Err(InsufficientFundsForRent { account_index: 1 })
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du_sau: C=999995000
+[T1: A->B 400.000] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du_sau: A=999595000 B=400000
+  kho sau ca lo: A=999595000 B=400000 C=999995000
+
+== 5. T2 tieu so tien T1 vua chuyen toi: A->B 10.000.000, sau do B->C 4.000.000 (B tra phi)
+[T1: A->B 10.000.000] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du_sau: A=989995000 B=10000000
+[T2: B->C 4.000.000] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du_sau: B=5995000 C=4000000
+  kho sau ca lo: A=989995000 B=5995000 C=4000000
+-- 5'. thu tu nguoc lai: B->C dung truoc
+[T2: B->C 4.000.000] loai=bi-loai trang_thai=Err(InvalidAccountForFee)
+  don_vi_tinh_toan=0 phi_chu_ky=0 phi_uu_tien=0 tai_khoan_nap=0 byte
+  so_du_sau: (khong co)
+[T1: A->B 10.000.000] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du_sau: A=989995000 B=10000000
+  kho sau ca lo: A=989995000 B=10000000 C=0
+
+== 6. Cung mot giao dich (cung chu ky) xuat hien hai lan trong lo
+  chu ky: 5H34qdCk56sK3Hc94GciFpQcW3ujKLGPminRW3TVmyV9T3nWUrjuueBZtYWbNmCwchd9f7yTLnnXbsmA2yYaqc8U (ca hai)
+[T1: A->B 10.000.000] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du_sau: A=989995000 B=10000000
+[T1 lap lai] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du_sau: A=979990000 B=20000000
+  kho sau ca lo: A=979990000 B=20000000 C=0
+  ghi chu: svm-thu khong co hai buoc kiem trung cua Bank nen giao dich chay hai lan:
+    Bank::try_lock_accounts_with_results (agave/runtime/src/bank.rs:3948-3962) tra AlreadyProcessed
+    cho giao dich trung message_hash trong cung lo; status cache (agave/runtime/src/bank/
+    check_transactions.rs:289) tra AlreadyProcessed cho giao dich da co trong khoi truoc.
+
+== 7. Ba giao dich cung ghi A va B trong mot lo: 1.000.000, 2.000.000, 3.000.000
+[T1: A->B 1.000.000] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du_sau: A=998995000 B=1000000
+[T2: A->B 2.000.000] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du_sau: A=996990000 B=3000000
+[T3: A->B 3.000.000] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du_sau: A=993985000 B=6000000
+  kho sau ca lo: A=993985000 B=6000000 C=0
+  tong CU cua lo = 450

@@ -1,0 +1,11 @@
+elf: 808 byte, e_flags=0x3
+[0_tai_khoan] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=3 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=1081 byte
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN invoke [1]
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN consumed 3 of 200000 compute units
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN success
+[1_tai_khoan] loai=thuc-thi trang_thai=Err(InstructionError(0, Custom(8)))
+  don_vi_tinh_toan=3 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=1081 byte
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN invoke [1]
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN consumed 3 of 200000 compute units
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN failed: custom program error: 0x8

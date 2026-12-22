@@ -1,0 +1,47 @@
+# Kich hoat va ngung dan co phan: MO PHONG CUA SACH bang so nguyen (Python), so cua mang thu nho la so minh hoa.
+# quy tac: stake:interface/src/warmup_cooldown_allowance.rs:5 (toc do 900 bps), stake:interface/src/warmup_cooldown_allowance.rs:55-93, stake:interface/src/state.rs:828-917 va :920-1009
+# cong thuc: han muc = min(floor(a x e x r / (c x 10000)), a); a = phan cua tai khoan, c = phan cua mang, e = co phan hieu dung cua mang, r = 900
+
+## 1. Mot lan tinh han muc
+a = 1000, c = 5000, e = 10000: floor(1000 x 10000 x 900 / (5000 x 10000)) = 180
+cung so lieu voi toc do cu 2500 bps: 500
+cham tran: a = 100 SOL, c = 20 trieu SOL, e = 400 trieu SOL: thuong = 180 SOL > a, min tra 100 SOL (kich hoat tron trong mot epoch)
+dieu kien kich hoat tron trong mot epoch: c <= e x 9% (c / e <= 0,09)
+tien it nhat 1 lamport: a = 1, c = 1.000.000, e = 1000: han muc = 0, ma cong max(han muc, 1) = 1
+nhan bao hoa: a = e = 2^64 - 1, c = 1: tu so bao hoa o 2^128 - 1, han muc = 18.446.744.073.709.551.615 (= a, khong vuot)
+
+## 2. Vi du xuyen suot voi lich su cho truoc cua dan y: effective 1000, activating 200; tai khoan 50 uy quyen o epoch 0
+epoch dich  effective  activating   buoc cuoi: (epoch, con lai, han muc, da kich hoat)
+         0          0          50   -
+         1         22          28   (1, 50, 22, 22)
+         2         46           4   (2, 28, 24, 46)
+         3         50           0   (3, 4, 4, 50)
+         4         50           0   (3, 4, 4, 50)
+day so nhan moi epoch: 22, 24, 4
+  epoch 1: floor(50 x 1000 x 900 / (200 x 10000)) = 22; min voi 50 = 22; tong 22
+  epoch 2: floor(28 x 1090 x 900 / (110 x 10000)) = 24; min voi 28 = 24; tong 46
+  epoch 3: floor(4 x 1188 x 900 / (12 x 10000)) = 35; min voi 4 = 4; tong 50
+
+## 3. Cung vi du, lich su TU DUNG theo cach cua Agave (tong trang thai cua moi uy quyen)
+mang thu nho: 1000 don vi da hieu dung tu truoc; hai uy quyen moi o epoch 0: X = 50 (tai khoan cua vi du) va Y = 150
+ epoch  effective  activating  X hieu dung  Y hieu dung  X nhan  Y nhan
+     0       1000         200            0            0       0       0
+     1       1089         111           22           67      22      67
+     2       1186          14           46          140      24      73
+     3       1200           0           50          150       4      10
+     4       1200           0           50          150       0       0
+=> X van nhan 22, 24, 4; nhung muc lich su la (1089, 111) va (1186, 14), khong phai (1090, 110) va (1188, 12):
+   moi tai khoan lam tron xuong rieng (22 + 67 = 89 < 90), nen tong cua mang nho hon 9% x 1000.
+
+## 4. Ngung dan (bai tap 1): tai khoan 1000 SOL ngung khi effective = 400 trieu SOL, deactivating = 50 trieu SOL (khong doi)
+ti le moi epoch = e x 900 / (c x 10000) = 0.72
+  sau 1 epoch: ngung them 720.000.000.000 lamport, con hieu luc 280.000.000.000 lamport = 280.000000000 SOL
+  sau 2 epoch: ngung them 201.600.000.000 lamport, con hieu luc 78.400.000.000 lamport = 78.400000000 SOL
+  sau 3 epoch: ngung them 56.448.000.000 lamport, con hieu luc 21.952.000.000 lamport = 21.952000000 SOL
+  sau 4 epoch: ngung them 15.805.440.000 lamport, con hieu luc 6.146.560.000 lamport = 6.146560000 SOL
+  sau 5 epoch: ngung them 4.425.523.200 lamport, con hieu luc 1.721.036.800 lamport = 1.721036800 SOL
+kiem bang ham trang_thai (lich su co dinh):
+  epoch 0: 1000.000000000 SOL, epoch 1: 280.000000000 SOL, epoch 2: 78.400000000 SOL, epoch 3: 21.952000000 SOL
+
+## 5. Thoi gian thuc
+mot epoch = 432.000 slot x 0,2 s = 24 gio; thoi slot 400 ms la 48 gio: han muc 9% moi epoch nay nhanh gap doi theo thoi gian thuc

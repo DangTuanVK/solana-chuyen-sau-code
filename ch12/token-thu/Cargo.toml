@@ -1,0 +1,30 @@
+# Ví dụ token và chương trình ký quỹ của chương 12, sách "Solana chuyên sâu".
+# Dùng lại môi trường thực thi svm-thu (crate của chương 3–6) qua đường dẫn; mọi giao dịch đi
+# đúng mã thực thi của Agave v4.5.0. Không thêm phụ thuộc mạng: chỉ các crate solana-* đã có
+# trong Cargo.lock của svm-thu. Xem README.md.
+[package]
+name = "token-thu"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[workspace]
+
+[dependencies]
+svm-thu = { path = "../../svm-thu" }
+solana-account = { version = "5.1.1", features = ["wincode"] }
+solana-instruction = "4.0.0"
+solana-keypair = "4.0.0"
+solana-pubkey = "4.4.0"
+solana-signer = "4.0.0"
+solana-system-interface = { version = "3.3.0", features = ["alloc", "serde", "wincode"] }
+solana-system-program = { path = "../../../code-solana/agave/programs/system", features = ["agave-unstable-api"] }
+solana-transaction = { version = "6.0.0", features = ["wincode"] }
+solana-sdk-ids = "3.1.0"
+solana-program-runtime = { path = "../../../code-solana/agave/program-runtime", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-transaction-error = "4.1.0"
+solana-instruction-error = "3.1.0"
+
+[profile.dev]
+debug = "line-tables-only"

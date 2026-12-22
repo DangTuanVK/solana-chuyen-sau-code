@@ -1,0 +1,51 @@
+# Loi giai hai bai toan co loi giai va bon bai tap cua chuong 10; kiem cheo giua cac chuong trinh.
+# loai so ghi o tung muc; so do mang chinh doc lai tu ket-qua/thuong_epoch_rpc.json va ket-qua/kinh_te_rpc.json (khong goi mang).
+
+## Bai toan 1 (SO DO mang chinh): tinh lai thuong epoch E cua mot tai khoan stake
+  nguon: https://api.mainnet-beta.solana.com; slot 484637926; epoch 1121 (slot thu 365.926 trong 432.000); lay tu 22/12/2026 14:49:41 UTC den 22/12/2026 14:51:21 UTC
+  E = 1120; stake 7LXo4axuoAAiiskvAMxcakCNuDLDpTE6UdKSZcjcbwPb; vote CcaHc2L43ZWjwCHART3oZoJvHLAe9hzT2DJNUpBzoTN1
+  buoc 1: muc epoch_credits cua E trong tai khoan vote (giai ma 3.762 byte, trung voi getVoteAccounts): (1120, 136.879.017.651.084, 134.402.111.791.282)
+          earned = 2.476.905.859.802 lamport
+  buoc 2: credits_observed cua tai khoan stake = 136.879.017.651.084 (bang tong cuoi cua E: thuong E da duoc nhan); truoc khi nhan, credits_observed <= tong dau cua E nen earned tinh tron epoch
+  buoc 3: stake_E = delegation.stake hien tai - thuong E = 6.017.989.161.130 - 830.323.740 = 6.017.158.837.390
+  buoc 4: total = co phan cua tai khoan vote trong reward_epoch_delegated_stakes = 16.693.079.799.926.466
+  buoc 5: thuong = floor(2.476.905.859.802 x 6.017.158.837.390 / 16.693.079.799.926.466) = 892.821.226
+  buoc 6: hoa hong 700 bps: staker = floor(892.821.226 x 9300 / 10000) = 830.323.740; voter = 62.497.486
+  getInflationReward.amount = 830.323.740  =>  lech 0 lamport
+  phan nguyen nhan khop: buoc 3 dung chinh amount de lui delegation.stake, nhung earned, total va bps doc lap voi amount; dung delegation.stake hien tai thi lech 123.203 lamport
+  cung cach tinh cho 6 tai khoan cua 6 tai khoan vote khac nhau: xem thuong_epoch_rpc.txt muc 5
+
+## Bai toan 2 (tinh tay tren so minh hoa; phan mang chinh la SO DO)
+  I = 50.376.959.280.913 lamport (minh hoa), W = 400 trieu SOL, E giu 10%:
+  phan bo phieu 2.518.847.712.000 + phan lanh dao 2.518.847.971.200 = 5.037.695.683.200 lamport = 5,037.696 SOL moi epoch
+  tru VAT 0.8 SOL: 5,036.896 SOL neu giu toan bo (hoa hong 100% hoac tu uy quyen)
+  muc co phan hoa von (minh hoa), c = 10000 bps: 6,352 SOL
+  muc co phan hoa von (minh hoa), c = 750 bps: 84,695 SOL
+  mang chinh (nguon: https://api.mainnet-beta.solana.com; slot 484636002; epoch 1121 (slot thu 364.002 trong 432.000); lay tu 22/12/2026 14:42:42 UTC den 22/12/2026 14:43:24 UTC):
+    I = 61.335.464.906.331 lamport, W = 413.312.321.573.575.462 lamport; hoa von c = 10000 bps: 5,391 SOL; c = 500 bps: 107,817 SOL
+
+## Bai tap 1 (mo phong cua sach, so nguyen): ngung 1000 SOL khi effective = 400 trieu SOL, deactivating = 50 trieu SOL
+  moi epoch ngung floor(con lai x e x 900 / (c x 10000)) = 72% phan con lai: con hieu luc 280.000 SOL, 78.400 SOL, 21.952 SOL sau 1, 2, 3 epoch
+
+## Bai tap 2 (tinh tay): taper 0,30 cua SIMD-0550
+  0,08 x 0,70^t = 0,015  =>  t = 4.6933 nam; lich hien nay (taper 0,15): t = 10.3002 nam
+  luu y: SIMD-0550 doi taper tu luc kich hoat; neu kich hoat o t0 thi moc cham la t0 + ln(0,015 / rate(t0)) / ln(0,70) (xem lam_phat.txt muc 4)
+
+## Bai tap 3 (mo phong cua sach): 2003 tai khoan, vi tri 1999..2003 hoa nhau
+  floor_stake = co phan cua vi tri 2001 = co phan cua nhom hoa; giu co phan > floor_stake: con 1998 tai khoan
+
+## Bai tap 4 (doc tu ma): doi hoa hong tu 500 len 1000 bps o epoch E
+  thuong cua epoch R duoc tinh o khoi dau epoch R + 1 voi hoa hong lay tu epoch_stakes[R], anh chup luu o khoi dau epoch R - 1
+  (agave:runtime/src/bank.rs:1816-1818; calculation.rs, ham tinh hoa hong theo thu tu snapshot -> rewarded -> distribution).
+  lenh doi o epoch E nam trong anh chup luu o khoi dau epoch E + 1, tuc epoch_stakes[E + 2]: epoch duoc thuong dau tien dung muc moi la R = E + 2,
+  tra o dau epoch E + 3. Thuong cua E va E + 1 van dung 500 bps.
+
+## Kiem cheo
+  kich hoat: 180; 22, 24, 4 (kich_hoat.py va hang_so.han_muc)
+  thuong slot: I = 50.376.959.280.913; 1% -> (583.066, 583.067); hoa hong 750 bps tren 1.000.003 -> (75.001, 925.002)
+  so khoi chia: 489; 2; tran 43.200
+  lich 16 slot cua epoch 1: CCCC BBBB BBBB CCCC (lich_lanh_dao.py; thuong_slot.py dung lich nay)
+  ti le lam phat tinh lai tu ma = getInflationRate = 0.03502123278118598 (trung tung bit)
+  phan vung: 500 dia chi mang chinh roi dung phan vung (phan_vung.py)
+  VAT: 648 muc x 800.000.000 lamport = tong VATDebit cua khoi dau epoch
+moi kiem cheo deu dat

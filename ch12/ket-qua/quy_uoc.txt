@@ -1,0 +1,57 @@
+## Discriminator cua Anchor (tinh tay bang hashlib; quy uoc cua khung, khong phai cua giao thuc)
+# nguon: anchor:lang/syn/src/codegen/program/common.rs:11-17; 8 byte dau cua SHA-256("namespace:name")
+# tien anh | 8 byte (hex) | 8 byte (thap phan) | SHA-256 day du
+global:initialize | af af 6d 1f 0d 98 9b ed | [175, 175, 109, 31, 13, 152, 155, 237] | afaf6d1f0d989bedd46a95073281adc21bb5e0e1d773b2fbbd7ab504cdd4aa30
+account:Counter | ff b0 04 f5 bc fd 7c 19 | [255, 176, 4, 245, 188, 253, 124, 25] | ffb004f5bcfd7c19976639c9c7922e4d5b00b02c1d49fc0833fbf0f300c6d7c3
+global:khoi_tao | 8f 56 0c b1 88 e2 2b be | [143, 86, 12, 177, 136, 226, 43, 190] | 8f560cb188e22bbe86bba853b0a06418a1d97b33cd38b798796df1bc8a90cff7
+global:nhan | c9 e6 ef bd 60 69 7f 9a | [201, 230, 239, 189, 96, 105, 127, 154] | c9e6efbd60697f9a329b16172150d29a230fc7d562b69bf998e58c0b18e7f6fc
+global:huy | ec e9 3f 36 14 96 5b c7 | [236, 233, 63, 54, 20, 150, 91, 199] | ece93f3614965bc7ef83ba74afd694aad36d6ee78fec13739b82ccbe95cb8274
+account:KyQuy | bd 69 03 c3 be c0 f7 63 | [189, 105, 3, 195, 190, 192, 247, 99] | bd6903c3bec0f763be5d95a4fe26aea5c4920d6e76afe9231a88917f683e4dd1
+event:DaNhan | f9 ca 20 db 07 8b 95 55 | [249, 202, 32, 219, 7, 139, 149, 85] | f9ca20db078b955565d357511f653352981b2dd5a60b62649ed88ad863c72c10
+global:transfer | a3 34 c8 e7 8c 03 45 ba | [163, 52, 200, 231, 140, 3, 69, 186] | a334c8e78c0345ba687a0576d0f2740018a3370d21b67439e41de128fe4f081b
+du lieu lenh cua mot chuong trinh Anchor = 8 byte discriminator + tham so Borsh; vi du khoi_tao(so_x: u64 = 100, so_y: u64 = 30): 8f 56 0c b1 88 e2 2b be 64 00 00 00 00 00 00 00 1e 00 00 00 00 00 00 00
+ten lenh global:khoi_tao, global:nhan, global:huy va tai khoan account:KyQuy la ten DE XUAT cho chuong trinh ky quy cua sach neu viet ban Anchor; ban no_std cua sach dung so lenh 1 byte.
+## Phi chuyen Token-2022 (tinh tay kiem bang Python; cai lai cua sach theo calculate_fee)
+# nguon: t22:interface/src/extension/transfer_fee/mod.rs:58-70, 89-112
+# tham so cua vi du: transfer_fee_basis_points = 250 (2,5%), maximum_fee = 5.000
+# amount | amount x bps | ceil(/10.000) | phi = min(.., maximum_fee) | nguoi nhan duoc
+0 | 0 | 0 | 0 | 0
+1 | 250 | 1 | 1 | 0
+39 | 9.750 | 1 | 1 | 38
+40 | 10.000 | 1 | 1 | 39
+41 | 10.250 | 2 | 2 | 39
+100 | 25.000 | 3 | 3 | 97
+1.000 | 250.000 | 25 | 25 | 975
+1.001 | 250.250 | 26 | 26 | 975
+199.999 | 49.999.750 | 5.000 | 5.000 | 194.999
+200.000 | 50.000.000 | 5.000 | 5.000 | 195.000
+200.001 | 50.000.250 | 5.001 | 5.000 | 195.001
+1.000.001 | 250.000.250 | 25.001 | 5.000 | 995.001
+18.446.744.073.709.551.615 | 4.611.686.018.427.387.903.750 | 461.168.601.842.738.791 | 5.000 | 18.446.744.073.709.546.615
+nguong cham tran: amount x 250 / 10.000 >= 5.000 khi amount >= 200.000; phi(200.000) = 5.000, phi(199.960) = 4.999
+lam tron len: so luong nho nhat co phi 1 la 1 (ceil(250/10.000) = 1), nen khong co giao dich mien phi tru amount = 0
+# phep nghich: sau_phi | truoc_phi nho nhat | phi cua truoc_phi | kiem truoc - phi = sau
+975 | 1.000 | 25 | dung
+976 | 1.002 | 26 | dung
+1.000 | 1.026 | 26 | dung
+195.000 | 200.000 | 5.000 | dung
+195.001 | 200.001 | 5.000 | dung
+1.000.000 | 1.005.000 | 5.000 | dung
+phep nghich khong luon khop tung don vi (chu thich mod.rs:114-123): calculate_fee(x) >= calculate_inverse_fee(x - calculate_fee(x)); kiem voi x = 1..100.000: dung
+bps = 10.000 (100%): phi(1.000) = 1000; phi(10.000) = 5.000 (bi chan boi maximum_fee)
+## TLV cua Token-2022 (tinh tay kiem bang Python; cai lai cua sach theo get_extension_indices)
+# nguon: t22:interface/src/extension/mod.rs:152-188; muc = loai u16 LE + do dai u16 LE + gia tri
+day mau (sau 165 byte goc): 02 07 00 00 00 02 00 08 00 1a 00 00 00 00 00 00 00
+  byte dau 2 = AccountType::Account; vung TLV dai 16 byte, offset tinh tu dau vung TLV
+tim TransferFeeAmount (loai 2): offset 0: loai 7, dai 0 -> offset 4; offset 4: loai 2 (tim thay) => type_start 4, length_start 6, value_start 8
+tim ImmutableOwner (loai 7): offset 0: loai 7 (tim thay) => type_start 0, length_start 2, value_start 4
+tim CpiGuard (loai 11): offset 0: loai 7, dai 0 -> offset 4; offset 4: loai 2, dai 8 -> offset 16 => loi ProgramError::InvalidAccountData
+tim CpiGuard khi sau day mau con 4 byte 0: loi TokenError::ExtensionNotFound (Custom 48) (gap loai 0 o offset 16)
+khoi tao CpiGuard tren cung day (init = true): ghi muc moi tai type_start 16
+cac muc cua day mau: ImmutableOwner (loai 7) offset 0 dai 0; TransferFeeAmount (loai 2) offset 4 dai 8
+do dai tai khoan = 165 + 1 + tong (4 + gia tri); dung 355 thi cong 2:
+  TransferFeeConfig: 165 + 1 + (4 + 108) = 278
+  TransferFeeAmount: 165 + 1 + (4 + 8) = 178
+  ImmutableOwner + TransferFeeAmount: 165 + 1 + (4 + 0) + (4 + 8) = 182
+  ImmutableOwner + TransferFeeAmount + TransferHookAccount: 165 + 1 + (4 + 0) + (4 + 8) + (4 + 1) = 187
+  TransferFeeConfig + MintCloseAuthority + PermanentDelegate + DefaultAccountState: 165 + 1 + (4 + 108) + (4 + 32) + (4 + 32) + (4 + 1) = 355 -> 357 (tranh 355)

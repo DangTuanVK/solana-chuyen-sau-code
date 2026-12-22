@@ -1,0 +1,57 @@
+# Ví dụ PoH, tháp phiếu TowerBFT và máy trạng thái chuyển đổi sang Alpenglow của chương 8, sách
+# "Solana chuyên sâu": gọi thẳng các crate của Agave v4.5.0 (commit 889c59a6) qua đường dẫn tới
+# ../../../code-solana/agave. Cargo.lock chép từ workspace Agave. Xem README.md.
+[package]
+name = "dong-thuan-thu"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+# Gói con chuyen-doi chỉ phụ thuộc agave-votor-messages KHÔNG bật dev-context-only-utils, để
+# máy trạng thái chuyển đổi chạy với hằng số của bản sản xuất (MIGRATION_SLOT_OFFSET = 5000).
+# Gói con toc-do-bam (đo tốc độ băm) chỉ phụ thuộc solana-entry và được biên dịch --release.
+[workspace]
+members = [".", "chuyen-doi", "toc-do-bam"]
+
+[dependencies]
+agave-feature-set = { path = "../../../code-solana/agave/feature-set", features = ["agave-unstable-api"] }
+agave-votor-messages = { path = "../../../code-solana/agave/votor-messages", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-core = { path = "../../../code-solana/agave/core", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-entry = { path = "../../../code-solana/agave/entry", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-leader-schedule = { path = "../../../code-solana/agave/leader-schedule", features = ["agave-unstable-api"] }
+solana-ledger = { path = "../../../code-solana/agave/ledger", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-perf = { path = "../../../code-solana/agave/perf", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-poh = { path = "../../../code-solana/agave/poh", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-runtime = { path = "../../../code-solana/agave/runtime", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-vote = { path = "../../../code-solana/agave/vote", features = ["agave-unstable-api"] }
+solana-vote-program = { path = "../../../code-solana/agave/programs/vote", features = ["agave-unstable-api", "dev-context-only-utils"] }
+
+ahash = "0.8.12"
+solana-bls-signatures = "4.0.2"
+solana-clock = "4.0.0"
+solana-epoch-schedule = "3.4.0"
+solana-genesis-config = "5.0.1"
+solana-hash = "4.7.0"
+solana-keypair = "4.0.0"
+solana-poh-config = "3.1.1"
+solana-pubkey = "4.4.0"
+solana-sha256-hasher = "3.1.0"
+solana-signature = "3.6.0"
+solana-signer = "4.0.0"
+solana-system-transaction = "6.0.1"
+solana-transaction = "6.0.0"
+solana-vote-interface = "7.3.0"
+tempfile = "3.27.0"
+trees = "0.4.2"
+
+# Như shred-thu của chương 7: chỉ giữ bảng số dòng trong thông tin gỡ lỗi (đủ cho gdb).
+[profile.dev]
+debug = "line-tables-only"
+
+# Như [patch.crates-io] của Agave, để Cargo.lock trùng phiên bản với workspace Agave.
+[patch.crates-io]
+blstrs = { git = "https://github.com/anza-xyz/blstrs", rev = "a1faffa3420bdaf4102425c43f00cdd815d4f145" }
+crossbeam-epoch = { git = "https://github.com/anza-xyz/crossbeam", rev = "5ee1c6ec671d94db14ed9238eb99e59a84555aad" }
+librocksdb-sys = { git = "https://github.com/anza-xyz/rust-rocksdb", rev = "4dba80dfe9434e595a971f5b2985ff9ba4fb31e7" }
+rocksdb = { git = "https://github.com/anza-xyz/rust-rocksdb", rev = "4dba80dfe9434e595a971f5b2985ff9ba4fb31e7" }

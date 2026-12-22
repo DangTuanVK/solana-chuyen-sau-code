@@ -1,0 +1,74 @@
+# Hang so cua chuong 11, doc lai tu ma nguon (Agave v4.5.0; solana-sdk theo the Agave ghim).
+# Day la gia tri doc tu ma, khong phai so do. Moi dong: ten = gia tri   [tep:dong]   y nghia.
+STORE_META_OVERHEAD = 136   [agave:accounts-db/src/append_vec.rs:54]   byte co dinh cua moi ban ghi AppendVec (48 StoredMeta + 56 AccountMeta + 32 bam cu)
+MAXIMUM_APPEND_VEC_FILE_SIZE = 17.179.869.184   [agave:accounts-db/src/append_vec.rs:64]   kich thuoc toi da cua mot tep AppendVec (16 GiB)
+APPEND_VEC_OFFSET_ALIGNMENT_LOG2 = 3   [agave:accounts-db/src/append_vec.rs:68]   ban ghi can theo boi cua 2^3 = 8 byte
+APPEND_BUFFER_CAPACITY = 262.144   [agave:accounts-db/src/append_vec.rs:124]   bo dem cua BufWriter khi ghi tep (256 KiB)
+u64_align! = 8   [agave:accounts-db/src/accounts_file.rs:35]   macro u64_align! lam tron len boi cua size_of::<u64>() = 8
+MAX_OFFSET = 2.147.483.647   [agave:accounts-db/src/account_info.rs:16]   offset logic lon nhat (31 bit)
+PackedOffsetAndFlags.offset = 31   [agave:accounts-db/src/account_info.rs:30]   so bit cua offset logic
+size_of::<AccountInfo> = 8   [agave:accounts-db/src/account_info.rs:42]   byte cua mot vi tri luu tru trong chi muc
+size_of::<AccountMapEntry<AccountInfo>> = 48   [agave:accounts-db/src/accounts_index/account_map_entry.rs:31]   byte cua mot muc chi muc trong bo nho
+BINS_DEFAULT = 8.192   [agave:accounts-db/src/accounts_index.rs:51]   so bin cua chi muc tai khoan
+SlotList inline = 1   [agave:accounts-db/src/accounts_index.rs:78]   so muc slot list nam ngay trong muc chi muc, khong cap phat them
+IndexLimit mac dinh = InMemOnly   [agave:accounts-db/src/accounts_index.rs:173]   chi muc mac dinh nam tron trong bo nho
+META_ENTRY_FIXED_SIZE = 88   [agave:accounts-db/src/split_file/meta.rs:133]   byte co dinh cua mot muc meta SplitFile
+META_ENTRY_MAX_SIZE = 4.096   [agave:accounts-db/src/split_file/meta.rs:127]   byte toi da cua mot muc meta; du lieu <= 4096 - 88 = 4008 byte nam trong tep meta
+WRITE_CACHE_LIMIT_BYTES_DEFAULT = 15.000.000.000   [agave:accounts-db/src/accounts_db.rs:111]   byte; vuot thi flush ca goc ngoai yeu cau
+DEFAULT_MAX_READ_ONLY_CACHE_DATA_SIZE_LO = 3.000.000.000   [agave:accounts-db/src/accounts_db.rs:809]   byte; loai muc toi khi ve muc nay
+DEFAULT_MAX_READ_ONLY_CACHE_DATA_SIZE_HI = 3.100.000.000   [agave:accounts-db/src/accounts_db.rs:811]   byte; vuot thi bat dau loai muc
+DEFAULT_READ_ONLY_CACHE_EVICT_SAMPLE_SIZE = 8   [agave:accounts-db/src/accounts_db.rs:815]   so muc lay mau moi lan loai (LRU lay mau)
+DEFAULT_READ_ONLY_CACHE_NUM_SHARDS = 65.536   [agave:accounts-db/src/accounts_db.rs:824]   so manh cua bo dem doc
+MIN_DATA_LEN_TO_READ_CACHE_ON_FLUSH = 1.048.576   [agave:accounts-db/src/accounts_db.rs:127]   byte; tai khoan tu 1 MiB duoc dua lai vao bo dem doc khi flush
+ROOTED_SLOTS_TO_KEEP_IN_CACHE = 32   [agave:runtime/src/accounts_background_service.rs:49]   so goc moi nhat giu trong bo dem ghi
+CLEAN_INTERVAL = 60   [agave:runtime/src/accounts_background_service.rs:45]   giay giua hai lan don (va flush ep buoc)
+SHRINK_INTERVAL = 1   [agave:runtime/src/accounts_background_service.rs:46]   giay giua hai lan xet thu nho
+MIN_LOOP_INTERVAL = 100   [agave:runtime/src/accounts_background_service.rs:41]   mili giay toi thieu cua mot vong lap solAcctsBgSvc
+DEFAULT_ACCOUNTS_SHRINK_RATIO = 0.8   [agave:accounts-db/src/accounts_db.rs:275]   ti le byte song muc tieu (kieu TotalSpace)
+DEFAULT_ACCOUNTS_SHRINK_OPTIMIZE_TOTAL_SPACE = true   [agave:accounts-db/src/accounts_db.rs:274]   mac dinh xet theo tong dung luong
+SHRINK_INSERT_ANCIENT_THRESHOLD = 10   [agave:accounts-db/src/accounts_db.rs:123]   it ung vien hon thi them mot slot ancient
+ANCIENT_APPEND_VEC_DEFAULT_OFFSET = 100.000   [agave:accounts-db/src/accounts_db.rs:254]   slot; do lech cua nguong ancient
+DEFAULT_ANCIENT_STORAGE_IDEAL_SIZE = 100.000   [agave:accounts-db/src/accounts_db.rs:258]   byte; can duoi cua kich thuoc ly tuong (ancient_append_vecs.rs:369-373)
+DEFAULT_MAX_ANCIENT_STORAGES = 100.000   [agave:accounts-db/src/accounts_db.rs:261]   so tep ancient huong toi
+get_ancient_append_vec_capacity = 134.217.728   [agave:accounts-db/src/ancient_append_vecs.rs:745]   byte; gia tri khoi dau cua kich thuoc ly tuong (128 MiB), bi tinh lai moi luot
+max_resulting_storages = 10   [agave:accounts-db/src/ancient_append_vecs.rs:272]   so tep ket qua toi da moi luot gop
+DEFAULT_SLOTS_PER_EPOCH = 432.000   [sdk:clock/src/lib.rs:114]   slot moi epoch
+ns_per_slot (200 ms) = 200.000.000   [agave:runtime/src/slot_params.rs:172]   nano giay moi slot tren mang chinh
+LtHash::NUM_ELEMENTS = 1.024   [agave:lattice-hash/src/lt_hash.rs:16]   so phan tu u16 cua LtHash
+Checksum::NUM_ELEMENTS = 32   [agave:lattice-hash/src/lt_hash.rs:170]   byte cua checksum (BLAKE3 cua 2048 byte)
+BUFFERED_PREFIX_LEN = 16   [agave:lattice-hash/src/lt_hash.rs:88]   x 1024 byte = 16 KiB dau duoc dem truoc khi dua vao BLAKE3
+MAX_ACCOUNTS_HASHER_THREADS = 8   [agave:runtime/src/bank/accounts_lt_hash.rs:32]   so luong solAcctsHashr toi da
+OFF_CHAIN_CHUNK_LEN = 8   [agave:runtime/src/bank/accounts_lt_hash.rs:48]   so cap nhat moi viec tren duong off-chain
+SPLIT_ACCOUNT_DATA_LEN = 16.384   [agave:runtime/src/bank/accounts_lt_hash.rs:477]   byte; tu nguong nay bam ban cu va ban moi o hai viec rieng
+DEDUP_INTERVAL = 2   [agave:runtime/src/bank/accounts_lt_hash.rs:505]   mili giay gom cap nhat de khu trung
+MAX_UPDATES_TO_POP = 10.000   [agave:runtime/src/bank/accounts_lt_hash.rs:508]   so cap nhat lay moi vong
+DEFAULT_FULL_SNAPSHOT_ARCHIVE_INTERVAL_SLOTS = 200.000   [agave:snapshots/src/snapshot_config.rs:10]   khoi (theo block_height) giua hai ban chup day du
+DEFAULT_INCREMENTAL_SNAPSHOT_ARCHIVE_INTERVAL_SLOTS = 200   [agave:snapshots/src/snapshot_config.rs:12]   khoi giua hai ban chup tang dan
+DEFAULT_MAX_FULL_SNAPSHOT_ARCHIVES_TO_RETAIN = 2   [agave:snapshots/src/snapshot_config.rs:14]   so ban day du giu lai
+DEFAULT_MAX_INCREMENTAL_SNAPSHOT_ARCHIVES_TO_RETAIN = 4   [agave:snapshots/src/snapshot_config.rs:16]   so ban tang dan giu lai
+ZSTD_FRAME_SIZE = 33.554.432   [agave:snapshots/src/archive.rs:47]   byte moi khung zstd (32 MiB)
+INTERLEAVE_TAR_ENTRIES_SMALL_TO_LARGE_RATIO = (4, 1)   [agave:snapshots/src/archive.rs:36]   xen 4 tep nho voi 1 tep lon trong tar
+snapshot_zstd_compression_level (CLI) = 1   [agave:validator/src/cli.rs:372]   muc nen zstd mac dinh cua agave-validator
+VERSION_STRING_V1_2_0 = 1.2.0   [agave:snapshots/src/snapshot_version.rs:3]   noi dung tep version
+SNAPSHOT_FASTBOOT_VERSION = (5, 0, 0)   [agave:runtime/src/snapshot_utils.rs:98]   noi dung tep fastboot_version
+MAX_SNAPSHOT_DATA_FILE_SIZE = 34.359.738.368   [agave:runtime/src/snapshot_utils.rs:78]   byte; tran cua tep bank trong ban chup (32 GiB)
+MAX_INCREMENTAL_SNAPSHOT_HASHES = 25   [agave:gossip/src/protocol.rs:40]   so muc tang dan toi da trong SnapshotHashes cua gossip
+
+# Suy ra tu cac hang so tren (tinh lai bang Python)
+48 + 56 + 32 = 136 = STORE_META_OVERHEAD: True
+(MAX_OFFSET + 1) x 8 = 17.179.869.184 byte = MAXIMUM_APPEND_VEC_FILE_SIZE: True
+so byte LtHash = 2 x 1024 = 2.048
+du lieu toi da nam trong tep meta SplitFile = 4096 - 88 = 4.008 byte
+chu ky ban chup day du: 200.000 khoi x 200 ms = 40000 s = 11.11 gio (neu moi slot co mot khoi)
+chu ky ban chup tang dan: 200 khoi x 200 ms = 40 s = 0.01 gio (neu moi slot co mot khoi)
+chu thich o agave:runtime/src/accounts_background_service.rs:42-44 ghi '200 slots ... 50 seconds': 200 x 250 ms = 50 s; voi slot 200 ms la 40 s
+kich thuoc luu: 0 byte -> 136; 165 -> 304; 82 -> 224; 200 -> 336; 1000 -> 1136
+
+# Mang chinh (KHONG doc tu ma): slot kich hoat cong tinh nang, lay ngay 22/12/2026 o slot 484.308.550
+# khop tep phan-tich/cong-tinh-nang.txt
+MC skip_rent_rewrites: slot 326.160.000, epoch 755
+MC disable_rent_fees_collection: slot 326.592.000, epoch 756
+MC accounts_lt_hash: slot 347.328.000, epoch 804
+MC remove_accounts_delta_hash: slot 348.624.000, epoch 807
+MC disable_partitioned_rent_collection: slot 349.056.000, epoch 808
+MC snapshots_lt_hash: slot 353.376.000, epoch 818

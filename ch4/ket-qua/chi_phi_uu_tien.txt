@@ -1,0 +1,112 @@
+== 0. Hang so doc lai tu ma Agave v4.5.0
+COMPUTE_UNIT_TO_US_RATIO                             =                                     30   agave/cost-model/src/block_cost_limits.rs:8
+SIGNATURE_COST                                       =                                    720   agave/cost-model/src/block_cost_limits.rs:10
+SECP256K1_VERIFY_COST                                =                                  6.690   agave/cost-model/src/block_cost_limits.rs:12
+ED25519_VERIFY_STRICT_COST                           =                                  2.400   agave/cost-model/src/block_cost_limits.rs:14
+SECP256R1_VERIFY_COST                                =                                  4.800   agave/cost-model/src/block_cost_limits.rs:16
+WRITE_LOCK_UNITS                                     =                                    300   agave/cost-model/src/block_cost_limits.rs:18
+INSTRUCTION_DATA_BYTES_COST                          =                                      4   agave/cost-model/src/block_cost_limits.rs:20
+ACCOUNT_DATA_COST_PAGE_SIZE                          =                                 32.768   agave/cost-model/src/cost_model.rs:24
+DEFAULT_HEAP_COST                                    =                                      8   agave/program-runtime/src/execution_budget.rs:30
+MAX_LOADED_ACCOUNTS_DATA_SIZE_BYTES                  =                             67.108.864   agave/program-runtime/src/execution_budget.rs:41
+MAX_BLOCK_UNITS_SIMD_0256                            =                             60.000.000   agave/cost-model/src/block_cost_limits.rs:27
+MULTIPLIER (uu tien)                                 =                              1.000.000   agave/core/src/transaction_priority.rs:58
+SLOT_PARAMS_200MS.cost_tracker_limits                =   12.000.000 / 30.000.000 / 50.000.000   agave/runtime/src/slot_params.rs:175
+SLOT_PARAMS_200MS.max_entry_bytes_per_slot           =                             10.485.760   agave/runtime/src/slot_params.rs:178
+DEFAULT_NUM_WORKERS                                  =                                      4   agave/core/src/banking_stage.rs:88
+TARGET_NUM_TRANSACTIONS_PER_BATCH                    =                                     64   agave/core/src/banking_stage/consumer.rs:35
+target_scheduled_cus = MAX_BLOCK_UNITS / 4           =                             15.000.000   agave/core/src/banking_stage/transaction_scheduler/greedy_scheduler.rs:43
+
+== 1. Cong thuc
+chi phi  c = 720 x chu_ky + 6.690 x ck_secp256k1 + 2.400 x ck_ed25519 + 4.800 x ck_secp256r1
+             + 300 x khoa_ghi + floor(byte_du_lieu_lenh / 4) + gioi_han_CU + 8 x ceil(gioi_han_nap / 32.768)
+uu tien  p = floor(phan_thuong x 10^6 / (c + 1)); phan_thuong = phi_uu_tien + phi_co_ban - floor(phi_co_ban x 50 / 100)
+byte cap phat (allocated_accounts_data_size) tinh rieng, khong cong vao c
+
+== 2. Giao dich chuyen 0,01 SOL tu A sang B (khoa tu hat giong [1]*32, [2]*32)
+[a. legacy, khong co lenh ComputeBudget]
+  dau vao: 1 chu ky, 2 khoa ghi, 12 byte du lieu lenh, gioi han CU 3.000, gioi han nap 67.108.864 byte = 2.048 trang
+  chi phi: 720 (chu ky) + 600 (khoa ghi) + 3 (du lieu lenh) + 3.000 (thuc thi) + 16.384 (nap) = 20.707
+  phi: co ban 5.000 + uu tien 0 lamport; dot 2.500; lanh dao nhan 2.500
+  uu tien = floor(2.500 x 10^6 / (20.707 + 1)) = 120.726
+[b. legacy, SetComputeUnitLimit(1.000) + SetComputeUnitPrice(2.000.000)]
+  dau vao: 1 chu ky, 2 khoa ghi, 26 byte du lieu lenh, gioi han CU 1.000, gioi han nap 67.108.864 byte = 2.048 trang
+  chi phi: 720 (chu ky) + 600 (khoa ghi) + 6 (du lieu lenh) + 1.000 (thuc thi) + 16.384 (nap) = 18.710
+  phi: co ban 5.000 + uu tien 2.000 lamport; dot 2.500; lanh dao nhan 4.500
+  uu tien = floor(4.500 x 10^6 / (18.710 + 1)) = 240.500
+[c. legacy, SetLoadedAccountsDataSizeLimit(32.768)]
+  dau vao: 1 chu ky, 2 khoa ghi, 17 byte du lieu lenh, gioi han CU 6.000, gioi han nap 32.768 byte = 1 trang
+  chi phi: 720 (chu ky) + 600 (khoa ghi) + 4 (du lieu lenh) + 6.000 (thuc thi) + 8 (nap) = 7.332
+  phi: co ban 5.000 + uu tien 0 lamport; dot 2.500; lanh dao nhan 2.500
+  uu tien = floor(2.500 x 10^6 / (7.332 + 1)) = 340.924
+[d. legacy, ca ba lenh ComputeBudget]
+  dau vao: 1 chu ky, 2 khoa ghi, 31 byte du lieu lenh, gioi han CU 1.000, gioi han nap 32.768 byte = 1 trang
+  chi phi: 720 (chu ky) + 600 (khoa ghi) + 7 (du lieu lenh) + 1.000 (thuc thi) + 8 (nap) = 2.335
+  phi: co ban 5.000 + uu tien 2.000 lamport; dot 2.500; lanh dao nhan 4.500
+  uu tien = floor(4.500 x 10^6 / (2.335 + 1)) = 1.926.369
+[e. V1, cau hinh: phi uu tien 2.000 lamport, gioi han CU 1.000, gioi han nap 32.768]
+  dau vao: 1 chu ky, 2 khoa ghi, 12 byte du lieu lenh, gioi han CU 1.000, gioi han nap 32.768 byte = 1 trang
+  chi phi: 720 (chu ky) + 600 (khoa ghi) + 3 (du lieu lenh) + 1.000 (thuc thi) + 8 (nap) = 2.331
+  phi: co ban 5.000 + uu tien 2.000 lamport; dot 2.500; lanh dao nhan 4.500
+  uu tien = floor(4.500 x 10^6 / (2.331 + 1)) = 1.929.674
+[f. V1, cau hinh rong (gioi han CU 0: giao dich nay that bai khi thuc thi, chi de thay cong thuc)]
+  dau vao: 1 chu ky, 2 khoa ghi, 12 byte du lieu lenh, gioi han CU 0, gioi han nap 0 byte = 0 trang
+  chi phi: 720 (chu ky) + 600 (khoa ghi) + 3 (du lieu lenh) + 0 (thuc thi) + 0 (nap) = 1.323
+  phi: co ban 5.000 + uu tien 0 lamport; dot 2.500; lanh dao nhan 2.500
+  uu tien = floor(2.500 x 10^6 / (1.323 + 1)) = 1.888.217
+ti le uu tien c/a = 2.824; d/b = 8.010
+
+== 3. Chi phi du tru truoc thuc thi va chi phi sau cam ket cua giao dich a
+du tru (CU yeu cau 3.000, gioi han nap 64 MiB): 20.707
+sau cam ket (CU da dung 150, nap that 149 byte = 1 trang): 720 + 600 + 3 + 150 + 8 = 1.481
+phan tra lai cho khoi sau cam ket: 19.226 = 92.8% chi phi du tru
+
+== 4. Uu tien theo gia CU va gioi han CU (1 chu ky, 2 khoa ghi; lenh chuyen SOL + SetComputeUnitLimit + SetComputeUnitPrice)
+ gioi han CU   gia (micro-lamport/CU)  phi uu tien  phan thuong  chi phi (nap 64 MiB)      uu tien  chi phi (nap 32 KiB)      uu tien
+         450                        0            0        2.500                18.160      137.657                 1.785    1.399.776
+         450                    1.000            1        2.501                18.160      137.712                 1.785    1.400.335
+         450                  100.000           45        2.545                18.160      140.135                 1.785    1.424.972
+         450               10.000.000        4.500        7.000                18.160      385.441                 1.785    3.919.372
+       1.000                        0            0        2.500                18.710      133.611                 2.335    1.070.205
+       1.000                    1.000            1        2.501                18.710      133.664                 2.335    1.070.633
+       1.000                  100.000          100        2.600                18.710      138.955                 2.335    1.113.013
+       1.000               10.000.000       10.000       12.500                18.710      668.056                 2.335    5.351.027
+     200.000                        0            0        2.500               217.710       11.483               201.335       12.417
+     200.000                    1.000          200        2.700               217.710       12.401               201.335       13.410
+     200.000                  100.000       20.000       22.500               217.710      103.348               201.335      111.753
+     200.000               10.000.000    2.000.000    2.002.500               217.710    9.197.973               201.335    9.946.060
+   1.400.000                        0            0        2.500             1.417.710        1.763             1.401.335        1.784
+   1.400.000                    1.000        1.400        3.900             1.417.710        2.750             1.401.335        2.783
+   1.400.000                  100.000      140.000      142.500             1.417.710      100.514             1.401.335      101.688
+   1.400.000               10.000.000   14.000.000   14.002.500             1.417.710    9.876.836             1.401.335    9.992.250
+nhan xet: voi gia 0, phan thuong van la 2.500 lamport (nua phi co ban), nen uu tien khac 0 va giam khi chi phi tang
+
+== 5. So giao dich toi da moi khoi va moi tai khoan ghi tren mang chinh (slot 200 ms, cong raise_block_limits_to_100m da bat)
+gioi han: khoi 50.000.000 CU; moi tai khoan ghi 20.000.000 CU; cap phat 50.000.000 byte (SlotParams::cost_limits, agave/runtime/src/slot_params.rs:94-119)
+giao dich                                                          chi phi  toi da/khoi  toi da/tai khoan  moi giay/khoi  moi giay/tai khoan
+chuyen SOL, khong ComputeBudget, luc du tru                         20.707        2.414               965         12.070               4.825
+chuyen SOL, sau cam ket (150 CU, 1 trang)                            1.481       33.760            13.504        168.800              67.520
+200.000 CU, ghi X, nap mac dinh 64 MiB, luc du tru                 217.711          229                91          1.145                 455
+200.000 CU, ghi X, gioi han nap 256 KiB, luc du tru                201.392          248                99          1.240                 495
+200.000 CU yeu cau, dung het, nap that 256 KiB, sau cam ket        201.391          248                99          1.240                 495
+200.000 CU yeu cau, dung 60.000, nap that 256 KiB, sau cam ket      61.391          814               325          4.070               1.625
+moi giay = 5 khoi (slot 200 ms). Hang 'luc du tru' la so giao dich cung luc giu cho truoc khi thuc thi;
+hang 'sau cam ket' la so giao dich mot khoi chua duoc khi moi giao dich da duoc sua ve chi phi that.
+
+== 6. Gioi han cua CostTracker theo do dai slot (bai tap 3)
+slot (ms)  cong 100M  moi tai khoan         khoi  cap phat (byte)   CU moi giay
+      400        tat     24.000.000   60.000.000      100.000.000   150.000.000
+      400        bat     40.000.000  100.000.000      100.000.000   250.000.000
+      350        tat     21.000.000   52.500.000       87.500.000   150.000.000
+      350        bat     35.000.000   87.500.000       87.500.000   250.000.000
+      300        tat     18.000.000   45.000.000       75.000.000   150.000.000
+      300        bat     30.000.000   75.000.000       75.000.000   250.000.000
+      250        tat     15.000.000   37.500.000       62.500.000   150.000.000
+      250        bat     25.000.000   62.500.000       62.500.000   250.000.000
+      200        tat     12.000.000   30.000.000       50.000.000   150.000.000
+      200        bat     20.000.000   50.000.000       50.000.000   250.000.000
+
+== 7. Bai tap 1 (so doi chieu): 2 chu ky, 3 khoa ghi, 40 byte du lieu lenh chuong trinh thuong, phi uu tien 10.000 lamport
+co SetComputeUnitLimit(50.000), SetComputeUnitPrice(200.000): chi phi 68.737; phan thuong 15.000; uu tien 218.219
+bo SetComputeUnitLimit, giu gia 200.000: gioi han CU 203.000; phi uu tien 40.600; chi phi 221.736; phan thuong 45.600; uu tien 205.649
+bo SetComputeUnitLimit, ha gia xuong 49.261 de phi uu tien con 10.000: chi phi 221.736; phan thuong 15.000; uu tien 67.647

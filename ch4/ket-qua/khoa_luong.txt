@@ -1,0 +1,37 @@
+== 1. Vi du cua chuong: 2 luong, 5 giao dich theo uu tien giam dan, moi giao dich 5000 CU
+  T1 (ghi A): tap luong dua cho bo chon = {0, 1} -> luong 0; CU dang gom = [5000, 0]
+  T2 (ghi A, B): tap luong dua cho bo chon = {0} -> luong 0; CU dang gom = [10000, 0]
+  T3 (ghi B, C): tap luong dua cho bo chon = {0} -> luong 0; CU dang gom = [15000, 0]
+  T4 (doc C): tap luong dua cho bo chon = {0} -> luong 0; CU dang gom = [20000, 0]
+  T5 (ghi D): tap luong dua cho bo chon = {0, 1} -> luong 1; CU dang gom = [20000, 5000]
+  ket qua: luong cua T1..T5 = [0, 0, 0, 0, 1]
+
+== 2. Tap luong cho phep theo trang thai khoa (sau buoc 1; E duoc khoa them de co du bon trang thai)
+  G: chua khoa                                    xin doc -> {0, 1}                       xin ghi -> {0, 1}
+  E: chi khoa doc, boi luong 1                    xin doc -> {0, 1}                       xin ghi -> {1}
+  F: chi khoa doc, boi luong 0 va 1               xin doc -> {0, 1}                       xin ghi -> rong (MultipleConflicts)
+  A: khoa ghi boi luong 0 (T1, T2)                xin doc -> {0}                          xin ghi -> {0}
+  C: khoa ghi (T3) va khoa doc (T4) boi luong 0   xin doc -> {0}                          xin ghi -> {0}
+  D: khoa ghi boi luong 1 (T5)                    xin doc -> {1}                          xin ghi -> {1}
+
+== 3. Cac truong hop loi (tiep theo buoc 1)
+  T6 (ghi A, D): loi MultipleConflicts; CU dang gom = [20000, 5000]
+  T7 (ghi D, chi cho phep luong 0): loi ThreadNotAllowed; CU dang gom = [20000, 5000]
+  T8 (doc A, doc D): loi MultipleConflicts; CU dang gom = [20000, 5000]
+  nha khoa cua T1..T4 (lo cua luong 0 da xong)
+  T6 (ghi A, D, thu lai): tap luong dua cho bo chon = {1} -> luong 1; CU dang gom = [0, 10000]
+  T9 (ghi A): tap luong dua cho bo chon = {1} -> luong 1; CU dang gom = [0, 15000]
+  T10 (ghi G): tap luong dua cho bo chon = {0, 1} -> luong 0; CU dang gom = [5000, 15000]
+
+== 4. Doi thu tu: T5 dung truoc T4
+  T1 (ghi A): tap luong dua cho bo chon = {0, 1} -> luong 0; CU dang gom = [5000, 0]
+  T2 (ghi A, B): tap luong dua cho bo chon = {0} -> luong 0; CU dang gom = [10000, 0]
+  T3 (ghi B, C): tap luong dua cho bo chon = {0} -> luong 0; CU dang gom = [15000, 0]
+  T5 (ghi D): tap luong dua cho bo chon = {0, 1} -> luong 1; CU dang gom = [15000, 5000]
+  T4 (doc C): tap luong dua cho bo chon = {0} -> luong 0; CU dang gom = [20000, 5000]
+
+== 5. Khong co T2: chuoi xung dot A-B-C dut
+  T1 (ghi A): tap luong dua cho bo chon = {0, 1} -> luong 0; CU dang gom = [5000, 0]
+  T3 (ghi B, C): tap luong dua cho bo chon = {0, 1} -> luong 1; CU dang gom = [5000, 5000]
+  T4 (doc C): tap luong dua cho bo chon = {1} -> luong 1; CU dang gom = [5000, 10000]
+  T5 (ghi D): tap luong dua cho bo chon = {0, 1} -> luong 0; CU dang gom = [10000, 10000]

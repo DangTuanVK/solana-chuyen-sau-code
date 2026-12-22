@@ -1,0 +1,318 @@
+# Trang thai cong tinh nang cua Agave v4.5.0 tren mang chinh. SO DO qua RPC (chi doc).
+# nguon: https://api.mainnet-beta.solana.com; slot 484683504; epoch 1121; lay luc 22/12/2026 17:34 UTC
+# danh sach cong: agave:feature-set/src/lib.rs (bang FEATURE_NAMES); quy tac phan loai: agave:runtime/src/bank.rs:6521
+# (compute_active_feature_set) va from_account cua crate solana-feature-gate-interface.
+tong 302 cong: da-bat 262; chua-dang-ky 30; khong-co-tai-khoan 10; cho-bat 0
+cac gia tri ghi chu cua nhom chua-dang-ky: ['owner=11111111111111111111111111111111 len=0 lamports=695960']
+so voi anh chup cu cua sach (phan-tich/cong-tinh-nang.txt, slot 484308550): 0 cong doi trang thai, 0 cong bien mat; cach nhau 374.954 slot
+getProgramAccounts(chuong trinh Feature): 323 tai khoan tren chuoi; 262 thuoc danh sach cua Agave v4.5.0; 59 ngoai danh sach, da bat (slot kich hoat lon nhat 152928008, epoch 354; dia chi khong co trong FEATURE_NAMES cua v4.5.0);
+   2 tai khoan Feature ngoai danh sach co byte dau 0 (activated_at = None). Runtime chi duyet tap
+   inactive cua chinh phan mem (bank.rs:6527), nen cac tai khoan nay khong duoc bat boi Agave v4.5.0:
+   2SLL2KLakB83YAnF1TwFb1hpycrWeHAfHYyLhwk2JRGn | lamports=953520 | du lieu 000000000000000000
+   8FyEA6ABYiMxX7Az6AopQN3mavLD8Rz3N4bvKnbbBFFq | lamports=953520 | du lieu 000000000000000000
+
+== chua bat (trang thai | ten | dia chi | mo ta | ghi chu)
+khong-co-tai-khoan | full_inflation::devnet_and_testnet | DT4n6ABDqs6w4bnfwrXT9rsprcPf6cdDga1egctaPkLC | full inflation on devnet and testnet | 
+chua-dang-ky | blake3_syscall_enabled | 6CSztLtGqDRdqDK5j62DyUPoz3w1yQv2VyPhWvdjJaBF | blake3 syscall | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | zk_token_sdk_enabled | 3f7zVRmqxhN9Ca76fdt5YiDzpKHoR1o2BzeoD5Wb8Uu9 | enable Zk Token proof program and syscalls | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | libsecp256k1_fail_on_bad_count | 52oCWo3U9di8LdfjYFfGqg3ZvaCMLo8QFWxCA1uzPrfc | fail libsecp256k1_verify if count appears wrong | owner=11111111111111111111111111111111 len=0 lamports=695960
+khong-co-tai-khoan | stake_raise_minimum_delegation_to_1_sol | 9onWzzvCzNC2jfhxxeqRgs5q7nFAAKpCUvkj6T6GJK9i | Raise minimum stake delegation to 1.0 SOL #24357 | 
+chua-dang-ky | enable_big_mod_exp_syscall | AYZjUfsbjAnFmSAypngzFpYkHr6DbNU5WrJC6RXr6uDx | SIMD-0529: big_integer mod_exp syscall | owner=11111111111111111111111111111111 len=0 lamports=695960
+khong-co-tai-khoan | include_loaded_accounts_data_size_in_fee_calculation | EaQpmC6GtRssaZ3PCUM5YksGqUdMLeZ46BQXYtHYakDS | include transaction loaded accounts data size in base fee calculation #30657 | 
+chua-dang-ky | remaining_compute_units_syscall_enabled | 69bSxfXrYacbC6zCSf4D9iAqtyQsSVC2mRGbFV3q6Pkd | enable the remaining_compute_units syscall | owner=11111111111111111111111111111111 len=0 lamports=695960
+khong-co-tai-khoan | enable_loader_v4 | LoaderV4WasAbandoned11111111111111111111111 | SIMD-0167: Enable Loader-v4 | 
+khong-co-tai-khoan | enable_zk_transfer_with_fee | zkNLP7EQALfC1TYeB3biDU7akDckj8iPkvh9y2Mt2K3 | enable Zk Token proof program transfer with fee | 
+khong-co-tai-khoan | enable_zk_proof_from_account | zkiTNuzBKxrCLMKehzuQeKZyLtX2yvFcEKMML8nExU8 | Enable zk token proof program to read proof from accounts instead of instruction data #34750 | 
+chua-dang-ky | chained_merkle_conflict_duplicate_proofs | 91LeCvGYAknA55ebadzKF8FjkESpwcXzNiDg8oKYogSg | generate duplicate proofs for chained merkle root conflicts | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | verify_retransmitter_signature | CLQ19gqzFSdHougKg3EQ7fRvajXrJWiqMQ4HAwzmDsHB | Verify retransmitter signature #1840 | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | vote_only_retransmitter_signed_fec_sets | BpyAbnf4QeGuwZ4PWk7GLudMdwPYJdsfDVeJCQyj5gfG | vote only on retransmitter signed fec sets | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | deprecate_legacy_vote_ixs | 56mCtPL5Lfedyzpt1P7MLNNVP1WkYLbKi9wGZKyw8r1b | Deprecate legacy vote instructions | owner=11111111111111111111111111111111 len=0 lamports=695960
+khong-co-tai-khoan | disable_sbpf_v0_execution | TestFeature11111111111111111111111111111111 | SIMD-0161: Disables execution of SBPFv0 programs | 
+khong-co-tai-khoan | reenable_sbpf_v0_execution | TestFeature21111111111111111111111111111111 | Re-enables execution of SBPFv0 programs | 
+khong-co-tai-khoan | enable_extend_program_checked | ExtendProgCheckedWi11BeDe1eted11111111111111 | Enable ExtendProgramChecked instruction | 
+chua-dang-ky | raise_cpi_nesting_limit_to_8 | 5mT3JqdhEGvkwQWJo7ZhdDyBybq4tQ4paVuy88EQbXUG | SIMD-0268: Raise CPI nesting limit from 4 to 8 | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | stricter_shred_validation | eQawdFmPYtusoXybbD8yMAh2rK7ZtaFseYYTfeEvzK5 | SIMD-0504: Stricter shred validation | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | set_lamports_per_byte_to_1322 | 4FHGMQnBFgEQWE9YVqPQq1gdNUNJGWUC2xkHRgaiQGx6 | SIMD-0437-4: Set lamports per byte to 1322 | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | set_lamports_per_byte_to_696 | 4u5Ax8mtSGzGSQsG1cX8XKpizhocnmUTTdZyuxUfKgME | SIMD-0437-5: Set lamports per byte to 696 | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | block_revenue_sharing | BSJU9mabq6RAZb9cYsunqts1LfZ4Fp9GDAZxFWwevumX | SIMD-0123: Block Revenue Sharing | owner=11111111111111111111111111111111 len=0 lamports=695960
+khong-co-tai-khoan | vote_account_initialize_v2 | VoteAccount1nitia1izeV211111111111111111111 | SIMD-0464: Vote Account Initialize V2 | 
+chua-dang-ky | set_lamports_per_byte_to_6960 | FKHykrPqQnrgc2NEmgRC3TTH62TAW7MkmHNmdcoL5CzM | SIMD-0438: Reset lamports per byte to legacy value of 6960 | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | alpenglow_fast_leader_handover | FExvq8oXh3wk3n4vDzLQUFhYWzbyiyhrKSQDmNfucoBN | SIMD-0326: Alpenglow fast leader handover | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | relax_fee_payer_constraint | 2nMPTaaS3Y2DJAyfMxzYskvn3r16zduat8gHuDfhbgRf | SIMD-0290: Relax block constraint requiring valid fee-payer | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | double_disinflation_rate | 3jcLEDNBGKmoMcr92WadR7ZWKHqX52im2V7vRrrStz7v | SIMD-0550: Double disinflation rate | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | early_instruction_trace_overflow_detection | 4nQLW3YLbGYpB4q5FHsG7q7HWin2JBJWkPcFdny8woc6 | SIMD-0582: Early detection of instruction trace overflow | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | unbound_loader_v3_instruction_data | 4HTm1B9tzg93rPyNdTBuaYXGE23zKuLQgaKKXbjYG3rf | SIMD-0648: Unbound LoaderV3 Instruction Data | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | pass_input_metadata_in_vm_r3_r5 | 3CUTmmop2yyFh4EEib8VPtefzjxmaytx1ZBgG8cNHyYw | SIMD-0683: Pass ABIv1 input metadata via registers r3-r5 | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | secp256r1_syscall_enabled | 9zGxwrbGA4BUxBPYFiwHWqGLG1D5W48SrT9V5PRBqMtv | SIMD-0565: Enable secp256r1 syscalls | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | single_program_runtime_environment | 5wHPF2JdpG8rW9JLJmahXRDWs3sf1xu1ckotLMWnWEQ1 | SIMD-0688: Single Program Runtime Environment | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | loader_v3_allow_prefunded_programdata | Dv7YVfbXb3FLm5s4nK2KgU1V39D5tCPU8QGLVfn1L599 | SIMD-0684: Loader V3 Allow Prefunded ProgramData | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | core_bpf_hash_validation | D7AQ88Bo1vGMrnWubZUe66MGHPdfH6irbSSrcCDrxA8C | SIMD-0690: Hash validation in Core BPF program migrations and upgrades | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | loader_v3_remove_extend_program | 646WmqJeuJ8HTPyt7dZ6nVsYPGm2ZtF7gC6K9WWdFtMY | SIMD-0685: Loader V3 Remove ExtendProgram | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | remove_runtime_float_ops | CJytyQPpbdLUwqyDHdDYxWK4p8opzVd1mXS1gP5NZgAX | SIMD-0607: Remove floating point from runtime inflation | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | replace_ata_with_p_ata | 7rRBtF8bufLcKdLQ4ZvGhtkSpxMXGs9EHSMavkkXAAqF | SIMD-0567: CU-optimized ATA program | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | increase_tx_v1_account_lock_limit | 28mfE1G1NQXsPZCEFSUe2YdX35v3ZVSKvqZBKQfq7HFp | SIMD-0596: Increase transaction v1 account lock limit to 96 | owner=11111111111111111111111111111111 len=0 lamports=695960
+chua-dang-ky | invoke_signed_v2 | GzNCNwQRTZdmHuhgfQ7PYFYX57Sd6Y2is1f5JeDDJTeZ | SIMD-0670: ABIv1 invoke signed v2 syscall | owner=11111111111111111111111111111111 len=0 lamports=695960
+
+== da bat, moi nhat truoc (slot kich hoat | epoch | ten | mo ta)
+480384000 | 1112 | loader_v3_set_program_data_to_elf_length | SIMD-0433: Loader V3 Set Program Data to ELF Length
+479952000 | 1111 | disable_sbpf_v0_v1_v2_deployment | SIMD-0500: Disable deployment of SBPF v0, v1 and v2 programs
+479520000 | 1110 | set_lamports_per_byte_to_2575 | SIMD-0437-3: Set lamports per byte to 2575
+477360000 | 1105 | remove_inactive_stakes | SIMD-0599: Remove inactive stakes from stake delegations
+476928000 | 1104 | enforce_correct_proof_size | SIMD-0317: Enforce the Merkle proof size of a fixed 32:32 FEC set
+476496000 | 1103 | enable_sha512_syscall | SIMD-0512: SHA512 Syscall
+476064000 | 1102 | direct_account_pointers_in_program_input | SIMD-0449: Direct Account Pointers in Program Input
+473904000 | 1097 | account_data_direct_mapping | enable account data direct mapping
+473472000 | 1096 | virtual_address_space_adjustments | SIMD-0460: Virtual Address Space Adjustments
+466128000 | 1079 | loaderv3_programdata_size_floor | Apply a minimum loaded data size to loader-v3 ProgramData accounts
+459648000 | 1064 | alpenglow | SIMD-0326: Alpenglow: new consensus algorithm
+454464000 | 1052 | reduce_slot_time_to_200ms | SIMD-0525: Reduce slot time to 200ms
+447552000 | 1036 | reduce_slot_time_to_250ms | SIMD-0525: Reduce slot time to 250ms
+447120000 | 1035 | enable_tx_v1 | SIMD-0385: Transaction V1
+446256000 | 1033 | set_lamports_per_byte_to_5080 | SIMD-0437-2: Set lamports per byte to 5080
+445392000 | 1031 | custom_commission_collector | SIMD-0232: Custom Commission Collector
+444096000 | 1028 | set_lamports_per_byte_to_6333 | SIMD-0437-1: Set lamports per byte to 6333
+443664000 | 1027 | relax_post_exec_min_balance_check | SIMD-0392: Relaxation of post-execution min_balance check
+443232000 | 1026 | upgrade_bpf_stake_program_to_v5_1 | SIMD-0391: Upgrade BPF Stake Program to v5.1.0 (fixed-point warmup/cooldown)
+441936000 | 1023 | reduce_slot_time_to_300ms | SIMD-0525: Reduce slot time to 300ms
+440208000 | 1019 | reduce_slot_time_to_350ms | SIMD-0525: Reduce slot time to 350ms
+435888000 | 1009 | raise_block_limits_to_100m | SIMD-0286: Raise block limit to 100M
+435456000 | 1008 | define_ltds_fee_only_semantics | SIMD-0186 Amendment: Define fee-only semantics
+434592000 | 1006 | validator_admission_ticket | SIMD-0357: Alpenglow VAT implementation
+434160000 | 1005 | discard_unexpected_data_complete_shreds | SIMD-0337: Markers for Alpenglow Fast Leader Handover, DATA_COMPLETE_SHRED placement rules
+433296000 | 1003 | commission_rate_in_basis_points | SIMD-0291: Commission Rate in Basis Points
+432864000 | 1002 | loader_v3_minimum_extend_program_size | SIMD-0431: Loader V3 minimum extend program size
+432000000 | 1000 | limit_instruction_accounts | SIMD-0406: Maximum instruction accounts
+431568000 | 999 | bls_pubkey_management_in_vote_account | SIMD-0387: BLS Pubkey Management in Vote Account
+429840000 | 995 | syscall_parameter_address_restrictions | SIMD-0459: Syscall Parameter Address Restrictions
+428976000 | 993 | enable_sbpf_v3_deployment_and_execution | SIMD-0178, SIMD-0189 and SIMD-0377: Enable deployment and execution of SBPFv3 programs
+428544000 | 992 | validate_chained_block_id | SIMD-0340: Validate chained block ID
+428544000 | 992 | validate_chained_block_id_2 | SIMD-0340: Encompassing check for validate chained block ID
+428112000 | 991 | delay_commission_updates | SIMD-0249: Delay Commission Updates
+427248000 | 989 | upgrade_bpf_stake_program_to_v5 | SIMD-0490: Upgrade BPF Stake Program to v5.0.0
+425952004 | 986 | enable_bls12_381_syscall | SIMD-0388: BLS12-381 syscalls
+425520000 | 985 | enable_alt_bn128_g2_syscalls | SIMD-0302: Add alt_bn128 G2 syscalls
+425088000 | 984 | alt_bn128_little_endian | SIMD-0284: Add little-endian compatibility for alt_bn128
+424224000 | 982 | reenable_zk_elgamal_proof_program | Re-enables zk-elgamal-proof program
+423792000 | 981 | remove_simple_vote_from_cost_model | SIMD-0458: Stop using static SimpleVote transaction cost
+422928004 | 979 | create_account_allow_prefund | SIMD-0312: Enable CreateAccountAllowPrefund system program instruction
+419472000 | 971 | replace_spl_token_with_p_token | SIMD-0266: Efficient Token program
+412992000 | 956 | relax_programdata_account_check_migration | SIMD-0444: Relax program data account check in migration
+411696000 | 953 | relax_intrabatch_account_locks | SIMD-0083: Allow batched transactions to read/write and write/write the same accounts
+410400000 | 950 | provide_instruction_data_offset_in_vm_r2 | SIMD-0321: Provide instruction data offset in VM r2
+409968000 | 949 | vote_state_v4 | SIMD-0185: Vote State v4
+408672000 | 946 | switch_to_chacha8_turbine | SIMD-0332: Reduce ChaCha rounds for Turbine from 20 to 8
+407376000 | 943 | deprecate_rent_exemption_threshold | SIMD-0194: Deprecate rent exemption threshold
+406944000 | 942 | fix_alt_bn128_pairing_length_check | SIMD-0334: Fix alt_bn128_pairing length check
+406080000 | 940 | poseidon_enforce_padding | SIMD-0359: Enforce padding in Poseidon hash inputs
+404352000 | 936 | static_instruction_limit | SIMD-0160: static instruction limit
+403920000 | 935 | enforce_fixed_fec_set | SIMD-0317: Enforce 32 data + 32 coding shreds
+403056000 | 933 | increase_cpi_account_info_limit | SIMD-0339: Increase CPI Account Infos Limit
+384480000 | 890 | require_static_nonce_account | SIMD-0242: Static Nonce Account Only
+381888000 | 884 | formalize_loaded_transaction_data_size | SIMD-0186: Loaded transaction data size specification
+380160000 | 880 | disable_turbine_fanout_experiments | disable turbine fanout experiments #29393
+379296000 | 878 | raise_account_cu_limit | SIMD-0306: Raise account CU limit to 40% max
+363312000 | 841 | enable_vote_address_leader_schedule | SIMD-0180: Enable vote address leader schedule #4573
+361152000 | 836 | fix_alt_bn128_multiplication_input_length | SIMD-0222: fix alt_bn128 multiplication input length #3686
+356400000 | 825 | enable_sbpf_v2_deployment_and_execution | SIMD-0173 and SIMD-0174: Enable deployment and execution of SBPFv2 programs
+355536000 | 823 | migrate_stake_program_to_core_bpf | SIMD-0196: Migrate Stake program to Core BPF #3655
+355104000 | 822 | raise_block_limits_to_60m | SIMD-0256: Raise block limit to 60M
+354672000 | 821 | drop_unchained_merkle_shreds | drops unchained Merkle shreds #2149
+353376000 | 818 | snapshots_lt_hash | SIMD-0220: snapshots use lattice-based accounts hash
+350352004 | 811 | remove_accounts_executable_flag_checks | SIMD-0162: Remove checks of accounts is_executable flag
+349488000 | 809 | enable_sbpf_v1_deployment_and_execution | SIMD-0166: Enable deployment and execution of SBPFv1 programs
+349056000 | 808 | disable_partitioned_rent_collection | SIMD-0175: Disable partitioned rent collection #4562
+348624000 | 807 | remove_accounts_delta_hash | SIMD-0223: removes accounts delta hash
+347760000 | 805 | disable_zk_elgamal_proof_program | Disables zk-elgamal-proof program
+347328000 | 804 | accounts_lt_hash | SIMD-0215: enables lattice-based accounts hash
+346032000 | 801 | mask_out_rent_epoch_in_vm_serialization | SIMD-0267: Sets rent_epoch to a constant in the VM
+345600000 | 800 | enable_secp256r1_precompile | SIMD-0075: Enable secp256r1 precompile
+332640000 | 770 | raise_block_limits_to_50m | SIMD-0207: Raise block limit to 50M
+332208000 | 769 | vote_only_full_fec_sets | vote only full fec sets
+330912000 | 766 | enable_get_epoch_stake_syscall | SIMD-0133: Enable syscall: sol_get_epoch_stake
+329616000 | 763 | apply_cost_tracker_during_replay | apply cost tracker to blocks during replay #29595
+329184000 | 762 | migrate_address_lookup_table_program_to_core_bpf | SIMD-0128: Migrate Address Lookup Table program to Core BPF
+328320000 | 760 | move_precompile_verification_to_svm | SIMD-0159: Move precompile verification into SVM
+327888000 | 759 | deplete_cu_meter_on_vm_failure | SIMD-0182: Deplete compute meter for vm errors #3993
+327456000 | 758 | reserve_minimal_cus_for_builtin_instructions | SIMD-0170: Reserve minimal CUs for builtin instructions #2562
+327024000 | 757 | relax_transaction_loading_constraints | SIMD-0191: Relax Transaction Loading Constraints
+326592000 | 756 | disable_rent_fees_collection | SIMD-0084: Disable rent fees collection
+326160000 | 755 | skip_rent_rewrites | SIMD-0183: Skip rent rewrites
+325296000 | 753 | migrate_config_program_to_core_bpf | SIMD-0140: Migrate Config program to Core BPF
+324864000 | 752 | migrate_feature_gate_program_to_core_bpf | SIMD-0089: Migrate Feature Gate program to Core BPF (programify)
+323568000 | 749 | enable_tower_sync_ix | Enable tower sync vote instruction
+321840000 | 745 | get_sysvar_syscall_enabled | SIMD-0127: Enable syscall for fetching Sysvar bytes
+320976000 | 743 | add_new_reserved_account_keys | SIMD-0105: Maintain Dynamic Set of Reserved Account Keys
+320112000 | 741 | reward_full_priority_fee | SIMD-0096: Reward full priority fee to validators
+317088000 | 734 | remove_rounding_in_fee_calculation | Removing unwanted rounding in fee calculation #34982
+315792000 | 731 | zk_elgamal_proof_program_enabled | SIMD-0153: Enable ZkElGamalProof program
+314496000 | 728 | disable_account_loader_special_case | Disable account loader special case #3513
+314064000 | 727 | move_stake_and_move_lamports_ixs | Enable MoveStake and MoveLamports stake program instructions #1610
+312768000 | 724 | loosen_cpi_size_restriction | loosen cpi size restrictions #26641
+312336000 | 723 | cost_model_requested_write_lock_cost | cost model uses number of requested write locks #34819
+311904000 | 722 | abort_on_invalid_curve | SIMD-0137: Abort when elliptic curve syscalls invoked on invalid curve id
+308448000 | 714 | ed25519_precompile_verify_strict | SIMD-0152: Use strict verification in ed25519 precompile
+306720000 | 710 | enable_chained_merkle_shreds | Enable chained Merkle shreds #34916
+305424000 | 707 | partitioned_epoch_rewards_superfeature | SIMD-0118: replaces enable_partitioned_epoch_reward to enable partitioned rewards at epoch boundary
+304128000 | 704 | allow_commission_decrease_at_any_time | Allow commission decrease at any time in epoch #33843
+303696000 | 703 | timely_vote_credits | use timeliness of votes in determining credits to award
+284688004 | 659 | enable_gossip_duplicate_proof_ingestion | enable gossip duplicate proof ingestion #32963
+283824004 | 657 | merkle_conflict_duplicate_proofs | generate duplicate proofs for merkle root conflicts #34270
+283392000 | 656 | deprecate_unused_legacy_vote_plumbing | Deprecate unused legacy vote tx plumbing
+282096004 | 653 | last_restart_slot_sysvar | SIMD-0047: Enable new sysvar last_restart_slot
+280800004 | 650 | error_on_syscall_bpf_function_hash_collisions | error on bpf function hash collisions
+279072000 | 646 | reject_callx_r10 | Reject bpf callx r10 instructions
+278208000 | 644 | enable_poseidon_syscall | Enable Poseidon syscall
+276912000 | 641 | enable_alt_bn128_compression_syscall | add alt_bn128 compression syscalls
+275616000 | 638 | enable_alt_bn128_syscall | add alt_bn128 syscalls #27961
+275184000 | 637 | curve25519_syscall_enabled | enable curve25519 syscalls
+274320000 | 635 | simplify_alt_bn128_syscall_error_codes | SIMD-0129: simplify alt_bn128 syscall error codes
+273888000 | 634 | switch_to_new_elf_parser | switch to new ELF parser #30497
+262224008 | 607 | curve25519_restrict_msm_length | restrict curve25519 multiscalar multiplication vector lengths #34763
+260496000 | 603 | index_erasure_conflict_duplicate_proofs | generate duplicate proofs for index and erasure conflicts #34360
+260064000 | 602 | consume_blockstore_duplicate_proofs | consume duplicate proofs from blockstore in consensus #34372
+259632004 | 601 | disable_bpf_loader_instructions | disable bpf loader management instructions #34194
+259200004 | 600 | drop_legacy_shreds | drops legacy shreds #34328
+258336004 | 598 | validate_fee_collector_account | validate fee collector account #33888
+257904000 | 597 | update_hashes_per_tick6 | Update desired hashes per tick to 10M
+257040000 | 595 | update_hashes_per_tick5 | Update desired hashes per tick to 9.2M
+255744008 | 592 | update_hashes_per_tick4 | Update desired hashes per tick to 7.6M
+255312004 | 591 | update_hashes_per_tick3 | Update desired hashes per tick to 4.4M
+254016004 | 588 | require_rent_exempt_split_destination | Require stake split destination account to be rent exempt
+253584001 | 587 | update_hashes_per_tick2 | Update desired hashes per tick to 2.8M
+252720000 | 585 | vote_state_add_vote_latency | replace Lockout with LandedVote (including vote latency) in vote state #31264
+251424000 | 582 | enable_bpf_loader_set_authority_checked_ix | enable bpf upgradeable loader SetAuthorityChecked instruction #28424
+249264000 | 577 | relax_authority_signer_check_for_lookup_table_creation | relax authority signer check for lookup table creation #27205
+247104008 | 572 | enable_turbine_fanout_experiments | enable turbine fanout experiments #29393
+246240000 | 570 | set_exempt_rent_epoch_max | set rent epoch to Epoch::MAX for rent-exempt accounts #28683
+244944000 | 567 | revise_turbine_epoch_stakes | revise turbine epoch stakes
+244080000 | 565 | reduce_stake_warmup_cooldown | reduce stake warmup cooldown from 25% to 9%
+243648004 | 564 | incremental_snapshot_only_incremental_hash_calculation | only hash accounts in incremental snapshot during incremental snapshot creation #26799
+241056004 | 558 | simplify_writable_program_account_check | Simplify checks performed for writable upgradeable program accounts #30559
+240624008 | 557 | native_programs_consume_cu | Native program should consume compute units #30620
+240192004 | 556 | stop_truncating_strings_in_syscalls | Stop truncating strings in syscalls #31029
+237168000 | 549 | remove_bpf_loader_incorrect_program_id | stop incorrectly throwing IncorrectProgramId in bpf_loader #30747
+236736000 | 548 | remove_congestion_multiplier_from_fee_calculation | Remove congestion multiplier from transaction fee calculation #29881
+236304016 | 547 | stop_sibling_instruction_search_at_parent | stop the search in get_processed_sibling_instruction when the parent instruction is reached #27289
+235440004 | 545 | round_up_heap_size | round up heap size when calculating heap cost #30679
+234576004 | 543 | checked_arithmetic_in_fee_validation | checked arithmetic in fee validation #31273
+234144000 | 542 | prevent_rent_paying_rent_recipients | prevent recipients of rent rewards from ending in rent-paying state #30151
+233280000 | 540 | remove_deprecated_request_unit_ix | remove support for RequestUnitsDeprecated instruction #27500
+232848000 | 539 | update_hashes_per_tick | Update desired hashes per tick on epoch boundary
+231984004 | 537 | add_set_tx_loaded_accounts_data_size_instruction | add compute budget instruction for setting account data size per transaction #30366
+230256020 | 533 | cap_transaction_accounts_data_size | cap transaction accounts data size up to a limit #27839
+229824000 | 532 | enable_bpf_loader_extend_program_ix | enable bpf upgradeable loader ExtendProgram instruction #25234
+228960012 | 530 | enable_program_redeployment_cooldown | enable program redeployment cooldown #29135
+228960012 | 530 | delay_visibility_of_program_deployment | delay visibility of program upgrades #30085
+228528004 | 529 | epoch_accounts_hash | enable epoch accounts hash calculation #27539
+225936004 | 523 | disable_cpi_setting_executable_and_rent_epoch | disable setting is_executable and_rent_epoch in CPI #26987
+225504004 | 522 | account_hash_ignore_slot | ignore slot when calculating an account hash #28420
+224640020 | 520 | cap_accounts_data_allocations_per_transaction | cap accounts data allocations per transaction #27375
+224208000 | 519 | limit_max_instruction_trace_length | limit max instruction trace length #27939
+222480020 | 515 | better_error_codes_for_tx_lamport_check | better error codes for tx lamport check #33353
+222048008 | 514 | enable_early_verification_of_account_modifications | enable early verification of account modifications #25899
+217296000 | 503 | enable_request_heap_frame_ix | Enable transaction to request heap frame using compute budget instruction #30076
+212112000 | 491 | allow_votes_to_directly_update_vote_state | enable direct vote state update
+212112000 | 491 | vote_state_update_credit_per_dequeue | Calculate vote credits for VoteStateUpdate per vote dequeue to match credit awards for Vote instruct
+212112000 | 491 | compact_vote_state_updates | Compact vote state updates to lower block size
+211680000 | 490 | clean_up_delegation_errors | Return InsufficientDelegation instead of InsufficientFunds or InsufficientStake where applicable #31
+210384016 | 487 | commission_updates_only_allowed_in_first_half_of_epoch | validator commission updates are only allowed in the first half of an epoch #29362
+209088008 | 484 | disable_deploy_of_alloc_free_syscall | disable new deployments of deprecated sol_alloc_free_ syscall
+208656004 | 483 | disable_fees_sysvar | disable fees sysvar
+207792008 | 481 | check_slice_translation_size | check size when translating slices
+207360004 | 480 | disable_builtin_loader_ownership_chains | disable builtin loader ownership chains #29956
+206496008 | 478 | use_default_units_in_fee_calculation | use default units per instruction in fee calculation #26785
+206064004 | 477 | update_rewards_from_cached_accounts | update rewards from cached accounts
+205200004 | 475 | cap_bpf_program_instruction_accounts | enforce max number of accounts per bpf program instruction #26628
+204768000 | 474 | fix_recent_blockhashes | stop adding hashes for skipped slots to recent blockhashes
+204336000 | 473 | disable_rehash_for_rent_epoch | on accounts hash calculation, do not try to rehash accounts #28934
+204336000 | 473 | on_load_preserve_rent_epoch_for_rent_exempt_accounts | on bank load account, do not try to fix up rent_epoch #28541
+203904008 | 472 | stake_split_uses_rent_sysvar | stake split instruction uses rent sysvar
+202608000 | 469 | move_serialized_len_ptr_in_cpi | cpi ignore serialized_len_ptr #29592
+202176000 | 468 | vote_state_update_root_fix | fix root in vote state updates #27361
+200880004 | 465 | libsecp256k1_fail_on_bad_count2 | fail libsecp256k1_verify if count appears wrong
+200448008 | 464 | credits_auto_rewind | Auto rewind stake's credits_observed if (accidental) vote recreation is detected #22546
+200016004 | 463 | stake_allow_zero_undelegated_amount | Allow zero-lamport undelegated amount for initialized stakes #24670
+199584000 | 462 | add_get_minimum_delegation_instruction_to_stake_program | add GetMinimumDelegation instruction to stake program
+199152000 | 461 | drop_redundant_turbine_path | drop redundant turbine path
+198720004 | 460 | stake_deactivate_delinquent_instruction | enable the deactivate delinquent stake instruction #23932
+174096000 | 403 | check_syscall_outputs_do_not_overlap | check syscall outputs do_not overlap #28600
+171072012 | 396 | bank_transaction_count_fix | fixes Bank::transaction_count to include all committed transactions, not just successful ones
+170640000 | 395 | reject_vote_account_close_unless_zero_credit_epoch | fail vote account withdraw to 0 unless account earned 0 credits in last completed epoch
+167184008 | 387 | disable_deprecated_loader | disable the deprecated BPF loader
+161136000 | 373 | prevent_crediting_accounts_that_end_rent_paying | prevent crediting rent paying accounts #26606
+157680012 | 365 | filter_votes_outside_slot_hashes | filter vote slots older than the slot hashes history
+156384000 | 362 | preserve_rent_epoch_for_rent_exempt_accounts | preserve rent epoch for rent exempt accounts #26479
+154656004 | 358 | versioned_tx_message_enabled | enable versioned transaction message processing
+154224000 | 357 | include_account_index_in_rent_error | include account index in rent tx error #25190
+153360000 | 355 | require_static_program_ids_in_transaction | require static program ids in versioned transactions
+152496000 | 353 | instructions_sysvar_owned_by_sysvar | fix owner for instructions sysvar
+151632012 | 351 | merge_nonce_error_into_system_error | merge NonceError into SystemError
+150768000 | 349 | syscall_saturated_math | syscalls use saturated math
+148608004 | 344 | vote_authorize_with_seed | An instruction you can use to change a vote accounts authority when the current authority is a deriv
+147744004 | 342 | disable_fee_calculator | deprecate fee calculator
+144288004 | 334 | spl_token_v3_4_0 | SPL Token Program version 3.4.0 release #24740
+144288004 | 334 | spl_associated_token_account_v1_1_0 | SPL Associated Token Account Program version 1.1.0 release #24741
+143424004 | 332 | prevent_calling_precompiles_as_programs | prevent calling precompiles as programs
+142560008 | 330 | check_physical_overlapping | check physical overlapping regions
+142560008 | 330 | limit_secp256k1_recovery_id | limit secp256k1 recovery id
+142128000 | 329 | add_set_compute_unit_price_ix | add compute budget ix for setting a compute unit price
+141696000 | 328 | record_instruction_in_transaction_context_push | move the CPI stack overflow check to the end of push
+141264004 | 327 | default_units_per_instruction | Default max tx-wide compute units calculated per instruction
+140400004 | 325 | max_tx_account_locks | enforce max number of locked accounts per transaction
+140400004 | 325 | quick_bail_on_panic | quick bail on panic
+139536000 | 323 | executables_incur_cpi_data_cost | Executables incur CPI data costs
+139104000 | 322 | disable_bpf_deprecated_load_instructions | disable ldabs* and ldind* SBF instructions
+139104000 | 322 | disable_bpf_unresolved_symbols_at_runtime | disable reporting of unresolved SBF symbols at runtime
+138672000 | 321 | update_syscall_base_costs | update syscall base costs
+138672000 | 321 | vote_withdraw_authority_may_change_authorized_voter | vote account withdraw authority may change the authorized voter #22521
+138240000 | 320 | separate_nonce_from_blockhash | separate durable nonce and blockhash domains #25744
+138240000 | 320 | enable_durable_nonce | enable durable nonce #25744
+138240000 | 320 | nonce_must_be_authorized | nonce must be authorized
+138240000 | 320 | nonce_must_be_advanceable | durable nonces must be advanceable
+137808012 | 319 | fixed_memcpy_nonoverlapping_check | use correct check for nonoverlapping regions in memcpy syscall
+137376016 | 318 | reject_empty_instruction_without_program | fail instructions which have native_loader as program_id directly
+137376016 | 318 | add_shred_type_to_shred_seed | add shred-type to shred seed #25556
+136944004 | 317 | nonce_must_be_writable | nonce must be writable
+136512012 | 316 | warp_timestamp_with_a_vengeance | warp timestamp again, adjust bounding to 150% slow #25666
+135216004 | 313 | tx_wide_compute_cap | transaction wide compute cap
+135216004 | 313 | requestable_heap_size | Requestable heap frame size
+134352008 | 311 | add_get_processed_sibling_instruction_syscall | add add_get_processed_sibling_instruction_syscall
+133920008 | 310 | do_support_realloc | support account data reallocation
+133488000 | 309 | require_rent_exempt_accounts | require all new transaction accounts with data to be rent-exempt
+133056012 | 308 | leave_nonce_on_success | leave nonce as is on success
+130464000 | 302 | spl_associated_token_account_v1_0_4 | SPL Associated Token Account Program release version 1.0.4, tied to token 3.3.0 #22648
+117936008 | 273 | ed25519_program_enabled | enable builtin ed25519 signature verify program
+117936008 | 273 | return_data_syscall_enabled | enable sol_{set,get}_return_data syscall
+117936008 | 273 | sol_log_data_syscall_enabled | enable sol_log_data syscall
+117072004 | 271 | remove_native_loader | remove support for the native loader
+117072004 | 271 | add_compute_budget_program | Add compute_budget_program
+117072004 | 271 | spl_token_v3_3_0_release | spl-token v3.3.0 release
+117072004 | 271 | reject_non_rent_exempt_vote_withdraws | fail vote withdraw instructions which leave the account non-rent-exempt
+117072004 | 271 | evict_invalid_stakes_cache_entries | evict invalid stakes cache entries on epoch boundaries
+110592000 | 256 | dedupe_config_program_signers | dedupe config program signers
+110592000 | 256 | libsecp256k1_0_5_upgrade_enabled | upgrade libsecp256k1 to v0.5.0
+110592000 | 256 | stakes_remove_delegation_if_inactive | remove delegations from stakes cache when inactive
+109728000 | 254 | optimize_epoch_boundary_updates | optimize epoch boundary updates
+104976000 | 243 | secp256k1_recover_syscall_enabled | secp256k1_recover syscall
+104976000 | 243 | rent_for_sysvars | collect rent from accounts owned by sysvars
+104112000 | 241 | stake_merge_with_unmatched_credits_observed | allow merging active stakes with unmatched credits_observed #18985
+104112000 | 241 | stake_program_advance_activating_credits_observed | Enable advancing credits observed for activation epoch #19309
+102816004 | 238 | verify_tx_signatures_len | prohibit extra transaction signatures
+102816004 | 238 | reduce_required_deploy_balance | reduce required payer balance for program deploys
+101088000 | 234 | send_to_tpu_vote_port | send votes to the tpu vote port
+100656000 | 233 | demote_program_write_locks | demote program write locks to readonly, except when upgradeable loader present #19593 #20265
+93312000 | 216 | system_transfer_zero_check | perform all checks for transfers of 0 lamports
+93312000 | 216 | spl_token_v2_set_authority_fix | spl-token set_authority fix
+92448000 | 214 | vote_stake_checked_instructions | vote/state program checked instructions #18345
+71712000 | 166 | require_custodian_for_locked_stake_authorize | require custodian to authorize withdrawer change for locked stake
+68688000 | 159 | check_init_vote_data | check initialized Vote data
+66528004 | 154 | spl_token_v2_self_transfer_fix | spl-token self-transfer fix
+66528004 | 154 | warp_timestamp_again | warp timestamp again, adjust bounding to 25% fast 80% slow #15204
+64800004 | 150 | full_inflation::mainnet::certusone::enable | full inflation enabled by Certus One
+64800004 | 150 | full_inflation::mainnet::certusone::vote | community vote allowing Certus One to enable full inflation
+57888004 | 134 | filter_stake_delegation_accounts | filter stake_delegation_accounts #14062
+57456000 | 133 | pico_inflation | pico inflation
+55728001 | 129 | deprecate_rewards_sysvar | deprecate unused rewards sysvar
+51408000 | 119 | no_overflow_rent_distribution | no overflow rent distribution
+41040000 | 95 | secp256k1_program_enabled | secp256k1 program
+41040000 | 95 | spl_token_v2_multisig_fix | spl-token multisig fix

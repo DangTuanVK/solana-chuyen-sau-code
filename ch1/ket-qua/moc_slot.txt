@@ -1,0 +1,16 @@
+nac_ms  slot_kich_hoat (epoch)   slot_hieu_luc (epoch)   bam_moi_tick   epoch_danh_nghia_gio
+ 400    -                        -                         62.500       48
+ 350    440.208.000 (1019)       440.640.000 (1020)        54.687       42
+ 300    441.936.000 (1023)       442.368.000 (1024)        46.875       36
+ 250    447.552.000 (1036)       447.984.000 (1037)        39.062       30
+ 200    454.464.000 (1052)       454.896.000 (1053)        31.250       24
+nac 350 ms: 4 epoch, 1.728.000 slot, 604.800 giay
+nac 300 ms: 13 epoch, 5.616.000 slot, 1.684.800 giay
+nac 250 ms: 16 epoch, 6.912.000 slot, 1.728.000 giay
+tong tu slot 440.640.000 den het slot 454.895.999: 4.017.600 giay = 46.5 ngay
+so epoch chay slot 200 ms truoc Alpenglow: 11 (epoch 1053 den 1063)
+thoi gian slot tai 440.639.999: 400 ms
+thoi gian slot tai 440.640.000: 350 ms
+thoi gian slot tai 450.000.000: 250 ms
+thoi gian slot tai 484.308.550: 200 ms
+cua so lanh dao 4 slot: 0.8 giay; tuoi blockhash toi da 150 slot: 30 giay

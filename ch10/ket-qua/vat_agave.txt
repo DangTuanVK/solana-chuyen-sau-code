@@ -1,0 +1,58 @@
+# vat
+MAX_ALPENGLOW_VOTE_ACCOUNTS = 2.000
+
+## 1. Vi du thu nho: clone_and_filter_for_vat(so toi da, so du toi thieu = 810.016.750 lamport, false)
+tai khoan vote: A, B, C, D, E, F, K co khoa BLS va 100 SOL; G khong co khoa BLS; H co 0,5 SOL
+A-E; giu toi da 5 -> con 5: A:30 B:25 C:20 D:15 E:10
+A-E; giu toi da 3 -> con 3: A:30 B:25 C:20
+A-E + F (F = C = 20); giu toi da 6 -> con 6: A:30 B:25 C:20 D:15 E:10 F:20
+A-E + F (F = C = 20); giu toi da 5 -> con 5: A:30 B:25 C:20 D:15 F:20
+A-E + F (F = C = 20); giu toi da 4 -> con 4: A:30 B:25 C:20 F:20
+A-E + F (F = C = 20); giu toi da 3 -> con 2: A:30 B:25
+A-E + F (F = C = 20); giu toi da 2 -> con 2: A:30 B:25
+A-E + F (F = C = 20); giu toi da 1 -> con 1: A:30
+A-E + G (khong BLS, 12) + H (0,5 SOL, 8) + K (co phan 0); giu toi da 2000 -> con 5: A:30 B:25 C:20 D:15 E:10
+moi tai khoan cung co phan 10; giu toi da 3 -> con 0: (rong)
+
+## 2. Bai tap 3: 2.003 tai khoan vote du dieu kien, vi tri 1.999 den 2.003 (sap giam dan) cung co phan
+co phan giam dan, khong hoa: vao 2.003 -> con 2.000 (co phan nho nhat con lai = 8.000)
+vi tri 1.999-2.003 cung co phan: vao 2.003 -> con 1.998 (co phan nho nhat con lai = 8.002)
+vi tri 2.000-2.001 cung co phan: vao 2.003 -> con 1.999 (co phan nho nhat con lai = 8.001)
+vi tri 2.001-2.003 cung co phan: vao 2.003 -> con 2.000 (co phan nho nhat con lai = 8.000)
+
+## 3. Bank vuot ranh gioi epoch (cong alpenglow bat), cum chin nut
+vat_to_burn_per_epoch: Bank o epoch 0 = 1.600.000.000 lamport; 
+minimum_vote_account_balance_for_vat o epoch 0 = 1.610.016.750 lamport
+Bank o slot 432.000 (epoch 1): vat_to_burn_per_epoch = 800.000.000 lamport; so du toi thieu = 810.016.750 lamport (mien rent 10.016.750 + VAT)
+VoteStateV4::size_of() = 3.762
+nut | co phan (x 4 trieu SOL) | so du vote truoc | sau | chenh lech | get_vat_health_for_next_epoch (Bank epoch 1) | trong epoch_stakes[2] | rank
+A | 30 | 100.000.000.000 | 99.200.000.000 | -800.000.000 | Ok | true | 0
+B | 25 | 100.000.000.000 | 99.200.000.000 | -800.000.000 | Ok | true | 1
+C | 20 | 100.000.000.000 | 99.200.000.000 | -800.000.000 | Ok | true | 3
+D | 15 | 100.000.000.000 | 99.200.000.000 | -800.000.000 | Ok | true | 4
+E | 10 | 100.000.000.000 | 99.200.000.000 | -800.000.000 | Ok | true | 5
+F | 20 | 100.000.000.000 | 99.200.000.000 | -800.000.000 | Ok | true | 2
+G | 12 | 100.000.000.000 | 100.000.000.000 | 0 | missing BLS pubkey | false | -
+H | 8 | 500.000.000 | 500.000.000 | 0 | insufficient lamports in vote account: 500000000 < 810016750 | false | -
+K | 1 | 100.000.000.000 | 99.200.000.000 | -800.000.000 | Ok | true | 6
+epoch_stakes[1] (lap o genesis voi cung bo loc; so du toi thieu luc do tinh theo VAT 1,6 SOL): 7 tai khoan, tong co phan 484.000.000.000.000.000 lamport
+epoch_stakes[2] (lap o dau epoch 1, sau khi loc): 7 tai khoan, tong co phan 484.000.000.000.000.000 lamport
+tong co phan uy quyen cua chin nut = 564.000.000.000.000.000 lamport; phan bi loai khoi W = 80.000.000.000.000.000 lamport
+muc thuong cua khoi dau epoch (Bank::rewards), loai VATDebit:
+  vote A: lamports = -800.000.000, post_balance = 99.200.000.000
+  vote B: lamports = -800.000.000, post_balance = 99.200.000.000
+  vote C: lamports = -800.000.000, post_balance = 99.200.000.000
+  vote D: lamports = -800.000.000, post_balance = 99.200.000.000
+  vote E: lamports = -800.000.000, post_balance = 99.200.000.000
+  vote F: lamports = -800.000.000, post_balance = 99.200.000.000
+  vote K: lamports = -800.000.000, post_balance = 99.200.000.000
+so muc VATDebit = 7; tong = -5.600.000.000 lamport
+incinerator (1nc1nerator11111111111111111111111111111111): so du truoc khi dong bang = 5.600.000.000 lamport
+capitalization: khoi cha 800.000.000.397.814.335 | khoi dau epoch truoc freeze 800.000.000.656.662.230 | sau freeze 799.999.995.056.662.230
+  tai khoan ["reward_epoch_delegated_stakes"] (CHfmHwNcskfxg1ZnLatbHbmVvYbA6rLDz3Xok5a3Ku8i) duoc tao o ranh gioi dau tien: 206.370.800 lamport (mien rent cho kich thuoc toi da 2.000 muc), cong vao capitalization
+  chenh lech truoc freeze so voi khoi cha = 258.847.895 lamport; sau freeze so voi truoc = -5.600.000.000 lamport
+incinerator sau freeze = 0 lamport
+2.000 trinh xac thuc x 800.000.000 lamport = 1.600,000000000 SOL moi epoch
+
+## 4. Lich lanh dao cua epoch 2 chi gom tai khoan da qua loc
+so slot lanh dao trong epoch 2 cua A..K: 106.900; 88.848; 71.684; 53.008; 35.560; 72.468; 0; 0; 3.532

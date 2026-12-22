@@ -1,0 +1,26 @@
+# Nhom FEC 32 + 32 dung dinh dang byte, cay Merkle 64 la
+tham so: slot 1, slot cha 0, shred version 1, reference tick 0, next_shred_index 0, next_code_index 0,
+  du lieu 2.500 byte (byte j = (7*j + 1) mod 256), is_last_in_slot = false, chained root = 32 byte 0,
+  khoa lanh dao = Ed25519 tu hat giong 32 byte 0x07, khoa cong khai GmaDrppBC7P5ARKV8g3djiwP89vz1jLK23V2GBjuAEGB
+
+so la = 64; so nut = 127; proof = 6 muc x 20 = 120 byte (neu khong cat: 6 x 32 = 192 byte, mat them 72 byte moi shred)
+goc Merkle cua nhom r = 0b820e055d3351946acce89f94d3cd03db91c8d69e9ffa7cd1bbe7164a5f5c02
+chu ky tren goc     = 4a0a3e9348f3f4d192dc82cfc21b35af7820f8965fc0d8e6c066bdf15f1b63ee98bb98db24976dc44aa770a91c67562e55aa56d40b8227c69ea93b38bc89880c
+shred du lieu 0: 1203 byte, sha256 = 5a95b898daa7d42cf98fef2c59923ed061f959aea20288b6925b802d44eec337
+  byte 64..88 (header) = 960100000000000000000000000100000000000100001b04
+shred du lieu 2 (nua day): size = 662; shred du lieu 3 (dem): size = 88; shred du lieu 31: flags = 0x40
+shred ma 0: 1228 byte, sha256 = b12fc6b3e594abe1575549abf35eabfa93a825409acef0f8319e877df1693e42
+  byte 64..89 (header) = 66010000000000000000000000010000000000200020000000
+sha256 cua 64 payload noi lien = 4369245d4b23631a88365858153e97abffff10e4e1a085b70dffc2d6f13b926d
+tong byte tren day = 32 x 1.203 + 32 x 1.228 = 77.792
+
+phia nhan: tinh goc tu la va proof cua chinh tung shred: 64/64 shred cho dung goc r
+kiem chu ky Ed25519 tren goc bang khoa cong khai: True
+doi 1 bit o byte 500 cua shred du lieu 5: goc tinh lai = dac319a3ea03bc0f... (khac r, chu ky khong khop)
+
+# Dung lai nhom khi chi nhan 32 trong 64 shred (cac buoc cua rebuild_erasure_batch_with_buffer)
+nhan 32 shred, chi so la: [1, 2, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 19, 20, 22, 23, 25, 26, 28, 29, 31, 32, 34, 35, 37, 38, 40, 41, 43, 44, 46, 47]
+goc tham chieu (tu shred nhan duoc cuoi cung) = 0b820e055d3351946acce89f94d3cd03db91c8d69e9ffa7cd1bbe7164a5f5c02
+goc cua cay dung lai tu 64 manh               = 0b820e055d3351946acce89f94d3cd03db91c8d69e9ffa7cd1bbe7164a5f5c02  == goc tham chieu: nhom hop le
+11 shred du lieu khoi phuc (chi so [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30]) trung tung byte voi shred goc, ke ca proof va chu ky chep lai
+neu mot manh nhan duoc bi sua 1 byte: goc dung lai = ce3c7744be3e78af... khac goc tham chieu -> InvalidMerkleRoot

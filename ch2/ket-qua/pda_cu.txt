@@ -1,0 +1,50 @@
+elf: 1896 byte
+[255_khong_syscall] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=13 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=2169 byte
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN invoke [1]
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN consumed 13 of 200000 compute units
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN success
+[0_tim_pda_vault] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=3131 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=2169 byte
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN invoke [1]
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN consumed 3131 of 200000 compute units
+  | Program return: cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN PUZ+KeRmOpVsOqhRhX2Ij2AyxNdgaCWkq3Xy4KkyoNL+
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN success
+  tra_ve[cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN] = [3d, 46, 7e, 29, e4, 66, 3a, 95, 6c, 3a, a8, 51, 85, 7d, 88, 8f, 60, 32, c4, d7, 60, 68, 25, a4, ab, 75, f2, e0, a9, 32, a0, d2, fe]
+  pda=58CDQ9Qgw1ZPedjaTtwrR2MSG4EmmguHSPE2bFtyfinD bump=254
+  khop voi solders: 58CDQ9Qgw1ZPedjaTtwrR2MSG4EmmguHSPE2bFtyfinD, bump 254
+  so lan thu = 255 - bump + 1 = 2
+[1_tao_pda_vault_254] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=1633 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=2169 byte
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN invoke [1]
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN consumed 1633 of 200000 compute units
+  | Program return: cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN PUZ+KeRmOpVsOqhRhX2Ij2AyxNdgaCWkq3Xy4KkyoNI=
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN success
+  tra_ve[cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN] = [3d, 46, 7e, 29, e4, 66, 3a, 95, 6c, 3a, a8, 51, 85, 7d, 88, 8f, 60, 32, c4, d7, 60, 68, 25, a4, ab, 75, f2, e0, a9, 32, a0, d2]
+  cung dia chi voi lenh 0: 58CDQ9Qgw1ZPedjaTtwrR2MSG4EmmguHSPE2bFtyfinD
+[2_sha256_32_byte_0] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=228 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=2169 byte
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN invoke [1]
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN consumed 228 of 200000 compute units
+  | Program return: cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN Zmh6rfhivXdsj8GLjp+OIAiXFIVu4jOzkCpZHQ1fKSU=
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN success
+  tra_ve[cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN] = [66, 68, 7a, ad, f8, 62, bd, 77, 6c, 8f, c1, 8b, 8e, 9f, 8e, 20, 08, 97, 14, 85, 6e, e2, 33, b3, 90, 2a, 59, 1d, 0d, 5f, 29, 25]
+[3_tim_pda_16_seed_gioi_han_mac_dinh] loai=thuc-thi trang_thai=Err(InstructionError(0, ComputationalBudgetExceeded))
+  don_vi_tinh_toan=200000 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=2169 byte
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN invoke [1]
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN consumed 200000 of 200000 compute units
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN failed: Computational budget exceeded
+[3_tim_pda_16_seed_gioi_han_400000] loai=thuc-thi trang_thai=Err(InstructionError(1, Custom(1)))
+  don_vi_tinh_toan=384208 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=2255 byte
+  | Program ComputeBudget111111111111111111111111111111 invoke [1]
+  | Program ComputeBudget111111111111111111111111111111 success
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN invoke [1]
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN consumed 384058 of 399850 compute units
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN failed: custom program error: 0x1
+bang gia: create_program_address_units=1500 syscall_base_cost=100 sha256_base_cost=85 sha256_byte_cost=1 mem_op_base_cost=10
+tach CU = syscall chinh + sol_set_return_data + lenh may ao:
+  khong_syscall: 13 = 0 + 0 + 13
+  tim_pda (2 lan thu): 3131 = 3000 + 100 + 31
+  tao_pda: 1633 = 1500 + 100 + 33
+  sha256 32 byte: 228 = 101 + 100 + 27
+  tim_pda 16 seed (1 + 255 lan tru): 384058 = 384000 + 0 + 58

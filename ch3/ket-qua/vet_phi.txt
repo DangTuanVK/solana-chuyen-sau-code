@@ -1,0 +1,87 @@
+== diem dung 1, lan 1: validate_transaction_nonce_and_fee_payer (transaction_processor.rs:768)
+#0  solana_svm::transaction_processor::TransactionBatchProcessor::validate_transaction_nonce_and_fee_payer  [agave/svm/src/transaction_processor.rs:768]
+#1  solana_svm::transaction_processor::TransactionBatchProcessor::load_and_execute_sanitized_transactions  [agave/svm/src/transaction_processor.rs:527]
+#2  svm_thu::MoiTruong::thuc_thi_byte  [src/lib.rs:623]
+#3  svm_thu::MoiTruong::thuc_thi_phien_ban  [src/lib.rs:578]
+#4  svm_thu::MoiTruong::thuc_thi  [src/lib.rs:573]
+#5  chuyen_sol::main  [examples/chuyen_sol.rs:48]
+== diem dung 2, lan 1: validate_fee_payer, truoc khi tru phi (account_loader.rs:406)
+#0  solana_svm::account_loader::validate_fee_payer  [src/account_loader.rs:406]
+#1  solana_svm::transaction_processor::TransactionBatchProcessor::validate_transaction_fee_payer  [agave/svm/src/transaction_processor.rs:863]
+#2  solana_svm::transaction_processor::TransactionBatchProcessor::validate_transaction_nonce_and_fee_payer  [agave/svm/src/transaction_processor.rs:798]
+   fee=5000 so_du_nguoi_tra_phi=1000000000 lamports_per_byte=2575 relax_post_exec_min_balance_check=1
+== diem dung 3, lan 1: validate_fee_payer, sau khi tru phi (account_loader.rs:438)
+   min_balance=0 pre_balance=1000000000 post_balance=999995000
+== diem dung 4, lan 1: get_post_exec_account_rent_state (rent_calculator.rs:127)
+#0  solana_svm::rent_calculator::get_post_exec_account_rent_state  [src/rent_calculator.rs:127]
+#1  solana_svm::rent_calculator::check_static_account_rent_state_transition  [src/rent_calculator.rs:163]
+#2  solana_svm::account_loader::validate_fee_payer  [src/account_loader.rs:438]
+#3  solana_svm::transaction_processor::TransactionBatchProcessor::validate_transaction_fee_payer  [agave/svm/src/transaction_processor.rs:863]
+#4  solana_svm::transaction_processor::TransactionBatchProcessor::validate_transaction_nonce_and_fee_payer  [agave/svm/src/transaction_processor.rs:798]
+#5  solana_svm::transaction_processor::TransactionBatchProcessor::load_and_execute_sanitized_transactions  [agave/svm/src/transaction_processor.rs:527]
+#6  svm_thu::MoiTruong::thuc_thi_byte  [src/lib.rs:623]
+#7  svm_thu::MoiTruong::thuc_thi_phien_ban  [src/lib.rs:578]
+#8  svm_thu::MoiTruong::thuc_thi  [src/lib.rs:573]
+#9  chuyen_sol::main  [examples/chuyen_sol.rs:48]
+   account_lamports=999995000 account_size=0 min_balance=329600 pre_exec_balance=1000000000 relax_rent_exempt_criteria=1
+== diem dung 5, lan 1: transition_allowed (rent_calculator.rs:189)
+#0  solana_svm::rent_calculator::transition_allowed  [src/rent_calculator.rs:189]
+#1  solana_svm::rent_calculator::check_static_account_rent_state_transition  [src/rent_calculator.rs:172]
+#2  solana_svm::account_loader::validate_fee_payer  [src/account_loader.rs:438]
+#3  solana_svm::transaction_processor::TransactionBatchProcessor::validate_transaction_fee_payer  [agave/svm/src/transaction_processor.rs:863]
+#4  solana_svm::transaction_processor::TransactionBatchProcessor::validate_transaction_nonce_and_fee_payer  [agave/svm/src/transaction_processor.rs:798]
+#5  solana_svm::transaction_processor::TransactionBatchProcessor::load_and_execute_sanitized_transactions  [agave/svm/src/transaction_processor.rs:527]
+#6  svm_thu::MoiTruong::thuc_thi_byte  [src/lib.rs:623]
+#7  svm_thu::MoiTruong::thuc_thi_phien_ban  [src/lib.rs:578]
+#8  svm_thu::MoiTruong::thuc_thi  [src/lib.rs:573]
+#9  chuyen_sol::main  [examples/chuyen_sol.rs:48]
+== diem dung 4, lan 2: get_post_exec_account_rent_state (rent_calculator.rs:127)
+#0  solana_svm::rent_calculator::get_post_exec_account_rent_state  [src/rent_calculator.rs:127]
+#1  solana_svm::transaction_account_state_info::{impl#0}::new_post_exec::{closure#0}::{closure#0}  [agave/svm/src/transaction_account_state_info.rs:86]
+#3  solana_svm::transaction_account_state_info::{impl#0}::new_post_exec::{closure#0}  [agave/svm/src/transaction_account_state_info.rs:63]
+#15 solana_svm::transaction_account_state_info::TransactionAccountStateInfo::new_post_exec  [agave/svm/src/transaction_account_state_info.rs:101]
+#16 solana_svm::transaction_processor::{impl#3}::execute_loaded_transaction::{closure#1}  [agave/svm/src/transaction_processor.rs:1200]
+#18 solana_svm::transaction_processor::TransactionBatchProcessor::execute_loaded_transaction  [agave/svm/src/transaction_processor.rs:1199]
+   account_lamports=989995000 account_size=0 min_balance=329600 pre_exec_balance=999995000 relax_rent_exempt_criteria=1
+== diem dung 4, lan 3: get_post_exec_account_rent_state (rent_calculator.rs:127)
+#0  solana_svm::rent_calculator::get_post_exec_account_rent_state  [src/rent_calculator.rs:127]
+#1  solana_svm::transaction_account_state_info::{impl#0}::new_post_exec::{closure#0}::{closure#0}  [agave/svm/src/transaction_account_state_info.rs:86]
+#3  solana_svm::transaction_account_state_info::{impl#0}::new_post_exec::{closure#0}  [agave/svm/src/transaction_account_state_info.rs:63]
+#15 solana_svm::transaction_account_state_info::TransactionAccountStateInfo::new_post_exec  [agave/svm/src/transaction_account_state_info.rs:101]
+#16 solana_svm::transaction_processor::{impl#3}::execute_loaded_transaction::{closure#1}  [agave/svm/src/transaction_processor.rs:1200]
+#18 solana_svm::transaction_processor::TransactionBatchProcessor::execute_loaded_transaction  [agave/svm/src/transaction_processor.rs:1199]
+   account_lamports=10000000 account_size=0 min_balance=329600 pre_exec_balance=0 relax_rent_exempt_criteria=0
+== diem dung 6, lan 1: verify_changes (transaction_account_state_info.rs:110)
+#0  solana_svm::transaction_account_state_info::verify_changes  [src/transaction_account_state_info.rs:110]
+#1  solana_svm::transaction_processor::{impl#3}::execute_loaded_transaction::{closure#1}  [agave/svm/src/transaction_processor.rs:1207]
+#3  solana_svm::transaction_processor::TransactionBatchProcessor::execute_loaded_transaction  [agave/svm/src/transaction_processor.rs:1199]
+#4  solana_svm::transaction_processor::TransactionBatchProcessor::load_and_execute_sanitized_transactions  [agave/svm/src/transaction_processor.rs:629]
+#5  svm_thu::MoiTruong::thuc_thi_byte  [src/lib.rs:623]
+#6  svm_thu::MoiTruong::thuc_thi_phien_ban  [src/lib.rs:578]
+#7  svm_thu::MoiTruong::thuc_thi  [src/lib.rs:573]
+#8  chuyen_sol::main  [examples/chuyen_sol.rs:48]
+== diem dung 5, lan 2: transition_allowed (rent_calculator.rs:189)
+#0  solana_svm::rent_calculator::transition_allowed  [src/rent_calculator.rs:189]
+#1  solana_svm::rent_calculator::check_rent_state_with_account  [src/rent_calculator.rs:66]
+#2  solana_svm::rent_calculator::check_rent_state  [src/rent_calculator.rs:43]
+#3  solana_svm::transaction_account_state_info::verify_changes  [src/transaction_account_state_info.rs:116]
+#4  solana_svm::transaction_processor::{impl#3}::execute_loaded_transaction::{closure#1}  [agave/svm/src/transaction_processor.rs:1207]
+#6  solana_svm::transaction_processor::TransactionBatchProcessor::execute_loaded_transaction  [agave/svm/src/transaction_processor.rs:1199]
+== diem dung 5, lan 3: transition_allowed (rent_calculator.rs:189)
+#0  solana_svm::rent_calculator::transition_allowed  [src/rent_calculator.rs:189]
+#1  solana_svm::rent_calculator::check_rent_state_with_account  [src/rent_calculator.rs:66]
+#2  solana_svm::rent_calculator::check_rent_state  [src/rent_calculator.rs:43]
+#3  solana_svm::transaction_account_state_info::verify_changes  [src/transaction_account_state_info.rs:116]
+#4  solana_svm::transaction_processor::{impl#3}::execute_loaded_transaction::{closure#1}  [agave/svm/src/transaction_processor.rs:1207]
+#6  solana_svm::transaction_processor::TransactionBatchProcessor::execute_loaded_transaction  [agave/svm/src/transaction_processor.rs:1199]
+ghi chu: duong dan src/... tinh tu thu muc crate agave/svm; cac khung core:: va alloc:: da luoc
+         (so khung giu nguyen cua gdb); {impl#0} trong transaction_account_state_info la
+         impl TransactionAccountStateInfo, {impl#3} trong transaction_processor la
+         impl TransactionBatchProcessor.
+== so lan dung trong giao dich dau tien:
+  diem dung 1: 1 lan
+  diem dung 2: 1 lan
+  diem dung 3: 1 lan
+  diem dung 4: 3 lan
+  diem dung 5: 3 lan
+  diem dung 6: 3 lan (mot loi goi; dong 110 la dau vong for nen gdb dung o moi vong)

@@ -1,0 +1,257 @@
+# Topo cua Firedancer v26.11.3, doc tu src/app/firedancer/topology.c (ham fd_topo_initialize, dong 291-1436;
+# tep dai 2062 dong). DOC TU MA, khong phai so do; Firedancer khong duoc bien dich hay chay.
+# Cot 'dieu kien' la cac nhanh if bao quanh, suy theo thut dong: chi de goi y, phai doc lai ma.
+
+== 36 loi goi fd_topob_tile (ten | dong | so ban | id_keyswitch, av_keyswitch, waker | dieu kien)
+metric   |  644 | 1                | 0, 0, 1 | 
+diag     |  645 | 1                | 0, 0, 0 | 
+snapct   |  650 | 1                | 0, 0, 1 | snapshots_enabled
+snapld   |  651 | 1                | 0, 0, 1 | snapshots_enabled
+snapdc   |  652 | snapdc_tile_cnt  | 0, 0, 0 | snapshots_enabled
+snapin   |  653 | snapin_tile_cnt  | 0, 0, 0 | snapshots_enabled
+snapmk   |  656 | 1                | 0, 0, 0 | snapmk_enabled
+snapzp   |  657 | snapzp_tile_cnt  | 0, 0, 0 | snapmk_enabled
+snaprd   |  658 | 1                | 0, 0, 0 | snapmk_enabled
+snapsv   |  659 | snapsv_tile_cnt  | 0, 0, 0 | snapmk_enabled
+genesi   |  662 | 1                | 0, 0, 1 | 
+ipecho   |  663 | 1                | 0, 0, 1 | 
+gossvf   |  664 | gossvf_tile_cnt  | 1, 0, 0 | 
+gossip   |  665 | 1                | 1, 0, 0 | 
+shred    |  667 | shred_tile_cnt   | 1, 0, 0 | 
+rotor    |  668 | 1                | 1, 0, 0 | 
+rserve   |  670 | 1                | 1, 0, 0 | rserve_enabled
+replay   |  672 | 1                | 1, 0, 0 | 
+accdb    |  673 | 1                | 0, 0, 0 | 
+execrp   |  674 | execrp_tile_cnt  | 0, 0, 0 | 
+votor    |  675 | 1                | 1, 1, 0 | 
+quic     |  678 | quic_tile_cnt    | 0, 0, 0 | leader_enabled
+verify   |  679 | verify_tile_cnt  | 0, 0, 0 | leader_enabled
+dedup    |  680 | 1                | 0, 0, 0 | leader_enabled
+resolv   |  681 | resolv_tile_cnt  | 0, 0, 0 | leader_enabled
+pack     |  682 | 1                | config->tiles.bundle.enabled, 0, 0 | leader_enabled
+execle   |  683 | execle_tile_cnt  | 0, 0, 0 | leader_enabled
+motor    |  684 | 1                | 0, 0, 0 | leader_enabled
+sign     |  686 | sign_tile_cnt    | 1, 1, 0 | 
+rpc      |  691 | 1                | 1, 0, 1 | rpc_enabled
+solcap   |  696 | 1                | 0, 0, 0 | solcap_enabled
+admin    |  699 | 1                | 0, 0, 0 | 
+event    |  869 | 1                | 1, 0, 1 | telemetry_enabled
+bundle   |  904 | 1                | 1, 0, 1 | config->tiles.bundle.enabled
+gui      | 1091 | 1                | 1, 0, 1 | config->tiles.gui.enabled
+failov   | 1125 | 1                | 0, 0, 0 | failover_enabled
+   (tile net va netlnk duoc tao trong fd_topos_net_tiles, goi o dong 636)
+
+== 86 ten link (link | dong tao | so ban | depth | tile ghi:dong | tile doc:dong[tin cay] | dieu kien tao)
+gossip_net     | 499       | 1                | 32768UL                                  | gossip:730 | net:711[U] | 
+shred_net      | 500       | shred_tile_cnt   | 32768UL                                  | shred:861 | net:710[U] | 
+repair_net     | 501       | 1                | config->net.ingress_buffer_size          | rotor:707 | net:712[U]; gui:1098[U] | 
+quic_net       | 502       | quic_tile_cnt    | config->net.ingress_buffer_size          | quic:824 | net:713[U] | 
+rserve_net     | 505       | 1                | config->net.ingress_buffer_size          | rserve:737 | net:738[U] | rserve_enabled
+rserve_sign    | 506       | 1                | 128UL                                    | rserve:962 | sign:961[R] | rserve_enabled
+sign_rserve    | 507       | 1                | 128UL                                    | sign:964 | rserve:963[U,unpolled] | rserve_enabled
+rotor_rserve   | 508       | 1                | 2048UL                                   | rotor:739 | rserve:740[U] | rserve_enabled
+snapct_ld      | 513       | 1                | 128UL                                    | snapct:752 | snapld:761[R] | snapshots_enabled
+snapld_dc      | 514       | 1                | FD_SNAPSHOT_DATA_DEPTH                   | snapld:762 | snapct:751[R]; snapdc:764[R] | snapshots_enabled
+snapdc_in      | 515       | snapdc_tile_cnt  | FD_SNAPSHOT_DC_IN_DEPTH                  | snapdc:765 | snapin:768[R] | snapshots_enabled
+snapin_manif   | 517       | 1                | 4UL                                      | snapin:773 | gossip:743[R]; rotor:783[R]; replay:800[R]; gui:1116[R] | snapshots_enabled
+snapct_repr    | 518       | 1                | 128UL                                    | snapct:753 | (khong thay) | snapshots_enabled
+snapct_gui     | 520       | 1                | 128UL                                    | snapct:755 | gui:1114[R] | snapshots_enabled && config->tiles.gui.enabled
+snapin_gui     | 521       | snapin_tile_cnt  | 128UL                                    | snapin:771 | gui:1115[R] | snapshots_enabled && config->tiles.gui.enabled
+snapin_ct      | 523       | snapin_tile_cnt  | 128UL                                    | snapin:759 | snapct:760[R] | snapshots_enabled
+snapmk_zp      | 525       | snapzp_tile_cnt  | 1024UL                                   | snapmk:996 | snapzp:997[R] | 
+replay_snapmk  | 526       | 1                | 16UL                                     | replay:993 | snapmk:994[R] | snapmk_enabled
+snapmk_out     | 527       | 1                | 128UL                                    | snapmk:998 | replay:803[R]; snapsv:805[R] | snapmk_enabled
+snaprd_out     | 528       | 1                | 16UL                                     | snaprd:999 | snapmk:995[R] | snapmk_enabled
+snapsv_out     | 529       | snapsv_tile_cnt  | 16384UL                                  | snapsv:806 | gui:1118[U] | 
+genesi_out     | 540       | 1                | 1UL                                      | genesi:715 | ipecho:716[R]; rotor:776[R]; replay:788[R]; event:870[R]; rpc:977[R]; gui:1104[R] | 
+ipecho_out     | 541       | 1                | 2UL                                      | ipecho:717 | gossvf:722[R]; gossip:731[R]; replay:797[R]; shred:859[R]; event:871[R]; votor:1178[U] | 
+gossvf_gossip  | 542       | gossvf_tile_cnt  | config->net.ingress_buffer_size          | gossvf:719 | gossip:732[U] | 
+gossip_gossvf  | 543       | 1                | 65536UL*4UL                              | gossip:733 | gossvf:721[R] | 
+gossip_ciaddr  | 544       | 1                | 65536UL*2UL                              | gossip:725 | gossvf:720[R]; snapct:748[R]; rotor:777[R]; shred:857[R]; rpc:979[R]; votor:1177[R] | 
+gossip_ciseen  | 546,566   | 1                | 65536UL*2UL                              | gossip:727/813 | gui:1101[R]; failov:1127[R] | config->tiles.gui.enabled
+gossip_misc    | 548       | 1                | 65536UL*2UL                              | gossip:729 | replay:798[R] | 
+quic_verify    | 550       | quic_tile_cnt    | config->tiles.verify.receive_buffer_size | quic:823 | verify:827[U] | 
+verify_dedup   | 551       | verify_tile_cnt  | 1024UL                                   | verify:828 | dedup:829[R] | 
+replay_epoch   | 552       | 1                | 32UL                                     | replay:792 | gossvf:723[R]; gossip:724[R]; rotor:778[R]; shred:856[R]; rpc:980[R]; gui:1103[R]; votor:1176[R] | 
+replay_out     | 553       | 1                | 65536UL                                  | replay:789 | dedup:830[R]; pack:837[R]; gui:1102[R] | 
+replay_slot    | 554       | 1                | 4096UL                                   | replay:790 | rotor:779[U]; resolv:833[R]; motor:850[R]; shred:860[U]; bundle:921[U]; rpc:976[R]; votor:1175[R] | 
+replay_rotor   | 555       | 1                | 16UL                                     | replay:791 | rotor:780[R] | 
+replay_execrp  | 556       | execrp_tile_cnt  | 256UL                                    | replay:793 | execrp:819[R] | 
+admin_replay   | 557       | 1                | 32UL                                     | admin:809 | replay:807[R] | 
+replay_admin   | 558       | 1                | 32UL                                     | replay:808 | admin:810[R] | 
+admin_failov   | 560       | 1                | 32UL                                     | admin:815 | failov:1128[R] | failover_enabled
+failov_admin   | 561       | 1                | 32UL                                     | failov:1129 | admin:816[R] | failover_enabled
+failov_votor   | 562       | 1                | 32UL                                     | failov:1131 | votor:1196[R] | failover_enabled
+votor_failov   | 563       | 1                | 32UL                                     | votor:1198 | failov:1132[R] | failover_enabled
+votor_hist     | 564       | 1                | 1024UL                                   | votor:1197 | failov:1130[R] | failover_enabled
+dedup_resolv   | 570       | 1                | 16384UL                                  | dedup:831 | resolv:832[R]; event:881[R] | leader_enabled
+resolv_pack    | 571       | resolv_tile_cnt  | 4096UL                                   | resolv:834 | pack:836[R] | leader_enabled
+pack_poh       | 572       | 1                | 4096UL                                   | pack:839 | motor:849[R]; gui:1107[R] | leader_enabled
+execle_poh     | 573       | execle_tile_cnt  | 4096UL                                   | execle:844 | motor:848[R]; gui:1109[R] | leader_enabled
+pack_execle    | 574       | execle_tile_cnt  | 128UL                                    | pack:838 | execle:843[R]; gui:1108[R] | leader_enabled
+execle_pack    | 576       | execle_tile_cnt  | 1024UL                                   | execle:846 | pack:841[R] | leader_enabled && config->tiles.pack.use_consumed_cus
+poh_shred      | 578       | 1                | 4096UL                                   | motor:851 | shred:853[R] | leader_enabled
+poh_replay     | 579       | 1                | 4096UL                                   | motor:852 | replay:795[R] | leader_enabled
+resolv_replay  | 582       | resolv_tile_cnt  | 4096UL                                   | resolv:835 | replay:796[R] | 
+shred_sign     | 584       | shred_tile_cnt   | 128UL                                    | shred:949 | sign:948[U] | 
+sign_shred     | 585       | shred_tile_cnt   | 128UL                                    | sign:951 | shred:950[U] | 
+gossip_sign    | 587       | 1                | 128UL                                    | gossip:943 | sign:942[U] | 
+sign_gossip    | 588       | 1                | 128UL                                    | sign:945 | gossip:944[U] | 
+repair_sign    | 590       | sign_tile_cnt-1  | 256UL                                    | rotor:955 | sign:956[U] | 
+sign_repair    | 591       | sign_tile_cnt-1  | 256UL                                    | sign:957 | rotor:958[U] | 
+failov_sign    | 594       | 1                | 128UL                                    | failov:1133 | sign:968[R] | failover_enabled
+sign_failov    | 595       | 1                | 128UL                                    | sign:969 | failov:1134[U,unpolled] | failover_enabled
+shred_out      | 598       | shred_tile_cnt   | shred_depth                              | shred:858 | rserve:736[R]; rotor:781[R]; gui:1099[R] | 
+shred_rotor    | 599       | shred_tile_cnt   | 1024UL                                   | shred:952 | rotor:706[U] | 
+repair_out     | 600       | 1                | repair_out_depth                         | rotor:785 | replay:787[R] | 
+execrp_replay  | 602       | execrp_tile_cnt  | 16384UL                                  | execrp:820 | replay:794[R]; gui:1111[R] | 
+diag_gui       | 604       | 1                | 4UL                                      | diag:647 | gui:1105[U] | config->tiles.gui.enabled
+gossip_gui     | 605       | 1                | 256UL                                    | gossip:1093 | gui:1100[U] | config->tiles.gui.enabled
+gossvf_gui     | 606       | gossvf_tile_cnt  | 256UL                                    | gossvf:1094 | gui:1097[U] | config->tiles.gui.enabled
+net_gossvf     | 638       | net_tile_cnt     |                                          | net:638 | gossvf:703[U] | 
+net_shred      | 639       | net_tile_cnt     |                                          | net:639 | shred:705[U]; event:877[U] | 
+net_rserve     | 640       | net_tile_cnt     |                                          | net:640 | rserve:735[U] | rserve_enabled
+net_quic       | 641       | net_tile_cnt     |                                          | net:641 | quic:709[U] | leader_enabled
+event_sign     | 867       | 1                | 128UL                                    | event:885 | sign:884[U] | telemetry_enabled
+sign_event     | 868       | 1                | 128UL                                    | sign:887 | event:886[U,unpolled] | telemetry_enabled
+bundle_verif   | 898       | 1                | config->tiles.verify.receive_buffer_size | bundle:906 | verify:907[R] | config->tiles.bundle.enabled
+bundle_sign    | 899       | 1                | 65536UL                                  | bundle:910 | sign:909[U] | config->tiles.bundle.enabled
+sign_bundle    | 900       | 1                | 128UL                                    | sign:912 | bundle:911[U,unpolled] | config->tiles.bundle.enabled
+pack_sign      | 901       | 1                | 65536UL                                  | pack:916 | sign:915[U] | config->tiles.bundle.enabled
+sign_pack      | 902       | 1                | 128UL                                    | sign:918 | pack:917[U,unpolled] | config->tiles.bundle.enabled
+bundle_status  | 928       | 1                | 128UL                                    | bundle:929 | gui:1120[R] | config->tiles.bundle.enabled
+rpc_replay     | 973       | 1                | 8UL                                      | rpc:974 | replay:978[R] | rpc_enabled
+cap_repl       | 984       | 1                | 32UL                                     | replay:985 | solcap:986[R] | solcap_enabled
+cap_execrp     | 987       | execrp_tile_cnt  | 32UL                                     | execrp:988 | solcap:989[R] | solcap_enabled
+votor_out      | 1169      | 1                | 8192UL                                   | votor:1182 | rotor:1186[R]; replay:1187[R]; gui:1189[R]; rpc:1192[R] | 
+votor_net      | 1170      | 1                | 32768UL                                  | votor:1183 | net:1184[U] | 
+votor_sign     | 1171      | 1                | 128UL                                    | votor:1201 | sign:1200[R] | 
+sign_votor     | 1172      | 1                | 128UL                                    | sign:1203 | votor:1202[U,unpolled] | 
+net_votor      | 1173      | net_tile_cnt     |                                          | net:1173 | votor:1179[U] | 
+
+== link duoc noi nhung khong thay loi goi tao trong ham (tao o ham khac): khong co
+
+== canh tile -> tile (gop theo cap; moi canh ghi ten link)
+admin    -> failov   : admin_failov
+admin    -> replay   : admin_replay
+bundle   -> gui      : bundle_status
+bundle   -> sign     : bundle_sign*
+bundle   -> verify   : bundle_verif
+dedup    -> event    : dedup_resolv
+dedup    -> resolv   : dedup_resolv
+diag     -> gui      : diag_gui*
+event    -> sign     : event_sign*
+execle   -> gui      : execle_poh
+execle   -> motor    : execle_poh
+execle   -> pack     : execle_pack
+execrp   -> gui      : execrp_replay
+execrp   -> replay   : execrp_replay
+execrp   -> solcap   : cap_execrp
+failov   -> admin    : failov_admin
+failov   -> sign     : failov_sign
+failov   -> votor    : failov_votor
+genesi   -> event    : genesi_out
+genesi   -> gui      : genesi_out
+genesi   -> ipecho   : genesi_out
+genesi   -> replay   : genesi_out
+genesi   -> rotor    : genesi_out
+genesi   -> rpc      : genesi_out
+gossip   -> failov   : gossip_ciseen
+gossip   -> gossvf   : gossip_gossvf, gossip_ciaddr
+gossip   -> gui      : gossip_ciseen, gossip_gui*
+gossip   -> net      : gossip_net*
+gossip   -> replay   : gossip_misc
+gossip   -> rotor    : gossip_ciaddr
+gossip   -> rpc      : gossip_ciaddr
+gossip   -> shred    : gossip_ciaddr
+gossip   -> sign     : gossip_sign*
+gossip   -> snapct   : gossip_ciaddr
+gossip   -> votor    : gossip_ciaddr
+gossvf   -> gossip   : gossvf_gossip*
+gossvf   -> gui      : gossvf_gui*
+ipecho   -> event    : ipecho_out
+ipecho   -> gossip   : ipecho_out
+ipecho   -> gossvf   : ipecho_out
+ipecho   -> replay   : ipecho_out
+ipecho   -> shred    : ipecho_out
+ipecho   -> votor    : ipecho_out*
+motor    -> replay   : poh_replay
+motor    -> shred    : poh_shred
+net      -> event    : net_shred*
+net      -> gossvf   : net_gossvf*
+net      -> quic     : net_quic*
+net      -> rserve   : net_rserve*
+net      -> shred    : net_shred*
+net      -> votor    : net_votor*
+pack     -> execle   : pack_execle
+pack     -> gui      : pack_poh, pack_execle
+pack     -> motor    : pack_poh
+pack     -> sign     : pack_sign*
+quic     -> net      : quic_net*
+quic     -> verify   : quic_verify*
+replay   -> admin    : replay_admin
+replay   -> bundle   : replay_slot*
+replay   -> dedup    : replay_out
+replay   -> execrp   : replay_execrp
+replay   -> gossip   : replay_epoch
+replay   -> gossvf   : replay_epoch
+replay   -> gui      : replay_epoch, replay_out
+replay   -> motor    : replay_slot
+replay   -> pack     : replay_out
+replay   -> resolv   : replay_slot
+replay   -> rotor    : replay_epoch, replay_slot*, replay_rotor
+replay   -> rpc      : replay_epoch, replay_slot
+replay   -> shred    : replay_epoch, replay_slot*
+replay   -> snapmk   : replay_snapmk
+replay   -> solcap   : cap_repl
+replay   -> votor    : replay_epoch, replay_slot
+resolv   -> pack     : resolv_pack
+resolv   -> replay   : resolv_replay
+rotor    -> gui      : repair_net*
+rotor    -> net      : repair_net*
+rotor    -> replay   : repair_out
+rotor    -> rserve   : rotor_rserve*
+rotor    -> sign     : repair_sign*
+rpc      -> replay   : rpc_replay
+rserve   -> net      : rserve_net*
+rserve   -> sign     : rserve_sign
+shred    -> gui      : shred_out
+shred    -> net      : shred_net*
+shred    -> rotor    : shred_out, shred_rotor*
+shred    -> rserve   : shred_out
+shred    -> sign     : shred_sign*
+sign     -> bundle   : sign_bundle*
+sign     -> event    : sign_event*
+sign     -> failov   : sign_failov*
+sign     -> gossip   : sign_gossip*
+sign     -> pack     : sign_pack*
+sign     -> rotor    : sign_repair*
+sign     -> rserve   : sign_rserve*
+sign     -> shred    : sign_shred*
+sign     -> votor    : sign_votor*
+snapct   -> gui      : snapct_gui
+snapct   -> snapld   : snapct_ld
+snapdc   -> snapin   : snapdc_in
+snapin   -> gossip   : snapin_manif
+snapin   -> gui      : snapin_manif, snapin_gui
+snapin   -> replay   : snapin_manif
+snapin   -> rotor    : snapin_manif
+snapin   -> snapct   : snapin_ct
+snapld   -> snapct   : snapld_dc
+snapld   -> snapdc   : snapld_dc
+snapmk   -> replay   : snapmk_out
+snapmk   -> snapsv   : snapmk_out
+snapmk   -> snapzp   : snapmk_zp
+snaprd   -> snapmk   : snaprd_out
+snapsv   -> gui      : snapsv_out*
+verify   -> dedup    : verify_dedup
+votor    -> failov   : votor_failov, votor_hist
+votor    -> gui      : votor_out
+votor    -> net      : votor_net*
+votor    -> replay   : votor_out
+votor    -> rotor    : votor_out
+votor    -> rpc      : votor_out
+votor    -> sign     : votor_sign
+   (* = ben doc noi kieu UNRELIABLE: khong co kiem soat luong, ben doc cham se bi vuot)
+
+tong: 36 loi goi dang ky tile (36 ten tile khac nhau), 86 ten link, 120 canh tile->tile; 92 cap (tile doc, link) RELIABLE, 40 cap UNRELIABLE

@@ -1,0 +1,32 @@
+# thu_nho: chon tep de thu nho (select_candidates_by_total_usage) tren AccountsDb that
+DEFAULT_ACCOUNTS_SHRINK_RATIO = 0.8; kieu nguong mac dinh: TotalSpace
+don vi cua vi du: 1 = 136 byte (mot tai khoan 0 byte du lieu)
+## 1. Truoc khi thu nho (sau flush co don cua slot 4)
+tep slot 1: num_stored_bytes = 13.600 (100 don vi), alive_bytes_after_shrink = 1.360 (10 don vi), ti le = 0.1000
+tep slot 2: num_stored_bytes = 13.600 (100 don vi), alive_bytes_after_shrink = 8.160 (60 don vi), ti le = 0.6000
+tep slot 3: num_stored_bytes = 13.600 (100 don vi), alive_bytes_after_shrink = 12.920 (95 don vi), ti le = 0.9500
+tep slot 4: num_stored_bytes = 18.360 (135 don vi), alive_bytes_after_shrink = 18.360 (135 don vi), ti le = 1.0000
+ung vien (shrink_candidate_slots): [1, 2, 3]
+## 2. Dong debug! cua select_candidates_by_total_usage (accounts_db.rs:2175, :2187)
+  alive_ratio: 0.55 store_id: 0, store_ratio: 0.1 requirement: 0.8, total_bytes: 40800 total_alive_bytes: 22440
+  alive_ratio: 0.7857142857142857 store_id: 1, store_ratio: 0.6 requirement: 0.8, total_bytes: 28560 total_alive_bytes: 22440
+  alive_ratio: 0.9705882352941176 store_id: 2, store_ratio: 0.95 requirement: 0.8, total_bytes: 23120 total_alive_bytes: 22440
+  Shrinking goal can be achieved at slot 3, total_alive_bytes: 22440 total_bytes: 23120, alive_ratio: 0.9705882352941176, shrink_ratio: 0.8
+ti le toan cuc o dau moi vong: 0.5500 -> 0.7857 -> 0.9706
+## 3. Sau shrink_candidate_slots()
+so tep duoc thu nho: 2
+tep slot 1: num_stored_bytes = 1.360 (10 don vi), song 10 don vi
+tep slot 2: num_stored_bytes = 8.160 (60 don vi), song 60 don vi
+tep slot 3: num_stored_bytes = 13.600 (100 don vi), song 95 don vi
+tep slot 4: num_stored_bytes = 18.360 (135 don vi), song 135 don vi
+ba tep slot 1..3: tong luu 40.800 -> 23.120 byte; ti le song 0.5500 -> 0.9706
+ung vien con lai cho vong sau: []
+## 4. Nguong ancient = min(max_root, max_root + offset - (slots_per_epoch - 1))
+slots_per_epoch = 432.000, offset mac dinh = 100.000 (ANCIENT_APPEND_VEC_DEFAULT_OFFSET, accounts_db.rs:254)
+max_root =          12: slot cu nhat chua ancient =           0
+max_root =     331.999: slot cu nhat chua ancient =           0
+max_root =     332.000: slot cu nhat chua ancient =           1
+max_root =   1.000.000: slot cu nhat chua ancient =     668.001
+max_root = 484.308.550: slot cu nhat chua ancient = 483.976.551
+khoang cach = slots_per_epoch - 1 - offset = 331.999 slot
+offset = None (cau hinh kiem thu): max_root = 1.000.000 -> 568.001

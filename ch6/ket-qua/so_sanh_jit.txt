@@ -1,0 +1,15 @@
+ngay do: 2026-12-22
+cpu: Intel(R) Xeon(R) Gold 6336Y CPU @ 2.40GHz
+build: --release
+cau hinh: Config cua Agave tren mang chinh (noop_instruction_rate=256, sanitize_user_provided_values=true, checkpoint 10000)
+khoang do: rieng EbpfVm::execute_program; khong gom hop dich, kiem tra tinh, bien dich JIT, dung may ao
+== tong_n: thoi gian chay, trung vi cua nhieu lan
+  n=100000 so_lenh=300003 so_lan=21: thong_dich 1.137 ms (3.791 ns/lenh) | jit 0.056 ms (0.186 ns/lenh) | ti le 20.4
+  n=1000000 so_lenh=3000003 so_lan=21: thong_dich 11.358 ms (3.786 ns/lenh) | jit 0.559 ms (0.186 ns/lenh) | ti le 20.3
+  n=10000000 so_lenh=30000003 so_lan=11: thong_dich 112.964 ms (3.765 ns/lenh) | jit 5.576 ms (0.186 ns/lenh) | ti le 20.3
+  n=100000000 so_lenh=300000003 so_lan=5: thong_dich 1129.462 ms (3.765 ns/lenh) | jit 49.563 ms (0.165 ns/lenh) | ti le 22.8
+== bien dich JIT: thoi gian (trung vi) va kich thuoc ma may
+  tong_n: 6 lenh, 48 byte SBPF -> ma may 3966 byte (vung cap 131072 byte), bien dich 5.0 us (so_lan=101)
+  toi_thieu.so: ELF 808 byte, V3, 3 o lenh (24 byte) -> ma may 3799 byte (1266.3 byte/o lenh), nap 1.3 us, kiem tra tinh 0.2 us, bien dich JIT 4.9 us (1637.7 ns/o lenh, so_lan=11)
+  simple_transfer_program.so: ELF 54232 byte, V3, 5849 o lenh (46792 byte) -> ma may 135514 byte (23.2 byte/o lenh), nap 2.2 us, kiem tra tinh 53.3 us, bien dich JIT 155.1 us (26.5 ns/o lenh, so_lan=11)
+  spl_token_2022-10.0.0.so: ELF 506896 byte, V0, 53702 o lenh (429616 byte) -> ma may 1341070 byte (25.0 byte/o lenh), nap 606.3 us, kiem tra tinh 475.0 us, bien dich JIT 1473.2 us (27.4 ns/o lenh, so_lan=11)

@@ -1,0 +1,32 @@
+# lthash: crate solana-lattice-hash cua Agave v4.5.0
+## 1. Kich thuoc
+LtHash::NUM_ELEMENTS = 1024
+size_of::<LtHash>() = 2048 byte
+Checksum::NUM_ELEMENTS = 32
+identity: moi phan tu = 0: true
+checksum(identity) hex    = be2a8de3dcf46c94ce85cdc8e07ac308f4d8a95490d956c38d780fd610db0813
+checksum(identity) Base58 = DoL6fvKuTpTQCyUh83NxQw2ewKzWYtq9gsTKp1eQiGC2
+  (kiem thu test_checksum_display cua Agave ghi DoL6fvKuTpTQCyUh83NxQw2ewKzWYtq9gsTKp1eQiGC2)
+## 2. Vecto cua kiem thu test_hello_world
+LtHash("hello"): 4 phan tu dau = [8fea, 3d16, 86b3, 9282], 2 phan tu cuoi = [ba3f, 9924]
+  8 byte dau (little-endian) = ea8f163db3868292
+  checksum hex    = 4f9c1ab89ccd5ed0b6eb21936f99e598cf854b6db6c6773d0b51294618576455
+  checksum Base58 = 6MmGXJNfa8JKF5XhtHuKEhnLmr38vcyqBCwEXCCFnRVN
+LtHash("world!"): 4 phan tu dau = [56dc, 1d98, 5420, 810d], 2 phan tu cuoi = [6811, 171f]
+  8 byte dau (little-endian) = dc56981d20540d81
+  checksum hex    = ab35b90ab3313097572b8d0d2b987901900778bc73f8d6dce5d2af86d7e712f5
+  checksum Base58 = CXLEHXcpmgXvtrwc4y5VG2iy1hKKCxETFroN4aatZGB6
+khop 4 phan tu dau cua "hello" trong kiem thu Agave: true
+32 byte dau cua LtHash("hello") = BLAKE3-256("hello"): true
+## 3. Tinh chat nhom
+giao hoan: a+b == b+a: true
+ket hop: (a+b)+c == a+(b+c): true
+nghich dao: (a+b)-b == a: true
+a-a == identity: true
+a+identity == a: true
+checksum(a+b) Base58 = 3PPf194LUc9neHCRt1JPjJo4WK8qUzuDADDiVzgNAD5S
+phan tu 0: a = 36842, b = 22236, (a+b) mod 65536 = 59078 (tong chua lay du = 59078)
+## 4. Dan thu nho n = 4 cua chuong (cung phep cong u16 wrapping)
+a = [65530, 3, 40000, 7], b = [10, 65535, 30000, 1]
+mix_in:  a+b = [4, 2, 4464, 8]
+mix_out: (a+b)-b = [65530, 3, 40000, 7]

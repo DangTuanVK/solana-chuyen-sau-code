@@ -1,0 +1,9 @@
+## 2. Bank that: N tai khoan stake nhan thuong, vuot ranh gioi epoch 1 -> 2
+so slot moi epoch | N | num_partitions cua sysvar EpochRewards | cong thuc | so muc thuong Staking o cac khoi sau khoi dau epoch | du doan bang EpochRewardsHasher | total_rewards | distributed_rewards cuoi | active cuoi
+432.000 | 5 | 1 | 1 | [5, 0] | [5] | 87.535.819.285.328 | 202.629.209 | false
+432.000 | 2.048 | 1 | 1 | [2048, 0] | [2048] | 87.714.653.999.102 | 203.042.297 | false
+432.000 | 2.049 | 2 | 2 | [1012, 1037, 0] | [1012, 1037] | 87.714.741.534.449 | 203.042.500 | false
+432.000 | 4.097 | 3 | 3 | [1378, 1322, 1397, 0] | [1378, 1322, 1397] | 87.894.013.924.958 | 203.454.889 | false
+32 | 8.193 | 3 | 3 | [2780, 2708, 2705, 0] | [2780, 2708, 2705] | 6.543.046.364 | 204.469.096 | false
+432.000 | 1.000.000 | 489 | 489 | [2067, 2031, 2049, 2084, 2010, 2058]... (490 khoi) | [2067, 2031, 2049, 2084, 2010, 2058]... (489 khoi) | 175.070.728.536.827 | 404.627.379 | false
+(moi dong: khoi thu k sau khoi dau epoch chia phan vung k - 1; khoi cuoi cung trong danh sach khong con phan vung nao)

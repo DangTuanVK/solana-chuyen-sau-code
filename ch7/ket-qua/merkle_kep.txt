@@ -1,0 +1,59 @@
+# Merkle kep: block id cua khoi Alpenglow
+khoi cha cua vi du: parent_slot = 99, parent_block_id = SHA-256('khoi cha cua vi du chuong 7') = 7f881c3a0600ab9f8b13d80ac3eb6bc5483d4efbf139a8618b22aaf9c812b0fe
+goc nhom r_0 = 9f71b08e7e5b7459c0c04ba35729c733b29e74f547af9a3e4fac6fa5949821e5
+goc nhom r_1 = 9738e5e9e816ceb789fa6989639409588e78d7cdf271eec6524cc3e2df0f908c
+goc nhom r_2 = 6d2cb5163df0868e5178dc46b809d178714883faf7b7e95a840a87c791777ce6
+
+## Khoi 3 nhom FEC -> 4 la
+la cha = SHA-256(99 (8 byte LE) || parent_block_id || 3 (4 byte LE)) = 3d5bb8b5e16f42479953dd79b0562b492ac88b5bd06209da447688568cc39b01
+  nut[ 0] la 0 = r_0             = 9f71b08e7e5b7459c0c04ba35729c733b29e74f547af9a3e4fac6fa5949821e5
+  nut[ 1] la 1 = r_1             = 9738e5e9e816ceb789fa6989639409588e78d7cdf271eec6524cc3e2df0f908c
+  nut[ 2] la 2 = r_2             = 6d2cb5163df0868e5178dc46b809d178714883faf7b7e95a840a87c791777ce6
+  nut[ 3] la 3 = la cha          = 3d5bb8b5e16f42479953dd79b0562b492ac88b5bd06209da447688568cc39b01
+  nut[ 4] tang 1 nut 0           = fd82356bb619da0a7a5c2923eed824a713b44d9741d2f003664680e85d7d3150
+  nut[ 5] tang 1 nut 1           = bb352430e75264335483abc898059486079cd695b79e8afbc93e5685e80a905b
+  nut[ 6] tang 2 nut 0           = 09fe5fa08eb8fd21cc0ce6b1cb9d5d99083c331a6688ef2ba90a31f2a92a97f4
+block id (3 nhom) = 09fe5fa08eb8fd21cc0ce6b1cb9d5d99083c331a6688ef2ba90a31f2a92a97f4
+
+## Khoi 2 nhom FEC -> 3 la (tang le: la cuoi ghep voi chinh minh)
+la cha = SHA-256(99 || parent_block_id || 2) = 98fcea58c95e17b5f8620a3c631518c45db8973d914f4f79252c7a7d4a45a8a2
+  nut[ 0] la 0 = r_0             = 9f71b08e7e5b7459c0c04ba35729c733b29e74f547af9a3e4fac6fa5949821e5
+  nut[ 1] la 1 = r_1             = 9738e5e9e816ceb789fa6989639409588e78d7cdf271eec6524cc3e2df0f908c
+  nut[ 2] la 2 = la cha          = 98fcea58c95e17b5f8620a3c631518c45db8973d914f4f79252c7a7d4a45a8a2
+  nut[ 3] tang 1 nut 0           = fd82356bb619da0a7a5c2923eed824a713b44d9741d2f003664680e85d7d3150
+  nut[ 4] tang 1 nut 1           = 90cea1e59e91d04494ddf2fe7eea7612719296bb5a3f59b2e2ed3ff76ce16fc7
+  nut[ 5] tang 2 nut 0           = 0552c9aab9f435fa85e8688f9f91ad5d5b3e53ba25144a3b02f9f4dbe378fc40
+  nut[4] = noi(la cha, la cha): nut le cuoi tang ghep voi chinh minh
+block id (2 nhom) = 0552c9aab9f435fa85e8688f9f91ad5d5b3e53ba25144a3b02f9f4dbe378fc40
+
+## Sua chua theo block id: kiem phan hoi bang proof (khoi 3 nhom)
+ParentFecSetCount(fec_set_count = 3, parent = (99, ...), proof 2 muc x 20 byte): True
+FecSetRoot(fec_set_index = 0, goc 20 byte = 9f71b08e7e5b7459c0c04ba35729c733b29e74f5): True
+FecSetRoot(fec_set_index = 32, goc 20 byte = 9738e5e9e816ceb789fa6989639409588e78d7cd): True
+FecSetRoot(fec_set_index = 64, goc 20 byte = 6d2cb5163df0868e5178dc46b809d178714883fa): True
+ParentFecSetCount voi fec_set_count = 2 (sai) va cung proof: False
+ParentFecSetCount voi parent_slot = 98 (sai): False
+
+## Bai tap 3: bo fec_set_count khoi la cha
+la cha khong co so nhom P = SHA-256(99 || parent_block_id) = 54257c2007b37517938b5e5d894492e22ecd2ef4c563eb2c0008fe5eefdf746b
+khoi that co 2 nhom: la = [r_0, r_1, P], block id' = 952dd1db864b24c49f71342b57b0582fbf78901b9546216b261be4ce1b64e88f
+cay 4 la [r_0, r_1, P, P]:               goc      = 952dd1db864b24c49f71342b57b0582fbf78901b9546216b261be4ce1b64e88f
+hai goc trung nhau: True  (tang le: noi(P, P) xuat hien o ca hai cay)
+ke phuc vu gian tra loi getSliceCount: fec_set_count = 3, la cha o vi tri 3, proof = [P[..20], noi(r_0, r_1)[..20]]
+  phep kiem KHONG co so nhom trong la chap nhan: True
+  va chap nhan 'goc nhom thu 2' = P[..20] o la 2: True
+  he qua: nut xin tin khoi co 3 nhom va xin 32 shred cua nhom thu ba, la nhom khong ton tai
+  (khong shred nao co goc Merkle voi 20 byte dau bang P[..20], nen viec sua chua khong ket thuc).
+voi cach dung that (co so nhom trong la): cung cach tan cong
+  cay [r_0, r_1, L2, L2] van trung goc voi khoi 2 nhom: True  (L2 = la cha ghi so nhom 2)
+  nhung phep kiem tinh lai la cha voi so nhom 3: False  (SHA-256(.. || 3) khac L2)
+  cau tra loi trung thuc (so nhom 2, la cha o vi tri 2) van qua: True
+ghi chu: phan vi du nay KHONG dung duoc hai khoi hop le khac so nhom co cung block id (muon vay can mot nhom FEC
+co goc bang P, tuc mot tien anh cua SHA-256); dieu dung duoc la hai CAU TRA LOI khac so nhom cung qua phep kiem.
+so chan/le: tan cong can tong so la le, tuc so nhom chan (chu thich o blockstore.rs:2122-2126).
+  n = 1 nhom (2 la): cay them mot la P co cung goc: False
+  n = 2 nhom (3 la): cay them mot la P co cung goc: True
+  n = 3 nhom (4 la): cay them mot la P co cung goc: False
+  n = 4 nhom (5 la): cay them mot la P co cung goc: True
+  n = 5 nhom (6 la): cay them mot la P co cung goc: False
+  n = 6 nhom (7 la): cay them mot la P co cung goc: True

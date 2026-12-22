@@ -1,0 +1,56 @@
+# lam_phat
+## 1. solana_inflation::Inflation (ban 3.3.0)
+Inflation::full(): initial = 0.08, terminal = 0.015, taper = 0.15, foundation = 0, foundation_term = 0
+Inflation::default(): initial = 0.08, terminal = 0.015, taper = 0.15, foundation = 0.05, foundation_term = 7
+t (nam) | full: total (%) | validator (%) | foundation (%) | default: validator (%) | foundation (%)
+    0,0 |        8,000000 |      8,000000 |       0,000000 |               7,600000 |       0,400000
+    1,0 |        6,800000 |      6,800000 |       0,000000 |               6,460000 |       0,340000
+    5,0 |        3,549643 |      3,549643 |       0,000000 |               3,372160 |       0,177482
+    5,9 |        3,066632 |      3,066632 |       0,000000 |               2,913300 |       0,153332
+   10,0 |        1,574995 |      1,574995 |       0,000000 |               1,574995 |       0,000000
+   10,3 |        1,500047 |      1,500047 |       0,000000 |               1,500047 |       0,000000
+   11,0 |        1,500000 |      1,500000 |       0,000000 |               1,500000 |       0,000000
+bang cho hinh ve (t nguyen): t; total(t) %
+  0; 8,000000
+  1; 6,800000
+  2; 5,780000
+  3; 4,913000
+  4; 4,176050
+  5; 3,549643
+  6; 3,017196
+  7; 2,564617
+  8; 2,179924
+  9; 1,852936
+  10; 1,574995
+  11; 1,500000
+  12; 1,500000
+total(t) cham 1,5% tai t = 10,300194 nam (chia doi tren Inflation::total); ln(0,015/0,08)/ln(0,85) = 10,300194
+bai tap 2: voi taper 0,30 (SIMD-0550, chua bat) muc 1,5% cham tai t = 4,693283 nam
+
+## 2. Bank kiem thu: cum A-E, tong cung 600 trieu SOL, cong tinh nang nhu mang chinh
+Bank::inflation() o slot 0: initial = 0.08, terminal = 0.015, taper = 0.15, foundation = 0
+capitalization o slot 0 = 600.000.000.059.909.960 lamport = 600.000.000,059909960 SOL
+ns moi slot: epoch 0 = 400.000.000, epoch 1 = 200.000.000
+epoch_duration_in_years: epoch 0 = 0,005475818527 (432.000 / 78.892.314,984), epoch 1 = 0,002737909263 (432.000 / 157.784.629,968)
+d = 0,002737909263 nam; d x 365,25 = 1,000021358 ngay; d x 365,2422 = 1,000000003 ngay; 432.000 x 0,2 s = 86400 s
+
+calculate_epoch_inflation_rewards(cung = 600 trieu SOL, epoch) tren Bank o dau tung epoch:
+t muc tieu | epoch | slot | slot_in_year_for_inflation | ti le validator (%) | I (lamport) | floor(rate x cung x d) bang f64 | I (SOL)
+       0,0 |     1 |     432.000 |                0,005475819 |            7,992884 | 131.302.743.146.609 | 131.302.743.146.609 | 131.302,743146609
+       1,0 |   364 | 157.248.000 |                0,999336881 |            6,800733 | 111.718.737.153.078 | 111.718.737.153.078 | 111.718,737153078
+       5,0 |  1825 | 788.400.000 |                4,999422315 |            3,549976 | 58.317.069.321.397 | 58.317.069.321.397 | 58.317,069321397
+       5,9 |  2154 | 930.528.000 |                5,900194462 |            3,066535 | 50.375.367.201.095 | 50.375.367.201.095 | 50.375,367201095
+   (ban so nguyen integer_inflation_rate() o cung Bank, thang 10^15, chi dung khi remove_runtime_float_ops bat: 30.665.349.819.559 = 3,066535 %)
+   (agave_math_utils::inflation::epoch_reward voi ti le do: 50.375.367.200.478 lamport; lech so voi ban f64: -617 lamport)
+      10,0 |  3651 | 1.577.232.000 |                9,998844630 |            1,575291 | 25.878.022.905.637 | 25.878.022.905.637 | 25.878,022905637
+      10,3 |  3761 | 1.624.752.000 |               10,300014649 |            1,500044 | 24.641.899.922.907 | 24.641.899.922.907 | 24.641,899922907
+      11,0 |  4017 | 1.735.344.000 |               11,000919420 |            1,500000 | 24.641.183.369.942 | 24.641.183.369.942 | 24.641,183369942
+
+he qua cua SIMD-0525 (cung Bank o epoch 1, cung = 600 trieu SOL):
+epoch 200 ms: I = 131.302.743.146.609 lamport; cung ti le voi epoch 400 ms (d gap doi): 262.605.486.293.218 lamport; ti so = 2,000000000
+so epoch moi nam: 400 ms = 182,6211; 200 ms = 365,2422
+
+## 3. So minh hoa cua chuong: cung 600 trieu SOL, t = 5,9 nam, epoch 432.000 slot 200 ms
+Inflation::full().validator(5,9) = 3,066632 %; d = 0,002737909263
+I = floor(validator(5,9) x 6 x 10^17 x d) bang f64 (cung cong thuc voi nhanh f64 cua Bank) = 50.376.959.280.913 lamport = 50.376,959280913 SOL
+neu lam tron truoc (0,030666 x 6 x 10^17 x 0,00273791): 50.376.448.836.000 lamport (lech 510.444.913 lamport)

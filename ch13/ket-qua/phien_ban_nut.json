@@ -1,0 +1,1087 @@
+{
+ "nguon": "https://api.mainnet-beta.solana.com",
+ "slot": 484681002,
+ "epoch": 1121,
+ "gio_utc": "22/12/2026 17:25 UTC",
+ "so_nut": 3756,
+ "so_tk_phieu_current": 640,
+ "so_tk_phieu_delinquent": 48,
+ "co_phan_current": 413479936088393710,
+ "co_phan_delinquent": 152300554905489,
+ "so_nut_co_phieu_vang_gossip": 38,
+ "co_phan_vang_gossip": 118981662738623,
+ "hang": [
+  {
+   "client": "Agave",
+   "version": "2.2.1",
+   "feature_set": "3294202862",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "2.3.8",
+   "feature_set": "0",
+   "so_nut": 191,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "3.0.11",
+   "feature_set": "3604001754",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "3.0.13",
+   "feature_set": "3604001754",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "3.0.4",
+   "feature_set": "3604001754",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "3.1.10",
+   "feature_set": "1620780344",
+   "so_nut": 4,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "3.1.11",
+   "feature_set": "4140108451",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "3.1.12",
+   "feature_set": "4140108451",
+   "so_nut": 3,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "3.1.13",
+   "feature_set": "534737035",
+   "so_nut": 5,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "3.1.5",
+   "feature_set": "2086771155",
+   "so_nut": 3,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "3.1.9",
+   "feature_set": "1620780344",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.0.0",
+   "feature_set": "3718597879",
+   "so_nut": 6,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.0.2",
+   "feature_set": "1878484565",
+   "so_nut": 2,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.0.3",
+   "feature_set": "1878484565",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.1.0",
+   "feature_set": "3345198602",
+   "so_nut": 6,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.1.1",
+   "feature_set": "3345198602",
+   "so_nut": 2,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.1.2",
+   "feature_set": "3345198602",
+   "so_nut": 98,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.2.0",
+   "feature_set": "565236538",
+   "so_nut": 5,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.2.0-alpha.0",
+   "feature_set": "1670369118",
+   "so_nut": 3,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.2.1",
+   "feature_set": "565236538",
+   "so_nut": 21,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.2.2",
+   "feature_set": "565236538",
+   "so_nut": 70,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.3.0",
+   "feature_set": "2407050319",
+   "so_nut": 5,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.3.0",
+   "feature_set": "3383571666",
+   "so_nut": 53,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.3.0-rc.1",
+   "feature_set": "3383571666",
+   "so_nut": 2,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.3.2",
+   "feature_set": "3383571666",
+   "so_nut": 73,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.4.0",
+   "feature_set": "2681577653",
+   "so_nut": 24,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.4.0",
+   "feature_set": "3722100051",
+   "so_nut": 26,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.4.0-alpha.4",
+   "feature_set": "2409014235",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.4.0-alpha.4",
+   "feature_set": "3383571666",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.4.0-alpha.4",
+   "feature_set": "489668233",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.4.0-beta.1",
+   "feature_set": "3993424257",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.4.0-rc.1",
+   "feature_set": "3993424257",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.4.1",
+   "feature_set": "0",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.4.1",
+   "feature_set": "2681577653",
+   "so_nut": 176,
+   "so_nut_co_phieu": 1,
+   "co_phan": 125325770505177
+  },
+  {
+   "client": "Agave",
+   "version": "4.4.2",
+   "feature_set": "0",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.4.2",
+   "feature_set": "2681577653",
+   "so_nut": 185,
+   "so_nut_co_phieu": 1,
+   "co_phan": 12025278013806
+  },
+  {
+   "client": "Agave",
+   "version": "4.5.0",
+   "feature_set": "1114245175",
+   "so_nut": 502,
+   "so_nut_co_phieu": 2,
+   "co_phan": 381902083826951
+  },
+  {
+   "client": "Agave",
+   "version": "4.5.0-alpha.1",
+   "feature_set": "659236013",
+   "so_nut": 4,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.5.0-alpha.4",
+   "feature_set": "2226913291",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.5.0-beta.0",
+   "feature_set": "1591744305",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.5.0-rc.1",
+   "feature_set": "1114245175",
+   "so_nut": 22,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "4.5.0-rc.1",
+   "feature_set": "1591744305",
+   "so_nut": 21,
+   "so_nut_co_phieu": 2,
+   "co_phan": 64287721858325
+  },
+  {
+   "client": "Agave",
+   "version": "4.5.1",
+   "feature_set": "1114245175",
+   "so_nut": 603,
+   "so_nut_co_phieu": 12,
+   "co_phan": 3494075985569672
+  },
+  {
+   "client": "Agave",
+   "version": "4.5.2",
+   "feature_set": "3542326233",
+   "so_nut": 7,
+   "so_nut_co_phieu": 1,
+   "co_phan": 1300822001000000
+  },
+  {
+   "client": "Agave",
+   "version": "5.0.0-alpha.0",
+   "feature_set": "1591744305",
+   "so_nut": 2,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "5.0.0-alpha.1",
+   "feature_set": "1591744305",
+   "so_nut": 4,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "5.0.0-alpha.1",
+   "feature_set": "3013569067",
+   "so_nut": 2,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "5.0.0-alpha.1",
+   "feature_set": "385277130",
+   "so_nut": 4,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "5.0.0-alpha.2",
+   "feature_set": "1633936157",
+   "so_nut": 3,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "5.0.0-alpha.2",
+   "feature_set": "2415172978",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "5.0.0-alpha.2",
+   "feature_set": "2824381995",
+   "so_nut": 2,
+   "so_nut_co_phieu": 1,
+   "co_phan": 59068665374837
+  },
+  {
+   "client": "Agave",
+   "version": "5.0.0-alpha.2",
+   "feature_set": "3212068105",
+   "so_nut": 2,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "5.0.0-alpha.2",
+   "feature_set": "3240411232",
+   "so_nut": 4,
+   "so_nut_co_phieu": 1,
+   "co_phan": 59405476717942
+  },
+  {
+   "client": "Agave",
+   "version": "5.0.0-alpha.2",
+   "feature_set": "3634616922",
+   "so_nut": 4,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "5.0.0-alpha.2",
+   "feature_set": "3755342391",
+   "so_nut": 4,
+   "so_nut_co_phieu": 2,
+   "co_phan": 348514469908372
+  },
+  {
+   "client": "Agave",
+   "version": "5.0.0-alpha.2",
+   "feature_set": "3998857409",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "5.1.0-alpha.0",
+   "feature_set": "3240411232",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Agave",
+   "version": "9.9.99",
+   "feature_set": "242196534",
+   "so_nut": 5,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "AgaveBam",
+   "version": "3.0.14",
+   "feature_set": "3604001754",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "AgaveBam",
+   "version": "4.4.1",
+   "feature_set": "2681577653",
+   "so_nut": 3,
+   "so_nut_co_phieu": 3,
+   "co_phan": 304584684458673
+  },
+  {
+   "client": "AgaveBam",
+   "version": "4.4.2",
+   "feature_set": "2681577653",
+   "so_nut": 9,
+   "so_nut_co_phieu": 9,
+   "co_phan": 2573241330797502
+  },
+  {
+   "client": "AgaveBam",
+   "version": "4.5.0",
+   "feature_set": "1114245175",
+   "so_nut": 169,
+   "so_nut_co_phieu": 169,
+   "co_phan": 30226588584884022
+  },
+  {
+   "client": "AgaveBam",
+   "version": "4.5.0-rc.1",
+   "feature_set": "1591744305",
+   "so_nut": 2,
+   "so_nut_co_phieu": 2,
+   "co_phan": 1829968152756751
+  },
+  {
+   "client": "AgaveBam",
+   "version": "4.5.1",
+   "feature_set": "1114245175",
+   "so_nut": 153,
+   "so_nut_co_phieu": 153,
+   "co_phan": 122417136228451463
+  },
+  {
+   "client": "AgaveBam",
+   "version": "4.5.2",
+   "feature_set": "3542326233",
+   "so_nut": 1,
+   "so_nut_co_phieu": 1,
+   "co_phan": 508585089496389
+  },
+  {
+   "client": "FireBAM",
+   "version": "0.1.1",
+   "feature_set": "3459797742",
+   "so_nut": 1,
+   "so_nut_co_phieu": 1,
+   "co_phan": 1932874859890534
+  },
+  {
+   "client": "FireBAM",
+   "version": "26.11.2",
+   "feature_set": "1990184613",
+   "so_nut": 7,
+   "so_nut_co_phieu": 7,
+   "co_phan": 3355271796036959
+  },
+  {
+   "client": "FireBAM",
+   "version": "26.11.3",
+   "feature_set": "1990184613",
+   "so_nut": 10,
+   "so_nut_co_phieu": 10,
+   "co_phan": 5765947308802566
+  },
+  {
+   "client": "FireBAM",
+   "version": "26.11.4",
+   "feature_set": "1990184613",
+   "so_nut": 8,
+   "so_nut_co_phieu": 8,
+   "co_phan": 1695927697421884
+  },
+  {
+   "client": "FireBAM",
+   "version": "26.12.0",
+   "feature_set": "3459797742",
+   "so_nut": 3,
+   "so_nut_co_phieu": 3,
+   "co_phan": 649770912047394
+  },
+  {
+   "client": "Firedancer",
+   "version": "0.1.1",
+   "feature_set": "128897772",
+   "so_nut": 5,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Firedancer",
+   "version": "0.1.1",
+   "feature_set": "1766517360",
+   "so_nut": 2,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Firedancer",
+   "version": "0.1.1",
+   "feature_set": "242196534",
+   "so_nut": 8,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Firedancer",
+   "version": "0.1.1",
+   "feature_set": "3459797742",
+   "so_nut": 8,
+   "so_nut_co_phieu": 2,
+   "co_phan": 19997489161
+  },
+  {
+   "client": "Firedancer",
+   "version": "0.1.1",
+   "feature_set": "4134978500",
+   "so_nut": 3,
+   "so_nut_co_phieu": 2,
+   "co_phan": 300000494151380
+  },
+  {
+   "client": "Firedancer",
+   "version": "0.1.1",
+   "feature_set": "60625335",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Firedancer",
+   "version": "0.1.1",
+   "feature_set": "651708893",
+   "so_nut": 5,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Firedancer",
+   "version": "1.0.0",
+   "feature_set": "42599959",
+   "so_nut": 4,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Firedancer",
+   "version": "26.10.4",
+   "feature_set": "242196534",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Firedancer",
+   "version": "26.10.6",
+   "feature_set": "242196534",
+   "so_nut": 5,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Firedancer",
+   "version": "26.10.8",
+   "feature_set": "242196534",
+   "so_nut": 2,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Firedancer",
+   "version": "26.11.0",
+   "feature_set": "651708893",
+   "so_nut": 3,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Firedancer",
+   "version": "26.11.1",
+   "feature_set": "60625335",
+   "so_nut": 2,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Firedancer",
+   "version": "26.11.1",
+   "feature_set": "651708893",
+   "so_nut": 2,
+   "so_nut_co_phieu": 1,
+   "co_phan": 5263842085684
+  },
+  {
+   "client": "Firedancer",
+   "version": "26.11.2",
+   "feature_set": "1990184613",
+   "so_nut": 12,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Firedancer",
+   "version": "26.11.3",
+   "feature_set": "1990184613",
+   "so_nut": 20,
+   "so_nut_co_phieu": 2,
+   "co_phan": 764176066198677
+  },
+  {
+   "client": "Firedancer",
+   "version": "26.11.3",
+   "feature_set": "60625335",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Firedancer",
+   "version": "26.11.4",
+   "feature_set": "1990184613",
+   "so_nut": 66,
+   "so_nut_co_phieu": 15,
+   "co_phan": 11433282205475124
+  },
+  {
+   "client": "Firedancer",
+   "version": "26.11.4",
+   "feature_set": "60625335",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Firedancer",
+   "version": "26.12.0",
+   "feature_set": "3459797742",
+   "so_nut": 9,
+   "so_nut_co_phieu": 5,
+   "co_phan": 1180542221178475
+  },
+  {
+   "client": "Frankendancer",
+   "version": "2.2.0",
+   "feature_set": "0",
+   "so_nut": 2,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "HarmonicAgave",
+   "version": "4.4.2",
+   "feature_set": "2681577653",
+   "so_nut": 2,
+   "so_nut_co_phieu": 2,
+   "co_phan": 2039574906662131
+  },
+  {
+   "client": "HarmonicAgave",
+   "version": "4.5.0",
+   "feature_set": "1114245175",
+   "so_nut": 15,
+   "so_nut_co_phieu": 7,
+   "co_phan": 2168606868175068
+  },
+  {
+   "client": "HarmonicAgave",
+   "version": "4.5.0-rc.1",
+   "feature_set": "1114245175",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "HarmonicAgave",
+   "version": "4.5.0-rc.1",
+   "feature_set": "1591744305",
+   "so_nut": 2,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "HarmonicAgave",
+   "version": "4.5.1",
+   "feature_set": "1114245175",
+   "so_nut": 97,
+   "so_nut_co_phieu": 49,
+   "co_phan": 75453459610542839
+  },
+  {
+   "client": "HarmonicFiredancer",
+   "version": "0.1.1",
+   "feature_set": "3459797742",
+   "so_nut": 1,
+   "so_nut_co_phieu": 1,
+   "co_phan": 450001012302570
+  },
+  {
+   "client": "HarmonicFiredancer",
+   "version": "26.11.1",
+   "feature_set": "651708893",
+   "so_nut": 1,
+   "so_nut_co_phieu": 1,
+   "co_phan": 41559916459
+  },
+  {
+   "client": "HarmonicFiredancer",
+   "version": "26.11.2",
+   "feature_set": "1990184613",
+   "so_nut": 18,
+   "so_nut_co_phieu": 15,
+   "co_phan": 10706827407774522
+  },
+  {
+   "client": "HarmonicFiredancer",
+   "version": "26.11.3",
+   "feature_set": "1990184613",
+   "so_nut": 5,
+   "so_nut_co_phieu": 3,
+   "co_phan": 2403497525186144
+  },
+  {
+   "client": "HarmonicFiredancer",
+   "version": "26.11.4",
+   "feature_set": "1990184613",
+   "so_nut": 27,
+   "so_nut_co_phieu": 22,
+   "co_phan": 32061035568016150
+  },
+  {
+   "client": "JitoLabs",
+   "version": "3.0.11",
+   "feature_set": "3604001754",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "JitoLabs",
+   "version": "4.1.1",
+   "feature_set": "3345198602",
+   "so_nut": 2,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "JitoLabs",
+   "version": "4.2.0",
+   "feature_set": "565236538",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "JitoLabs",
+   "version": "4.2.2",
+   "feature_set": "565236538",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "JitoLabs",
+   "version": "4.3.0",
+   "feature_set": "3383571666",
+   "so_nut": 3,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "JitoLabs",
+   "version": "4.3.2",
+   "feature_set": "3383571666",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "JitoLabs",
+   "version": "4.4.0",
+   "feature_set": "2681577653",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "JitoLabs",
+   "version": "4.4.0",
+   "feature_set": "3722100051",
+   "so_nut": 5,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "JitoLabs",
+   "version": "4.4.1",
+   "feature_set": "2681577653",
+   "so_nut": 74,
+   "so_nut_co_phieu": 2,
+   "co_phan": 39561237683668
+  },
+  {
+   "client": "JitoLabs",
+   "version": "4.4.2",
+   "feature_set": "2681577653",
+   "so_nut": 62,
+   "so_nut_co_phieu": 2,
+   "co_phan": 86283443581879
+  },
+  {
+   "client": "JitoLabs",
+   "version": "4.5.0",
+   "feature_set": "1114245175",
+   "so_nut": 242,
+   "so_nut_co_phieu": 42,
+   "co_phan": 6704299555560323
+  },
+  {
+   "client": "JitoLabs",
+   "version": "4.5.0-rc.1",
+   "feature_set": "1114245175",
+   "so_nut": 3,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "JitoLabs",
+   "version": "4.5.0-rc.1",
+   "feature_set": "1591744305",
+   "so_nut": 18,
+   "so_nut_co_phieu": 7,
+   "co_phan": 474980466978650
+  },
+  {
+   "client": "JitoLabs",
+   "version": "4.5.1",
+   "feature_set": "1114245175",
+   "so_nut": 412,
+   "so_nut_co_phieu": 58,
+   "co_phan": 84546873901847069
+  },
+  {
+   "client": "Raiku",
+   "version": "4.4.1",
+   "feature_set": "2681577653",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Raiku",
+   "version": "4.5.0-rc.1",
+   "feature_set": "1591744305",
+   "so_nut": 2,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Raiku",
+   "version": "4.5.1",
+   "feature_set": "1114245175",
+   "so_nut": 3,
+   "so_nut_co_phieu": 1,
+   "co_phan": 413704487144550
+  },
+  {
+   "client": "Rakurai",
+   "version": "4.4.0",
+   "feature_set": "2681577653",
+   "so_nut": 2,
+   "so_nut_co_phieu": 1,
+   "co_phan": 126088656397695
+  },
+  {
+   "client": "Rakurai",
+   "version": "4.5.1",
+   "feature_set": "1114245175",
+   "so_nut": 6,
+   "so_nut_co_phieu": 4,
+   "co_phan": 2641571694264658
+  },
+  {
+   "client": "Unknown(11039)",
+   "version": "4.5.0",
+   "feature_set": "1114245175",
+   "so_nut": 1,
+   "so_nut_co_phieu": 1,
+   "co_phan": 259345797850967
+  },
+  {
+   "client": "Unknown(15)",
+   "version": "0.0.0",
+   "feature_set": "0",
+   "so_nut": 4,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Unknown(16)",
+   "version": "0.0.0",
+   "feature_set": "0",
+   "so_nut": 1,
+   "so_nut_co_phieu": 1,
+   "co_phan": 1015986667879004
+  },
+  {
+   "client": "Unknown(16)",
+   "version": "0.1.0",
+   "feature_set": "2681577653",
+   "so_nut": 1,
+   "so_nut_co_phieu": 1,
+   "co_phan": 1517881940772
+  },
+  {
+   "client": "Unknown(17)",
+   "version": "26.11.4",
+   "feature_set": "1990184613",
+   "so_nut": 12,
+   "so_nut_co_phieu": 12,
+   "co_phan": 1131193157157522
+  },
+  {
+   "client": "Unknown(18511)",
+   "version": "5.0.0-alpha.1",
+   "feature_set": "3179634672",
+   "so_nut": 1,
+   "so_nut_co_phieu": 1,
+   "co_phan": 104290697379
+  },
+  {
+   "client": "Unknown(19534)",
+   "version": "0.19.0",
+   "feature_set": "0",
+   "so_nut": 1,
+   "so_nut_co_phieu": 1,
+   "co_phan": 90358602837
+  },
+  {
+   "client": "Unknown(19542)",
+   "version": "4.5.0",
+   "feature_set": "1114245175",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Unknown(19785)",
+   "version": "0.0.0",
+   "feature_set": "0",
+   "so_nut": 1,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Unknown(28263)",
+   "version": "0.0.0",
+   "feature_set": "0",
+   "so_nut": 2,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Unknown(61453)",
+   "version": "0.1.0",
+   "feature_set": "0",
+   "so_nut": 4,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Unknown(65535)",
+   "version": "0.0.0",
+   "feature_set": "0",
+   "so_nut": 2,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Unknown(65535)",
+   "version": "0.1.0",
+   "feature_set": "0",
+   "so_nut": 8,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  },
+  {
+   "client": "Unknown(65535)",
+   "version": "4.4.0",
+   "feature_set": "3383571666",
+   "so_nut": 2,
+   "so_nut_co_phieu": 0,
+   "co_phan": 0
+  }
+ ]
+}

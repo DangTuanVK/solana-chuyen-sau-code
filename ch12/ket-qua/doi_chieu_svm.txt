@@ -1,0 +1,15 @@
+# Doi chieu phan Rust (SVM that) voi phan Python (mo phong/tinh tay) cua chuong 12
+
+## Ma loi process_transfer (Python mo phong p-token | Rust chay p-token that)
+  vuot han muc    : Python[InsufficientFunds (Custom 1)] Rust[InsufficientFunds (Custom(1))] -> KHOP
+  sai mint        : Python[MintMismatch (Custom 3)] Rust[MintMismatch (Custom(3))] -> KHOP
+  sai chu         : Python[OwnerMismatch (Custom 4)] Rust[OwnerMismatch (Custom(4))] -> KHOP
+  dong bang       : Python[AccountFrozen (Custom 17)] Rust[AccountFrozen (Custom(17))] -> KHOP
+
+## CU Transfer cua p-token mang chinh
+  Transfer: Rust do = Some(76) ; SIMD-0266 = 76 -> KHOP
+
+## Vong doi delegate (chuyen 30 -> delegated_amount 0, delegate bi xoa)
+  A: Python[so du 70, delegate xoa] Rust[amount=70, delegated=0] -> KHOP
+
+# Tong: 6/6 muc khop

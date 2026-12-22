@@ -1,0 +1,5 @@
+test hai_cong_chua_bat_tren_mang_chinh ... ok
+test mang_chinh_do_sau_5_dat_6_loi ... ok
+test syscall_cu_con_lai_chi_chay_khi_bat_cong ... ok
+test them_cong_do_sau_9_dat_10_loi ... ok
+tong: 4/4 kiem thu dat

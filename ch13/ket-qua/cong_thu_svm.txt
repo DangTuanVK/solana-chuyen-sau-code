@@ -1,0 +1,36 @@
+# Cong tinh nang chua bat: cung giao dich, hai tap cong, SVM cua Agave v4.5.0 (svm-thu)
+# tap A = 262 cong da bat tren mang chinh (slot 484.308.550, 22/12/2026); tap B = A + mot cong.
+
+## 1. raise_cpi_nesting_limit_to_8 = 5mT3JqdhEGvkwQWJo7ZhdDyBybq4tQ4paVuy88EQbXUG (SIMD-0268)
+hang so: MAX_INSTRUCTION_STACK_DEPTH = 5, MAX_INSTRUCTION_STACK_DEPTH_SIMD_0268 = 9, phi CPI co so = 946 CU
+chuong trinh de_quy (3200 byte, SBPF v3) tu goi cheo; do sau d = lenh muc giao dich + (d - 1) loi goi cheo
+do sau | tap A (mang chinh)                            CU | tap B (A + cong)                              CU
+  (cong dang bat trong tap A: false ; trong tap B: true)
+     1 | Ok                                            41 | Ok                                            41
+     2 | Ok                                          1077 | Ok                                          1077
+     3 | Ok                                          2113 | Ok                                          2113
+     4 | Ok                                          3149 | Ok                                          3149
+     5 | Ok                                          4185 | Ok                                          4185
+     6 | InstructionError(0, CallDepth)              5175 | Ok                                          5221
+     7 | InstructionError(0, CallDepth)              5175 | Ok                                          6257
+     8 | InstructionError(0, CallDepth)              5175 | Ok                                          7293
+     9 | InstructionError(0, CallDepth)              5175 | Ok                                          8329
+    10 | InstructionError(0, CallDepth)              5175 | InstructionError(0, CallDepth)              9315
+do sau lon nhat thanh cong: tap A = 5 ; tap B = 9
+CU moi tang them (tap B): (8329 - 4185) / 4 = 1036 = 946 (phi CPI) + 90 (lenh may ao cua mot tang) ; tang cuoi = 41
+nhat ky cua lan goi that bai o tap A (do sau 6), 3 dong cuoi:
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy failed: Cross-program invocation call depth too deep
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy consumed 5175 of 200000 compute units
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy failed: Cross-program invocation call depth too deep
+
+## 2. remaining_compute_units_syscall_enabled = 69bSxfXrYacbC6zCSf4D9iAqtyQsSVC2mRGbFV3q6Pkd
+chuong trinh cu_con_lai (848 byte, SBPF v3) goi syscall sol_remaining_compute_units va tra ket qua qua return data
+  tap A (mang chinh): InstructionError(0, ProgramFailedToComplete) ; CU = 200000 ; gia tri syscall tra ve = None
+    | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P invoke [1]
+    | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P consumed 1 of 200000 compute units
+    | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P failed: unsupported BPF instruction
+  tap B (A + cong): Ok ; CU = 208 ; gia tri syscall tra ve = Some(199899)
+    | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P invoke [1]
+    | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P consumed 208 of 200000 compute units
+    | Program return: 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P 2wwDAAAAAAA=
+    | Program 6gBq2J7rg3x2ic1de6QBSXq5WLfuaLfswGz7tvmKkz6P success

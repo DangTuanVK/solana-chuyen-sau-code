@@ -1,0 +1,55 @@
+# Loi giai hai bai toan co loi giai va bon bai tap cua chuong 11; kiem cheo giua cac chuong trinh.
+# loai so ghi o tung muc. Tai khoan A, B, C va cac tep (stored, alive) la so lieu minh hoa cua sach.
+
+## Bai toan 1 (MO PHONG CUA SACH theo agave:accounts-db/src/accounts_db.rs:2127-2206): chon tep thu nho
+   ba tep (stored, alive) = (100, 10), (100, 60), (100, 95); nguong 0,80
+   sap theo ti le song rieng: 0,10; 0,60; 0,95
+   tep 1: S / T = 0.5500 -> chon; T con 210
+   tep 2: S / T = 0.7857 -> chon; T con 170
+   tep 3: S / T = 0.9706 -> da dat muc tieu; dung
+   dap so: chon ['tep 1', 'tep 2']; dung o ti le 0.9706 > 0,80; tep 3 khong bi dung toi
+
+## Bai toan 2 (TINH TAY tren dan n = 4, mo-dun 2^16; lap lai tren 1.024 phan tu bang cai lai cua sach)
+   Lambda cu = a + b = [4, 2, 4464, 8]; h(A) cu = a = [65530, 3, 40000, 7]; h(A) moi = c = [100, 65000, 12345, 65535]
+   mix_out: Lambda - a = [10, 65535, 30000, 1]
+   mix_in:  (Lambda - a) + c = [110, 64999, 42345, 0]
+   bam lai tu dau b + c = [110, 64999, 42345, 0]; trung: True
+   ban 1.024 phan tu, slot 12 cua kich ban: Lambda_11 - h(A 4 ti) + h(A 3 ti) - h(C) co 4 phan tu dau [ce89, 9f12, 28f6, 028d]; trung Lambda_12 cua bam_tai_khoan.py: True
+
+## Bai tap 1 (TINH TAY): kich thuoc luu va offset logic
+   1.000 byte du lieu: 136 + 1000 = 1136, da la boi cua 8 -> 1.136 byte
+   tep 1 GiB = 1.073.741.824 byte co 134.217.728 offset logic (0 .. 134.217.727)
+   ban ghi 1.136 byte cuoi cung bat dau o offset tep 1.073.740.688, offset logic 134.217.586
+   ban ghi nho nhat (136 byte) cuoi cung: offset logic 134.217.711; ca hai nho hon tran 2^31 - 1 = 2.147.483.647
+
+## Bai tap 2 (MO PHONG CUA SACH theo agave:accounts-db/src/accounts_index.rs:416-450): latest_slot
+   slot list [(10, 'x'), (12, 'y')], to tien [11, 10], max_root 10 -> (10, 'x')
+   slot list [(10, 'x'), (12, 'y')], to tien [12, 10], max_root 10 -> (12, 'y')
+   to tien {11, 10}: slot 12 khong thuoc to tien nen bi bo du 12 > 10; muc (10, x) thuoc to tien va duoc chon
+   to tien {12, 10}: ca hai muc thuoc to tien, lay slot lon nhat (12, y)
+
+## Bai tap 3 (MO PHONG CUA SACH): ban chup tang dan phai mang bia mo
+   ban day du o slot 10 chua tep 10.0 (A, B, C); ban tang dan (goc 10, slot 12) chua cac tep co slot > 10: 11.1 (1 ban ghi), 12.2 (2 ban ghi)
+   giu bia mo: tai khoan song = ['A', 'B']; tong lamport = 3.002.039.280 (dung: 3.002.039.280); LtHash tinh lai trung Lambda_12: True; checksum = 2euFMndaBpoKsUhbZo8ZhfMAbmBoC8XBST9ZbzNJ7mxN
+   luoc bo bia mo: tai khoan song = ['A', 'B', 'C']; tong lamport = 3.003.500.880 (dung: 3.002.039.280); LtHash tinh lai trung Lambda_12: False; checksum = EcvxdAMdy6gD97T3XawkR3GYDeWRL1nuAAk1c6dXBWm9
+   trang thai sai khi luoc bo: C song lai voi 1.461.600 lamport cua ban o slot 10; tong lamport lech dung 1.461.600; LtHash tinh lai = Lambda_12 + h(C)
+   phep kiem phat hien: so capitalization (agave:runtime/src/snapshot_bank_utils.rs:224-233), neu qua duoc thi verify_accounts (agave:runtime/src/bank.rs:5661-5692)
+
+## Bai tap 4 (CAI LAI CUA SACH, sua co y): bam them rent_epoch
+   Lambda_12 dung: checksum 2euFMndaBpoKsUhbZo8ZhfMAbmBoC8XBST9ZbzNJ7mxN; Lambda_12 khi bam them 8 byte rent_epoch: checksum HP5E9ktQtjx7cg9ockJAe4AboQfx2v89wgXaXNoMpJkT
+   hai LtHash khac nhau: True
+   nut dung ham bam da sua nap mot ban chup dung cua mang:
+   - capitalization: khop (khong phu thuoc ham bam)
+   - bam trong ten tep = checksum cua LtHash doc tu ban chup: khop (2euFMndaBpoKsUhbZo8ZhfMAbmBoC8XBST9ZbzNJ7mxN; ca hai ve deu lay tu ban chup)
+   - verify_hash (tinh lai bam bank tu LtHash doc tu ban chup): khop (True)
+   - verify_accounts (LtHash tinh lai luc dung chi muc so voi LtHash doc tu ban chup): LECH (True) -> verify_snapshot_bank tra false -> panic o agave:runtime/src/snapshot_bank_utils.rs:268-272
+
+## Kiem cheo giua cac chuong trinh
+   tep slot 10: ban_ghi_appendvec.py 664 byte, offset [0, 136, 440]; mo_phong_kho.py 664 byte, offset [0, 136, 440]: True
+   flush co don: LtHash dung lai tu cac tep cua mo phong trung Lambda_12 cua bam_tai_khoan.py: True; tong lamport 3.002.039.280; tai khoan song ['A', 'B']
+   flush khong don: LtHash dung lai tu cac tep cua mo phong trung Lambda_12 cua bam_tai_khoan.py: True; tong lamport 3.002.039.280; tai khoan song ['A', 'B']
+   so muc slot list cua A: truoc flush lo {11, 12} = 1; sau flush co don = 1; sau flush khong don = 3
+   byte tren dia sau flush co don: luu 576, song 576, sau khi thu nho tep 12 con 440; khong don: luu 1376
+   ancient.py: oldest_non_ancient(480.893.299) = 480.561.300
+   SO DO mang chinh (doc lai ban_chup_rpc.json, lay luc 22/12/2026 15:51:00 UTC): ban day du o slot 484.598.649, chieu cao khoi 462.600.000, chia het cho 200.000: True
+   moi phep kiem cheo deu khop.

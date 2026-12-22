@@ -1,0 +1,8 @@
+base2 rank [0, 1, 2]: 00 03 00 07  (4 byte)
+base2 rank [0, 1, 2, 3]: 00 04 00 0f  (4 byte)
+base2 rank [0, 2, 4]: 00 05 00 15  (4 byte)
+base2 rank [4]: 00 05 00 10  (4 byte)
+base3 chinh [3, 4], du phong [0, 1]: 01 05 00 74  (4 byte; byte cuoi = 116)
+base3 chinh [0, 1], du phong [2]: 01 03 00 16  (4 byte; byte cuoi = 22)
+base3 chinh [0, 1], du phong [3]: 01 04 00 3a  (4 byte; byte cuoi = 58)
+base3 chinh [], du phong [0, 1, 2]: 01 03 00 1a  (4 byte; byte cuoi = 26)

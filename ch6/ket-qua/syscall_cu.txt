@@ -1,0 +1,99 @@
+bang gia (SVMTransactionExecutionCost::default): syscall_base_cost=100 sha256_base_cost=85 sha256_byte_cost=1 mem_op_base_cost=10 cpi_bytes_per_unit=250 create_program_address_units=1500 sysvar_base_cost=100
+== nen: chuong trinh khong goi syscall
+  khong_syscall: Ok(()) cu=2 = 2 lenh + 0 | cong thuc: 0 = 0 | khop
+== sol_log_: max(syscall_base_cost, len)
+  sol_log_ 5 byte: Ok(()) cu=104 = 4 lenh + 100 | cong thuc: max(100, 5) = 100 | khop
+    nhat ky: ["Program 7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7 invoke [1]", "Program log: aaaaa", "Program 7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7 consumed 104 of 200000 compute units", "Program 7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7 success"]
+  sol_log_ 100 byte: Ok(()) cu=104 = 4 lenh + 100 | cong thuc: max(100, 100) = 100 | khop
+  sol_log_ 101 byte: Ok(()) cu=105 = 4 lenh + 101 | cong thuc: max(100, 101) = 101 | khop
+  sol_log_ 500 byte: Ok(()) cu=504 = 4 lenh + 500 | cong thuc: max(100, 500) = 500 | khop
+== sol_sha256: sha256_base_cost + moi doan max(mem_op_base_cost, sha256_byte_cost * len / 2)
+  sol_sha256 khong doan nao: Ok(()) cu=96 = 11 lenh + 85 | cong thuc: 85 = 85 | khop
+  sol_sha256 1 doan 0 byte: Ok(()) cu=106 = 11 lenh + 95 | cong thuc: 85 + max(10, 0/2) = 95 | khop
+  sol_sha256 1 doan 32 byte: Ok(()) cu=112 = 11 lenh + 101 | cong thuc: 85 + max(10, 32/2) = 101 | khop
+  sol_sha256 1 doan 64 byte: Ok(()) cu=128 = 11 lenh + 117 | cong thuc: 85 + max(10, 64/2) = 117 | khop
+  sol_sha256 1 doan 1000 byte: Ok(()) cu=596 = 11 lenh + 585 | cong thuc: 85 + max(10, 1000/2) = 585 | khop
+  sol_sha256 32 byte + sol_set_return_data: Ok(()) cu=217 = 16 lenh + 201 | cong thuc: 85 + 16 + (100 + 32/250) = 201 | khop
+    SHA-256 cua 32 byte 0 = 66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925
+== sol_memcpy_: max(mem_op_base_cost, n / cpi_bytes_per_unit)
+  sol_memcpy_ 8 byte: Ok(()) cu=16 = 6 lenh + 10 | cong thuc: max(10, 8/250) = 10 | khop
+  sol_memcpy_ 1000 byte: Ok(()) cu=16 = 6 lenh + 10 | cong thuc: max(10, 1000/250) = 10 | khop
+  sol_memcpy_ 2750 byte: Ok(()) cu=17 = 6 lenh + 11 | cong thuc: max(10, 2750/250) = 11 | khop
+  sol_memcpy_ 10000 byte: Ok(()) cu=46 = 6 lenh + 40 | cong thuc: max(10, 10000/250) = 40 | khop
+== sol_create_program_address: create_program_address_units
+  sol_create_program_address ("vault", 254): Ok(()) cu=1515 = 15 lenh + 1500 | cong thuc: 1500 = 1500 | khop
+  sol_create_program_address + sol_set_return_data: Ok(()) cu=1619 = 19 lenh + 1600 | cong thuc: 1500 + 100 = 1600 | khop
+    dia chi = 58CDQ9Qgw1ZPedjaTtwrR2MSG4EmmguHSPE2bFtyfinD (chuong 2: 58CDQ9Qgw1ZPedjaTtwrR2MSG4EmmguHSPE2bFtyfinD)
+== sysvar
+  sol_get_clock_sysvar: Ok(()) cu=143 = 3 lenh + 140 | cong thuc: sysvar_base_cost + size_of::<Clock>() = 100 + 40 = 140 | khop
+  sol_get_sysvar Clock 40 byte: Ok(()) cu=116 = 6 lenh + 110 | cong thuc: 100 + 32/250 + max(40/250, 10) = 110 | khop
+  sol_get_sysvar Clock 8 byte: Ok(()) cu=116 = 6 lenh + 110 | cong thuc: 100 + 32/250 + max(8/250, 10) = 110 | khop
+== syscall dang ky tren mang chinh (moi truong thuc thi)
+  so syscall: 39
+  0xb6fc1a11 abort
+  0x83f00e8f sol_alloc_free_
+  0x334fd5ed sol_alt_bn128_compression
+  0xae0c318b sol_alt_bn128_group_op
+  0x9377323c sol_create_program_address
+  0x080c98b0 sol_curve_decompress
+  0xdd1c41a6 sol_curve_group_op
+  0x60a40880 sol_curve_multiscalar_mul
+  0xf111a47e sol_curve_pairing_map
+  0xaa2607ca sol_curve_validate_point
+  0xd56b5fe9 sol_get_clock_sysvar
+  0xfdba2b3b sol_get_epoch_rewards_sysvar
+  0x23a29a61 sol_get_epoch_schedule_sysvar
+  0x5be92f4a sol_get_epoch_stake
+  0x188a0031 sol_get_last_restart_slot
+  0xadb8efc8 sol_get_processed_sibling_instruction
+  0xbf7188f6 sol_get_rent_sysvar
+  0x5d2245e4 sol_get_return_data
+  0x85532d94 sol_get_stack_height
+  0x13c1b505 sol_get_sysvar
+  0xa22b9c85 sol_invoke_signed_c
+  0xd7449092 sol_invoke_signed_rust
+  0xd7793abb sol_keccak256
+  0x207559bd sol_log_
+  0x5c2a3178 sol_log_64_
+  0x52ba5096 sol_log_compute_units_
+  0x7317b434 sol_log_data
+  0x7ef088ca sol_log_pubkey
+  0x5fdcde31 sol_memcmp_
+  0x717cc4a3 sol_memcpy_
+  0x434371f8 sol_memmove_
+  0x3770fb22 sol_memset_
+  0x686093bb sol_panic_
+  0xc4947c21 sol_poseidon
+  0x17e40350 sol_secp256k1_recover
+  0xa226d3eb sol_set_return_data
+  0x11f49d86 sol_sha256
+  0x9229cdcc sol_sha512
+  0x48504a38 sol_try_find_program_address
+  moi truong trien khai (morph_into_deployment_environment): 38 syscall, enabled_sbpf_versions=V3..=V3, reject_broken_elfs=true, reject_unregistered_static_syscalls=false
+  co o moi truong thuc thi, khong co o moi truong trien khai: ["sol_alloc_free_"]
+== syscall chua dang ky tren mang chinh
+  sol_remaining_compute_units (khoa 0xedef5aee): dang ky o moi truong thuc thi = false
+    moi truong thuc_thi: nap: Ok, kiem tra tinh: Ok(())
+    moi truong trien_khai: nap: Ok, kiem tra tinh: Ok(())
+    goi tren svm-thu (dat thang vao kho): Err(InstructionError(0, ProgramFailedToComplete)) cu=200000 | ["Program 9BBmKSMEZ5wQsxGQn9UBCvPJYDTMVh5DcNeQ3zRVQK2Y invoke [1]", "Program 9BBmKSMEZ5wQsxGQn9UBCvPJYDTMVh5DcNeQ3zRVQK2Y consumed 3 of 200000 compute units", "Program 9BBmKSMEZ5wQsxGQn9UBCvPJYDTMVh5DcNeQ3zRVQK2Y failed: unsupported BPF instruction"]
+    trien khai bang giao dich (DeployWithMaxDataLen): Ok(()) cu=2670 | ["Program 11111111111111111111111111111111 invoke [1]", "Program 11111111111111111111111111111111 success", "Program BPFLoaderUpgradeab1e11111111111111111111111 invoke [1]", "Program 11111111111111111111111111111111 invoke [2]", "Program 11111111111111111111111111111111 success", "Deployed program BELn9TCk4uWEihwdgoUx8xUfd5ujL9pKrwtJCesiQAev", "Program BPFLoaderUpgradeab1e11111111111111111111111 success"]
+  sol_blake3 (khoa 0x174c5122): dang ky o moi truong thuc thi = false
+    moi truong thuc_thi: nap: Ok, kiem tra tinh: Ok(())
+    moi truong trien_khai: nap: Ok, kiem tra tinh: Ok(())
+    goi tren svm-thu (dat thang vao kho): Err(InstructionError(0, ProgramFailedToComplete)) cu=200000 | ["Program 9F74TjpF9PEe23WvDSo6VoA4nNfZAkm3AnK47NU69eMF invoke [1]", "Program 9F74TjpF9PEe23WvDSo6VoA4nNfZAkm3AnK47NU69eMF consumed 3 of 200000 compute units", "Program 9F74TjpF9PEe23WvDSo6VoA4nNfZAkm3AnK47NU69eMF failed: unsupported BPF instruction"]
+    trien khai bang giao dich (DeployWithMaxDataLen): Ok(()) cu=2670 | ["Program 11111111111111111111111111111111 invoke [1]", "Program 11111111111111111111111111111111 success", "Program BPFLoaderUpgradeab1e11111111111111111111111 invoke [1]", "Program 11111111111111111111111111111111 invoke [2]", "Program 11111111111111111111111111111111 success", "Deployed program DXyM8yAHqpMzDtvwz5DXoEUQmPxjJPMKCASCPhLMKpEx", "Program BPFLoaderUpgradeab1e11111111111111111111111 success"]
+  sol_big_mod_exp (khoa 0x780e4c15): dang ky o moi truong thuc thi = false
+    moi truong thuc_thi: nap: Ok, kiem tra tinh: Ok(())
+    moi truong trien_khai: nap: Ok, kiem tra tinh: Ok(())
+    goi tren svm-thu (dat thang vao kho): Err(InstructionError(0, ProgramFailedToComplete)) cu=200000 | ["Program 9K2Mc3HFjgXsA8mRek81nfvq2XskqpSrjByiAkWgtyfx invoke [1]", "Program 9K2Mc3HFjgXsA8mRek81nfvq2XskqpSrjByiAkWgtyfx consumed 3 of 200000 compute units", "Program 9K2Mc3HFjgXsA8mRek81nfvq2XskqpSrjByiAkWgtyfx failed: unsupported BPF instruction"]
+    trien khai bang giao dich (DeployWithMaxDataLen): Ok(()) cu=2670 | ["Program 11111111111111111111111111111111 invoke [1]", "Program 11111111111111111111111111111111 success", "Program BPFLoaderUpgradeab1e11111111111111111111111 invoke [1]", "Program 11111111111111111111111111111111 invoke [2]", "Program 11111111111111111111111111111111 success", "Deployed program 5jotNjSnm9ZJRefVfqHato9FC4d9t6CHb2xS1726MTyY", "Program BPFLoaderUpgradeab1e11111111111111111111111 success"]
+  sol_invoke_signed_v2 (khoa 0xa2437f44): dang ky o moi truong thuc thi = false
+    moi truong thuc_thi: nap: Ok, kiem tra tinh: Ok(())
+    moi truong trien_khai: nap: Ok, kiem tra tinh: Ok(())
+    goi tren svm-thu (dat thang vao kho): Err(InstructionError(0, ProgramFailedToComplete)) cu=200000 | ["Program 9NwekLkGKyq6JE1w63Sw5YhbGh5xWt8gHbeNE8ZHeJzf invoke [1]", "Program 9NwekLkGKyq6JE1w63Sw5YhbGh5xWt8gHbeNE8ZHeJzf consumed 3 of 200000 compute units", "Program 9NwekLkGKyq6JE1w63Sw5YhbGh5xWt8gHbeNE8ZHeJzf failed: unsupported BPF instruction"]
+    trien khai bang giao dich (DeployWithMaxDataLen): Ok(()) cu=2670 | ["Program 11111111111111111111111111111111 invoke [1]", "Program 11111111111111111111111111111111 success", "Program BPFLoaderUpgradeab1e11111111111111111111111 invoke [1]", "Program 11111111111111111111111111111111 invoke [2]", "Program 11111111111111111111111111111111 success", "Deployed program E6Lu6twRJzX5iXouS9o23fBHX9upgXbApcZyRY3cLYVL", "Program BPFLoaderUpgradeab1e11111111111111111111111 success"]
+  sol_alloc_free_ (khoa 0x83f00e8f): dang ky o moi truong thuc thi = true
+    moi truong thuc_thi: nap: Ok, kiem tra tinh: Ok(())
+    moi truong trien_khai: nap: Ok, kiem tra tinh: Ok(())
+    goi tren svm-thu (dat thang vao kho): Ok(()) cu=5 | ["Program 9SrwteDGvH8KSKGSXLmrNRUMWrJABwpVr1K2HWbtPeKN invoke [1]", "Program 9SrwteDGvH8KSKGSXLmrNRUMWrJABwpVr1K2HWbtPeKN consumed 5 of 200000 compute units", "Program 9SrwteDGvH8KSKGSXLmrNRUMWrJABwpVr1K2HWbtPeKN success"]
+    trien khai bang giao dich (DeployWithMaxDataLen): Ok(()) cu=2670 | ["Program 11111111111111111111111111111111 invoke [1]", "Program 11111111111111111111111111111111 success", "Program BPFLoaderUpgradeab1e11111111111111111111111 invoke [1]", "Program 11111111111111111111111111111111 invoke [2]", "Program 11111111111111111111111111111111 success", "Deployed program Ecs89dz8NsNoSxyUtp54G2HPbmvJr8qZnxnWUqiLT92r", "Program BPFLoaderUpgradeab1e11111111111111111111111 success"]

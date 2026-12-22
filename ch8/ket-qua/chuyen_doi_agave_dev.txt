@@ -1,0 +1,127 @@
+== 1. Hang so (agave:votor-messages/src/migration.rs:67-97)
+cau hinh bien dich: kiem thu (bat dev-context-only-utils)
+MIGRATION_SLOT_OFFSET = 32
+GENESIS_VOTE_THRESHOLD = 0.82 (Fraction::from_percentage(82))
+MIGRATION_MALICIOUS_THRESHOLD = 0.2
+GENESIS_VOTE_REFRESH = 400 ms
+AG_MIGRATION_EPOCH_CREDIT = (Epoch::MAX, u64::MAX, u64::MAX): true
+NUM_CONSECUTIVE_LEADER_SLOTS = 4
+cong alpenglow (agave_feature_set::alpenglow::id) = A1pengvuM6JEcyNuTnMqepBKhwHE3N6PmUrdATGawhJS
+GENESIS_CERTIFICATE_ACCOUNT = find_program_address(["carlgration"], cong alpenglow) = 42Ym56TQ7AKFThRv5nyoSABq5ZPgE2TLKo8BALZEtoU1
+32 slot x 0,4 s = 0.2 phut; x 0,2 s = 0.1 phut
+
+== 2. Nam pha: cong kich hoat o slot A = 1000, S = A + 32 = 1032, G = 1029
+(G mod 4 = 1, (G+1) mod 4 = 2, S mod 4 = 0, 1036 mod 4 = 0)
+-- pha 1: MigrationStatus::default()
+  pha = PreFeatureActivation; co: pre=1 migration=0 ready=0 enabled=0 full=0
+  migration_slot() = None; eligible_genesis_block() = None; genesis_block() = None; shutdown_poh = false
+  vi tu \ slot                                    1000=A      1028    1029=G      1030      1031    1032=S      1033      1036      1037
+  qualifies_for_genesis_discovery                      0         0         0         0         0         0         0         0         0
+  should_bank_be_vote_only                             0         0         0         0         0         0         0         0         0
+  should_report_commitment_or_root                     1         1         1         1         1         1         1         1         1
+  should_root_during_startup                           1         1         1         1         1         1         1         1         1
+  should_publish_epoch_slots                           1         1         1         1         1         1         1         1         1
+  should_respond_to_ancestor_hashes_requests           1         1         1         1         1         1         1         1         1
+  should_send_votor_event                              0         0         0         0         0         0         0         0         0
+  should_send_first_shred                              0         0         0         0         0         0         0         0         0
+  should_have_alpenglow_ticks                          0         0         0         0         0         0         0         0         0
+  should_allow_block_markers                           0         0         0         0         0         0         0         0         0
+  should_use_double_merkle_block_id                    0         0         0         0         0         0         0         0         0
+-- pha 2: record_feature_activation(1000) tra ve 1032
+  pha = Migration; co: pre=0 migration=1 ready=0 enabled=0 full=0
+  migration_slot() = Some(1032); eligible_genesis_block() = None; genesis_block() = None; shutdown_poh = false
+  vi tu \ slot                                    1000=A      1028    1029=G      1030      1031    1032=S      1033      1036      1037
+  qualifies_for_genesis_discovery                      0         0         0         0         0         0         1         1         1
+  should_bank_be_vote_only                             0         0         0         0         0         1         1         1         1
+  should_report_commitment_or_root                     1         1         1         1         1         0         0         0         0
+  should_root_during_startup                           1         1         1         1         1         0         0         0         0
+  should_publish_epoch_slots                           1         1         1         1         1         1         1         1         1
+  should_respond_to_ancestor_hashes_requests           1         1         1         1         1         1         1         1         1
+  should_send_votor_event                              0         0         0         0         0         0         0         0         0
+  should_send_first_shred                              0         0         0         0         0         0         0         0         0
+  should_have_alpenglow_ticks                          0         0         0         0         0         0         0         0         0
+  should_allow_block_markers                           0         0         0         0         0         0         0         0         0
+  should_use_double_merkle_block_id                    0         0         0         0         0         0         0         0         0
+-- pha 2 (da tim thay G): set_genesis_block(slot 1029)
+  pha = Migration; co: pre=0 migration=1 ready=0 enabled=0 full=0
+  migration_slot() = Some(1032); eligible_genesis_block() = Some(1029); genesis_block() = None; shutdown_poh = false
+  vi tu \ slot                                    1000=A      1028    1029=G      1030      1031    1032=S      1033      1036      1037
+  qualifies_for_genesis_discovery                      0         0         0         0         0         0         0         0         0
+  should_bank_be_vote_only                             0         0         0         0         0         1         1         1         1
+  should_report_commitment_or_root                     1         1         1         1         1         0         0         0         0
+  should_root_during_startup                           1         1         1         1         1         0         0         0         0
+  should_publish_epoch_slots                           1         1         1         1         1         1         1         1         1
+  should_respond_to_ancestor_hashes_requests           1         1         1         1         1         1         1         1         1
+  should_send_votor_event                              0         0         0         0         0         0         0         0         0
+  should_send_first_shred                              0         0         0         0         0         0         0         0         0
+  should_have_alpenglow_ticks                          0         0         0         0         0         0         0         0         0
+  should_allow_block_markers                           0         0         0         0         0         0         0         0         0
+  should_use_double_merkle_block_id                    0         0         0         0         0         0         0         0         0
+-- pha 3: set_genesis_certificate(chung chi cho G)
+  pha = ReadyToEnable; co: pre=0 migration=0 ready=1 enabled=0 full=0
+  migration_slot() = None; eligible_genesis_block() = None; genesis_block() = Some(1029); shutdown_poh = false
+  vi tu \ slot                                    1000=A      1028    1029=G      1030      1031    1032=S      1033      1036      1037
+  qualifies_for_genesis_discovery                      0         0         0         0         0         0         0         0         0
+  should_bank_be_vote_only                             1         1         1         1         1         1         1         1         1
+  should_report_commitment_or_root                     0         0         0         0         0         0         0         0         0
+  should_root_during_startup                           1         1         1         1         1         1         1         1         1
+  should_publish_epoch_slots                           1         1         1         1         1         1         1         1         1
+  should_respond_to_ancestor_hashes_requests           1         1         1         1         1         1         1         1         1
+  should_send_votor_event                              0         0         0         0         0         0         0         0         0
+  should_send_first_shred                              0         0         0         0         0         0         0         0         0
+  should_have_alpenglow_ticks                          0         0         0         0         0         0         0         0         0
+  should_allow_block_markers                           0         0         0         0         0         0         0         0         0
+  should_use_double_merkle_block_id                    0         0         0         0         0         0         0         0         0
+-- pha 4: enable_alpenglow (ReplayStage) + poh_service_is_shutting_down (PohService)
+  pha = AlpenglowEnabled; co: pre=0 migration=0 ready=0 enabled=1 full=0
+  migration_slot() = None; eligible_genesis_block() = None; genesis_block() = Some(1029); shutdown_poh = true
+  vi tu \ slot                                    1000=A      1028    1029=G      1030      1031    1032=S      1033      1036      1037
+  qualifies_for_genesis_discovery                      0         0         0         0         0         0         0         0         0
+  should_bank_be_vote_only                             0         0         0         0         0         0         0         0         0
+  should_report_commitment_or_root                     0         0         0         0         0         0         0         0         0
+  should_root_during_startup                           1         1         1         1         1         1         1         1         1
+  should_publish_epoch_slots                           1         1         1         0         0         0         0         0         0
+  should_respond_to_ancestor_hashes_requests           1         1         1         0         0         0         0         0         0
+  should_send_votor_event                              0         0         0         1         1         1         1         1         1
+  should_send_first_shred                              0         0         0         1         0         1         0         1         0
+  should_have_alpenglow_ticks                          0         0         0         1         1         1         1         1         1
+  should_allow_block_markers                           0         0         0         1         1         1         1         1         1
+  should_use_double_merkle_block_id                    0         0         0         1         1         1         1         1         1
+  wait_for_migration_or_exit() tra ve khoi slot Some(1029)
+-- pha 5: alpenglow_rooted_new_epoch(1)
+  pha = FullAlpenglowEpoch; co: pre=0 migration=0 ready=0 enabled=1 full=1
+  migration_slot() = None; eligible_genesis_block() = None; genesis_block() = Some(1029); shutdown_poh = true
+  vi tu \ slot                                    1000=A      1028    1029=G      1030      1031    1032=S      1033      1036      1037
+  qualifies_for_genesis_discovery                      0         0         0         0         0         0         0         0         0
+  should_bank_be_vote_only                             0         0         0         0         0         0         0         0         0
+  should_report_commitment_or_root                     0         0         0         0         0         0         0         0         0
+  should_root_during_startup                           1         1         1         1         1         1         1         1         1
+  should_publish_epoch_slots                           0         0         0         0         0         0         0         0         0
+  should_respond_to_ancestor_hashes_requests           0         0         0         0         0         0         0         0         0
+  should_send_votor_event                              1         1         1         1         1         1         1         1         1
+  should_send_first_shred                              1         1         0         0         0         1         0         1         0
+  should_have_alpenglow_ticks                          1         1         1         1         1         1         1         1         1
+  should_allow_block_markers                           1         1         1         1         1         1         1         1         1
+  should_use_double_merkle_block_id                    1         1         1         1         1         1         1         1         1
+
+== 3. Thu tu khac va cac truong hop bi chan
+  chung chi den truoc khoi: sau set_genesis_certificate pha = Migration, eligible_genesis_block = None
+  sau set_genesis_block(G) pha = ReadyToEnable
+  set_genesis_block(khoi khac) khi da ReadyToEnable: bo qua, pha = ReadyToEnable, genesis_block = Some(1029)
+  enable_alpenglow_during_startup() (PohService chua chay) tra ve G = 1029; pha = AlpenglowEnabled
+  set_genesis_block khi PreFeatureActivation: panic
+  record_feature_activation lan thu hai: panic
+  set_genesis_block voi slot = S (khong nho hon migration_slot): panic
+  set_genesis_block(G) sau do set_genesis_block(G') cung slot khac block id: panic
+  khoi G da chon, chung chi Genesis cho khoi khac: panic
+  alpenglow_rooted_new_epoch khi chua AlpenglowEnabled: panic
+
+== 4. Khoi dong lai: MigrationStatus::initialize(root_epoch, slot kich hoat, chung chi, lich epoch)
+  lich epoch: 432000 slot moi epoch; S = 1032 thuoc epoch 0
+  chua kich hoat, khong chung chi: pha = PreFeatureActivation, migration_slot = None, shutdown_poh = false
+  da kich hoat, khong chung chi: pha = Migration, migration_slot = Some(1032), shutdown_poh = false
+  da kich hoat, co chung chi, goc cung epoch voi S: pha = AlpenglowEnabled, migration_slot = None, shutdown_poh = true
+  da kich hoat, co chung chi, goc o epoch sau: pha = FullAlpenglowEpoch, migration_slot = None, shutdown_poh = true
+
+== 5. Bai tap 4: pha AlpenglowEnabled voi G = 100
+  bo qua: G = 100 khong nho hon migration_slot khi MIGRATION_SLOT_OFFSET = 32

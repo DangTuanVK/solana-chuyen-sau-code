@@ -1,0 +1,35 @@
+lenh ed25519: 129 byte; dau = [01, 00, 30, 00, ff, ff, 10, 00, ff, ff, 70, 00, 11, 00, ff, ff]
+lenh secp256k1: 114 byte; dau = [01, 20, 00, 00, 0c, 00, 00, 61, 00, 11, 00, 00]
+lenh secp256r1: 130 byte; dau = [01, 00, 31, 00, ff, ff, 10, 00, ff, ff, 71, 00, 11, 00, ff, ff]
+ma loi: 0 InvalidPublicKey, 1 InvalidRecoveryId, 2 InvalidSignature, 3 InvalidDataOffsets, 4 InvalidInstructionDataSize
+[ed25519_dung] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=0 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=128 byte
+  so_du_nguoi_tra_phi: 1000000000 -> 999990000
+[ed25519_thong_diep_sai] loai=thuc-thi trang_thai=Err(InstructionError(0, Custom(2)))
+  don_vi_tinh_toan=0 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=128 byte
+  so_du_nguoi_tra_phi: 999990000 -> 999980000
+[ed25519_s_cao] loai=thuc-thi trang_thai=Err(InstructionError(0, Custom(2)))
+  don_vi_tinh_toan=0 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=128 byte
+  so_du_nguoi_tra_phi: 999980000 -> 999970000
+[ed25519_0_chu_ky] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=0 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=128 byte
+  so_du_nguoi_tra_phi: 999970000 -> 999965000
+[ed25519_va_chuyen_sol] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du_nguoi_tra_phi: 999965000 -> 998955000
+[hai_lenh_ed25519] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=0 phi_chu_ky=15000 phi_uu_tien=0 tai_khoan_nap=128 byte
+  so_du_nguoi_tra_phi: 998955000 -> 998940000
+[chuyen_sol_truoc_ed25519_sai] loai=thuc-thi trang_thai=Err(InstructionError(1, Custom(2)))
+  don_vi_tinh_toan=150 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=277 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du_nguoi_tra_phi: 998940000 -> 998930000
+[secp256k1_dung] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=0 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=128 byte
+  so_du_nguoi_tra_phi: 998930000 -> 998920000
+[secp256r1_dung] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=0 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=128 byte
+  so_du_nguoi_tra_phi: 998920000 -> 998910000

@@ -1,0 +1,15 @@
+# nguon: https://api.mainnet-beta.solana.com; slot 484500637; epoch 1121; lay luc 22/12/2026 06:34 UTC
+getEpochSchedule: {'firstNormalEpoch': 0, 'firstNormalSlot': 0, 'leaderScheduleSlotOffset': 432000, 'slotsPerEpoch': 432000, 'warmup': False}
+getGenesisHash: 5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d
+slot 484.500.637 -> epoch 1121, chi so 228.637
+slot 484.308.550 -> epoch 1121, chi so 36.550
+slot 459.648.000 -> epoch 1064, chi so 0
+slot 454.464.000 -> epoch 1052, chi so 0
+khop getEpochInfo: epoch 1121 slotIndex 228.637
+lich co khoi dong: slot 0 -> (0, 0)
+lich co khoi dong: slot 31 -> (0, 31)
+lich co khoi dong: slot 32 -> (1, 0)
+lich co khoi dong: slot 95 -> (1, 63)
+lich co khoi dong: slot 96 -> (2, 0)
+lich co khoi dong: slot 524.255 -> (13, 262143)
+lich co khoi dong: slot 524.256 -> (14, 0)

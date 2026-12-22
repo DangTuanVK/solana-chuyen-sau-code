@@ -1,0 +1,32 @@
+== diem dung 1: JitProgram::invoke (vao ma JIT)
+#0  solana_sbpf::program::JitProgram::invoke  [solana-sbpf-0.27.0/src/jit.rs:84]
+#1  solana_sbpf::vm::EbpfVm::execute_program  [solana-sbpf-0.27.0/src/vm.rs:442]
+#2  solana_program_runtime::vm::execute  [src/vm.rs:348]
+#3  solana_bpf_loader_program::process_instruction_inner  [src/lib.rs:174]
+#4  solana_bpf_loader_program::{impl#0}::rust  [src/lib.rs:112]
+#5  solana_sbpf::program::BuiltinFunctionDefinition::vm::{closure#0}  [solana-sbpf-0.27.0/src/program.rs:573]
+#6  solana_sbpf::vm::EncryptedHostAddressToEbpfVm::with_vm  [solana-sbpf-0.27.0/src/vm.rs:572]
+#7  solana_sbpf::program::BuiltinFunctionDefinition::vm  [solana-sbpf-0.27.0/src/program.rs:572]
+#8  solana_sbpf::vm::EbpfVm::invoke_function  [solana-sbpf-0.27.0/src/vm.rs:492]
+#9  solana_program_runtime::invoke_context::InvokeContext::process_executable_chain  [src/invoke_context.rs:698]
+#10 solana_program_runtime::invoke_context::InvokeContext::process_instruction  [src/invoke_context.rs:606]
+#11 solana_program_runtime::invoke_context::InvokeContext::process_message  [agave/program-runtime/src/invoke_context.rs:518]
+#12 solana_svm::transaction_processor::TransactionBatchProcessor::execute_loaded_transaction  [agave/svm/src/transaction_processor.rs:1190]
+#13 solana_svm::transaction_processor::TransactionBatchProcessor::load_and_execute_sanitized_transactions  [agave/svm/src/transaction_processor.rs:629]
+#14 svm_thu::MoiTruong::thuc_thi_byte  [src/lib.rs:623]
+#15 svm_thu::MoiTruong::thuc_thi_phien_ban  [src/lib.rs:578]
+#16 svm_thu::MoiTruong::thuc_thi  [src/lib.rs:573]
+#17 pda_cu::main::{closure#1}  [examples/pda_cu.rs:37]
+#18 pda_cu::main  [examples/pda_cu.rs:40]
+== diem dung 2: than syscall, lib.rs:860
+#0  solana_syscalls::{impl#11}::rust  [src/lib.rs:860]
+#1  solana_sbpf::program::BuiltinFunctionDefinition::vm::{closure#0}  [solana-sbpf-0.27.0/src/program.rs:573]
+#2  solana_sbpf::vm::EncryptedHostAddressToEbpfVm::with_vm  [solana-sbpf-0.27.0/src/vm.rs:572]
+#3  solana_sbpf::program::BuiltinFunctionDefinition::vm  [solana-sbpf-0.27.0/src/program.rs:572]
+#4  (ma may do JIT sinh; gdb khong lan nguoc tiep duoc)
+ghi chu: solana_syscalls::{impl#11} la impl BuiltinFunctionDefinition for SyscallTryFindProgramAddress;
+         duong dan src/... tinh tu thu muc crate cua ham (agave/syscalls, agave/program-runtime, agave/programs/bpf_loader).
+== so lan dung:
+  diem dung 1 (JitProgram::invoke (vao ma JIT)): 1 lan
+  diem dung 2 (than syscall, lib.rs:860): 1 lan
+  diem dung 3 (vong lap, lib.rs:880): 2 lan

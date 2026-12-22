@@ -1,0 +1,23 @@
+# Quy tac co ban cua chuong trinh Token qua p-token mang chinh (spl_p_token-1.0.0.so, SBPF v0)
+# Dia chi co dinh nhu kich_ban.py. Mint X 6 chu so thap phan.
+
+## Vong doi uy quyen (delegate): MintTo 100 -> Approve D han muc 30 -> D Transfer 30
+  A sau MintTo 100: amount=100 delegate=None delegated_amount=0 state=1
+  A sau MintTo (byte 64..129): amount[64..72]=[64, 00, 00, 00, 00, 00, 00, 00] delegate_tag[72..76]=[00, 00, 00, 00] delegate[76..108]=[00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00] delegated[121..129]=[00, 00, 00, 00, 00, 00, 00, 00]
+  A sau Approve D 30: amount=100 delegate=Some("8NPGUukFPpFgMJa9oTByMmfsnoTFbX3eLwbk95NBTLdh") delegated_amount=30 state=1
+  A sau Approve (byte 64..129): amount[64..72]=[64, 00, 00, 00, 00, 00, 00, 00] delegate_tag[72..76]=[01, 00, 00, 00] delegate[76..108]=[6d, 7c, 2e, c9, 43, fd, f6, a7, 04, be, 9c, 52, 03, be, db, 5f, 5e, f3, 11, 9f, 03, 6e, a1, 36, d7, ac, b0, 08, 74, 7b, 5e, cc] delegated[121..129]=[1e, 00, 00, 00, 00, 00, 00, 00]
+  D Transfer 30: Ok CU=82
+  A sau D Transfer 30: amount=70 delegate=None delegated_amount=0 state=1
+  B sau D Transfer 30: amount=30 delegate=None delegated_amount=0 state=1
+  A sau D Transfer 30 (byte 64..129): delegate bi xoa, delegated_amount=0: amount[64..72]=[46, 00, 00, 00, 00, 00, 00, 00] delegate_tag[72..76]=[00, 00, 00, 00] delegate[76..108]=[6d, 7c, 2e, c9, 43, fd, f6, a7, 04, be, 9c, 52, 03, be, db, 5f, 5e, f3, 11, 9f, 03, 6e, a1, 36, d7, ac, b0, 08, 74, 7b, 5e, cc] delegated[121..129]=[00, 00, 00, 00, 00, 00, 00, 00]
+
+## Cac nhanh loi (ten + ma loi that)
+  D Transfer 31 (vuot han muc 30): TokenError::InsufficientFunds (Custom(1))
+  Transfer boi NGUOI_LA (sai chu): TokenError::OwnerMismatch (Custom(4))
+  Transfer khi A bi dong bang: TokenError::AccountFrozen (Custom(17))
+  Transfer A(X) -> C(Y) (sai mint): TokenError::MintMismatch (Custom(3))
+
+## Multisig 2-trong-3 (ba khoa KY_1, KY_2, KY_3; A2 do multisig lam chu)
+  KY_1 + KY_2 ky (du 2/3): Ok (thanh cong)
+  chi KY_1 ky (thieu, 1/3): MissingRequiredSignature
+  KY_1 + NGUOI_LA ky (NGUOI_LA khong thuoc multisig): MissingRequiredSignature

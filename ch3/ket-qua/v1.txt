@@ -1,0 +1,113 @@
+[legacy] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  kich_thuoc=215 byte, 8 byte dau=01 d5 e5 81 77 d2 1f 7d gioi_han_cu=3000 gioi_han_nap=67108864
+  so_du: a truoc=1000000000 sau=989995000 b truoc=0 sau=10000000
+[legacy+2 lenh ngan sach] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=450 phi_chu_ky=5000 phi_uu_tien=2000 tai_khoan_nap=235 byte
+  | Program ComputeBudget111111111111111111111111111111 invoke [1]
+  | Program ComputeBudget111111111111111111111111111111 success
+  | Program ComputeBudget111111111111111111111111111111 invoke [1]
+  | Program ComputeBudget111111111111111111111111111111 success
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  kich_thuoc=267 byte, 8 byte dau=01 08 f4 17 f6 d7 bf ac gioi_han_cu=1000 gioi_han_nap=67108864
+  so_du: a truoc=1000000000 sau=989993000 b truoc=0 sau=10000000
+[v0] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  kich_thuoc=217 byte, 8 byte dau=01 4d 99 20 e0 9b 40 24 gioi_han_cu=3000 gioi_han_nap=67108864
+  so_du: a truoc=1000000000 sau=989995000 b truoc=0 sau=10000000
+[v0+2 lenh ngan sach] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=450 phi_chu_ky=5000 phi_uu_tien=2000 tai_khoan_nap=235 byte
+  | Program ComputeBudget111111111111111111111111111111 invoke [1]
+  | Program ComputeBudget111111111111111111111111111111 success
+  | Program ComputeBudget111111111111111111111111111111 invoke [1]
+  | Program ComputeBudget111111111111111111111111111111 success
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  kich_thuoc=269 byte, 8 byte dau=01 98 03 d8 88 cb 20 29 gioi_han_cu=1000 gioi_han_nap=67108864
+  so_du: a truoc=1000000000 sau=989993000 b truoc=0 sau=10000000
+[v1 i: CU+phi (thieu gioi han nap)] loai=chi-thu-phi trang_thai=Err(MaxLoadedAccountsDataSizeExceeded)
+  don_vi_tinh_toan=0 phi_chu_ky=5000 phi_uu_tien=2000 tai_khoan_nap=0 byte
+  kich_thuoc=232 byte, 8 byte dau=81 01 00 01 07 00 00 00 gioi_han_cu=1000 gioi_han_nap=0
+  so_du: a truoc=1000000000 sau=999993000 b truoc=0 sau=0
+[v1 i': CU+phi+nap 149] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=2000 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  kich_thuoc=236 byte, 8 byte dau=81 01 00 01 0f 00 00 00 gioi_han_cu=1000 gioi_han_nap=149
+  so_du: a truoc=1000000000 sau=989993000 b truoc=0 sau=10000000
+[v1 i'': CU+phi+nap 148] loai=chi-thu-phi trang_thai=Err(MaxLoadedAccountsDataSizeExceeded)
+  don_vi_tinh_toan=0 phi_chu_ky=5000 phi_uu_tien=2000 tai_khoan_nap=148 byte
+  kich_thuoc=236 byte, 8 byte dau=81 01 00 01 0f 00 00 00 gioi_han_cu=1000 gioi_han_nap=148
+  so_du: a truoc=1000000000 sau=999993000 b truoc=0 sau=0
+[v1 ii: khong dat CU] loai=thuc-thi trang_thai=Err(InstructionError(0, ComputationalBudgetExceeded))
+  don_vi_tinh_toan=0 phi_chu_ky=5000 phi_uu_tien=2000 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 failed: Computational budget exceeded
+  kich_thuoc=232 byte, 8 byte dau=81 01 00 01 0b 00 00 00 gioi_han_cu=0 gioi_han_nap=149
+  so_du: a truoc=1000000000 sau=999993000 b truoc=0 sau=0
+[v1 ii': CU 149 (thieu 1)] loai=thuc-thi trang_thai=Err(InstructionError(0, ComputationalBudgetExceeded))
+  don_vi_tinh_toan=149 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 failed: Computational budget exceeded
+  kich_thuoc=228 byte, 8 byte dau=81 01 00 01 0c 00 00 00 gioi_han_cu=149 gioi_han_nap=149
+  so_du: a truoc=1000000000 sau=999995000 b truoc=0 sau=0
+[v1 ii'': CU 150, khong phi uu tien] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  kich_thuoc=228 byte, 8 byte dau=81 01 00 01 0c 00 00 00 gioi_han_cu=150 gioi_han_nap=149
+  so_du: a truoc=1000000000 sau=989995000 b truoc=0 sau=10000000
+[v1 iii: cau hinh rong] loai=chi-thu-phi trang_thai=Err(MaxLoadedAccountsDataSizeExceeded)
+  don_vi_tinh_toan=0 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=0 byte
+  kich_thuoc=220 byte, 8 byte dau=81 01 00 01 00 00 00 00 gioi_han_cu=0 gioi_han_nap=0
+  so_du: a truoc=1000000000 sau=999995000 b truoc=0 sau=0
+[v1 iv: cau hinh + 2 lenh ngan sach] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=450 phi_chu_ky=5000 phi_uu_tien=7 tai_khoan_nap=235 byte
+  | Program ComputeBudget111111111111111111111111111111 invoke [1]
+  | Program ComputeBudget111111111111111111111111111111 success
+  | Program ComputeBudget111111111111111111111111111111 invoke [1]
+  | Program ComputeBudget111111111111111111111111111111 success
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  kich_thuoc=290 byte, 8 byte dau=81 01 00 02 0f 00 00 00 gioi_han_cu=600 gioi_han_nap=235
+  so_du: a truoc=1000000000 sau=989994993 b truoc=0 sau=10000000
+[v1 v: heap 1000 (sai)] loai=bi-loai trang_thai=Err(SanitizeFailure)
+  don_vi_tinh_toan=0 phi_chu_ky=0 phi_uu_tien=0 tai_khoan_nap=0 byte
+  kich_thuoc=232 byte, 8 byte dau=81 01 00 01 1c 00 00 00 gioi_han_cu=- gioi_han_nap=-
+  so_du: a truoc=1000000000 sau=1000000000 b truoc=0 sau=0
+  mat na goc (offset 4..8) = [0c, 00, 00, 00]
+[v1 vi: mat na co bit 5] loai=bi-loai trang_thai=Err(SanitizeFailure)
+  don_vi_tinh_toan=0 phi_chu_ky=0 phi_uu_tien=0 tai_khoan_nap=0 byte
+  kich_thuoc=228 byte, 8 byte dau=81 01 00 01 2c 00 00 00 gioi_han_cu=- gioi_han_nap=-
+  so_du: a truoc=1000000000 sau=1000000000 b truoc=0 sau=0
+[v1 vii: mat na chi co bit 0] loai=bi-loai trang_thai=Err(SanitizeFailure)
+  don_vi_tinh_toan=0 phi_chu_ky=0 phi_uu_tien=0 tai_khoan_nap=0 byte
+  kich_thuoc=228 byte, 8 byte dau=81 01 00 01 0d 00 00 00 gioi_han_cu=- gioi_han_nap=-
+  so_du: a truoc=1000000000 sau=1000000000 b truoc=0 sau=0
+[v1 viii: sua 1 byte du lieu lenh] loai=bi-loai trang_thai=Err(SignatureFailure)
+  don_vi_tinh_toan=0 phi_chu_ky=0 phi_uu_tien=0 tai_khoan_nap=0 byte
+  kich_thuoc=228 byte, 8 byte dau=81 01 00 01 0c 00 00 00 gioi_han_cu=- gioi_han_nap=-
+  so_du: a truoc=1000000000 sau=1000000000 b truoc=0 sau=0
+== bang tong hop (gh = gioi han runtime suy ra; phi = phi co ban; uu t. = phi uu tien)
+truong hop                         | byte |   gh CU |   gh nap | ket cuc     |   CU |   phi | uu t. |      A sau | loi
+legacy                             |  215 |    3000 | 67108864 | thuc-thi    |  150 |  5000 |     0 |  989995000 | -
+legacy+2 lenh ngan sach            |  267 |    1000 | 67108864 | thuc-thi    |  450 |  5000 |  2000 |  989993000 | -
+v0                                 |  217 |    3000 | 67108864 | thuc-thi    |  150 |  5000 |     0 |  989995000 | -
+v0+2 lenh ngan sach                |  269 |    1000 | 67108864 | thuc-thi    |  450 |  5000 |  2000 |  989993000 | -
+v1 i: CU+phi (thieu gioi han nap)  |  232 |    1000 |        0 | chi-thu-phi |    0 |  5000 |  2000 |  999993000 | MaxLoadedAccountsDataSizeExceeded
+v1 i': CU+phi+nap 149              |  236 |    1000 |      149 | thuc-thi    |  150 |  5000 |  2000 |  989993000 | -
+v1 i'': CU+phi+nap 148             |  236 |    1000 |      148 | chi-thu-phi |    0 |  5000 |  2000 |  999993000 | MaxLoadedAccountsDataSizeExceeded
+v1 ii: khong dat CU                |  232 |       0 |      149 | thuc-thi    |    0 |  5000 |  2000 |  999993000 | InstructionError(0, ComputationalBudgetExceeded)
+v1 ii': CU 149 (thieu 1)           |  228 |     149 |      149 | thuc-thi    |  149 |  5000 |     0 |  999995000 | InstructionError(0, ComputationalBudgetExceeded)
+v1 ii'': CU 150, khong phi uu tien |  228 |     150 |      149 | thuc-thi    |  150 |  5000 |     0 |  989995000 | -
+v1 iii: cau hinh rong              |  220 |       0 |        0 | chi-thu-phi |    0 |  5000 |     0 |  999995000 | MaxLoadedAccountsDataSizeExceeded
+v1 iv: cau hinh + 2 lenh ngan sach |  290 |     600 |      235 | thuc-thi    |  450 |  5000 |     7 |  989994993 | -
+v1 v: heap 1000 (sai)              |  232 |       - |        - | bi-loai     |    0 |     0 |     0 | 1000000000 | SanitizeFailure
+v1 vi: mat na co bit 5             |  228 |       - |        - | bi-loai     |    0 |     0 |     0 | 1000000000 | SanitizeFailure
+v1 vii: mat na chi co bit 0        |  228 |       - |        - | bi-loai     |    0 |     0 |     0 | 1000000000 | SanitizeFailure
+v1 viii: sua 1 byte du lieu lenh   |  228 |       - |        - | bi-loai     |    0 |     0 |     0 | 1000000000 | SignatureFailure

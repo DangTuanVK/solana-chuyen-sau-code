@@ -1,0 +1,58 @@
+== 1. Hang so (crate solana-vote-interface 7.3.0)
+MAX_LOCKOUT_HISTORY = 31; INITIAL_LOCKOUT = 2
+VOTE_CREDITS_GRACE_SLOTS = 2; VOTE_CREDITS_MAXIMUM_PER_SLOT = 16
+Lockout(slot, conf): lockout = INITIAL_LOCKOUT^conf; last_locked_out_slot = slot + lockout; is_locked_out_at_slot(s) = last_locked_out_slot >= s
+  conf =  1: lockout = 2 slot
+  conf =  2: lockout = 4 slot
+  conf =  3: lockout = 8 slot
+  conf =  4: lockout = 16 slot
+  conf =  8: lockout = 256 slot
+  conf = 31: lockout = 2147483648 slot
+  conf = 32: lockout = 2147483648 slot
+  (Lockout::lockout chan so mu o MAX_LOCKOUT_HISTORY = 31, nen conf = 32 van cho 2^31)
+
+== 2. Phieu 1, 2, 3, 4 va 9 (Tower::record_vote); moi phan tu la (slot, conf, slot het han = slot + 2^conf)
+thap rong: goc = 0
+phieu 1: thap = [(1,1,3)]  go = []  goc moi = None  trung VoteStateHandler: true
+phieu 2: thap = [(1,2,5) (2,1,4)]  go = []  goc moi = None  trung VoteStateHandler: true
+phieu 3: thap = [(1,3,9) (2,2,6) (3,1,5)]  go = []  goc moi = None  trung VoteStateHandler: true
+phieu 4: thap = [(1,4,17) (2,3,10) (3,2,7) (4,1,6)]  go = []  goc moi = None  trung VoteStateHandler: true
+phieu 9: thap = [(1,4,17) (2,3,10) (9,1,11)]  go = [3, 4]  goc moi = None  trung VoteStateHandler: true
+ghi chu: phieu 9 go phieu 4 (het han 6 < 9) va phieu 3 (het han 7 < 9); phieu 2 (het han 10 >= 9) con lai;
+         do sau thap = 3, khong phieu nao co do sau > chi so + conf nen khong conf nao tang.
+
+== 3. Bai tap 2: tu thap [(1,4),(2,3),(3,2),(4,1)] bo phieu 5, 6, 7, 8
+thap dau: [(1,4,17) (2,3,10) (3,2,7) (4,1,6)]
+phieu 5: thap = [(1,5,33) (2,4,18) (3,3,11) (4,2,8) (5,1,7)]  phieu day: slot 1 conf 5 het han 33
+phieu 6: thap = [(1,6,65) (2,5,34) (3,4,19) (4,3,12) (5,2,9) (6,1,8)]  phieu day: slot 1 conf 6 het han 65
+phieu 7: thap = [(1,7,129) (2,6,66) (3,5,35) (4,4,20) (5,3,13) (6,2,10) (7,1,9)]  phieu day: slot 1 conf 7 het han 129
+phieu 8: thap = [(1,8,257) (2,7,130) (3,6,67) (4,5,36) (5,4,21) (6,3,14) (7,2,11) (8,1,10)]  phieu day: slot 1 conf 8 het han 257
+
+== 4. 32 phieu lien tiep 1..32
+sau phieu 1: do sau = 1, day = (1,1), dinh = (1,1), goc moi = None
+sau phieu 2: do sau = 2, day = (1,2), dinh = (2,1), goc moi = None
+sau phieu 30: do sau = 30, day = (1,30), dinh = (30,1), goc moi = None
+sau phieu 31: do sau = 31, day = (1,31), dinh = (31,1), goc moi = None
+sau phieu 32: do sau = 31, day = (2,31), dinh = (32,1), goc moi = Some(1)
+thap cuoi: [(2,31),(3,30),(4,29),(5,28),(6,27),(7,26),(8,25),(9,24),(10,23),(11,22),(12,21),(13,20),(14,19),(15,18),(16,17),(17,16),(18,15),(19,14),(20,13),(21,12),(22,11),(23,10),(24,9),(25,8),(26,7),(27,6),(28,5),(29,4),(30,3),(31,2),(32,1)]
+goc = 1; phieu day slot 2 conf 31 -> khoa 2147483648 slot
+phieu 33: goc moi = Some(2), do sau = 31
+so phieu lien tiep toi thieu de co goc dau tien: 32 (goc = slot 1)
+
+== 5. Khoa: Tower::is_locked_out(slot, to tien cua slot)
+da bo phieu 1, 2, 3, 4 tren nhanh 0-1-2-3-4; nhanh khac tach tu slot 2: 0-1-2-s
+  slot 5 tren nhanh moi: is_locked_out = true; phieu con khoa tai slot 5: [1, 2, 3, 4]
+  slot 6 tren nhanh moi: is_locked_out = true; phieu con khoa tai slot 6: [1, 2, 3, 4]
+  slot 7 tren nhanh moi: is_locked_out = true; phieu con khoa tai slot 7: [1, 2, 3]
+  slot 8 tren nhanh moi: is_locked_out = false; phieu con khoa tai slot 8: [1, 2]
+  slot 9 tren nhanh moi: is_locked_out = false; phieu con khoa tai slot 9: [1, 2]
+  slot 10 tren nhanh moi: is_locked_out = false; phieu con khoa tai slot 10: [1, 2]
+  slot 11 tren nhanh moi: is_locked_out = false; phieu con khoa tai slot 11: [1]
+  slot 5 tren nhanh cu (to tien 0..4): is_locked_out = false
+  slot 4 (da bo phieu): is_locked_out = true; slot 3 (cu hon phieu cuoi): true
+  bo phieu slot 8 tren nhanh moi (slot som nhat duoc phep): thap = [(1,4,17) (2,3,10) (8,1,10)]
+
+== 6. Vote credit theo do tre (VoteStateHandler::process_next_vote_slot, credit cong khi phieu thanh goc)
+do tre -> credit: 1->16 2->16 3->15 4->14 5->13 6->12 7->11 8->10 9->9 10->8 11->7 12->6 13->5 14->4 15->3 16->2 17->1 18->1 19->1 20->1
+do tre 0 (phieu cu khong ghi do tre) -> 1; 100 -> 1; 300 (do tre bao hoa o 255) -> 1
+64 phieu lien tiep do tre 1: goc = Some(33), epoch_credits = [(0, 528, 0)] (33 phieu thanh goc x 16)

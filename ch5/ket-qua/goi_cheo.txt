@@ -1,0 +1,26 @@
+chuong trinh simple-transfer: 6URwbPipuA4MJLG7LCRRZuWnms3JZ9cRG3z9indXWz8G (elf 54232 byte, SBPF v3)
+A = AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9
+B = 9hSR6S7WPtxmTojgo6GG3k4yDPecgJY292j7xrsUGWBu
+so_du truoc: a=1000000000 b=0
+[G5 goi_cheo 10.000.000] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=2274 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=54590 byte
+  | Program 6URwbPipuA4MJLG7LCRRZuWnms3JZ9cRG3z9indXWz8G invoke [1]
+  | Program 11111111111111111111111111111111 invoke [2]
+  | Program 11111111111111111111111111111111 success
+  | Program 6URwbPipuA4MJLG7LCRRZuWnms3JZ9cRG3z9indXWz8G consumed 2274 of 200000 compute units
+  | Program 6URwbPipuA4MJLG7LCRRZuWnms3JZ9cRG3z9indXWz8G success
+  so_du: a=989995000 b=10000000
+bang gia: invoke_units=946 cpi_bytes_per_unit=250
+phi CPI = 946 + 12/250 + 68/250 + 240/250 + (0 + 0 + 21)/250 = 946
+tach CU: tong 2274 = 946 (CPI) + 150 (System Program) + 1178 (lenh may ao cua simple-transfer)
+nhat ky: tang 1 tieu 2274 trong 200000 CU con lai
+[goi_cheo 5 SOL (qua so du)] loai=thuc-thi trang_thai=Err(InstructionError(0, Custom(1)))
+  don_vi_tinh_toan=2211 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=54654 byte
+  | Program 6URwbPipuA4MJLG7LCRRZuWnms3JZ9cRG3z9indXWz8G invoke [1]
+  | Program 11111111111111111111111111111111 invoke [2]
+  | Transfer: insufficient lamports 989990000, need 5000000000
+  | Program 11111111111111111111111111111111 failed: custom program error: 0x1
+  | Program 6URwbPipuA4MJLG7LCRRZuWnms3JZ9cRG3z9indXWz8G consumed 2211 of 200000 compute units
+  | Program 6URwbPipuA4MJLG7LCRRZuWnms3JZ9cRG3z9indXWz8G failed: custom program error: 0x1
+  so_du: a=989990000 b=10000000
+  tai_khoan_ghi: 1

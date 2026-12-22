@@ -1,0 +1,193 @@
+== ban do bo nho: rodata 0x0 (16 byte, chi doc), ngan xep 0x2_0000_0000 (262144 byte), heap 0x3_0000_0000 (32768 byte), dau vao 0x4_0000_0000 (64 byte)
+== doc, ghi ngoai cac vung
+  doc_0x5_0000_0000: lddw r1, 0x500000000 / ldxdw r0, [r1+0] / exit
+    thong_dich: Err(AccessViolation(Load, 21474836480, 8, "unallocated")) "Access violation reading 8 bytes at address 0x500000000 (in unallocated region)" cu=2 pc_dung=2 do_sau=0
+    jit: Err(AccessViolation(Load, 21474836480, 8, "unallocated")) "Access violation reading 8 bytes at address 0x500000000 (in unallocated region)" cu=2 pc_dung=2 do_sau=0
+  doc_rodata_0x0: lddw r1, 0x0 / ldxdw r0, [r1+0] / exit
+    thong_dich: Ok(r0=1229782938247303441) r0=0x1111111111111111 cu=3 pc_dung=3 do_sau=0
+    jit: Ok(r0=1229782938247303441) r0=0x1111111111111111 cu=3 pc_dung=3 do_sau=0
+  doc_rodata_0x8: lddw r1, 0x8 / ldxdw r0, [r1+0] / exit
+    thong_dich: Ok(r0=2459565876494606882) r0=0x2222222222222222 cu=3 pc_dung=3 do_sau=0
+    jit: Ok(r0=2459565876494606882) r0=0x2222222222222222 cu=3 pc_dung=3 do_sau=0
+  doc_qua_cuoi_rodata_0x10: lddw r1, 0x10 / ldxdw r0, [r1+0] / exit
+    thong_dich: Err(AccessViolation(Load, 16, 8, "unallocated")) "Access violation reading 8 bytes at address 0x10 (in unallocated region)" cu=2 pc_dung=2 do_sau=0
+    jit: Err(AccessViolation(Load, 16, 8, "unallocated")) "Access violation reading 8 bytes at address 0x10 (in unallocated region)" cu=2 pc_dung=2 do_sau=0
+  doc_vat_qua_cuoi_rodata_0xc: lddw r1, 0xc / ldxdw r0, [r1+0] / exit
+    thong_dich: Err(AccessViolation(Load, 12, 8, "allocated")) "Access violation reading 8 bytes at address 0xc (in allocated region)" cu=2 pc_dung=2 do_sau=0
+    jit: Err(AccessViolation(Load, 12, 8, "allocated")) "Access violation reading 8 bytes at address 0xc (in allocated region)" cu=2 pc_dung=2 do_sau=0
+  ghi_rodata_0x0: lddw r1, 0x0 / stxdw [r1+0], r1 / mov64 r0, 0 / exit
+    thong_dich: Err(AccessViolation(Store, 0, 8, "allocated")) "Access violation writing 8 bytes at address 0x0 (in allocated region)" cu=2 pc_dung=2 do_sau=0
+    jit: Err(AccessViolation(Store, 0, 8, "allocated")) "Access violation writing 8 bytes at address 0x0 (in allocated region)" cu=2 pc_dung=2 do_sau=0
+  ghi_hang_vao_rodata: mov64 r1, 0 / stdw [r1+0], 1 / mov64 r0, 0 / exit
+    thong_dich: Err(AccessViolation(Store, 0, 8, "allocated")) "Access violation writing 8 bytes at address 0x0 (in allocated region)" cu=2 pc_dung=1 do_sau=0
+    jit: Err(AccessViolation(Store, 0, 8, "allocated")) "Access violation writing 8 bytes at address 0x0 (in allocated region)" cu=2 pc_dung=1 do_sau=0
+  doc_dau_vao: lddw r1, 0x400000000 / ldxdw r0, [r1+0] / exit
+    thong_dich: Ok(r0=3689348814741910323) r0=0x3333333333333333 cu=3 pc_dung=3 do_sau=0
+    jit: Ok(r0=3689348814741910323) r0=0x3333333333333333 cu=3 pc_dung=3 do_sau=0
+  ghi_dau_vao: lddw r1, 0x400000000 / stxdw [r1+0], r1 / mov64 r0, 0 / exit
+    thong_dich: Ok(r0=0) r0=0x0 cu=4 pc_dung=4 do_sau=0
+    jit: Ok(r0=0) r0=0x0 cu=4 pc_dung=4 do_sau=0
+  doc_heap: lddw r1, 0x300000000 / ldxdw r0, [r1+0] / exit
+    thong_dich: Ok(r0=0) r0=0x0 cu=3 pc_dung=3 do_sau=0
+    jit: Ok(r0=0) r0=0x0 cu=3 pc_dung=3 do_sau=0
+  ghi_heap: lddw r1, 0x300000000 / stxdw [r1+0], r1 / mov64 r0, 0 / exit
+    thong_dich: Ok(r0=0) r0=0x0 cu=4 pc_dung=4 do_sau=0
+    jit: Ok(r0=0) r0=0x0 cu=4 pc_dung=4 do_sau=0
+== vung bytecode 0x1_0000_0000 (muc kiem 3 cua dan y)
+  v3_elf_doc_0x1_0000_0000: lddw r1, 0x100000000 / ldxdw r0, [r1+0] / exit
+    thong_dich: Err(AccessViolation(Load, 4294967296, 8, "unallocated")) "Access violation reading 8 bytes at address 0x100000000 (in unallocated region)" cu=2 pc_dung=2 do_sau=0
+    jit: Err(AccessViolation(Load, 4294967296, 8, "unallocated")) "Access violation reading 8 bytes at address 0x100000000 (in unallocated region)" cu=2 pc_dung=2 do_sau=0
+  v3_elf_ghi_0x1_0000_0000: lddw r1, 0x100000000 / stxdw [r1+0], r1 / mov64 r0, 0 / exit
+    thong_dich: Err(AccessViolation(Store, 4294967296, 8, "unallocated")) "Access violation writing 8 bytes at address 0x100000000 (in unallocated region)" cu=2 pc_dung=2 do_sau=0
+    jit: Err(AccessViolation(Store, 4294967296, 8, "unallocated")) "Access violation writing 8 bytes at address 0x100000000 (in unallocated region)" cu=2 pc_dung=2 do_sau=0
+  v3_elf_doc_0x1_0000_0008: lddw r1, 0x100000008 / ldxdw r0, [r1+0] / exit
+    thong_dich: Err(AccessViolation(Load, 4294967304, 8, "unallocated")) "Access violation reading 8 bytes at address 0x100000008 (in unallocated region)" cu=2 pc_dung=2 do_sau=0
+    jit: Err(AccessViolation(Load, 4294967304, 8, "unallocated")) "Access violation reading 8 bytes at address 0x100000008 (in unallocated region)" cu=2 pc_dung=2 do_sau=0
+  v3_assemble_doc_0x0: lddw r1, 0x0 / ldxdw r0, [r1+0] / exit
+    thong_dich: Ok(r0=280) r0=0x118 cu=3 pc_dung=3 do_sau=0
+    jit: Ok(r0=280) r0=0x118 cu=3 pc_dung=3 do_sau=0
+  v3_assemble_doc_0x100000000: lddw r1, 0x100000000 / ldxdw r0, [r1+0] / exit
+    thong_dich: Err(AccessViolation(Load, 4294967296, 8, "unallocated")) "Access violation reading 8 bytes at address 0x100000000 (in unallocated region)" cu=2 pc_dung=2 do_sau=0
+    jit: Err(AccessViolation(Load, 4294967296, 8, "unallocated")) "Access violation reading 8 bytes at address 0x100000000 (in unallocated region)" cu=2 pc_dung=2 do_sau=0
+  v0_assemble_doc_0x0: lddw r1, 0x0 / ldxdw r0, [r1+0] / exit
+    thong_dich: Err(AccessViolation(Load, 0, 8, "unallocated")) "Access violation reading 8 bytes at address 0x0 (in unallocated region)" cu=2 pc_dung=2 do_sau=0
+    jit: Err(AccessViolation(Load, 0, 8, "unallocated")) "Access violation reading 8 bytes at address 0x0 (in unallocated region)" cu=2 pc_dung=2 do_sau=0
+  v0_assemble_doc_0x100000000: lddw r1, 0x100000000 / ldxdw r0, [r1+0] / exit
+    thong_dich: Ok(r0=280) r0=0x118 cu=3 pc_dung=3 do_sau=0
+    jit: Ok(r0=280) r0=0x118 cu=3 pc_dung=3 do_sau=0
+== ngan xep: r10 = 0x2_0000_1000 o frame dau; khong co khoang trong giua cac frame
+  doc_r10: mov64 r0, r10 / exit
+    thong_dich: Ok(r0=8589938688) r0=0x200001000 cu=2 pc_dung=1 do_sau=0
+    jit: Ok(r0=8589938688) r0=0x200001000 cu=2 pc_dung=1 do_sau=0
+  ghi_trong_frame [r10-8]: mov64 r1, 4 / stxdw [r10-8], r1 / ldxdw r0, [r10-8] / exit
+    thong_dich: Ok(r0=4) r0=0x4 cu=4 pc_dung=3 do_sau=0
+    jit: Ok(r0=4) r0=0x4 cu=4 pc_dung=3 do_sau=0
+  ghi_day_frame [r10-4096]: mov64 r1, 4 / stxdw [r10-4096], r1 / ldxdw r0, [r10-4096] / exit
+    thong_dich: Ok(r0=4) r0=0x4 cu=4 pc_dung=3 do_sau=0
+    jit: Ok(r0=4) r0=0x4 cu=4 pc_dung=3 do_sau=0
+  ghi_duoi_day_ngan_xep [r10-4104]: mov64 r1, 4 / stxdw [r10-4104], r1 / mov64 r0, 0 / exit
+    thong_dich: Err(StackAccessViolation(Store, 8589934584, 8, 0)) "Access violation in stack frame 0 at address 0x1fffffff8 of size 8" cu=2 pc_dung=1 do_sau=0
+    jit: Err(StackAccessViolation(Store, 8589934584, 8, 0)) "Access violation in stack frame 0 at address 0x1fffffff8 of size 8" cu=2 pc_dung=1 do_sau=0
+  ghi_vat_qua_day_ngan_xep [r10-4100]: mov64 r1, 4 / stxdw [r10-4100], r1 / mov64 r0, 0 / exit
+    thong_dich: Err(StackAccessViolation(Store, 8589934588, 8, 0)) "Access violation in stack frame 0 at address 0x1fffffffc of size 8" cu=2 pc_dung=1 do_sau=0
+    jit: Err(StackAccessViolation(Store, 8589934588, 8, 0)) "Access violation in stack frame 0 at address 0x1fffffffc of size 8" cu=2 pc_dung=1 do_sau=0
+  ghi_tren_frame [r10+0] (frame ke tiep): mov64 r1, 4 / stxdw [r10+0], r1 / ldxdw r0, [r10+0] / exit
+    thong_dich: Ok(r0=4) r0=0x4 cu=4 pc_dung=3 do_sau=0
+    jit: Ok(r0=4) r0=0x4 cu=4 pc_dung=3 do_sau=0
+  ghi_tren_frame [r10+4096] (frame thu ba): mov64 r1, 4 / stxdw [r10+4096], r1 / ldxdw r0, [r10+4096] / exit
+    thong_dich: Ok(r0=4) r0=0x4 cu=4 pc_dung=3 do_sau=0
+    jit: Ok(r0=4) r0=0x4 cu=4 pc_dung=3 do_sau=0
+  dia chi lon nhat cua vung ngan xep con ghi duoc 8 byte (bai tap 4): 0x2_0000_0000 + 262144 - 8 = 0x20003fff8
+  ghi_8_byte_cuoi_ngan_xep 0x2_0003_fff8: lddw r1, 0x20003fff8 / stxdw [r1+0], r1 / mov64 r0, 0 / exit
+    thong_dich: Ok(r0=0) r0=0x0 cu=4 pc_dung=4 do_sau=0
+    jit: Ok(r0=0) r0=0x0 cu=4 pc_dung=4 do_sau=0
+  ghi_vat_qua_cuoi_ngan_xep 0x2_0003_fff9: lddw r1, 0x20003fff9 / stxdw [r1+0], r1 / mov64 r0, 0 / exit
+    thong_dich: Err(StackAccessViolation(Store, 8590196729, 8, 63)) "Access violation in stack frame 63 at address 0x20003fff9 of size 8" cu=2 pc_dung=2 do_sau=0
+    jit: Err(StackAccessViolation(Store, 8590196729, 8, 63)) "Access violation in stack frame 63 at address 0x20003fff9 of size 8" cu=2 pc_dung=2 do_sau=0
+  ghi_1_byte_cuoi_ngan_xep 0x2_0003_ffff: lddw r1, 0x20003ffff / stxb [r1+0], r1 / mov64 r0, 0 / exit
+    thong_dich: Ok(r0=0) r0=0x0 cu=4 pc_dung=4 do_sau=0
+    jit: Ok(r0=0) r0=0x0 cu=4 pc_dung=4 do_sau=0
+  ghi_ngay_sau_ngan_xep 0x2_0004_0000: lddw r1, 0x200040000 / stxdw [r1+0], r1 / mov64 r0, 0 / exit
+    thong_dich: Err(StackAccessViolation(Store, 8590196736, 8, 64)) "Access violation in stack frame 64 at address 0x200040000 of size 8" cu=2 pc_dung=2 do_sau=0
+    jit: Err(StackAccessViolation(Store, 8590196736, 8, 64)) "Access violation in stack frame 64 at address 0x200040000 of size 8" cu=2 pc_dung=2 do_sau=0
+  ghi_ngoai_64_frame 0x2_0004_2000: lddw r1, 0x200042000 / stxdw [r1+0], r1 / mov64 r0, 0 / exit
+    thong_dich: Err(AccessViolation(Store, 8590204928, 8, "unallocated")) "Access violation writing 8 bytes at address 0x200042000 (in unallocated region)" cu=2 pc_dung=2 do_sau=0
+    jit: Err(AccessViolation(Store, 8590204928, 8, "unallocated")) "Access violation writing 8 bytes at address 0x200042000 (in unallocated region)" cu=2 pc_dung=2 do_sau=0
+== truy cap vat qua ranh hai vung
+  ghi_8_byte_cuoi_heap 0x3_0000_7ff8: lddw r1, 0x300007ff8 / stxdw [r1+0], r1 / mov64 r0, 0 / exit
+    thong_dich: Ok(r0=0) r0=0x0 cu=4 pc_dung=4 do_sau=0
+    jit: Ok(r0=0) r0=0x0 cu=4 pc_dung=4 do_sau=0
+  ghi_vat_qua_cuoi_heap 0x3_0000_7ffc: lddw r1, 0x300007ffc / stxdw [r1+0], r1 / mov64 r0, 0 / exit
+    thong_dich: Err(AccessViolation(Store, 12884934652, 8, "heap")) "Access violation writing 8 bytes at address 0x300007ffc (in heap region)" cu=2 pc_dung=2 do_sau=0
+    jit: Err(AccessViolation(Store, 12884934652, 8, "heap")) "Access violation writing 8 bytes at address 0x300007ffc (in heap region)" cu=2 pc_dung=2 do_sau=0
+  doc_8_byte_cuoi_dau_vao 0x4_0000_0038: lddw r1, 0x400000038 / ldxdw r0, [r1+0] / exit
+    thong_dich: Ok(r0=3689348814741910323) r0=0x3333333333333333 cu=3 pc_dung=3 do_sau=0
+    jit: Ok(r0=3689348814741910323) r0=0x3333333333333333 cu=3 pc_dung=3 do_sau=0
+  doc_vat_qua_cuoi_dau_vao 0x4_0000_003c: lddw r1, 0x40000003c / ldxdw r0, [r1+0] / exit
+    thong_dich: Err(AccessViolation(Load, 17179869244, 8, "input")) "Access violation reading 8 bytes at address 0x40000003c (in input region)" cu=2 pc_dung=2 do_sau=0
+    jit: Err(AccessViolation(Load, 17179869244, 8, "input")) "Access violation reading 8 bytes at address 0x40000003c (in input region)" cu=2 pc_dung=2 do_sau=0
+  doc_vat_tu_truoc_heap 0x2_ffff_fffc: lddw r1, 0x2fffffffc / ldxdw r0, [r1+0] / exit
+    thong_dich: Err(AccessViolation(Load, 12884901884, 8, "unallocated")) "Access violation reading 8 bytes at address 0x2fffffffc (in unallocated region)" cu=2 pc_dung=2 do_sau=0
+    jit: Err(AccessViolation(Load, 12884901884, 8, "unallocated")) "Access violation reading 8 bytes at address 0x2fffffffc (in unallocated region)" cu=2 pc_dung=2 do_sau=0
+== chia cho thanh ghi bang 0 (V3 co div32, div64, mod32, mod64; khong co lop PQR)
+  div64_cho_0: mov64 r0, 7 / mov64 r1, 0 / div64 r0, r1 / exit
+    thong_dich: Err(DivideByZero) "divide by zero at BPF instruction" cu=3 pc_dung=2 do_sau=0
+    jit: Err(DivideByZero) "divide by zero at BPF instruction" cu=3 pc_dung=2 do_sau=0
+  div32_cho_0: mov64 r0, 7 / mov64 r1, 0 / div32 r0, r1 / exit
+    thong_dich: Err(DivideByZero) "divide by zero at BPF instruction" cu=3 pc_dung=2 do_sau=0
+    jit: Err(DivideByZero) "divide by zero at BPF instruction" cu=3 pc_dung=2 do_sau=0
+  mod64_cho_0: mov64 r0, 7 / mov64 r1, 0 / mod64 r0, r1 / exit
+    thong_dich: Err(DivideByZero) "divide by zero at BPF instruction" cu=3 pc_dung=2 do_sau=0
+    jit: Err(DivideByZero) "divide by zero at BPF instruction" cu=3 pc_dung=2 do_sau=0
+  mod32_cho_0: mov64 r0, 7 / mov64 r1, 0 / mod32 r0, r1 / exit
+    thong_dich: Err(DivideByZero) "divide by zero at BPF instruction" cu=3 pc_dung=2 do_sau=0
+    jit: Err(DivideByZero) "divide by zero at BPF instruction" cu=3 pc_dung=2 do_sau=0
+  div64_cho_2: mov64 r0, 7 / mov64 r1, 2 / div64 r0, r1 / exit
+    thong_dich: Ok(r0=3) r0=0x3 cu=4 pc_dung=3 do_sau=0
+    jit: Ok(r0=3) r0=0x3 cu=4 pc_dung=3 do_sau=0
+== loi goi noi bo
+  de_quy_vo_han: call function_f / exit / function_f: / call function_f / exit
+    thong_dich: Err(CallDepthExceeded) "exceeded max BPF to BPF call depth" cu=64 pc_dung=2 do_sau=64
+    jit: Err(CallDepthExceeded) "exceeded max BPF to BPF call depth" cu=64 pc_dung=2 do_sau=64
+    do sau dat duoc (vm.call_depth) = 64; so lenh call da chay = 64
+  de_quy_62_tang: mov64 r1, 62 / call function_f / mov64 r0, 0 / exit / function_f: / add64 r1, -1 / jeq r1, 0, +1 / call function_f / exit
+    thong_dich: Ok(r0=0) r0=0x0 cu=251 pc_dung=3 do_sau=0
+    jit: Ok(r0=0) r0=0x0 cu=251 pc_dung=3 do_sau=0
+  de_quy_63_tang: mov64 r1, 63 / call function_f / mov64 r0, 0 / exit / function_f: / add64 r1, -1 / jeq r1, 0, +1 / call function_f / exit
+    thong_dich: Ok(r0=0) r0=0x0 cu=255 pc_dung=3 do_sau=0
+    jit: Ok(r0=0) r0=0x0 cu=255 pc_dung=3 do_sau=0
+  de_quy_64_tang: mov64 r1, 64 / call function_f / mov64 r0, 0 / exit / function_f: / add64 r1, -1 / jeq r1, 0, +1 / call function_f / exit
+    thong_dich: Err(CallDepthExceeded) "exceeded max BPF to BPF call depth" cu=191 pc_dung=6 do_sau=64
+    jit: Err(CallDepthExceeded) "exceeded max BPF to BPF call depth" cu=191 pc_dung=6 do_sau=64
+  r10_trong_ham_duoc_goi (bai tap 2): call function_f / exit / function_f: / mov64 r0, r10 / exit
+    thong_dich: Ok(r0=8589942784) r0=0x200002000 cu=4 pc_dung=1 do_sau=0
+    jit: Ok(r0=8589942784) r0=0x200002000 cu=4 pc_dung=1 do_sau=0
+  r10_trong_ham_tang_hai: call function_f / exit / function_f: / call function_g / exit / function_g: / mov64 r0, r10 / exit
+    thong_dich: Ok(r0=8589946880) r0=0x200003000 cu=6 pc_dung=1 do_sau=0
+    jit: Ok(r0=8589946880) r0=0x200003000 cu=6 pc_dung=1 do_sau=0
+  r6_duoc_khoi_phuc_sau_call: mov64 r6, 5 / call function_f / mov64 r0, r6 / exit / function_f: / mov64 r6, 9 / exit
+    thong_dich: Ok(r0=5) r0=0x5 cu=6 pc_dung=3 do_sau=0
+    jit: Ok(r0=5) r0=0x5 cu=6 pc_dung=3 do_sau=0
+  v0_r10_trong_ham_duoc_goi: call function_f / exit / function_f: / mov64 r0, r10 / exit
+    thong_dich: Ok(r0=8589942784) r0=0x200002000 cu=4 pc_dung=1 do_sau=0
+    jit: Ok(r0=8589942784) r0=0x200002000 cu=4 pc_dung=1 do_sau=0
+  call_ra_ngoai_chuong_trinh: call 100 / exit
+    thong_dich: Err(UnsupportedInstruction) "unsupported BPF instruction" cu=1 pc_dung=0 do_sau=0
+    jit: Err(UnsupportedInstruction) "unsupported BPF instruction" cu=1 pc_dung=0 do_sau=0
+  exit_o_frame_goc: mov64 r0, 3 / exit
+    thong_dich: Ok(r0=3) r0=0x3 cu=2 pc_dung=1 do_sau=0
+    jit: Ok(r0=3) r0=0x3 cu=2 pc_dung=1 do_sau=0
+== callx
+  callx_toi_lenh_hop_le (pc 4): lddw r1, 0x100000020 / callx r1 / exit / mov64 r0, 9 / mov64 r0, 5 / exit
+    thong_dich: Ok(r0=5) r0=0x5 cu=6 pc_dung=3 do_sau=0
+    jit: Ok(r0=5) r0=0x5 cu=6 pc_dung=3 do_sau=0
+  callx_dia_chi_khong_chia_het_cho_8: lddw r1, 0x100000024 / callx r1 / exit / mov64 r0, 9 / mov64 r0, 5 / exit
+    thong_dich: Ok(r0=5) r0=0x5 cu=6 pc_dung=3 do_sau=0
+    jit: Ok(r0=5) r0=0x5 cu=6 pc_dung=3 do_sau=0
+  callx_ngoai_doan_ma: lddw r1, 0x100000400 / callx r1 / exit
+    thong_dich: Err(CallOutsideTextSegment) "callx attempted to call outside of the text segment" cu=2 pc_dung=2 do_sau=1
+    jit: Err(CallOutsideTextSegment) "callx attempted to call outside of the text segment" cu=2 pc_dung=2 do_sau=1
+  callx_toi_ngan_xep: lddw r1, 0x200000000 / callx r1 / exit
+    thong_dich: Err(CallOutsideTextSegment) "callx attempted to call outside of the text segment" cu=2 pc_dung=2 do_sau=1
+    jit: Err(CallOutsideTextSegment) "callx attempted to call outside of the text segment" cu=2 pc_dung=2 do_sau=1
+  callx_toi_dia_chi_0: mov64 r1, 0 / callx r1 / exit
+    thong_dich: Err(CallOutsideTextSegment) "callx attempted to call outside of the text segment" cu=2 pc_dung=1 do_sau=1
+    jit: Err(CallOutsideTextSegment) "callx attempted to call outside of the text segment" cu=2 pc_dung=1 do_sau=1
+  callx_vao_o_thu_hai_cua_lddw: lddw r1, 0x100000008 / callx r1 / exit
+    thong_dich: Err(UnsupportedInstruction) "unsupported BPF instruction" cu=3 pc_dung=1 do_sau=1
+    jit: Err(UnsupportedInstruction) "unsupported BPF instruction" cu=3 pc_dung=1 do_sau=1
+== ket thuc va syscall
+  khong_co_exit: mov64 r0, 1 / mov64 r0, 2
+    thong_dich: Err(ExecutionOverrun) "attempted to execute past the end of the text segment at BPF instruction" cu=3 pc_dung=2 do_sau=0
+    jit: Err(ExecutionOverrun) "attempted to execute past the end of the text segment at BPF instruction" cu=3 pc_dung=2 do_sau=0
+  syscall_chua_dang_ky: mov64 r0, 1 / syscall sol_khong_co / exit
+    thong_dich: Err(UnsupportedInstruction) "unsupported BPF instruction" cu=2 pc_dung=1 do_sau=0
+    jit: Err(UnsupportedInstruction) "unsupported BPF instruction" cu=2 pc_dung=1 do_sau=0
+  vong_lap_vo_han (ngan sach 1000): ja -1 / exit
+    thong_dich: Err(ExceededMaxInstructions) "exceeded CUs meter at BPF instruction" cu=1000 pc_dung=0 do_sau=0
+    jit: Err(ExceededMaxInstructions) "exceeded CUs meter at BPF instruction" cu=1000 pc_dung=0 do_sau=0
+== tong_n dung call noi bo cho than vong lap (bai tap 2): CU = 5n + 3
+  n=1: thong_dich Ok(r0=1) cu=8 | jit Ok(r0=1) cu=8 | 5n+3=8
+  n=4: thong_dich Ok(r0=10) cu=23 | jit Ok(r0=10) cu=23 | 5n+3=23
+  n=10: thong_dich Ok(r0=55) cu=53 | jit Ok(r0=55) cu=53 | 5n+3=53
+  n=100: thong_dich Ok(r0=5050) cu=503 | jit Ok(r0=5050) cu=503 | 5n+3=503

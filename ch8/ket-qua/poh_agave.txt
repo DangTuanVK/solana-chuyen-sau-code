@@ -1,0 +1,120 @@
+== 1. Hang so PoH (crate solana-clock 4.0.0)
+DEFAULT_TICKS_PER_SLOT = 64
+DEFAULT_HASHES_PER_SECOND = 10000000
+slot 400 ms: ns_per_slot = 400000000, ns_per_tick = 6250000, ticks_per_second = 160, hashes_per_tick = 62500, bam moi slot = 4000000, bam moi giay = 10000000
+slot 350 ms: ns_per_slot = 350000000, ns_per_tick = 5468750, ticks_per_second = 182, hashes_per_tick = 54687, bam moi slot = 3499968, bam moi giay = 9999909
+slot 300 ms: ns_per_slot = 300000000, ns_per_tick = 4687500, ticks_per_second = 213, hashes_per_tick = 46875, bam moi slot = 3000000, bam moi giay = 10000000
+slot 250 ms: ns_per_slot = 250000000, ns_per_tick = 3906250, ticks_per_second = 256, hashes_per_tick = 39062, bam moi slot = 2499968, bam moi giay = 9999872
+slot 200 ms: ns_per_slot = 200000000, ns_per_tick = 3125000, ticks_per_second = 320, hashes_per_tick = 31250, bam moi slot = 2000000, bam moi giay = 10000000
+mac dinh cua crate (khong hau to): DEFAULT_NS_PER_SLOT = 300000000, DEFAULT_HASHES_PER_TICK = 46875, DEFAULT_TICKS_PER_SECOND = 213
+
+== 2. Chuoi thu nho: hashes_per_tick = 4, ticks_per_slot = 2
+h0 = SHA-256("solana chuyen sau ch8") = caa1630b91357ae29e2e0c0b94d881d277c6d4397b3cf6f6ff9882b19bf0777a
+m1 = SHA-256("giao dich 1") = d5ae5e56825e0cdbfe65503f9b0405d89781870e27c771b9e986a7ad958bcc1d
+m2 = SHA-256("giao dich 2") = c3b9c2853f38657e92af31d289be5670eb92e4a3758d9b4095d8f62df4d2aa5a
+chuoi bam thuan h_i = SHA-256(h_(i-1)) (Poh::hash(1) lap lai, che do khong tick):
+  h1 = c1d8cf8ab421f2b5c91570744aac21ea00644514c18382adbf8c491851714b70
+  h2 = 7fab9fe251484ea0bb769fc69c0d86d8789c8330600af67a30e49fb3d8ff1770
+  h3 = 875b385feec54d36b702c500be54d2453d10a415c4e89479b2f98cc40caab504
+  h4 = 5cdd6450d48b1ba0c4a0c80ad171d42127dc3582af0fa98cc9afc6bad1fbb0ea
+  h5 = 8e6943c55b8ed090444b7556de661f9acacac27a2e28481ffc810e33b1a5186e
+  h6 = 1b504af887db5b7534a382663274335a2c0c426a182458bc1a5865d296da5c7a
+  h7 = a472f769fc6dacb645ee1c5a924d535bbbdb7618c9b9426093551342c6538d63
+  h8 = f20a67c042a01c1622f11f7ef146bf850b1cdca2370fce8979750ea45e0c4117
+slot khong co lan ghi nao (hai tick):
+  lenh goi Poh: hash(1) -> can_tick=false; hash(1) -> can_tick=false; hash(1) -> can_tick=true; tick -> Some(num_hashes=4); hash(1) -> can_tick=false; hash(1) -> can_tick=false; hash(1) -> can_tick=true; tick -> Some(num_hashes=4)
+   # num_hashes loai  hash                                                             mixin
+   0          4 tick  5cdd6450d48b1ba0c4a0c80ad171d42127dc3582af0fa98cc9afc6bad1fbb0ea -
+   1          4 tick  f20a67c042a01c1622f11f7ef146bf850b1cdca2370fce8979750ea45e0c4117 -
+  tong num_hashes = 8 (= hashes_per_tick x ticks_per_slot = 8); so tick = 2; so lan record tra None = 0
+slot co mot lan ghi m1 sau 1 bam cua tick dau:
+  lenh goi Poh: hash(1) -> can_tick=false; record -> Some(num_hashes=2); hash(1) -> can_tick=true; tick -> Some(num_hashes=2); hash(1) -> can_tick=false; hash(1) -> can_tick=false; hash(1) -> can_tick=true; tick -> Some(num_hashes=4)
+   # num_hashes loai  hash                                                             mixin
+   0          2 ghi   531cc11524b81aaef33705658c516b55b5f3ac26b9a68ad935d9c68240f97b2d d5ae5e56825e0cdbfe65503f9b0405d89781870e27c771b9e986a7ad958bcc1d
+   1          2 tick  5d3425fe759b53a6cb0009868c81447ffe70699cbee85cbf4690dfc91630acf9 -
+   2          4 tick  5172d5bc6fda808874adc7dedfe9edc8aa84217519e4ab8dd5b1045e21104f91 -
+  tong num_hashes = 8 (= hashes_per_tick x ticks_per_slot = 8); so tick = 2; so lan record tra None = 0
+
+== 3. Mot lan ghi m1 o moi vi tri (tick t, sau k bam)
+  tick   k ket qua record         num_hashes cac entry hash cua entry ghi
+     0   0 Some                   1g,3t,4t         7fda46faffb00180a962126d650c7978974ad062b66cfc35f0cad324fa7fee2b
+     0   1 Some                   2g,2t,4t         531cc11524b81aaef33705658c516b55b5f3ac26b9a68ad935d9c68240f97b2d
+     0   2 Some                   3g,1t,4t         89e34acf9e0b8954c7b5cd05f1c032ae692c766925cab2e4701a1a046ca8a6b8
+     0   3 None, ghi lai sau tick 4t,1g,3t         72f88905a06f6d046bcdf1d89b54086beab39db82ad4ace36d67d3c7eb7573b7
+     1   0 Some                   4t,1g,3t         72f88905a06f6d046bcdf1d89b54086beab39db82ad4ace36d67d3c7eb7573b7
+     1   1 Some                   4t,2g,2t         a2dbf54cd1c28dc389efe34a40f007425a7f91fee936a3acd701536c2a68d98f
+     1   2 Some                   4t,3g,1t         27e5374ff3e86a4ce923424070736c12dd027788d6770cf956cda20495e739f4
+     1   3 None, slot da het      4t,4t            - (phai cho slot ke tiep)
+  (g = entry ghi, t = tick; k = 3: remaining_hashes_until_tick = 1 nen Poh::record tra None)
+
+== 4. Hai lan ghi (bai tap 1)
+a) m1 sau 1 bam, m2 ngay sau do (hai lan ghi lien tiep trong tick dau):
+  lenh goi Poh: hash(1) -> can_tick=false; record -> Some(num_hashes=2); record -> Some(num_hashes=1); tick -> Some(num_hashes=1); hash(1) -> can_tick=false; hash(1) -> can_tick=false; hash(1) -> can_tick=true; tick -> Some(num_hashes=4)
+   # num_hashes loai  hash                                                             mixin
+   0          2 ghi   531cc11524b81aaef33705658c516b55b5f3ac26b9a68ad935d9c68240f97b2d d5ae5e56825e0cdbfe65503f9b0405d89781870e27c771b9e986a7ad958bcc1d
+   1          1 ghi   f0ca76f93b0a1d492bd14ca2f80d85077b5b3fc6e2e8a59c23b3ec9540676b53 c3b9c2853f38657e92af31d289be5670eb92e4a3758d9b4095d8f62df4d2aa5a
+   2          1 tick  934d716ced0f24e46e07ecc1cb8358c26db8519a30c0029cc2f598c9d2b8bb47 -
+   3          4 tick  54e0d90c180bd1e0d44682a9bf5eefed470d494f9668b37a7b8d24788b870103 -
+  tong num_hashes = 8 (= hashes_per_tick x ticks_per_slot = 8); so tick = 2; so lan record tra None = 0
+b) m1 sau 2 bam, m2 ngay sau do (bi tu choi vi con 1 bam truoc tick; ghi lai sau tick):
+  lenh goi Poh: hash(1) -> can_tick=false; hash(1) -> can_tick=false; record -> Some(num_hashes=3); record -> None (con 1 bam truoc tick); tick -> Some(num_hashes=1); record(lai) -> Some(num_hashes=1); hash(1) -> can_tick=false; hash(1) -> can_tick=true; tick -> Some(num_hashes=3)
+   # num_hashes loai  hash                                                             mixin
+   0          3 ghi   89e34acf9e0b8954c7b5cd05f1c032ae692c766925cab2e4701a1a046ca8a6b8 d5ae5e56825e0cdbfe65503f9b0405d89781870e27c771b9e986a7ad958bcc1d
+   1          1 tick  8e78c858b8a911c85998a6b0e7f5e3f0760f14a4c3903a934c5e65244a76914e -
+   2          1 ghi   81e98cfadf9e50948c3e3a2733df6538f2f24f50fbc0eac5a4e3347e43c68da6 c3b9c2853f38657e92af31d289be5670eb92e4a3758d9b4095d8f62df4d2aa5a
+   3          3 tick  403580638fce6c48161612340e26786e815dc967ffd14d3211e853328b04a4a5 -
+  tong num_hashes = 8 (= hashes_per_tick x ticks_per_slot = 8); so tick = 2; so lan record tra None = 1
+c) m1 sau 1 bam cua tick dau, m2 sau 1 bam cua tick thu hai:
+  lenh goi Poh: hash(1) -> can_tick=false; record -> Some(num_hashes=2); hash(1) -> can_tick=true; tick -> Some(num_hashes=2); hash(1) -> can_tick=false; record -> Some(num_hashes=2); hash(1) -> can_tick=true; tick -> Some(num_hashes=2)
+   # num_hashes loai  hash                                                             mixin
+   0          2 ghi   531cc11524b81aaef33705658c516b55b5f3ac26b9a68ad935d9c68240f97b2d d5ae5e56825e0cdbfe65503f9b0405d89781870e27c771b9e986a7ad958bcc1d
+   1          2 tick  5d3425fe759b53a6cb0009868c81447ffe70699cbee85cbf4690dfc91630acf9 -
+   2          2 ghi   78a6dff1833e2319918b0af9f71a8424c48e398940be36df4f25e35d2dbc02a2 c3b9c2853f38657e92af31d289be5670eb92e4a3758d9b4095d8f62df4d2aa5a
+   3          2 tick  a5b8d59fdb26f3cea06c0f5f1e08e1e518411eb69657c634b5449aef05539a1b -
+  tong num_hashes = 8 (= hashes_per_tick x ticks_per_slot = 8); so tick = 2; so lan record tra None = 0
+4 lan record lien tiep tu dau tick: [true, true, true, false] (toi da hashes_per_tick - 1 = 3 lan ghi giua hai tick)
+Poh::hash(100) ngay sau khi tao: tra ve true (chi bam remaining - 1 = 3 lan); record ngay sau do: None
+
+== 5. Kiem chuoi co mixin tho (Poh::new(prev, None); hash(n-1); tick() hoac record(mixin))
+chuoi dung (mot lan ghi): [true, true, true]
+sua 1 byte hash cua entry 0 (entry ghi): [false, false, true] -> entry hong: [0, 1]
+sua 1 byte hash cua entry 1 (tick dau): [true, false, false] -> entry hong: [1, 2]
+sua 1 byte hash cua entry 2 (tick cuoi): [true, true, false] -> entry hong: [2]
+doi num_hashes cua entry 1 tu 2 thanh 3: [true, false, true] -> entry hong: [1]
+sua 1 byte mixin cua entry 0: [false, true, true] -> entry hong: [0]
+
+== 6. Entry that (co giao dich): mixin = hash_transactions = goc Merkle cua chu ky
+chu ky giao dich = 3hd7SibweUYfzpRfocTAA1ibdNMcMHAJJdKAEN3VAaPbKdb9tYn99L9QjUaPxz5iim5Kb3QSSYaRNTuEKWUw9d25
+mixin = hash_transactions([tx]) = 35578480cfea7a35721d9fff3a66018e17afa547981725245bb217c4d2c8c29e
+      = hash_signatures([chu ky]) = 35578480cfea7a35721d9fff3a66018e17afa547981725245bb217c4d2c8c29e
+  0 num_hashes=2 so_giao_dich=1 is_tick=false hash=7bd0575a7689261cac7f82e94c4d0d5f17a8b63d976391f7817b06e7537d052f
+  1 num_hashes=2 so_giao_dich=0 is_tick=true hash=e10e968beeb3ce141897c6639875a95aaf6de4344a009157c3d447e5cd0ac800
+  2 num_hashes=4 so_giao_dich=0 is_tick=true hash=d3ea4da87c1785939c8a1e2bab3ed3cad15a4fdea8aa4fc94cf0afea149d4cc0
+entry::next_entry(h0, 2, [tx]).hash == entry 0: true
+entry::next_hash(entry0.hash, 2, []) == entry 1: true
+entry::next_hash(h, 0, []) == h (num_hashes = 0, khong giao dich): true
+EntrySlice::verify_cpu(h0).status() = true
+EntrySliceTickCheck::verify_tick_hash_count(hashes_per_tick = 4) = true (dem con lai = 0); tick_count = 2
+verify_tick_hash_count(hashes_per_tick = 5) = false
+verify_tick_hash_count(hashes_per_tick = 0: tat kiem) = true
+Entry::verify tung entry: [true, true, true]
+sua 1 byte hash cua entry 0: verify_cpu = false, Entry::verify tung entry = [false, false, true] -> entry hong: [0, 1]; verify_tick_hash_count(4) = true
+sua 1 byte hash cua entry 1: verify_cpu = false, Entry::verify tung entry = [true, false, false] -> entry hong: [1, 2]; verify_tick_hash_count(4) = true
+sua 1 byte hash cua entry 2: verify_cpu = false, Entry::verify tung entry = [true, true, false] -> entry hong: [2]; verify_tick_hash_count(4) = true
+sua 1 byte chu ky giao dich cua entry 0: verify_cpu = false, Entry::verify tung entry = [false, true, true] -> entry hong: [0]; verify_tick_hash_count(4) = true
+doi num_hashes cua entry 2 tu 4 thanh 3: verify_cpu = false, Entry::verify tung entry = [true, true, false] -> entry hong: [2]; verify_tick_hash_count(4) = false
+
+== 7. Che do alpentick: Poh::new(blockhash, None) (nhu sau PohRecorder::enable_alpenglow), ghi m1, m2, mot tick
+bam bat dau = hash cua tick cuoi o muc 2 = 5172d5bc6fda808874adc7dedfe9edc8aa84217519e4ab8dd5b1045e21104f91
+  0 num_hashes=1 ghi  958cdde61594209e343b7e924e384ad9414da38edca8f837522449d59341cbf1
+  1 num_hashes=1 ghi  5fd225588fad88a72c6446b1bdb98da23aa7b40d4c0427b8e74a3fb44c3755c7
+  2 num_hashes=1 tick aca07f6033239cfcc7117044764764119d4795787d23e339fe9e7fa2b1584211
+kiem tung entry: [true, true, true]; moi num_hashes == 1: true
+hashes_per_tick() = 18446744073709551615 (u64::MAX: true); hashes_per_tick_config() = None
+khoi khong co giao dich: mot tick (num_hashes = 1, hash = dabef331db9b7b9acd11ebc492bcdae82f8d78af5d6955565a8920a73c944bca)
+
+== 8. hash_signatures tren chu ky gia cua phan Python (goc Merkle; la = H(0x00 || ck), nut = H(0x01 || trai || phai))
+  mot chu ky : c3881e70ea086fbcedd49316ae4aef578d7717a39d1ba1b8eb58e7ca9f1ed072
+  hai chu ky : 80c231dc33f4bf82e87b4f1d484173834ba4e938b06a392523df2535eaf50bde
+  ba chu ky (ck1, ck2, ck1): 66b7951dd76719588a1e36c49b7c7ae88dc4a9d463b03d7e8def377792ec35cc
+  khong chu ky: 0000000000000000000000000000000000000000000000000000000000000000

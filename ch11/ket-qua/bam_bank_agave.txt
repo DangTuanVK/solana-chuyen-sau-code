@@ -1,0 +1,69 @@
+# bam_bank: LtHash cua slot va bam bank tren mot Bank kiem thu cua Agave v4.5.0
+genesis: mint = AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9, lanh dao = 7EWrbxU7YpHthanStG9yF6KyHS77LBPH6f52ANJmL9rs, moi cong tinh nang bat, 5.000 lamport moi chu ky, creation_time co dinh
+## 1. Slot 0 (genesis + A, B, C ghi bang store_account)
+slot 0: BankId = 0, parent_slot = 0
+  parent_hash     = 11111111111111111111111111111111
+  signature_count = 0
+  last_blockhash  = CacQ8EtK5comxdkXdDmhvNpt38h6FF2GrZvSMkH3vbW
+  accounts_lt_hash: 4 phan tu dau = [7628, 3429, 705e, c1ff], checksum = B67jVV5yiZxH5Fw2a3rKPepXrLeE8cg9S6SXGep45UrK
+  get_snapshot_hash() = B67jVV5yiZxH5Fw2a3rKPepXrLeE8cg9S6SXGep45UrK (bang checksum: true)
+  h0 = SHA-256(parent_hash || signature_count || last_blockhash) = 9HN2nMSQodvYkr2YjQRT1qDxKKzWuAxDrHtBpX8Z4MZy
+  h1 = SHA-256(h0 || 2.048 byte LtHash)                          = GsnPMck1QfWdhvKFwndWPeWzYn6zCQzg89tp25kuspCM
+  bank.hash()                                                    = GsnPMck1QfWdhvKFwndWPeWzYn6zCQzg89tp25kuspCM (bang h1: true)
+  capitalization = 1.704.396.356.971
+  bam lai toan bo 332 tai khoan (scan_all_accounts + lt_hash_account) == accounts_lt_hash: true
+  doc lai A: lamports = 5000000000
+  doc lai B: lamports = 2039280
+  doc lai C: lamports = 1461600
+## 2. Slot 1 (mot giao dich: mint chuyen 1.000.000.000 lamport cho A)
+slot 1: BankId = 1, parent_slot = 0
+  parent_hash     = GsnPMck1QfWdhvKFwndWPeWzYn6zCQzg89tp25kuspCM
+  signature_count = 1
+  last_blockhash  = 2R9J8WmLFcyRAbMzRSq4Asze67AopZERMzTjhaBgGcHc
+  accounts_lt_hash: 4 phan tu dau = [1d1f, c373, 7469, 4c82], checksum = BTtHG2unRWPXX5sMXQgJv6YVTmPttf6mKkaNFHJPtyD5
+  get_snapshot_hash() = BTtHG2unRWPXX5sMXQgJv6YVTmPttf6mKkaNFHJPtyD5 (bang checksum: true)
+  h0 = SHA-256(parent_hash || signature_count || last_blockhash) = 8qDS4D3rbnkYNKwPhhspwB3p3R8jHyoNDf77UNEqWuMh
+  h1 = SHA-256(h0 || 2.048 byte LtHash)                          = 82TqF91L12feVF3dVEy1bHwp3LicM26vxt3VX9bnQgow
+  bank.hash()                                                    = 82TqF91L12feVF3dVEy1bHwp3LicM26vxt3VX9bnQgow (bang h1: true)
+  capitalization = 1.704.539.841.831
+  tai khoan da ghi trong slot: 7
+    A                        5000000000 lamport, 0 byte -> 6000000000 lamport, 0 byte
+    lanh dao                 500000000000 lamport, 0 byte -> 500000002500 lamport, 0 byte
+    mint                     1000000000000 lamport, 0 byte -> 998999995000 lamport, 0 byte
+    sysvar Clock             1169280 lamport, 40 byte -> 1169280 lamport, 40 byte
+    sysvar RecentBlockhashes 42706560 lamport, 6008 byte -> 42706560 lamport, 6008 byte
+    sysvar SlotHashes        (chua co) -> 143487360 lamport, 20488 byte
+    sysvar SlotHistory       913326000 lamport, 131097 byte -> 913326000 lamport, 131097 byte
+  L1 == L0 - sum l(ban cu) + sum l(ban moi): true
+  calculate_accounts_lt_hash_at_startup_from_index == L1: true
+  bam lai toan bo 333 tai khoan == L1: true
+## 3. Slot 2 (store_account: B doi byte dau thanh 0xFF, C dong)
+slot 2: BankId = 2, parent_slot = 1
+  parent_hash     = 82TqF91L12feVF3dVEy1bHwp3LicM26vxt3VX9bnQgow
+  signature_count = 0
+  last_blockhash  = 6gsFGQ5rJeoYx3H6xaF1gbUMQWCfrMtdgLzBXh8dFvzg
+  accounts_lt_hash: 4 phan tu dau = [7466, 2ece, aaaa, 2637], checksum = 9gHCZipnt1M5qMcVG7mHCeRB2TmmtA3ZvrCByvoWNktu
+  get_snapshot_hash() = 9gHCZipnt1M5qMcVG7mHCeRB2TmmtA3ZvrCByvoWNktu (bang checksum: true)
+  h0 = SHA-256(parent_hash || signature_count || last_blockhash) = BhvDFzq3DUp9NzaYqXV9eaqWQJkfYHNyDbvGNi97cuTd
+  h1 = SHA-256(h0 || 2.048 byte LtHash)                          = ZKh4LoqgAiS8umYeWzPswhNAeMdtDA4XY2P5PTsidJF
+  bank.hash()                                                    = ZKh4LoqgAiS8umYeWzPswhNAeMdtDA4XY2P5PTsidJF (bang h1: true)
+  capitalization = 1.704.539.841.831
+  tai khoan da ghi trong slot: 6
+    B                        2039280 lamport, 165 byte -> 2039280 lamport, 165 byte
+    C                        1461600 lamport, 82 byte -> 0 lamport, 0 byte
+    sysvar Clock             1169280 lamport, 40 byte -> 1169280 lamport, 40 byte
+    sysvar RecentBlockhashes 42706560 lamport, 6008 byte -> 42706560 lamport, 6008 byte
+    sysvar SlotHashes        143487360 lamport, 20488 byte -> 143487360 lamport, 20488 byte
+    sysvar SlotHistory       913326000 lamport, 131097 byte -> 913326000 lamport, 131097 byte
+  L2 == L1 - sum l(ban cu) + sum l(ban moi): true
+  calculate_accounts_lt_hash_at_startup_from_index == L2: true
+  bam lai toan bo 333 tai khoan == L2: true
+  get_account(C) o slot 2: None (ban 0 lamport khong duoc tra ve va gop phan tu trung hoa vao LtHash)
+  checksum(L2 - L0) = BsyXuo2xVxTi41jkpKnECXLoSEMHA6rJj7HBQA1egrZ9
+## 4. Thanh phan cua bam bank
+dau vao h0: 32 + 8 + 32 = 72 byte; dau vao h1: 32 + 2.048 = 2.080 byte
+h0 (hex) = 9f104494e681b825f8dbe9bff6e610c3921335892ad3fbd62709bc443ea835f0
+h1 (hex) = 0847b82f730bee310a32c1e2c01adb23900315901aabfa96fe015d6710a34c40
+thay L2 bang L1 thi h1 doi: true
+bam bank KHONG dung checksum 32 byte: SHA-256(h0 || checksum) == bank.hash(): false
+parent_hash cua slot 2 == bank.hash() cua slot 1: true

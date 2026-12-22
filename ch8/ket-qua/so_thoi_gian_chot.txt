@@ -1,0 +1,66 @@
+# So thoi gian chot TowerBFT va Alpenglow: MO PHONG CUA SACH (khong phai so do mang chinh)
+co phan: 688 nut cua mang chinh (code/ch7/ket-qua/co_phan.json, slot 484.579.249, 22/12/2026 11:17 UTC)
+hat giong random.Random(8); 400 lan lap, moi lan chon lanh dao L, lanh dao ke L1 va lanh dao thu 31 theo co phan
+GIA DINH: gan vung ngau nhien theo xac suat duoi day; do tre mot chieu = TRE[vung][vung] + doan cuoi hai dau (deu trong [0, 3] ms)
+vung           xac suat  so nut  co phan
+  Au trung tam    0.45     295    49.6%
+  Au tay          0.20     144    17.8%
+  My dong         0.15     109    12.1%
+  My tay          0.07      41     4.0%
+  A               0.10      70    12.0%
+  Nam My          0.03      29     4.5%
+ma tran TRE (ms, mot chieu):
+  Au trung tam     4    8   45   75  120  100
+  Au tay           8    4   40   70  125   95
+  My dong         45   40    5   32  100   60
+  My tay          75   70   32    5   60   90
+  A              120  125  100   60    8  160
+  Nam My         100   95   60   90  160    8
+thoi diem nhan khoi d(L, v), theo co phan: trung vi 42 ms, p90 123 ms
+
+## 1. Cong thuc cua sach trang: min(delta_80%, 2 delta_60%), tinh tu luc moi nut da co khoi
+delta_theta theo vung dich (ms, chua cong doan cuoi cua nut dich):
+  Au trung tam  delta_80% =   75.2   delta_60% =    9.5   2 delta_60% =   19.1   min =   19.1
+  Au tay        delta_80% =   70.2   delta_60% =   10.6   2 delta_60% =   21.1   min =   21.1
+  My dong       delta_80% =   47.9   delta_60% =   46.9   2 delta_60% =   93.8   min =   47.9
+  My tay        delta_80% =   77.3   delta_60% =   76.0   2 delta_60% =  152.1   min =   77.3
+  A             delta_80% =  125.4   delta_60% =  122.2   2 delta_60% =  244.3   min =  125.4
+  Nam My        delta_80% =  102.5   delta_60% =  101.6   2 delta_60% =  203.2   min =  102.5
+min(delta_80%, 2 delta_60%) theo co phan: p10 21 ms, trung vi 24 ms, p90 126 ms
+
+## 2. Phan vi theo co phan (ms, tinh tu luc lanh dao gui xong khoi)
+phuong an                                                 p10      p50      p90  tr.binh
+Alpenglow: min(chot nhanh 80%, chot cham 60%)              32       70      143       80
+Alpenglow: chi duong chot nhanh (80%)                     106      146      155      139
+Alpenglow: chi duong chot cham (2 vong 60%)                32       70      149       83
+TowerBFT slot 200 ms: xac nhan lac quan                   207      243      324      257
+TowerBFT slot 400 ms: xac nhan lac quan                   407      442      523      450
+TowerBFT slot 200 ms: goc (32 phieu lien tiep)           6207     6237     6323     6247
+TowerBFT slot 400 ms: goc (32 phieu lien tiep)          12407    12437    12523    12447
+phan co phan chot bang duong nhanh (T80 <= duong cham): 38.1%
+TowerBFT slot 400 ms: khoi thu k sau khoi dang xet dat xac nhan lac quan, so lan theo k: {1: 400}
+TowerBFT slot 200 ms: khoi thu k sau khoi dang xet dat xac nhan lac quan, so lan theo k: {1: 385, 2: 15}
+moc khong phu thuoc do tre: 31 x 400 ms = 12400 ms; 31 x 200 ms = 6200 ms; tinh tu dau slot cua khoi dang xet thi cong mot slot: 32 x 400 = 12800 ms, 32 x 200 = 6400 ms
+ti so trung vi tower_oc_200 / alpenglow = 243 / 70 = 3.5
+ti so trung vi tower_oc_400 / alpenglow = 442 / 70 = 6.3
+ti so trung vi tower_goc_200 / alpenglow = 6237 / 70 = 89.1
+ti so trung vi tower_goc_400 / alpenglow = 12437 / 70 = 177.7
+
+## 3. Phan bo tich luy (ket-qua/so_thoi_gian_chot_cdf.csv)
+     50 ms: alpenglow  45.2%  alpenglow_chi_nhanh_80   0.0%  alpenglow_chi_cham_60  45.2%  tower_oc_200   0.0%  tower_oc_400   0.0%
+    100 ms: alpenglow  68.5%  alpenglow_chi_nhanh_80   6.6%  alpenglow_chi_cham_60  63.7%  tower_oc_200   0.0%  tower_oc_400   0.0%
+    150 ms: alpenglow  91.8%  alpenglow_chi_nhanh_80  66.1%  alpenglow_chi_cham_60  91.6%  tower_oc_200   0.0%  tower_oc_400   0.0%
+    200 ms: alpenglow  96.4%  alpenglow_chi_nhanh_80  96.4%  alpenglow_chi_cham_60  96.4%  tower_oc_200   0.9%  tower_oc_400   0.0%
+    250 ms: alpenglow  98.7%  alpenglow_chi_nhanh_80  98.7%  alpenglow_chi_cham_60  98.7%  tower_oc_200  64.4%  tower_oc_400   0.0%
+    300 ms: alpenglow 100.0%  alpenglow_chi_nhanh_80 100.0%  alpenglow_chi_cham_60 100.0%  tower_oc_200  72.7%  tower_oc_400   0.0%
+    400 ms: alpenglow 100.0%  alpenglow_chi_nhanh_80 100.0%  alpenglow_chi_cham_60 100.0%  tower_oc_200  96.3%  tower_oc_400   1.0%
+    500 ms: alpenglow 100.0%  alpenglow_chi_nhanh_80 100.0%  alpenglow_chi_cham_60 100.0%  tower_oc_200  97.8%  tower_oc_400  74.2%
+    600 ms: alpenglow 100.0%  alpenglow_chi_nhanh_80 100.0%  alpenglow_chi_cham_60 100.0%  tower_oc_200 100.0%  tower_oc_400 100.0%
+    800 ms: alpenglow 100.0%  alpenglow_chi_nhanh_80 100.0%  alpenglow_chi_cham_60 100.0%  tower_oc_200 100.0%  tower_oc_400 100.0%
+   1000 ms: alpenglow 100.0%  alpenglow_chi_nhanh_80 100.0%  alpenglow_chi_cham_60 100.0%  tower_oc_200 100.0%  tower_oc_400 100.0%
+da ghi 101 dong (0..1000 ms, buoc 10 ms); cot la phan co phan da chot toi thoi diem do
+
+## 4. Gioi han cua mo hinh
+- vi tri dia ly cua cac nut la gia dinh; sach trang dung so do tre thuc va phan bo co phan epoch 780 (dong 2289-2294)
+- khong mo phong Turbine/Rotor, thuc thi khoi, kiem chu ky, mat goi, nhanh re, slot bi bo, phieu TowerBFT qua gossip
+- muc finalized cua RPC thoi TowerBFT con cho hon 2/3 co phan cung dat goc; mo hinh chi tinh goc cuc bo

@@ -1,0 +1,46 @@
+# SO DO tu RPC cong khai cua mang chinh (chi doc), khong phai mo phong. Mot diem do, mot thoi diem.
+# nguon: https://api.mainnet-beta.solana.com; slot 484615744; epoch 1121 (slot thu 343.744 trong 432.000); lay tu 22/12/2026 13:29:40 UTC den 22/12/2026 13:31:00 UTC
+# phien ban nut RPC: 4.5.1; quy tac commitment: agave:core/src/commitment_service.rs:184-205; dieu kien lam goc: agave:votor/src/event_handler.rs:993-996
+
+## 1. getSlot o ba muc commitment: 20 lan do, cach nhau 3 giay, cach goi: ba loi goi trong mot yeu cau gop
+lan  gio (UTC)   processed    confirmed    finalized   proc-conf  proc-final  conf-final  goi (ms)
+  1  13:29:42   484615753   484615753   484615752          0           1           1       270
+  2  13:29:45   484615768   484615767   484615767          1           1           0       267
+  3  13:29:49   484615783   484615782   484615782          1           1           0       304
+  4  13:29:52   484615798   484615797   484615797          1           1           0       265
+  5  13:29:55   484615814   484615813   484615813          1           1           0       256
+  6  13:29:58   484615829   484615828   484615828          1           1           0       391
+  7  13:30:02   484615846   484615845   484615845          1           1           0       398
+  8  13:30:05   484615861   484615860   484615860          1           1           0       393
+  9  13:30:08   484615876   484615875   484615875          1           1           0       238
+ 10  13:30:12   484615892   484615891   484615891          1           1           0       309
+ 11  13:30:15   484615908   484615907   484615907          1           1           0       248
+ 12  13:30:18   484615923   484615922   484615922          1           1           0       267
+ 13  13:30:22   484615937   484615936   484615936          1           1           0       241
+ 14  13:30:25   484615953   484615951   484615951          2           2           0       278
+ 15  13:30:28   484615967   484615965   484615965          2           2           0       360
+ 16  13:30:31   484615982   484615981   484615981          1           1           0       235
+ 17  13:30:35   484615998   484615997   484615997          1           1           0       248
+ 18  13:30:38   484616013   484616012   484616012          1           1           0       324
+ 19  13:30:41   484616028   484616027   484616027          1           1           0       255
+ 20  13:30:45   484616042   484616041   484616041          1           1           0       276
+processed - confirmed: nho nhat 0, trung vi 1, lon nhat 2 slot (x 200 ms = 0.0 / 0.2 / 0.4 giay)
+processed - finalized: nho nhat 1, trung vi 1, lon nhat 2 slot (x 200 ms = 0.2 / 0.2 / 0.4 giay)
+confirmed - finalized: nho nhat 0, trung vi 0, lon nhat 1 slot (x 200 ms = 0.0 / 0.0 / 0.2 giay)
+finalized tien 289 slot giua lan do dau va cuoi (19 khoang do)
+
+## 2. getBlockProduction cua epoch hien tai (slot 484.272.000 den 484.616.062: 344.063 slot; context slot 484.616.062)
+so danh tinh co slot lanh dao: 623; slot lanh dao: 344.063; khoi da san xuat: 343.948
+slot khong co khoi: 115 = 0.033% so slot lanh dao
+lanh dao san xuat du moi slot: 609; lanh dao khong co khoi nao: 1; nam truong hop thieu nhieu nhat (so slot thieu, so slot duoc giao): [(28, 1516), (28, 860), (12, 1036), (8, 932), (8, 232)]
+
+## 3. getBlocks 484.616.030..484.616.070 (finalized): 41 khoi tren 41 slot; slot khong co khoi: khong co
+getBlock(484616068): parentSlot 484616067, blockHeight 462.617.415, 427 giao dich, trong do goi chuong trinh Vote: 0; theo phien ban giao dich: {'legacy': 85, '1': 177, '0': 165}; phan thuong theo loai: {'Fee': 1}; JSON 2.986.217 byte
+getBlock(484616069): parentSlot 484616068, blockHeight 462.617.416, 344 giao dich, trong do goi chuong trinh Vote: 0; theo phien ban giao dich: {'1': 158, '0': 134, 'legacy': 52}; phan thuong theo loai: {'Fee': 1}; JSON 2.390.241 byte
+getBlock(484616070): parentSlot 484616069, blockHeight 462.617.417, 332 giao dich, trong do goi chuong trinh Vote: 0; theo phien ban giao dich: {'1': 144, '0': 131, 'legacy': 57}; phan thuong theo loai: {'Fee': 1}; JSON 2.186.825 byte
+cac khoa cap cao RPC tra ve: ['blockHeight', 'blockTime', 'blockhash', 'parentSlot', 'previousBlockhash', 'rewards', 'transactions']
+cac khoa cua mot giao dich: ['meta', 'transaction', 'version']; khoa cua meta: ['computeUnitsConsumed', 'costUnits', 'err', 'fee', 'innerInstructions', 'loadedAddresses', 'logMessages', 'postBalances', 'postTokenBalances', 'preBalances', 'preTokenBalances', 'rewards', 'status']
+truong lien quan chan khoi / chung chi trong ket qua getBlock: KHONG CO (getBlock khong tra chan khoi, block_final_cert hay chung chi thuong)
+
+## 4. getRecentPerformanceSamples(60): 60 mau, 3600 giay, 16.606 slot -> 216.8 ms moi slot
+numTransactions = 5.484.889; numNonVoteTransactions = 5.484.889; hieu (giao dich phieu) = 0

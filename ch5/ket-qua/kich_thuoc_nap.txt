@@ -1,0 +1,28 @@
+== 1. phep cong cho G1-G5 (64 byte moi tai khoan + do dai du lieu)
+du lieu tai khoan: System 21 byte, ComputeBudget 22 byte, simple_transfer 36 byte, ProgramData(simple_transfer) 54277 = 45 + 54232 byte
+[G1 chuyen (B chua ton tai)] A 64+0 + B 0 (chua ton tai) + System 64+21 = 149
+    SVM: 149 byte, thuc-thi (-)
+[G2 chuyen + 2 lenh ngan sach] A 64+0 + B 64+0 + System 64+21 + ComputeBudget 64+22 = 299
+    SVM: 299 byte, thuc-thi (-)
+[G3 chuyen 5 SOL (loi)] A 64+0 + B 64+0 + System 64+21 = 213
+    SVM: 213 byte, thuc-thi (InstructionError(0, Custom(1)))
+[G4 chuong trinh khong ton tai] A 64+0 + khong_co 0 (chua ton tai) = 64
+    SVM: 64 byte, chi-thu-phi (ProgramAccountNotFound)
+[G5 goi cheo simple_transfer] A 64+0 + B 64+0 + System 64+21 + simple_transfer 64+36 + ProgramData(simple_transfer) 64+54277 = 54654
+    SVM: 54654 byte, thuc-thi (-)
+== 2. giao dich V0: bang tra + nguoi tra phi + tai khoan 165 byte + chuong trinh loader v3
+[V0, ProgramData 3245 byte, khong dat gioi han] 1 bang tra x 8248 + A 64+0 + de_quy 64+36 + ProgramData(de_quy) 64+3245 + token165 64+165 = 11950
+    SVM: 11950 byte, thuc-thi (-)
+    phan co dinh (khong ke N byte cua ProgramData): 8248 + 64 + (64+165) + (64+36) + 64 = 8705
+    gioi han mac dinh 67108864 byte (64 MiB): N <= 67100159 ; mot tai khoan toi da 10485760 byte (10 MiB), nen gioi han mac dinh khong rang buoc giao dich nay
+== 3. nguong cua SetLoadedAccountsDataSizeLimit (tim nhi phan gioi han nho nhat con thuc thi)
+giao dich                         |   nguong | tai nguong                  | duoi nguong 1 byte                                          
+chuyen SOL, B da ton tai          |      299 | thuc-thi, nap 299 byte      | chi-thu-phi (MaxLoadedAccountsDataSizeExceeded), nap 298 byte, CU 0, phi 5000
+goi cheo simple_transfer          |    54740 | thuc-thi, nap 54740 byte    | chi-thu-phi (MaxLoadedAccountsDataSizeExceeded), nap 54739 byte, CU 0, phi 5000
+V0 + bang tra + loader v3         |    12036 | thuc-thi, nap 12036 byte    | chi-thu-phi (MaxLoadedAccountsDataSizeExceeded), nap 12035 byte, CU 0, phi 5000
+    moi nguong = S(T) khi khong dat gioi han + 86 (tai khoan ComputeBudget, 64 + 22, do chinh lenh dat gioi han keo vao)
+    V0: 12036 = 8705 + 3245 + 86
+== 4. gioi han 32768 byte: N lon nhat cua ProgramData de giao dich V0 con thuc thi
+    N = 23977: thuc-thi (-), nap 32768 byte
+    N = 23978: chi-thu-phi (MaxLoadedAccountsDataSizeExceeded), nap 32768 byte
+    N lon nhat = 32768 - 8705 - 86 = 23977; neu bo qua tai khoan ComputeBudget se ra 24063

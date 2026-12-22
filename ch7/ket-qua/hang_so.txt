@@ -1,0 +1,137 @@
+# Hang so chuong 7 doc lai tu ma nguon (Agave v4.5.0, registry cua cargo)
+PACKET_DATA_SIZE             =          1.232   registry:solana-packet-4.4.1/src/lib.rs:42
+CO_NONCE                     =              4   agave:shred/wire-format/src/constants.rs:121
+CO_CHU_KY                    =             64   agave:shred/wire-format/src/constants.rs:120
+CO_HEADER_CHUNG              =             19   agave:shred/wire-format/src/constants.rs:122
+CO_GOC_MERKLE                =             32   agave:shred/wire-format/src/constants.rs:123
+SO_MUC_PROOF                 =              6   agave:shred/wire-format/src/constants.rs:118
+CO_MUC_PROOF                 =             20   agave:shred/wire-format/src/constants.rs:119
+CO_DUOI                      =            152   agave:shred/wire-format/src/constants.rs:124
+CO_DUOI_KY_LAI               =            216   agave:shred/wire-format/src/constants.rs:125
+CO_SHRED_DU_LIEU             =          1.203   agave:shred/wire-format/src/constants.rs:126
+CO_SHRED_MA                  =          1.228   agave:shred/wire-format/src/constants.rs:127
+CO_HEADER_DU_LIEU            =             88   agave:shred/wire-format/src/constants.rs:128
+CO_HEADER_MA                 =             89   agave:shred/wire-format/src/constants.rs:129
+CO_THAN_DU_LIEU              =            963   agave:shred/wire-format/src/constants.rs:130
+CO_THAN_DU_LIEU_KY_LAI       =            899   agave:shred/wire-format/src/constants.rs:131
+CO_THAN_MA                   =            987   agave:shred/wire-format/src/constants.rs:132
+CO_THAN_MA_KY_LAI            =            923   agave:shred/wire-format/src/constants.rs:133
+OFFSET_VARIANT               =             64   agave:shred/wire-format/src/constants.rs:148
+OFFSET_SLOT                  =             65   agave:shred/wire-format/src/constants.rs:149
+OFFSET_INDEX                 =             73   agave:shred/wire-format/src/constants.rs:150
+OFFSET_VERSION               =             77   agave:shred/wire-format/src/constants.rs:151
+OFFSET_FEC_SET_INDEX         =             79   agave:shred/wire-format/src/constants.rs:152
+OFFSET_KIND_HEADER           =             83   agave:shred/wire-format/src/constants.rs:153
+OFFSET_PARENT_OFFSET         =             83   agave:shred/wire-format/src/constants.rs:154
+OFFSET_FLAGS                 =             85   agave:shred/wire-format/src/constants.rs:155
+OFFSET_DATA_SIZE             =             86   agave:shred/wire-format/src/constants.rs:156
+OFFSET_NUM_DATA_SHREDS       =             83   agave:shred/wire-format/src/constants.rs:157
+OFFSET_NUM_CODE_SHREDS       =             85   agave:shred/wire-format/src/constants.rs:158
+OFFSET_POSITION              =             87   agave:shred/wire-format/src/constants.rs:159
+SO_SHRED_DU_LIEU_MOI_NHOM    =             32   agave:shred/wire-format/src/constants.rs:40
+SO_SHRED_MA_MOI_NHOM         =             32   agave:shred/wire-format/src/constants.rs:42
+SO_SHRED_MOI_NHOM            =             64   agave:shred/wire-format/src/constants.rs:44
+TIEN_TO_LA                   = b'\x00SOLANA_MERKLE_SHREDS_LEAF'  (26 byte)   agave:ledger/src/shred/merkle_tree.rs:20
+TIEN_TO_NUT                  = b'\x01SOLANA_MERKLE_SHREDS_NODE'  (26 byte)   agave:ledger/src/shred/merkle_tree.rs:21
+DA_THUC_GF256                =             29   registry:reed-solomon-erasure-6.0.0/build.rs:11
+VARIANT_MA                   =           0x60   agave:ledger/src/shred.rs:833
+VARIANT_MA_KY_LAI            =           0x70   agave:ledger/src/shred.rs:837
+VARIANT_DU_LIEU              =           0x90   agave:ledger/src/shred.rs:841
+VARIANT_DU_LIEU_KY_LAI       =           0xb0   agave:ledger/src/shred.rs:845
+LOAI_DU_LIEU                 =           0xa5   agave:ledger/src/shred.rs:304
+LOAI_MA                      =           0x5a   agave:ledger/src/shred.rs:308
+CO_TICK                      =           0x3f   agave:ledger/src/shred.rs:185
+CO_DATA_COMPLETE             =           0x40   agave:ledger/src/shred.rs:189
+CO_LAST_IN_SLOT              =           0xc0   agave:ledger/src/shred.rs:192
+TRAN_TINH_SHRED_DU_LIEU      =         32.768   agave:cost-model/src/shred_limit.rs:5
+NS_MOI_SLOT                  =    200.000.000   agave:runtime/src/slot_params.rs:172
+TRAN_SHRED_DU_LIEU           =         16.384   agave:runtime/src/slot_params.rs:176
+TRAN_SHRED_MA                =         16.384   agave:runtime/src/slot_params.rs:177
+NGAN_SACH_ENTRY              =     10.485.760   agave:runtime/src/slot_params.rs:178
+KHOANG_CACH_ROOT             =         30.000   agave:ledger/src/shred/filter.rs:34
+SO_SLOT_MOI_CUA_SO           =              4   agave:leader-schedule/src/lib.rs:20
+DO_RONG                      =            200   agave:turbine/src/cluster_nodes.rs:46
+SO_CHANG_TOI_DA              =              4   agave:turbine/src/cluster_nodes.rs:47
+SO_NUT_MOI_IP                =              1   agave:turbine/src/cluster_nodes.rs:404
+SO_BAN_TRUNG                 =              2   agave:turbine/src/retransmit_stage.rs:51
+HANG_DOI_RETRANSMIT          =         16.384   agave:turbine/src/retransmit_stage.rs:60
+TTL_CAY_GIAY                 =              5   agave:turbine/src/retransmit_stage.rs:76
+LO_RETRANSMIT                =             16   agave:ledger/src/shred/filter.rs:554
+LO_SIGVERIFY                 =            128   agave:turbine/src/sigverify_shreds.rs:48
+BO_DEM_SIGVERIFY             =        262.144   agave:turbine/src/sigverify_shreds.rs:37
+GOM_ENTRY_MS                 =             50   agave:turbine/src/broadcast_stage/broadcast_utils.rs:24
+KENH_FETCH                   =         65.536   agave:core/src/shred_fetch_stage.rs:37
+KENH_FETCH_REPAIR            =            128   agave:core/src/shred_fetch_stage.rs:42
+KENH_BROADCAST               =          4.096   agave:turbine/src/broadcast_stage.rs:73
+KENH_REPAIR_EVENT            =            100   agave:core/src/tvu.rs:433
+KENH_VOTOR_EVENT             =          1.000   agave:core/src/validator.rs:1698
+KENH_BAO_THUC_REPLAY         =              1   agave:ledger/src/blockstore.rs:119
+KENH_SLOT_DAY                =        100.000   agave:ledger/src/blockstore.rs:120
+REPAIR_CHO_NHOM_MS           =            250   agave:core/src/repair/repair_service.rs:64
+REPAIR_HET_HAN_MS            =            150   agave:core/src/repair/repair_service.rs:69
+REPAIR_MOI_VONG              =            512   agave:core/src/repair/repair_service.rs:532
+REPAIR_NGHI_MS               =              1   agave:core/src/repair/repair_service.rs:535
+REPAIR_MO_COI                =              5   agave:core/src/repair/repair_service.rs:536
+TRA_LOI_MO_COI               =             11   agave:core/src/repair/serve_repair.rs:79
+HAN_YEU_CAU_GIAY             =            600   agave:core/src/repair/serve_repair.rs:102
+BID_MOI_VONG                 =            200   agave:core/src/repair/block_id_repair_service.rs:67
+BID_KHOI_THAY_THE            =              6   agave:core/src/repair/block_id_repair_service.rs:68
+BID_SU_KIEN_CHO              =         10.000   agave:core/src/repair/block_id_repair_service.rs:69
+BID_NGHI_MS                  =             10   agave:core/src/repair/block_id_repair_service.rs:74
+BID_KENH_TRA_LOI             =          2.048   agave:core/src/repair/block_id_repair_service.rs:77
+DELTA_MS                     =            250   agave:votor/src/common.rs:20
+THE_GOSSIP                   =              0   agave:gossip/src/contact_info.rs:38
+THE_SERVE_REPAIR_QUIC        =              1   agave:gossip/src/contact_info.rs:42
+THE_RPC                      =              2   agave:gossip/src/contact_info.rs:39
+THE_RPC_PUBSUB               =              3   agave:gossip/src/contact_info.rs:40
+THE_SERVE_REPAIR             =              4   agave:gossip/src/contact_info.rs:41
+THE_TPU                      =              5   agave:gossip/src/contact_info.rs:43
+THE_TPU_FORWARDS             =              6   agave:gossip/src/contact_info.rs:44
+THE_TPU_FORWARDS_QUIC        =              7   agave:gossip/src/contact_info.rs:45
+THE_TPU_QUIC                 =              8   agave:gossip/src/contact_info.rs:46
+THE_TPU_VOTE                 =              9   agave:gossip/src/contact_info.rs:47
+THE_TVU                      =             10   agave:gossip/src/contact_info.rs:49
+THE_TVU_QUIC                 =             11   agave:gossip/src/contact_info.rs:50
+THE_TPU_VOTE_QUIC            =             12   agave:gossip/src/contact_info.rs:48
+THE_ALPENGLOW                =             13   agave:gossip/src/contact_info.rs:51
+MA_TRAN_RS                   = V * inv(V[0..k])   registry:reed-solomon-erasure-6.0.0/src/core.rs:435
+DA_THUC_GF256 = 29 = 0x1d: x^8 = x^4 + x^3 + x^2 + 1, tuc da thuc truong 0x11d
+
+# Dai luong suy ra
+shred du lieu  = 64 + 19 + 5 + 963 + 32 + 120 = 1.203
+shred ma       = 64 + 19 + 6 + 987 + 32 + 120 = 1.228
+du lieu moi nhom FEC = 32 x 963 = 30.816 byte   agave:ledger/src/shred.rs:166
+so nhom FEC toi da moi slot (slot 200 ms) = 16.384 / 32 = 512; tran tinh MAX_FEC_SETS_PER_SLOT = 1.024   agave:ledger/src/shred.rs:134
+kenh broadcast (socket_sender, blockstore_sender) = 4 x 1.024 = 4.096
+kenh tra loi cua BlockIdRepairService = 65.536 / 32 = 2.048
+han thu lai cua BlockIdRepairService = 2 x DELTA = 500 ms
+hang doi retransmit = 16.384 lo x 16 shred = 262.144 shred
+
+# Cong tinh nang lien quan shred va Turbine
+trang thai: phan-tich/cong-tinh-nang.txt (lay luc slot 484308550 epoch 1121); 1 epoch = 432.000 slot
+cot: ten cong | slot bat (epoch) | hieu luc voi shred | so tep .rs ngoai feature-set con doc cong
+  add_shred_type_to_shred_seed                 137.376.016 (epoch  318)  ma khong con doc cong                  0 tep
+  drop_redundant_turbine_path                  199.152.000 (epoch  461)  ma khong con doc cong                  0 tep
+  revise_turbine_epoch_stakes                  244.944.000 (epoch  567)  ma khong con doc cong                  0 tep
+  enable_turbine_fanout_experiments            247.104.008 (epoch  572)  ma khong con doc cong                  0 tep
+  drop_legacy_shreds                           259.200.004 (epoch  600)  ma khong con doc cong                  0 tep
+  enable_chained_merkle_shreds                 306.720.000 (epoch  710)  ma khong con doc cong                  0 tep
+  vote_only_full_fec_sets                      332.208.000 (epoch  769)  ma khong con doc cong                  0 tep
+  drop_unchained_merkle_shreds                 354.672.000 (epoch  821)  ma khong con doc cong                  0 tep
+  disable_turbine_fanout_experiments           380.160.000 (epoch  880)  ma khong con doc cong                  0 tep
+  enforce_fixed_fec_set                        403.920.000 (epoch  935)  ma khong con doc cong                  0 tep
+  switch_to_chacha8_turbine                    408.672.000 (epoch  946)  ma khong con doc cong                  0 tep
+  validate_chained_block_id                    428.544.000 (epoch  992)  ma khong con doc cong                  0 tep
+  validate_chained_block_id_2                  428.544.000 (epoch  992)  ma khong con doc cong                  0 tep
+  discard_unexpected_data_complete_shreds      434.160.000 (epoch 1005)  ma khong con doc cong                  0 tep
+  reduce_slot_time_to_350ms                    440.208.000 (epoch 1019)  tu slot 440.640.000 (epoch 1020)       2 tep
+  reduce_slot_time_to_300ms                    441.936.000 (epoch 1023)  tu slot 442.368.000 (epoch 1024)       2 tep
+  reduce_slot_time_to_250ms                    447.552.000 (epoch 1036)  tu slot 447.984.000 (epoch 1037)       3 tep
+  reduce_slot_time_to_200ms                    454.464.000 (epoch 1052)  tu slot 454.896.000 (epoch 1053)       3 tep
+  alpenglow                                    459.648.000 (epoch 1064)  ngay khi bat                           18 tep
+  enforce_correct_proof_size                   476.928.000 (epoch 1104)  tu slot 477.360.000 (epoch 1105)       3 tep
+  stricter_shred_validation                  chua bat                      -                         1 tep
+  alpenglow_fast_leader_handover             chua bat                      -                         6 tep
+  verify_retransmitter_signature             chua bat                      -                         0 tep
+  vote_only_retransmitter_signed_fec_sets    chua bat                      -                         0 tep
+  chained_merkle_conflict_duplicate_proofs   chua bat                      -                         0 tep

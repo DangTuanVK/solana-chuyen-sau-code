@@ -1,0 +1,45 @@
+# Cay Merkle 4 la cua nhom FEC thu nho (4, 2)
+tien to la  = b'\x00SOLANA_MERKLE_SHREDS_LEAF' (26 byte)   agave:ledger/src/shred/merkle_tree.rs:20
+tien to nut = b'\x01SOLANA_MERKLE_SHREDS_NODE' (26 byte)   agave:ledger/src/shred/merkle_tree.rs:21
+vung la cua vi du = manh (4 byte) || chained merkle root (32 byte); nhom dau tien dung chained root = 32 byte 0
+(shred that: vung la = header || than || chained root, 1.019 byte o shred du lieu va 1.044 byte o shred ma)
+
+manh 0 (d0) = 01 02 80 ff
+manh 1 (d1) = 05 06 53 ca
+manh 2 (c0) = 09 0a 3b 95
+manh 3 (c1) = 0d 0e e8 a0
+
+nut[0] = la(d0 || chained)   = eda3319b1428b2e734509d977db26012c18325ab0dfb7a086d5353017d2095bc
+nut[1] = la(d1 || chained)   = e48d0dfb6713ae56b2522289ff6ca5926d37bc346ced7813d49996811683bd71
+nut[2] = la(c0 || chained)   = 90a303453924e090decb036b5c8e08083b896e60c1fc762d925ba86a988ea3eb
+nut[3] = la(c1 || chained)   = ff201c7495de6a4760ec6751466cb736c912e25c651db2bb9c80d75e20a794f1
+nut[4] = noi(nut[0], nut[1])  = a7ed20aaf0908a1a45ae17d9582ffcae19a56c0b6f626cb660db1cfea4815a74
+nut[5] = noi(nut[2], nut[3])  = d1550d582daec333f6f5ef0ad888f093846cc750236196b5ba1baffccff875f7
+nut[6] = noi(nut[4], nut[5])  = 9f71b08e7e5b7459c0c04ba35729c733b29e74f547af9a3e4fac6fa5949821e5   <- goc r_0 (32 byte day du)
+
+proof cua la 2 (c0): 2 muc x 20 byte = 40 byte
+  muc 0 = nut[3][..20] = ff201c7495de6a4760ec6751466cb736c912e25c
+  muc 1 = nut[4][..20] = a7ed20aaf0908a1a45ae17d9582ffcae19a56c0b
+kiem proof: chi so 2 (chan) -> noi(la, muc 0); chi so 1 (le) -> noi(muc 1, ket qua); chi so 0 -> dung
+  buoc 1 = d1550d582daec333f6f5ef0ad888f093846cc750236196b5ba1baffccff875f7
+  buoc 2 = 9f71b08e7e5b7459c0c04ba35729c733b29e74f547af9a3e4fac6fa5949821e5  == goc
+proof cua moi la deu dung lai goc: True
+doi 1 bit cua manh c0: goc dung lai = a85f63d033fb9f72... (khac goc)
+chi so 4 voi proof 2 muc: InvalidMerkleProof (chi so chua ve 0)
+
+chuoi goc cua ba nhom thu nho (du lieu nhom t = du lieu nhom 0 XOR t; chained root nhom t = goc nhom t-1):
+  r_0 = 9f71b08e7e5b7459c0c04ba35729c733b29e74f547af9a3e4fac6fa5949821e5   (chained root = 0000000000000000...)
+  r_1 = 9738e5e9e816ceb789fa6989639409588e78d7cdf271eec6524cc3e2df0f908c   (chained root = 9f71b08e7e5b7459...)
+  r_2 = 6d2cb5163df0868e5178dc46b809d178714883faf7b7e95a840a87c791777ce6   (chained root = 9738e5e9e816ceb7...)
+
+so nut va so muc proof theo so la (get_merkle_tree_size, get_proof_size):
+     1 la:     1 nut, proof  0 muc =   0 byte
+     2 la:     3 nut, proof  1 muc =  20 byte
+     3 la:     6 nut, proof  2 muc =  40 byte
+     4 la:     7 nut, proof  2 muc =  40 byte
+     5 la:    11 nut, proof  3 muc =  60 byte
+     8 la:    15 nut, proof  3 muc =  60 byte
+    32 la:    63 nut, proof  5 muc = 100 byte
+    64 la:   127 nut, proof  6 muc = 120 byte
+    65 la:   135 nut, proof  7 muc = 140 byte
+   513 la:  1034 nut, proof 10 muc = 200 byte

@@ -1,0 +1,91 @@
+de_quy.so: 3200 byte; P = 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy; Q = 6cGXszer5keoaWm8Co5G9f4KGBThuGz4NsKTqYij1emg
+gioi han do sau ngan xep lenh: 5 (SIMD-0268: 9, cong raise_cpi_nesting_limit_to_8 dang bat: false); invoke_units=946
+== 1. P tu goi minh (che_do 0), lenh kem tai khoan [P]
+[tu_goi con_lai=4] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=4185 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=3473 byte
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy invoke [1]
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy invoke [2]
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy invoke [3]
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy invoke [4]
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy invoke [5]
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy consumed 41 of 195860 compute units
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy success
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy consumed 1077 of 196895 compute units
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy success
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy consumed 2113 of 197930 compute units
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy success
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy consumed 3149 of 198965 compute units
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy success
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy consumed 4185 of 200000 compute units
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy success
+[tu_goi con_lai=5] loai=thuc-thi trang_thai=Err(InstructionError(0, CallDepth))
+  don_vi_tinh_toan=5175 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=3473 byte
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy invoke [1]
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy invoke [2]
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy invoke [3]
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy invoke [4]
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy invoke [5]
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy consumed 1035 of 195860 compute units
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy failed: Cross-program invocation call depth too deep
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy consumed 2070 of 196895 compute units
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy failed: Cross-program invocation call depth too deep
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy consumed 3105 of 197930 compute units
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy failed: Cross-program invocation call depth too deep
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy consumed 4140 of 198965 compute units
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy failed: Cross-program invocation call depth too deep
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy consumed 5175 of 200000 compute units
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy failed: Cross-program invocation call depth too deep
+con_lai |  do sau | ket qua                            |     CU | CU tung tang (tang 1 truoc)
+      0 |       1 | Ok                                 |     41 | 41
+      1 |       2 | Ok                                 |   1077 | 90 41
+      2 |       3 | Ok                                 |   2113 | 90 90 41
+      3 |       4 | Ok                                 |   3149 | 90 90 90 41
+      4 |       5 | Ok                                 |   4185 | 90 90 90 90 41
+      5 |       6 | InstructionError(0, CallDepth)     |   5175 | 89 89 89 89 89+946
+do sau 5: 4185 = 4 x 946 (phi CPI) + 4 x 90 (tang co goi cheo) + 41 (tang cuoi)
+== 2. goi lai (che_do 1), lenh kem tai khoan [P, Q]
+[P -> Q] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=1222 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=6882 byte
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy invoke [1]
+  | Program 6cGXszer5keoaWm8Co5G9f4KGBThuGz4NsKTqYij1emg invoke [2]
+  | Program 6cGXszer5keoaWm8Co5G9f4KGBThuGz4NsKTqYij1emg consumed 53 of 198832 compute units
+  | Program 6cGXszer5keoaWm8Co5G9f4KGBThuGz4NsKTqYij1emg success
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy consumed 1222 of 200000 compute units
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy success
+[P -> Q -> P] loai=thuc-thi trang_thai=Err(InstructionError(0, ReentrancyNotAllowed))
+  don_vi_tinh_toan=2239 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=6882 byte
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy invoke [1]
+  | Program 6cGXszer5keoaWm8Co5G9f4KGBThuGz4NsKTqYij1emg invoke [2]
+  | Program 6cGXszer5keoaWm8Co5G9f4KGBThuGz4NsKTqYij1emg consumed 1071 of 198832 compute units
+  | Program 6cGXszer5keoaWm8Co5G9f4KGBThuGz4NsKTqYij1emg failed: Cross-program invocation reentrancy not allowed for this instruction
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy consumed 2239 of 200000 compute units
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy failed: Cross-program invocation reentrancy not allowed for this instruction
+== 3. P tu goi minh nhung lenh khong kem tai khoan P
+[tu_goi, thieu tai khoan chuong trinh] loai=thuc-thi trang_thai=Err(InstructionError(0, MissingAccount))
+  don_vi_tinh_toan=1012 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=3473 byte
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy invoke [1]
+  | Unknown program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy consumed 1012 of 200000 compute units
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy failed: An account required by the instruction is missing
+== 4. gioi han CU
+  gioi han 4335 (vua du): Ok(()), CU = 4335
+  gioi han 4334 (thieu 1): Err(InstructionError(1, ProgramFailedToComplete)), CU = 4334
+[thieu 1 CU] loai=thuc-thi trang_thai=Err(InstructionError(1, ProgramFailedToComplete))
+  don_vi_tinh_toan=4334 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=3559 byte
+  | Program ComputeBudget111111111111111111111111111111 invoke [1]
+  | Program ComputeBudget111111111111111111111111111111 success
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy invoke [1]
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy invoke [2]
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy invoke [3]
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy invoke [4]
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy invoke [5]
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy consumed 41 of 44 compute units
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy success
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy consumed 1077 of 1079 compute units
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy success
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy consumed 2113 of 2114 compute units
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy success
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy consumed 3149 of 3149 compute units
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy success
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy consumed 4184 of 4184 compute units
+  | Program 6YMEjhBqVTMaSRWcmVkLrnHZ22FWEDJEpTeonAg8GKSy failed: exceeded CUs meter at BPF instruction

@@ -1,0 +1,1888 @@
+{
+ "nguon": "# nguon: https://api.mainnet-beta.solana.com; slot 484553729; epoch 1121; lay luc 22/12/2026 09:45 UTC",
+ "slot_dau": 484553376,
+ "slot_cuoi": 484553475,
+ "slot_co_khoi": [
+  484553376,
+  484553377,
+  484553378,
+  484553379,
+  484553380,
+  484553381,
+  484553382,
+  484553383,
+  484553384,
+  484553385,
+  484553386,
+  484553387,
+  484553388,
+  484553389,
+  484553390,
+  484553391,
+  484553392,
+  484553393,
+  484553394,
+  484553395,
+  484553396,
+  484553397,
+  484553398,
+  484553399,
+  484553400,
+  484553401,
+  484553402,
+  484553403,
+  484553404,
+  484553405,
+  484553406,
+  484553407,
+  484553408,
+  484553409,
+  484553410,
+  484553411,
+  484553412,
+  484553413,
+  484553414,
+  484553415,
+  484553416,
+  484553417,
+  484553418,
+  484553419,
+  484553420,
+  484553421,
+  484553422,
+  484553423,
+  484553424,
+  484553425,
+  484553426,
+  484553427,
+  484553428,
+  484553429,
+  484553430,
+  484553431,
+  484553432,
+  484553433,
+  484553434,
+  484553435,
+  484553436,
+  484553437,
+  484553438,
+  484553439,
+  484553440,
+  484553441,
+  484553442,
+  484553443,
+  484553444,
+  484553445,
+  484553446,
+  484553447,
+  484553448,
+  484553449,
+  484553450,
+  484553451,
+  484553452,
+  484553453,
+  484553454,
+  484553455,
+  484553456,
+  484553457,
+  484553458,
+  484553459,
+  484553460,
+  484553461,
+  484553462,
+  484553463,
+  484553464,
+  484553465,
+  484553466,
+  484553467,
+  484553468,
+  484553469,
+  484553470,
+  484553471,
+  484553472,
+  484553473,
+  484553474,
+  484553475
+ ],
+ "blockTime_dau": 1797932423,
+ "blockTime_cuoi": 1797932444,
+ "tung_slot": [
+  {
+   "slot": 484553376,
+   "blockTime": 1797932423,
+   "so_gd": 302,
+   "so_loi": 87,
+   "so_phieu": 0,
+   "phi": 3735245,
+   "phi_loi": 600246,
+   "cu": 9877364,
+   "cu_loi": 1304983,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553377,
+   "blockTime": 1797932424,
+   "so_gd": 258,
+   "so_loi": 74,
+   "so_phieu": 0,
+   "phi": 8159966,
+   "phi_loi": 636589,
+   "cu": 8282060,
+   "cu_loi": 1380660,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553378,
+   "blockTime": 1797932424,
+   "so_gd": 283,
+   "so_loi": 80,
+   "so_phieu": 0,
+   "phi": 9239082,
+   "phi_loi": 1986243,
+   "cu": 11504678,
+   "cu_loi": 3358715,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553379,
+   "blockTime": 1797932424,
+   "so_gd": 368,
+   "so_loi": 138,
+   "so_phieu": 0,
+   "phi": 9159793,
+   "phi_loi": 2368263,
+   "cu": 17629594,
+   "cu_loi": 9452815,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553380,
+   "blockTime": 1797932424,
+   "so_gd": 599,
+   "so_loi": 139,
+   "so_phieu": 0,
+   "phi": 13912190,
+   "phi_loi": 1381564,
+   "cu": 21963390,
+   "cu_loi": 3399561,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553381,
+   "blockTime": 1797932425,
+   "so_gd": 364,
+   "so_loi": 124,
+   "so_phieu": 0,
+   "phi": 4491519,
+   "phi_loi": 991172,
+   "cu": 11581299,
+   "cu_loi": 2980176,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553382,
+   "blockTime": 1797932425,
+   "so_gd": 359,
+   "so_loi": 125,
+   "so_phieu": 0,
+   "phi": 5993870,
+   "phi_loi": 1584896,
+   "cu": 12010186,
+   "cu_loi": 2334440,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553383,
+   "blockTime": 1797932426,
+   "so_gd": 310,
+   "so_loi": 110,
+   "so_phieu": 0,
+   "phi": 4468207,
+   "phi_loi": 2098054,
+   "cu": 7991771,
+   "cu_loi": 1282013,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553384,
+   "blockTime": 1797932426,
+   "so_gd": 343,
+   "so_loi": 116,
+   "so_phieu": 0,
+   "phi": 6437845,
+   "phi_loi": 1656302,
+   "cu": 10850098,
+   "cu_loi": 1671836,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553385,
+   "blockTime": 1797932426,
+   "so_gd": 732,
+   "so_loi": 349,
+   "so_phieu": 0,
+   "phi": 10592481,
+   "phi_loi": 4992010,
+   "cu": 33699737,
+   "cu_loi": 20998354,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553386,
+   "blockTime": 1797932426,
+   "so_gd": 357,
+   "so_loi": 127,
+   "so_phieu": 0,
+   "phi": 5640517,
+   "phi_loi": 1450484,
+   "cu": 15482133,
+   "cu_loi": 6572446,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553387,
+   "blockTime": 1797932426,
+   "so_gd": 362,
+   "so_loi": 101,
+   "so_phieu": 0,
+   "phi": 4319714,
+   "phi_loi": 864844,
+   "cu": 13695785,
+   "cu_loi": 2103844,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553388,
+   "blockTime": 1797932426,
+   "so_gd": 298,
+   "so_loi": 125,
+   "so_phieu": 0,
+   "phi": 8847869,
+   "phi_loi": 981716,
+   "cu": 9272150,
+   "cu_loi": 2295015,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553389,
+   "blockTime": 1797932426,
+   "so_gd": 294,
+   "so_loi": 134,
+   "so_phieu": 0,
+   "phi": 3377904,
+   "phi_loi": 1855995,
+   "cu": 8160017,
+   "cu_loi": 1809433,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553390,
+   "blockTime": 1797932426,
+   "so_gd": 253,
+   "so_loi": 126,
+   "so_phieu": 0,
+   "phi": 3637002,
+   "phi_loi": 1775219,
+   "cu": 6757194,
+   "cu_loi": 1319105,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553391,
+   "blockTime": 1797932427,
+   "so_gd": 321,
+   "so_loi": 129,
+   "so_phieu": 0,
+   "phi": 4542170,
+   "phi_loi": 780291,
+   "cu": 8638435,
+   "cu_loi": 1668377,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553392,
+   "blockTime": 1797932427,
+   "so_gd": 403,
+   "so_loi": 95,
+   "so_phieu": 0,
+   "phi": 6448961,
+   "phi_loi": 1397472,
+   "cu": 15551904,
+   "cu_loi": 1873432,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553393,
+   "blockTime": 1797932427,
+   "so_gd": 475,
+   "so_loi": 211,
+   "so_phieu": 0,
+   "phi": 5640950,
+   "phi_loi": 2370982,
+   "cu": 24743796,
+   "cu_loi": 13811976,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553394,
+   "blockTime": 1797932427,
+   "so_gd": 375,
+   "so_loi": 121,
+   "so_phieu": 0,
+   "phi": 3848573,
+   "phi_loi": 821765,
+   "cu": 13040168,
+   "cu_loi": 3806474,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553395,
+   "blockTime": 1797932427,
+   "so_gd": 337,
+   "so_loi": 79,
+   "so_phieu": 0,
+   "phi": 3688818,
+   "phi_loi": 512010,
+   "cu": 10582204,
+   "cu_loi": 1691573,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553396,
+   "blockTime": 1797932428,
+   "so_gd": 255,
+   "so_loi": 67,
+   "so_phieu": 0,
+   "phi": 3422900,
+   "phi_loi": 789336,
+   "cu": 9414990,
+   "cu_loi": 1259758,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553397,
+   "blockTime": 1797932428,
+   "so_gd": 234,
+   "so_loi": 58,
+   "so_phieu": 0,
+   "phi": 5056746,
+   "phi_loi": 580384,
+   "cu": 8137498,
+   "cu_loi": 1348729,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553398,
+   "blockTime": 1797932428,
+   "so_gd": 303,
+   "so_loi": 73,
+   "so_phieu": 0,
+   "phi": 3693175,
+   "phi_loi": 581663,
+   "cu": 9089352,
+   "cu_loi": 1805953,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553399,
+   "blockTime": 1797932428,
+   "so_gd": 284,
+   "so_loi": 55,
+   "so_phieu": 0,
+   "phi": 4777137,
+   "phi_loi": 369735,
+   "cu": 11932234,
+   "cu_loi": 1558714,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553400,
+   "blockTime": 1797932428,
+   "so_gd": 256,
+   "so_loi": 50,
+   "so_phieu": 0,
+   "phi": 4181079,
+   "phi_loi": 346595,
+   "cu": 9234051,
+   "cu_loi": 1449661,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553401,
+   "blockTime": 1797932429,
+   "so_gd": 259,
+   "so_loi": 62,
+   "so_phieu": 0,
+   "phi": 3987626,
+   "phi_loi": 1402475,
+   "cu": 10999267,
+   "cu_loi": 1546030,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553402,
+   "blockTime": 1797932429,
+   "so_gd": 276,
+   "so_loi": 59,
+   "so_phieu": 0,
+   "phi": 3219782,
+   "phi_loi": 488605,
+   "cu": 12334683,
+   "cu_loi": 2129476,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553403,
+   "blockTime": 1797932429,
+   "so_gd": 289,
+   "so_loi": 68,
+   "so_phieu": 0,
+   "phi": 4465492,
+   "phi_loi": 468240,
+   "cu": 9723168,
+   "cu_loi": 2040505,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553404,
+   "blockTime": 1797932429,
+   "so_gd": 76,
+   "so_loi": 20,
+   "so_phieu": 0,
+   "phi": 2044845,
+   "phi_loi": 129604,
+   "cu": 4089473,
+   "cu_loi": 1140436,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553405,
+   "blockTime": 1797932429,
+   "so_gd": 236,
+   "so_loi": 58,
+   "so_phieu": 0,
+   "phi": 11582514,
+   "phi_loi": 375393,
+   "cu": 6925142,
+   "cu_loi": 832467,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553406,
+   "blockTime": 1797932430,
+   "so_gd": 234,
+   "so_loi": 60,
+   "so_phieu": 0,
+   "phi": 5048092,
+   "phi_loi": 392503,
+   "cu": 8900017,
+   "cu_loi": 1123129,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553407,
+   "blockTime": 1797932430,
+   "so_gd": 371,
+   "so_loi": 96,
+   "so_phieu": 0,
+   "phi": 5205868,
+   "phi_loi": 738492,
+   "cu": 13076214,
+   "cu_loi": 2212917,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553408,
+   "blockTime": 1797932430,
+   "so_gd": 282,
+   "so_loi": 72,
+   "so_phieu": 0,
+   "phi": 10407854,
+   "phi_loi": 457787,
+   "cu": 9495372,
+   "cu_loi": 1330851,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553409,
+   "blockTime": 1797932430,
+   "so_gd": 292,
+   "so_loi": 78,
+   "so_phieu": 0,
+   "phi": 8598770,
+   "phi_loi": 585633,
+   "cu": 9730885,
+   "cu_loi": 1973875,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553410,
+   "blockTime": 1797932431,
+   "so_gd": 321,
+   "so_loi": 91,
+   "so_phieu": 0,
+   "phi": 9712221,
+   "phi_loi": 585542,
+   "cu": 11767596,
+   "cu_loi": 2316113,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553411,
+   "blockTime": 1797932431,
+   "so_gd": 398,
+   "so_loi": 118,
+   "so_phieu": 0,
+   "phi": 14160035,
+   "phi_loi": 927453,
+   "cu": 15150732,
+   "cu_loi": 5071162,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553412,
+   "blockTime": 1797932431,
+   "so_gd": 171,
+   "so_loi": 40,
+   "so_phieu": 0,
+   "phi": 4130588,
+   "phi_loi": 271309,
+   "cu": 5109057,
+   "cu_loi": 1122475,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553413,
+   "blockTime": 1797932431,
+   "so_gd": 212,
+   "so_loi": 64,
+   "so_phieu": 0,
+   "phi": 7357999,
+   "phi_loi": 1175118,
+   "cu": 7104771,
+   "cu_loi": 704156,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553414,
+   "blockTime": 1797932431,
+   "so_gd": 303,
+   "so_loi": 110,
+   "so_phieu": 0,
+   "phi": 3737055,
+   "phi_loi": 1753147,
+   "cu": 10752855,
+   "cu_loi": 2293259,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553415,
+   "blockTime": 1797932432,
+   "so_gd": 218,
+   "so_loi": 73,
+   "so_phieu": 0,
+   "phi": 2128952,
+   "phi_loi": 474862,
+   "cu": 7716153,
+   "cu_loi": 1206118,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553416,
+   "blockTime": 1797932432,
+   "so_gd": 543,
+   "so_loi": 207,
+   "so_phieu": 0,
+   "phi": 13370461,
+   "phi_loi": 1904473,
+   "cu": 20232613,
+   "cu_loi": 6253863,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553417,
+   "blockTime": 1797932432,
+   "so_gd": 309,
+   "so_loi": 81,
+   "so_phieu": 0,
+   "phi": 7564902,
+   "phi_loi": 504681,
+   "cu": 13521419,
+   "cu_loi": 2344298,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553418,
+   "blockTime": 1797932432,
+   "so_gd": 303,
+   "so_loi": 92,
+   "so_phieu": 0,
+   "phi": 7486412,
+   "phi_loi": 1566308,
+   "cu": 12259853,
+   "cu_loi": 2138526,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553419,
+   "blockTime": 1797932433,
+   "so_gd": 348,
+   "so_loi": 87,
+   "so_phieu": 0,
+   "phi": 8159770,
+   "phi_loi": 579220,
+   "cu": 12016397,
+   "cu_loi": 2352827,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553420,
+   "blockTime": 1797932433,
+   "so_gd": 134,
+   "so_loi": 40,
+   "so_phieu": 0,
+   "phi": 828090,
+   "phi_loi": 262186,
+   "cu": 2458702,
+   "cu_loi": 607006,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553421,
+   "blockTime": 1797932433,
+   "so_gd": 233,
+   "so_loi": 84,
+   "so_phieu": 0,
+   "phi": 2805214,
+   "phi_loi": 496913,
+   "cu": 6490652,
+   "cu_loi": 1591810,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553422,
+   "blockTime": 1797932433,
+   "so_gd": 183,
+   "so_loi": 59,
+   "so_phieu": 0,
+   "phi": 3626907,
+   "phi_loi": 376937,
+   "cu": 5986133,
+   "cu_loi": 1291104,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553423,
+   "blockTime": 1797932433,
+   "so_gd": 274,
+   "so_loi": 93,
+   "so_phieu": 0,
+   "phi": 3110193,
+   "phi_loi": 639992,
+   "cu": 8062053,
+   "cu_loi": 1538198,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553424,
+   "blockTime": 1797932434,
+   "so_gd": 444,
+   "so_loi": 135,
+   "so_phieu": 0,
+   "phi": 8867819,
+   "phi_loi": 1023461,
+   "cu": 16570540,
+   "cu_loi": 3049685,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553425,
+   "blockTime": 1797932434,
+   "so_gd": 260,
+   "so_loi": 62,
+   "so_phieu": 0,
+   "phi": 6917923,
+   "phi_loi": 397599,
+   "cu": 11211956,
+   "cu_loi": 1982965,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553426,
+   "blockTime": 1797932434,
+   "so_gd": 347,
+   "so_loi": 106,
+   "so_phieu": 0,
+   "phi": 12900543,
+   "phi_loi": 714073,
+   "cu": 10663872,
+   "cu_loi": 3043590,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553427,
+   "blockTime": 1797932434,
+   "so_gd": 334,
+   "so_loi": 100,
+   "so_phieu": 0,
+   "phi": 3141536,
+   "phi_loi": 665534,
+   "cu": 9235509,
+   "cu_loi": 2693709,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553428,
+   "blockTime": 1797932434,
+   "so_gd": 193,
+   "so_loi": 57,
+   "so_phieu": 0,
+   "phi": 1579599,
+   "phi_loi": 450654,
+   "cu": 7932978,
+   "cu_loi": 2253730,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553429,
+   "blockTime": 1797932435,
+   "so_gd": 410,
+   "so_loi": 141,
+   "so_phieu": 0,
+   "phi": 13157529,
+   "phi_loi": 965909,
+   "cu": 12765697,
+   "cu_loi": 3395808,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553430,
+   "blockTime": 1797932435,
+   "so_gd": 383,
+   "so_loi": 147,
+   "so_phieu": 0,
+   "phi": 3089732,
+   "phi_loi": 1275716,
+   "cu": 16900450,
+   "cu_loi": 6898041,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553431,
+   "blockTime": 1797932435,
+   "so_gd": 265,
+   "so_loi": 67,
+   "so_phieu": 0,
+   "phi": 2696331,
+   "phi_loi": 499383,
+   "cu": 11199827,
+   "cu_loi": 1833457,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553432,
+   "blockTime": 1797932435,
+   "so_gd": 315,
+   "so_loi": 75,
+   "so_phieu": 0,
+   "phi": 2399669,
+   "phi_loi": 526966,
+   "cu": 12557952,
+   "cu_loi": 2397656,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553433,
+   "blockTime": 1797932435,
+   "so_gd": 263,
+   "so_loi": 72,
+   "so_phieu": 0,
+   "phi": 2378645,
+   "phi_loi": 502808,
+   "cu": 13141447,
+   "cu_loi": 3139925,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553434,
+   "blockTime": 1797932436,
+   "so_gd": 205,
+   "so_loi": 68,
+   "so_phieu": 0,
+   "phi": 4357948,
+   "phi_loi": 487159,
+   "cu": 9082742,
+   "cu_loi": 1745953,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553435,
+   "blockTime": 1797932436,
+   "so_gd": 300,
+   "so_loi": 68,
+   "so_phieu": 0,
+   "phi": 3838390,
+   "phi_loi": 574534,
+   "cu": 10830079,
+   "cu_loi": 2249080,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553436,
+   "blockTime": 1797932436,
+   "so_gd": 671,
+   "so_loi": 315,
+   "so_phieu": 0,
+   "phi": 27509392,
+   "phi_loi": 7836377,
+   "cu": 30955892,
+   "cu_loi": 17681555,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553437,
+   "blockTime": 1797932436,
+   "so_gd": 561,
+   "so_loi": 217,
+   "so_phieu": 0,
+   "phi": 7446737,
+   "phi_loi": 3205160,
+   "cu": 24193903,
+   "cu_loi": 10024624,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553438,
+   "blockTime": 1797932437,
+   "so_gd": 387,
+   "so_loi": 118,
+   "so_phieu": 0,
+   "phi": 5974726,
+   "phi_loi": 872924,
+   "cu": 16879639,
+   "cu_loi": 5171715,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553439,
+   "blockTime": 1797932437,
+   "so_gd": 543,
+   "so_loi": 162,
+   "so_phieu": 0,
+   "phi": 24899119,
+   "phi_loi": 13295772,
+   "cu": 20251209,
+   "cu_loi": 6067476,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553440,
+   "blockTime": 1797932437,
+   "so_gd": 297,
+   "so_loi": 68,
+   "so_phieu": 0,
+   "phi": 13630514,
+   "phi_loi": 433536,
+   "cu": 12896482,
+   "cu_loi": 2553934,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553441,
+   "blockTime": 1797932437,
+   "so_gd": 241,
+   "so_loi": 59,
+   "so_phieu": 0,
+   "phi": 10776948,
+   "phi_loi": 476961,
+   "cu": 10326658,
+   "cu_loi": 2324486,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553442,
+   "blockTime": 1797932438,
+   "so_gd": 243,
+   "so_loi": 54,
+   "so_phieu": 0,
+   "phi": 9622848,
+   "phi_loi": 335530,
+   "cu": 8808396,
+   "cu_loi": 1949015,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553443,
+   "blockTime": 1797932438,
+   "so_gd": 296,
+   "so_loi": 73,
+   "so_phieu": 0,
+   "phi": 11207745,
+   "phi_loi": 639146,
+   "cu": 11817566,
+   "cu_loi": 2833770,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553444,
+   "blockTime": 1797932438,
+   "so_gd": 161,
+   "so_loi": 36,
+   "so_phieu": 0,
+   "phi": 2433574,
+   "phi_loi": 727925,
+   "cu": 7652286,
+   "cu_loi": 1324771,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553445,
+   "blockTime": 1797932438,
+   "so_gd": 228,
+   "so_loi": 36,
+   "so_phieu": 0,
+   "phi": 2131394,
+   "phi_loi": 244302,
+   "cu": 12966380,
+   "cu_loi": 1249510,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553446,
+   "blockTime": 1797932438,
+   "so_gd": 256,
+   "so_loi": 58,
+   "so_phieu": 0,
+   "phi": 8739482,
+   "phi_loi": 776698,
+   "cu": 8551749,
+   "cu_loi": 2023040,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553447,
+   "blockTime": 1797932439,
+   "so_gd": 227,
+   "so_loi": 43,
+   "so_phieu": 0,
+   "phi": 1644490,
+   "phi_loi": 310295,
+   "cu": 8682397,
+   "cu_loi": 1619753,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553448,
+   "blockTime": 1797932439,
+   "so_gd": 246,
+   "so_loi": 56,
+   "so_phieu": 0,
+   "phi": 1604648,
+   "phi_loi": 364199,
+   "cu": 8270447,
+   "cu_loi": 2591163,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553449,
+   "blockTime": 1797932439,
+   "so_gd": 188,
+   "so_loi": 42,
+   "so_phieu": 0,
+   "phi": 1532726,
+   "phi_loi": 278447,
+   "cu": 6568380,
+   "cu_loi": 1756194,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553450,
+   "blockTime": 1797932439,
+   "so_gd": 210,
+   "so_loi": 53,
+   "so_phieu": 0,
+   "phi": 1598110,
+   "phi_loi": 356682,
+   "cu": 6629349,
+   "cu_loi": 1883672,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553451,
+   "blockTime": 1797932439,
+   "so_gd": 213,
+   "so_loi": 45,
+   "so_phieu": 0,
+   "phi": 4757597,
+   "phi_loi": 287594,
+   "cu": 8576450,
+   "cu_loi": 1374139,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553452,
+   "blockTime": 1797932440,
+   "so_gd": 291,
+   "so_loi": 66,
+   "so_phieu": 0,
+   "phi": 2871828,
+   "phi_loi": 439324,
+   "cu": 11755001,
+   "cu_loi": 1486254,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553453,
+   "blockTime": 1797932440,
+   "so_gd": 241,
+   "so_loi": 59,
+   "so_phieu": 0,
+   "phi": 3648995,
+   "phi_loi": 647070,
+   "cu": 12258020,
+   "cu_loi": 4837966,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553454,
+   "blockTime": 1797932440,
+   "so_gd": 267,
+   "so_loi": 62,
+   "so_phieu": 0,
+   "phi": 2355192,
+   "phi_loi": 449061,
+   "cu": 10866137,
+   "cu_loi": 2650574,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553455,
+   "blockTime": 1797932440,
+   "so_gd": 275,
+   "so_loi": 65,
+   "so_phieu": 0,
+   "phi": 3175231,
+   "phi_loi": 456507,
+   "cu": 10053103,
+   "cu_loi": 2177939,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553456,
+   "blockTime": 1797932440,
+   "so_gd": 339,
+   "so_loi": 85,
+   "so_phieu": 0,
+   "phi": 7152935,
+   "phi_loi": 757531,
+   "cu": 10847809,
+   "cu_loi": 2260439,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553457,
+   "blockTime": 1797932441,
+   "so_gd": 466,
+   "so_loi": 184,
+   "so_phieu": 0,
+   "phi": 6206072,
+   "phi_loi": 2266989,
+   "cu": 21361016,
+   "cu_loi": 10235635,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553458,
+   "blockTime": 1797932441,
+   "so_gd": 314,
+   "so_loi": 80,
+   "so_phieu": 0,
+   "phi": 7773317,
+   "phi_loi": 2559020,
+   "cu": 11616421,
+   "cu_loi": 3016030,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553459,
+   "blockTime": 1797932441,
+   "so_gd": 269,
+   "so_loi": 67,
+   "so_phieu": 0,
+   "phi": 2504132,
+   "phi_loi": 471484,
+   "cu": 10201495,
+   "cu_loi": 2922419,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553460,
+   "blockTime": 1797932441,
+   "so_gd": 223,
+   "so_loi": 40,
+   "so_phieu": 0,
+   "phi": 4098180,
+   "phi_loi": 282163,
+   "cu": 8370034,
+   "cu_loi": 979602,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553461,
+   "blockTime": 1797932441,
+   "so_gd": 199,
+   "so_loi": 24,
+   "so_phieu": 0,
+   "phi": 2687872,
+   "phi_loi": 179954,
+   "cu": 8059997,
+   "cu_loi": 563964,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553462,
+   "blockTime": 1797932442,
+   "so_gd": 196,
+   "so_loi": 30,
+   "so_phieu": 0,
+   "phi": 3846226,
+   "phi_loi": 250447,
+   "cu": 7978777,
+   "cu_loi": 1226164,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553463,
+   "blockTime": 1797932442,
+   "so_gd": 187,
+   "so_loi": 23,
+   "so_phieu": 0,
+   "phi": 1428658,
+   "phi_loi": 172059,
+   "cu": 6886676,
+   "cu_loi": 732923,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553464,
+   "blockTime": 1797932442,
+   "so_gd": 328,
+   "so_loi": 87,
+   "so_phieu": 0,
+   "phi": 2947337,
+   "phi_loi": 621342,
+   "cu": 12851164,
+   "cu_loi": 2369885,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553465,
+   "blockTime": 1797932442,
+   "so_gd": 268,
+   "so_loi": 78,
+   "so_phieu": 0,
+   "phi": 3351538,
+   "phi_loi": 768937,
+   "cu": 12169921,
+   "cu_loi": 4191944,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553466,
+   "blockTime": 1797932443,
+   "so_gd": 269,
+   "so_loi": 63,
+   "so_phieu": 0,
+   "phi": 2378360,
+   "phi_loi": 584833,
+   "cu": 9420143,
+   "cu_loi": 2681845,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553467,
+   "blockTime": 1797932443,
+   "so_gd": 270,
+   "so_loi": 48,
+   "so_phieu": 0,
+   "phi": 3066052,
+   "phi_loi": 305908,
+   "cu": 13602328,
+   "cu_loi": 2189092,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553468,
+   "blockTime": 1797932443,
+   "so_gd": 231,
+   "so_loi": 43,
+   "so_phieu": 0,
+   "phi": 2338886,
+   "phi_loi": 307587,
+   "cu": 10247915,
+   "cu_loi": 2136415,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553469,
+   "blockTime": 1797932443,
+   "so_gd": 180,
+   "so_loi": 32,
+   "so_phieu": 0,
+   "phi": 2319767,
+   "phi_loi": 208905,
+   "cu": 6830305,
+   "cu_loi": 1204646,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553470,
+   "blockTime": 1797932443,
+   "so_gd": 204,
+   "so_loi": 37,
+   "so_phieu": 0,
+   "phi": 1594208,
+   "phi_loi": 221437,
+   "cu": 7503305,
+   "cu_loi": 1081500,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553471,
+   "blockTime": 1797932444,
+   "so_gd": 225,
+   "so_loi": 41,
+   "so_phieu": 0,
+   "phi": 5864048,
+   "phi_loi": 368141,
+   "cu": 10643352,
+   "cu_loi": 2013724,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553472,
+   "blockTime": 1797932444,
+   "so_gd": 207,
+   "so_loi": 42,
+   "so_phieu": 0,
+   "phi": 4018830,
+   "phi_loi": 285440,
+   "cu": 8543984,
+   "cu_loi": 1846579,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553473,
+   "blockTime": 1797932444,
+   "so_gd": 220,
+   "so_loi": 35,
+   "so_phieu": 0,
+   "phi": 2539641,
+   "phi_loi": 196252,
+   "cu": 7750237,
+   "cu_loi": 550947,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553474,
+   "blockTime": 1797932444,
+   "so_gd": 207,
+   "so_loi": 35,
+   "so_phieu": 0,
+   "phi": 4057022,
+   "phi_loi": 212040,
+   "cu": 7875090,
+   "cu_loi": 500804,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553475,
+   "blockTime": 1797932444,
+   "so_gd": 259,
+   "so_loi": 62,
+   "so_phieu": 0,
+   "phi": 3498305,
+   "phi_loi": 392599,
+   "cu": 10169539,
+   "cu_loi": 1475645,
+   "ung_vien": 0
+  }
+ ],
+ "tong": {
+  "so_gd": 29812,
+  "so_loi": 8626,
+  "so_phieu": 0,
+  "phi": 576611701,
+  "phi_loi": 102261077,
+  "cu": 1137007296,
+  "cu_loi": 290143995,
+  "trung_vi_cu_loi": 1502.0,
+  "trung_vi_cu_thanh_cong": 2402.0
+ },
+ "loi_cap_giao_dich": {
+  "InstructionError": 8626
+ },
+ "ma_loi": [
+  {
+   "ma": "InstructionError/Custom(6001 = 0x1771)",
+   "so_gd": 1406,
+   "phi": 15219701
+  },
+  {
+   "ma": "InstructionError/Custom(6004 = 0x1774)",
+   "so_gd": 1086,
+   "phi": 14269163
+  },
+  {
+   "ma": "InstructionError/Custom(3 = 0x3)",
+   "so_gd": 551,
+   "phi": 3595563
+  },
+  {
+   "ma": "InstructionError/Custom(314 = 0x13a)",
+   "so_gd": 487,
+   "phi": 3047716
+  },
+  {
+   "ma": "InstructionError/Custom(56 = 0x38)",
+   "so_gd": 412,
+   "phi": 2416575
+  },
+  {
+   "ma": "InstructionError/Custom(5457 = 0x1551)",
+   "so_gd": 362,
+   "phi": 2085674
+  },
+  {
+   "ma": "InstructionError/Custom(2 = 0x2)",
+   "so_gd": 357,
+   "phi": 2246133
+  },
+  {
+   "ma": "InstructionError/Custom(11 = 0xb)",
+   "so_gd": 334,
+   "phi": 2425230
+  },
+  {
+   "ma": "InstructionError/Custom(38 = 0x26)",
+   "so_gd": 271,
+   "phi": 1355000
+  },
+  {
+   "ma": "InstructionError/Custom(6040 = 0x1798)",
+   "so_gd": 259,
+   "phi": 1805636
+  },
+  {
+   "ma": "InstructionError/Custom(1 = 0x1)",
+   "so_gd": 253,
+   "phi": 1942902
+  },
+  {
+   "ma": "InstructionError/ProgramFailedToComplete",
+   "so_gd": 251,
+   "phi": 1308973
+  },
+  {
+   "ma": "InstructionError/ComputationalBudgetExceeded",
+   "so_gd": 251,
+   "phi": 1599124
+  },
+  {
+   "ma": "InstructionError/Custom(6042 = 0x179a)",
+   "so_gd": 230,
+   "phi": 9712904
+  },
+  {
+   "ma": "InstructionError/Custom(7 = 0x7)",
+   "so_gd": 205,
+   "phi": 1470144
+  },
+  {
+   "ma": "InstructionError/Custom(57005 = 0xdead)",
+   "so_gd": 199,
+   "phi": 1070795
+  },
+  {
+   "ma": "InstructionError/Custom(101 = 0x65)",
+   "so_gd": 137,
+   "phi": 685137
+  },
+  {
+   "ma": "InstructionError/Custom(1448083472 = 0x56500010)",
+   "so_gd": 125,
+   "phi": 848162
+  },
+  {
+   "ma": "InstructionError/Custom(7010 = 0x1b62)",
+   "so_gd": 114,
+   "phi": 4323070
+  },
+  {
+   "ma": "InstructionError/Custom(6 = 0x6)",
+   "so_gd": 109,
+   "phi": 703980
+  },
+  {
+   "ma": "InstructionError/Custom(2768240640 = 0xa5000000)",
+   "so_gd": 101,
+   "phi": 522001
+  },
+  {
+   "ma": "InstructionError/Custom(93 = 0x5d)",
+   "so_gd": 95,
+   "phi": 475071
+  },
+  {
+   "ma": "InstructionError/InvalidInstructionData",
+   "so_gd": 89,
+   "phi": 2488822
+  },
+  {
+   "ma": "InstructionError/Custom(9028 = 0x2344)",
+   "so_gd": 77,
+   "phi": 831600
+  },
+  {
+   "ma": "InstructionError/Custom(6002 = 0x1772)",
+   "so_gd": 56,
+   "phi": 7463364
+  },
+  {
+   "ma": "InstructionError/Custom(13 = 0xd)",
+   "so_gd": 55,
+   "phi": 293408
+  },
+  {
+   "ma": "InstructionError/Custom(6003 = 0x1773)",
+   "so_gd": 52,
+   "phi": 1070212
+  },
+  {
+   "ma": "InstructionError/Custom(24843 = 0x610b)",
+   "so_gd": 50,
+   "phi": 251080
+  },
+  {
+   "ma": "InstructionError/Custom(6000 = 0x1770)",
+   "so_gd": 41,
+   "phi": 7865438
+  },
+  {
+   "ma": "InstructionError/Custom(7012 = 0x1b64)",
+   "so_gd": 37,
+   "phi": 1091869
+  },
+  {
+   "ma": "InstructionError/Custom(3012 = 0xbc4)",
+   "so_gd": 36,
+   "phi": 547546
+  },
+  {
+   "ma": "InstructionError/Custom(1004 = 0x3ec)",
+   "so_gd": 34,
+   "phi": 304818
+  },
+  {
+   "ma": "InstructionError/Custom(801 = 0x321)",
+   "so_gd": 32,
+   "phi": 203680
+  },
+  {
+   "ma": "InstructionError/Custom(6036 = 0x1794)",
+   "so_gd": 26,
+   "phi": 1324672
+  },
+  {
+   "ma": "InstructionError/Custom(6034 = 0x1792)",
+   "so_gd": 25,
+   "phi": 360959
+  },
+  {
+   "ma": "InstructionError/Custom(0 = 0x0)",
+   "so_gd": 24,
+   "phi": 196966
+  },
+  {
+   "ma": "InstructionError/Custom(6037 = 0x1795)",
+   "so_gd": 21,
+   "phi": 205091
+  },
+  {
+   "ma": "InstructionError/Custom(10 = 0xa)",
+   "so_gd": 21,
+   "phi": 109200
+  },
+  {
+   "ma": "InstructionError/Custom(21 = 0x15)",
+   "so_gd": 20,
+   "phi": 182985
+  },
+  {
+   "ma": "InstructionError/Custom(1448083463 = 0x56500007)",
+   "so_gd": 18,
+   "phi": 156471
+  },
+  {
+   "ma": "InstructionError/Custom(24578 = 0x6002)",
+   "so_gd": 17,
+   "phi": 277830
+  },
+  {
+   "ma": "InstructionError/Custom(3489660928 = 0xd0000000)",
+   "so_gd": 17,
+   "phi": 85017
+  },
+  {
+   "ma": "InstructionError/Custom(6011 = 0x177b)",
+   "so_gd": 16,
+   "phi": 218110
+  },
+  {
+   "ma": "InstructionError/Custom(8 = 0x8)",
+   "so_gd": 16,
+   "phi": 89000
+  },
+  {
+   "ma": "InstructionError/Custom(6039 = 0x1797)",
+   "so_gd": 16,
+   "phi": 90325
+  },
+  {
+   "ma": "InstructionError/Custom(1801 = 0x709)",
+   "so_gd": 14,
+   "phi": 294009
+  },
+  {
+   "ma": "InstructionError/Custom(24844 = 0x610c)",
+   "so_gd": 12,
+   "phi": 60036
+  },
+  {
+   "ma": "InstructionError/Custom(117440257 = 0x6ffff01)",
+   "so_gd": 11,
+   "phi": 110968
+  },
+  {
+   "ma": "InstructionError/Custom(6023 = 0x1787)",
+   "so_gd": 10,
+   "phi": 600000
+  },
+  {
+   "ma": "InstructionError/Custom(1510146049 = 0x5a030001)",
+   "so_gd": 9,
+   "phi": 57109
+  },
+  {
+   "ma": "InstructionError/Custom(15001 = 0x3a99)",
+   "so_gd": 8,
+   "phi": 110506
+  },
+  {
+   "ma": "InstructionError/Custom(1035 = 0x40b)",
+   "so_gd": 8,
+   "phi": 57782
+  },
+  {
+   "ma": "InstructionError/Custom(15 = 0xf)",
+   "so_gd": 7,
+   "phi": 44547
+  },
+  {
+   "ma": "InstructionError/Custom(6018 = 0x1782)",
+   "so_gd": 7,
+   "phi": 83938
+  },
+  {
+   "ma": "InstructionError/Custom(67 = 0x43)",
+   "so_gd": 6,
+   "phi": 90006
+  },
+  {
+   "ma": "InstructionError/Custom(6006 = 0x1776)",
+   "so_gd": 6,
+   "phi": 75370
+  },
+  {
+   "ma": "InstructionError/Custom(175 = 0xaf)",
+   "so_gd": 6,
+   "phi": 30000
+  },
+  {
+   "ma": "InstructionError/IllegalOwner",
+   "so_gd": 6,
+   "phi": 30488
+  },
+  {
+   "ma": "InstructionError/Custom(100 = 0x64)",
+   "so_gd": 5,
+   "phi": 25004
+  },
+  {
+   "ma": "InstructionError/Custom(202 = 0xca)",
+   "so_gd": 5,
+   "phi": 28208
+  },
+  {
+   "ma": "InstructionError/Custom(4 = 0x4)",
+   "so_gd": 5,
+   "phi": 43935
+  },
+  {
+   "ma": "InstructionError/Custom(6020 = 0x1784)",
+   "so_gd": 5,
+   "phi": 69109
+  },
+  {
+   "ma": "InstructionError/Custom(431136 = 0x69420)",
+   "so_gd": 5,
+   "phi": 75000
+  },
+  {
+   "ma": "InstructionError/Custom(1006 = 0x3ee)",
+   "so_gd": 5,
+   "phi": 28105
+  },
+  {
+   "ma": "InstructionError/Custom(5 = 0x5)",
+   "so_gd": 5,
+   "phi": 29420
+  },
+  {
+   "ma": "InstructionError/Custom(6010 = 0x177a)",
+   "so_gd": 4,
+   "phi": 148144
+  },
+  {
+   "ma": "InstructionError/Custom(2290614273 = 0x88880001)",
+   "so_gd": 4,
+   "phi": 38004
+  },
+  {
+   "ma": "InstructionError/Custom(509 = 0x1fd)",
+   "so_gd": 4,
+   "phi": 25359
+  },
+  {
+   "ma": "InstructionError/Custom(6019 = 0x1783)",
+   "so_gd": 4,
+   "phi": 44500
+  },
+  {
+   "ma": "InstructionError/Custom(30 = 0x1e)",
+   "so_gd": 4,
+   "phi": 60000
+  },
+  {
+   "ma": "InstructionError/Custom(28676 = 0x7004)",
+   "so_gd": 3,
+   "phi": 29578
+  },
+  {
+   "ma": "InstructionError/Custom(6014 = 0x177e)",
+   "so_gd": 3,
+   "phi": 85366
+  },
+  {
+   "ma": "InstructionError/Custom(6013 = 0x177d)",
+   "so_gd": 3,
+   "phi": 15374
+  },
+  {
+   "ma": "InstructionError/Custom(9311 = 0x245f)",
+   "so_gd": 3,
+   "phi": 200150
+  },
+  {
+   "ma": "InstructionError/Custom(23300 = 0x5b04)",
+   "so_gd": 3,
+   "phi": 25664
+  },
+  {
+   "ma": "InstructionError/Custom(6027 = 0x178b)",
+   "so_gd": 3,
+   "phi": 17683
+  },
+  {
+   "ma": "InstructionError/Custom(6104 = 0x17d8)",
+   "so_gd": 3,
+   "phi": 22781
+  },
+  {
+   "ma": "InstructionError/Custom(1448083473 = 0x56500011)",
+   "so_gd": 2,
+   "phi": 23388
+  },
+  {
+   "ma": "InstructionError/Custom(1263992838 = 0x4b570006)",
+   "so_gd": 2,
+   "phi": 61200
+  },
+  {
+   "ma": "InstructionError/Custom(170 = 0xaa)",
+   "so_gd": 2,
+   "phi": 10000
+  },
+  {
+   "ma": "InstructionError/Custom(265 = 0x109)",
+   "so_gd": 2,
+   "phi": 11182
+  },
+  {
+   "ma": "InstructionError/Custom(1038 = 0x40e)",
+   "so_gd": 2,
+   "phi": 13458
+  },
+  {
+   "ma": "InstructionError/Custom(1510211585 = 0x5a040001)",
+   "so_gd": 2,
+   "phi": 10224
+  },
+  {
+   "ma": "InstructionError/InvalidAccountData",
+   "so_gd": 2,
+   "phi": 120000
+  },
+  {
+   "ma": "InstructionError/Custom(6024 = 0x1788)",
+   "so_gd": 2,
+   "phi": 214999
+  },
+  {
+   "ma": "InstructionError/Custom(1543569153 = 0x5c00ff01)",
+   "so_gd": 2,
+   "phi": 10129
+  },
+  {
+   "ma": "InstructionError/Custom(3523215360 = 0xd2000000)",
+   "so_gd": 2,
+   "phi": 10002
+  },
+  {
+   "ma": "InstructionError/Custom(1381236737 = 0x52540001)",
+   "so_gd": 2,
+   "phi": 12400
+  },
+  {
+   "ma": "InstructionError/InvalidArgument",
+   "so_gd": 2,
+   "phi": 10000
+  },
+  {
+   "ma": "InstructionError/Custom(103 = 0x67)",
+   "so_gd": 2,
+   "phi": 12000
+  },
+  {
+   "ma": "InstructionError/Custom(24 = 0x18)",
+   "so_gd": 2,
+   "phi": 19800
+  },
+  {
+   "ma": "InstructionError/Custom(200 = 0xc8)",
+   "so_gd": 1,
+   "phi": 5196
+  },
+  {
+   "ma": "InstructionError/Custom(110 = 0x6e)",
+   "so_gd": 1,
+   "phi": 5000
+  },
+  {
+   "ma": "InstructionError/Custom(3506438145 = 0xd1000001)",
+   "so_gd": 1,
+   "phi": 5001
+  },
+  {
+   "ma": "InstructionError/Custom(9 = 0x9)",
+   "so_gd": 1,
+   "phi": 5939
+  },
+  {
+   "ma": "InstructionError/Custom(3539992575 = 0xd2ffffff)",
+   "so_gd": 1,
+   "phi": 5001
+  },
+  {
+   "ma": "InstructionError/Custom(2003 = 0x7d3)",
+   "so_gd": 1,
+   "phi": 10000
+  },
+  {
+   "ma": "InstructionError/Custom(24842 = 0x610a)",
+   "so_gd": 1,
+   "phi": 5000
+  },
+  {
+   "ma": "InstructionError/Custom(1009 = 0x3f1)",
+   "so_gd": 1,
+   "phi": 6846
+  },
+  {
+   "ma": "InstructionError/Custom(3523215382 = 0xd2000016)",
+   "so_gd": 1,
+   "phi": 5001
+  },
+  {
+   "ma": "InstructionError/Custom(6008 = 0x1778)",
+   "so_gd": 1,
+   "phi": 39535
+  },
+  {
+   "ma": "InstructionError/Custom(20482 = 0x5002)",
+   "so_gd": 1,
+   "phi": 6435
+  },
+  {
+   "ma": "InstructionError/Custom(3007 = 0xbbf)",
+   "so_gd": 1,
+   "phi": 26624
+  },
+  {
+   "ma": "InstructionError/Custom(8001 = 0x1f41)",
+   "so_gd": 1,
+   "phi": 6379
+  },
+  {
+   "ma": "InstructionError/Custom(3539992562 = 0xd2fffff2)",
+   "so_gd": 1,
+   "phi": 5001
+  },
+  {
+   "ma": "InstructionError/Custom(1040 = 0x410)",
+   "so_gd": 1,
+   "phi": 7505
+  },
+  {
+   "ma": "InstructionError/Custom(20 = 0x14)",
+   "so_gd": 1,
+   "phi": 5000
+  },
+  {
+   "ma": "InstructionError/Custom(6022 = 0x1786)",
+   "so_gd": 1,
+   "phi": 16780
+  },
+  {
+   "ma": "InstructionError/Custom(36865 = 0x9001)",
+   "so_gd": 1,
+   "phi": 35000
+  },
+  {
+   "ma": "InstructionError/Custom(33 = 0x21)",
+   "so_gd": 1,
+   "phi": 9827
+  },
+  {
+   "ma": "InstructionError/Custom(71 = 0x47)",
+   "so_gd": 1,
+   "phi": 5965
+  },
+  {
+   "ma": "InstructionError/Custom(36880 = 0x9010)",
+   "so_gd": 1,
+   "phi": 12000
+  }
+ ],
+ "ung_vien_chi_thu_phi": []
+}

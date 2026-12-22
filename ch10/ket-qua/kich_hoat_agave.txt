@@ -1,0 +1,94 @@
+# kich_hoat: solana-stake-interface 5.1.1 (registry cua cargo, ban Agave v4.5.0 ghim)
+## 1. Hang so
+BASIS_POINTS_PER_UNIT = 10.000
+ORIGINAL_WARMUP_COOLDOWN_RATE_BPS = 2.500
+TOWER_WARMUP_COOLDOWN_RATE_BPS = 900
+StakeStateV2::size_of() = 200
+solana_stake_history::MAX_ENTRIES = 512
+Rent::default().minimum_balance(200) = 2.282.880
+stake_utils::get_minimum_delegation() [Agave] = 1.000.000.000 lamport
+
+## 2. Han muc: calculate_activation_allowance(epoch, a, {effective e, activating c}, moc)
+a = 1.000, c = 5.000, e = 10.000, moc Some(0) (900 bps): 180
+a = 1.000, c = 5.000, e = 10.000, moc None (2.500 bps): 500
+a = 1.000, c = 5.000, e = 10.000, moc Some(2) o epoch 1 (chua toi moc, 2.500 bps): 500
+cham tran: a = 100 SOL, c = 20 trieu SOL, e = 400 trieu SOL: cong thuc cho 180 SOL, ham tra 100 SOL
+a = 0: 0; c = 0: 0; e = 0: 0
+a = 1, c = 1.000.000, e = 1.000 (han muc tinh ra 0): 0
+nhan bao hoa: a = c = e = u64::MAX: ham tra 1.844.674.407.370.955 (tu so bao hoa o 2^128 - 1; gia tri thuc cua cong thuc la 1.660.206.966.633.859.645)
+
+## 3. Vi du xuyen suot: mang thu nho effective = 1.000, activating = 200; tai khoan 50 don vi kich hoat o epoch 0
+lich su cua mang (StakeHistory dung tay; moi epoch mang kich hoat dung han muc cua phan dang cho):
+epoch | effective | activating | deactivating
+    0 |     1.000 |        200 |            0
+    1 |     1.090 |        110 |            0
+    2 |     1.188 |         12 |            0
+    3 |     1.200 |          0 |            0
+    4 |     1.200 |          0 |            0
+Delegation::stake_activating_and_deactivating_v2(epoch, lich su, Some(0)):
+epoch | effective | activating | deactivating | nhan trong epoch
+    0 |         0 |         50 |            0 |   0
+    1 |        22 |         28 |            0 |  22
+    2 |        46 |          4 |            0 |  24
+    3 |        50 |          0 |            0 |   4
+    4 |        50 |          0 |            0 |   0
+ban f64 cu (stake_activating_and_deactivating, da ghi deprecated) cho effective: [0, 22, 46, 50, 50]
+cung lich su, moc None (2.500 bps moi epoch) cho effective: [0, 50, 50, 50, 50]
+activation_epoch = u64::MAX (khoi nguyen): effective o epoch 0 = 50
+activation_epoch = deactivation_epoch = 3: effective o epoch 4 = 0
+moi epoch tien it nhat 1 don vi: tai khoan 1 don vi, mang activating = 1.000.000:
+  effective o epoch 0, 1: 0, 1
+
+## 4. Ngung dan (doi xung): cung tai khoan 50 don vi, ngung o epoch 10; mang effective = 1.000, deactivating = 200
+epoch | effective | activating | deactivating (mang)
+   10 |     1.000 |          0 |          200
+   11 |       910 |          0 |          110
+   12 |       829 |          0 |           29
+   13 |       800 |          0 |            0
+   14 |       800 |          0 |            0
+epoch | effective | activating | deactivating | roi trong epoch (tai khoan)
+    9 |        50 |          0 |            0 |   0
+   10 |        50 |          0 |           50 |   0
+   11 |        28 |          0 |           28 |  22
+   12 |         8 |          0 |            8 |  20
+   13 |         0 |          0 |            0 |   8
+   14 |         0 |          0 |            0 |   0
+
+## 5. Bai tap 1: 1.000 SOL ngung khi mang effective = 400 trieu SOL, deactivating = 50 trieu SOL (khong doi)
+so epoch sau khi ngung | con hieu luc (lamport) | SOL
+                     0 |      1.000.000.000.000 | 1.000,000000000
+                     1 |        280.000.000.000 | 280,000000000
+                     2 |         78.400.000.000 | 78,400000000
+                     3 |         21.952.000.000 | 21,952000000
+                     4 |          6.146.560.000 | 6,146560000
+                     5 |          1.721.036.800 | 1,721036800
+                     6 |            481.890.304 | 0,481890304
+                     7 |            134.929.286 | 0,134929286
+
+## 6. Bo cuc 200 byte cua StakeStateV2::Stake (tai khoan dung tay, tuan tu hoa bang wincode nhu Agave)
+do dai du lieu: 200 byte; the bien the (u32 LE) = [2, 0, 0, 0]
+truong | offset | kich thuoc
+the bien the (0 Uninitialized, 1 Initialized, 2 Stake, 3 RewardsPool) | 0 | 4
+meta.rent_exempt_reserve | 4 | 8
+meta.authorized.staker | 12 | 32
+meta.authorized.withdrawer | 44 | 32
+meta.lockup.unix_timestamp | 76 | 8
+meta.lockup.epoch | 84 | 8
+meta.lockup.custodian | 92 | 32
+stake.delegation.voter_pubkey | 124 | 32
+stake.delegation.stake | 156 | 8
+stake.delegation.activation_epoch | 164 | 8
+stake.delegation.deactivation_epoch | 172 | 8
+stake.delegation._reserved (truoc la warmup_cooldown_rate f64) | 180 | 8
+stake.credits_observed | 188 | 8
+stake_flags | 196 | 1 (gia tri 0x01)
+dem (byte 0) | 197 | 3
+bien the Initialized: the = [1, 0, 0, 0], byte 124..200 deu bang 0: true
+
+## 7. Chuong trinh stake BPF v5.1.0 trong Bank kiem thu: muc toi thieu uy quyen
+tai khoan chuong trinh stake: chu so huu = BPFLoaderUpgradeab1e11111111111111111111111, executable = true
+GetMinimumDelegation (mo phong giao dich): ket qua = Ok(()), return data = Some("1.000.000.000") lamport, CU = 630
+Bank: so du mien rent cho 200 byte = 844.600 lamport
+DelegateStake voi 0,999999999 SOL tren du tru: Err(InstructionError(0, Custom(12))); the trang thai = [1, 0, 0, 0]
+DelegateStake voi 1 SOL tren du tru: Ok; delegation.stake = 1.000.000.000, activation_epoch = 0, deactivation_epoch = u64::MAX: true
+(ma loi Custom(12) = StakeError::InsufficientDelegation)

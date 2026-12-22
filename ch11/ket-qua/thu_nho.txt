@@ -1,0 +1,59 @@
+# Chon tep de thu nho: MO PHONG CUA SACH chep lai thuat toan cua Agave; ba tep la so do sach tu dat (vi du minh hoa).
+# quy tac: agave:accounts-db/src/accounts_db.rs:2127-2206; nguong 0.8 [agave:accounts-db/src/accounts_db.rs:275]; dieu kien ung vien: agave:accounts-db/src/accounts_db.rs:3849-3858
+
+## 1. Vi du cua chuong: (stored, alive) = (100, 10), (100, 60), (100, 95), nguong 0,80 (bai toan co loi giai 1)
+   xet tep 1 (ti le rieng 0.1000): S / T truoc buoc = 0.5500 -> chon; T con 210
+   xet tep 2 (ti le rieng 0.6000): S / T truoc buoc = 0.7857 -> chon; T con 170
+   xet tep 3 (ti le rieng 0.9500): S / T truoc buoc = 0.9706 -> da dat muc tieu; dung
+   chon: ['tep 1', 'tep 2']; hoan: []
+   day ti le S / T: 0.5500 -> 0.7857 -> 0.9706
+   165 / 300 = 0.5500; 165 / 210 = 0.7857; 165 / 170 = 0.9706
+   byte thu hoi = (100 - 10) + (100 - 60) = 130; byte con tren dia sau thu nho = 10 + 60 + 100 = 170
+
+## 2. Thu tu dau vao khong anh huong (thuat toan sap lai)
+   xet tep 1 (ti le rieng 0.1000): S / T truoc buoc = 0.5500 -> chon; T con 210
+   xet tep 2 (ti le rieng 0.6000): S / T truoc buoc = 0.7857 -> chon; T con 170
+   xet tep 3 (ti le rieng 0.9500): S / T truoc buoc = 0.9706 -> da dat muc tieu; dung
+   chon: ['tep 1', 'tep 2']; hoan: []
+
+## 3. Nhanh hoan: dat muc tieu som, tep ke tiep co ti le rieng duoi nguong
+   xet tep a (ti le rieng 0.0000): S / T truoc buoc = 0.5177 -> chon; T con 1200
+   xet tep b (ti le rieng 0.7000): S / T truoc buoc = 0.9492 -> da dat muc tieu; hoan sang luot sau
+   xet tep c (ti le rieng 0.7900): S / T truoc buoc = 0.9492 -> da dat muc tieu; hoan sang luot sau
+   xet tep d (ti le rieng 0.9900): S / T truoc buoc = 0.9492 -> da dat muc tieu; dung
+   chon: ['tep a']; hoan: ['tep b', 'tep c']
+
+## 4. So sanh ngat: S / T dung bang nguong thi van chon tiep
+   xet tep e (ti le rieng 0.6000): S / T truoc buoc = 0.8000 -> chon; T con 160
+   xet tep f (ti le rieng 1.0000): S / T truoc buoc = 1.0000 -> da dat muc tieu; dung
+   chon: ['tep e']; hoan: []
+   (160 / 200 = 0.8 khong lon hon 0.8 nen tep e duoc chon)
+
+## 5. Nguong khac
+   nguong 0.5: chon [], hoan ['tep 1']
+   nguong 0.9: chon ['tep 1', 'tep 2'], hoan []
+   nguong 1.0: chon ['tep 1', 'tep 2', 'tep 3'], hoan []
+
+# ===== ancient.py =====
+# Nguong ancient: TINH TAY kiem bang Python theo cong thuc cua ma; max_root la so do sach tu dat (vi du minh hoa).
+# quy tac: agave:accounts-db/src/accounts_db.rs:1164-1178, :3673-3679, :2210-2229; do lech 100.000 [agave:accounts-db/src/accounts_db.rs:254]; 432.000 slot moi epoch [sdk:clock/src/lib.rs:114]
+
+## 1. Vi du cua chuong
+max_root = 480.893.299: 480.893.299 + 100.000 - 431.999 = 480.561.300
+oldest_non_ancient = 480.561.300; slot nho hon 480.561.300 la ancient, tuc cu hon max_root tu 332.000 slot tro len
+khoang khong ancient = max_root - oldest_non_ancient = 331.999 slot = 18.44 gio voi slot 200 ms
+
+## 2. Cac truong hop bien
+max_root 480.893.299, tat do lech (None): oldest_non_ancient = 480.461.300
+max_root 480.893.299, do lech 0: oldest_non_ancient = 480.461.300
+max_root 480.893.299, do lech 500.000 > mot epoch: oldest_non_ancient = 480.893.299
+max_root 100.000, max_root nho: oldest_non_ancient = 0
+(do lech lon hon mot epoch: ket qua bi chan boi max_root, nguong bi chan boi max_root, moi slot nho hon max_root deu la ancient;
+ max_root nho: phep tru bao hoa ve 0, chua co slot ancient)
+
+## 3. Kich thuoc ly tuong cua tep gop (tong byte song la SO MINH HOA)
+gia tri khoi dau trong ma: 134.217.728 byte = 128 MiB [agave:accounts-db/src/ancient_append_vecs.rs:745], bi tinh lai moi luot
+tong byte song cua tep ancient = 1.000.000.000: max(1.000.000.000 x 2 / 100.000, 100.000) = 100.000 byte; tep da dat 80% = 80.000 byte va khong can thu nho thi duoc bo qua
+tong byte song cua tep ancient = 100.000.000.000: max(100.000.000.000 x 2 / 100.000, 100.000) = 2.000.000 byte; tep da dat 80% = 1.600.000 byte va khong can thu nho thi duoc bo qua
+tong byte song cua tep ancient = 500.000.000.000: max(500.000.000.000 x 2 / 100.000, 100.000) = 10.000.000 byte; tep da dat 80% = 8.000.000 byte va khong can thu nho thi duoc bo qua
+DEFAULT_ANCIENT_STORAGE_IDEAL_SIZE = 100.000 la BYTE (can duoi), khong phai so slot

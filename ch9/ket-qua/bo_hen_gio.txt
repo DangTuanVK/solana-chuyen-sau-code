@@ -1,0 +1,55 @@
+== 1. Hang so (agave:votor/src/common.rs)
+DELTA = 250 ms
+DELTA_TIMEOUT = 400 ms
+DELTA_STANDSTILL = 10000 ms
+SAFE_TO_NOTAR_MIN_NOTARIZE_ONLY = Fraction { numerator: 40, denominator: 100 }
+SAFE_TO_NOTAR_MIN_NOTARIZE_FOR_NOTARIZE_OR_SKIP = Fraction { numerator: 20, denominator: 100 }
+SAFE_TO_NOTAR_MIN_NOTARIZE_AND_SKIP = Fraction { numerator: 60, denominator: 100 }
+SAFE_TO_SKIP_THRESHOLD = Fraction { numerator: 40, denominator: 100 }
+MAX_NOTAR_FALLBACK_BLOCKS = 4
+Bank cua cum mo phong: ns_per_slot_at_slot(8) = 200000000 ns (delta_block va delta_first_fec_set ma handle_parent_ready_event dung)
+Bank kiem thu mac dinh (khong sua genesis): ns_per_slot = 300000000 ns
+
+== 2. Lich het gio cua cua so slot 8..11 theo may trang thai TimerState (timers.rs:88-160)
+T la luc dat hen gio (xu ly ParentReady). TimeoutCrashedLeader(s) tai T + delta_timeout + delta_first_fec_set;
+Timeout(s + i) tai T + delta_timeout + (i + 1) * delta_block, i = 0..3.
+  mang chinh, delta_block = 200 ms: TimeoutCrashedLeader(8) 600 ms; Timeout(8) 600 ms; Timeout(9) 800 ms; Timeout(10) 1000 ms; Timeout(11) 1200 ms
+  sach trang, delta_block = 400 ms: TimeoutCrashedLeader(8) 800 ms; Timeout(8) 800 ms; Timeout(9) 1200 ms; Timeout(10) 1600 ms; Timeout(11) 2000 ms
+
+== 3. He so gian khi dung yen: 1,05^w, w = so cua so ke tu slot dung yen (cong thuc cua timers.rs:19-32)
+cot: w | he so | delta_timeout (ms) | Timeout cua bon slot voi delta_block = 200 ms (ms)
+    0 |       1.000000 |        400.000 | 600.000, 800.000, 1000.000, 1200.000
+    1 |       1.050000 |        420.000 | 620.000, 820.000, 1020.000, 1220.000
+    2 |       1.102500 |        441.000 | 641.000, 841.000, 1041.000, 1241.000
+    5 |       1.276282 |        510.513 | 710.513, 910.513, 1110.513, 1310.513
+   10 |       1.628895 |        651.558 | 851.558, 1051.558, 1251.558, 1451.558
+   20 |       2.653298 |       1061.319 | 1261.319, 1461.319, 1661.319, 1861.319
+   50 |      11.467400 |       4586.960 | 4786.960, 4986.960, 5186.960, 5386.960
+  100 |     131.501258 |      52600.503 | 52800.503, 53000.503, 53200.503, 53400.503
+  150 |    1507.977496 |     603190.998 | 603390.998, 603590.998, 603790.998, 603990.998
+  186 |    8733.928394 |    3493571.358 | 3493771.358, 3493971.358, 3494171.358, 3494371.358
+  187 |    9170.624814 |    3600000.000 | 3600200.000, 3600400.000, 3600600.000, 3600800.000
+  200 |   17292.580815 |    3600000.000 | 3600200.000, 3600400.000, 3600600.000, 3600800.000
+so cua so nho nhat de delta_timeout cham tran 3.600 s: w = 187 (400 ms x 1,05^186 = 3493.6 s; x 1,05^187 = 3668.2 s truoc khi chan)
+thoi gian that de di het 187 cua so khong tinh o day (moi cua so dai them 5 %)
+chia nguyen: slot 8 + 4w + 3 van thuoc cua so w: he_so(11, Some(8)) = 1; he_so(12, Some(8)) = 1.05
+
+== 4. [do] TimerManager that (dong ho that; so do thay doi vai phan nghin giay giua cac lan chay)
+ [do] cua so 8..11, khong dung yen, delta_block = 200 ms: du kien delta_timeout = 400.0 ms
+ [do]   TimeoutCrashedLeader(8)    do    600.2 ms | du kien   600.0 ms | lech   0.2 ms
+ [do]   Timeout(8)                 do    600.2 ms | du kien   600.0 ms | lech   0.2 ms
+ [do]   Timeout(9)                 do    800.2 ms | du kien   800.0 ms | lech   0.2 ms
+ [do]   Timeout(10)                do   1000.2 ms | du kien  1000.0 ms | lech   0.2 ms
+ [do]   Timeout(11)                do   1200.2 ms | du kien  1200.0 ms | lech   0.2 ms
+ [do] cua so 8..11, khong dung yen, delta_block = 400 ms: du kien delta_timeout = 400.0 ms
+ [do]   TimeoutCrashedLeader(8)    do    800.2 ms | du kien   800.0 ms | lech   0.2 ms
+ [do]   Timeout(8)                 do    800.2 ms | du kien   800.0 ms | lech   0.2 ms
+ [do]   Timeout(9)                 do   1200.1 ms | du kien  1200.0 ms | lech   0.1 ms
+ [do]   Timeout(10)                do   1600.2 ms | du kien  1600.0 ms | lech   0.2 ms
+ [do]   Timeout(11)                do   2000.1 ms | du kien  2000.0 ms | lech   0.1 ms
+ [do] cua so 88..91, dung yen tu slot 8 (w = 20), delta_block = 200 ms: du kien delta_timeout = 1061.3 ms
+ [do]   TimeoutCrashedLeader(88)   do   1261.5 ms | du kien  1261.3 ms | lech   0.2 ms
+ [do]   Timeout(88)                do   1261.5 ms | du kien  1261.3 ms | lech   0.2 ms
+ [do]   Timeout(89)                do   1461.5 ms | du kien  1461.3 ms | lech   0.2 ms
+ [do]   Timeout(90)                do   1661.6 ms | du kien  1661.3 ms | lech   0.3 ms
+ [do]   Timeout(91)                do   1861.5 ms | du kien  1861.3 ms | lech   0.2 ms

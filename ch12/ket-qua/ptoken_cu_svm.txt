@@ -1,0 +1,35 @@
+# CU that cua p-token tren SVM cua Agave v4.5.0 (solana-sbpf 0.27.0), dat canh so mau SIMD-0266
+# Dia chi/so lieu nhu kich_ban.py. CU 'thuan' = so chuong trinh Token tu bao trong nhat ky.
+
+== p-token mang chinh (SBPF v0) (108600 byte)
+  lenh                    CU that     SIMD-0266 (CU)     nguon SIMD
+  Transfer                     76                 76       dong 126
+  TransferChecked             105                105       dong 127
+  MintTo                      120                119       dong 159
+  Approve                     123                124       dong 143
+  CloseAccount                120                120       dong 147
+  --- Batch (lenh 255): giam chi phi CPI CO SO, khong giam phi giao dich ---
+  CU token cua Batch[Transfer, Transfer]          : 371 CU
+  CU token cua hai Transfer roi (cong hai lan)    : 152 CU
+  O MUC GIAO DICH (goi truc tiep, khong CPI): Batch KHONG re hon (them chi phi phan tich
+    header va dieu phoi noi bo); loi the cua Batch nam o CHI PHI CPI CO SO.
+  Khi mot chuong trinh goi token hai lan: hai CPI ton 2 x invoke_units (chuong 5: 946 CU/CPI)
+    = 1892 CU co so; mot Batch chi mot CPI = 946 CU co so -> tiet kiem ~946 CU (bai tap 4).
+
+== p-token tu bien dich (SBPF v3) (116384 byte)
+  lenh                    CU that     SIMD-0266 (CU)     nguon SIMD
+  Transfer                     78                 76       dong 126
+  TransferChecked             115                105       dong 127
+  MintTo                      132                119       dong 159
+  Approve                     123                124       dong 143
+  CloseAccount                125                120       dong 147
+  --- Batch (lenh 255): giam chi phi CPI CO SO, khong giam phi giao dich ---
+  CU token cua Batch[Transfer, Transfer]          : 363 CU
+  CU token cua hai Transfer roi (cong hai lan)    : 156 CU
+  O MUC GIAO DICH (goi truc tiep, khong CPI): Batch KHONG re hon (them chi phi phan tich
+    header va dieu phoi noi bo); loi the cua Batch nam o CHI PHI CPI CO SO.
+  Khi mot chuong trinh goi token hai lan: hai CPI ton 2 x invoke_units (chuong 5: 946 CU/CPI)
+    = 1892 CU co so; mot Batch chi mot CPI = 946 CU co so -> tiet kiem ~946 CU (bai tap 4).
+
+# Ghi chu: CU 'thuan' khop so cot 'p-token - logs' cua SIMD vi ca hai deu khong tinh phan
+# nap/giai ma giao dich; bản mạng chính khong bat logging nen giong cot do.

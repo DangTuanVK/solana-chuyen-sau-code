@@ -1,0 +1,9 @@
+# nguon: https://api.mainnet-beta.solana.com; slot 484500642; epoch 1121; lay luc 22/12/2026 06:34 UTC
+alpenglow: chu=Feature1111... lamport=12.932.462 du_lieu=0100ac651b00000000 -> bat o slot 459.648.000 = 1064 x 432.000 + 0
+reduce_slot_time_to_350ms: chu=Feature1111... lamport=953.520 du_lieu=01800a3d1a00000000 -> bat o slot 440.208.000 = 1019 x 432.000 + 0
+reduce_slot_time_to_300ms: chu=Feature1111... lamport=953.520 du_lieu=018068571a00000000 -> bat o slot 441.936.000 = 1023 x 432.000 + 0
+reduce_slot_time_to_250ms: chu=Feature1111... lamport=695.960 du_lieu=01001aad1a00000000 -> bat o slot 447.552.000 = 1036 x 432.000 + 0
+reduce_slot_time_to_200ms: chu=Feature1111... lamport=695.960 du_lieu=010092161b00000000 -> bat o slot 454.464.000 = 1052 x 432.000 + 0
+raise_block_limits_to_100m: chu=Feature1111... lamport=953.520 du_lieu=01801ffb1900000000 -> bat o slot 435.888.000 = 1009 x 432.000 + 0
+set_lamports_per_byte_to_1322: chu=11111111111... lamport=695.960 du_lieu=(rong) -> khong phai tai khoan Feature, chua dang ky
+enable_loader_v4: khong co tai khoan

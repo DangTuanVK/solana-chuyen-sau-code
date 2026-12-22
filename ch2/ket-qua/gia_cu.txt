@@ -1,0 +1,46 @@
+# Gia CU cua syscall mat ma, Agave v4.5.0; 50 hang so da doi chieu voi execution_budget.rs
+# Trang thai cong: phan-tich/cong-tinh-nang.txt, lay luc slot 484308550 epoch 1121 (22/12/2026)
+
+syscall                                      | cong thuc CU                                         | vi du                                                      | da bat tren mang chinh
+sol_sha256                                   | 85 + tong max(10, len div 2) tren tung lat           | 32 byte: 101; 64 byte: 117; 200 byte: 185; 1000 byte: 585  | co (khong qua cong)
+sol_keccak256                                | 85 + tong max(10, len div 2) tren tung lat           | nhu sol_sha256                                             | co (khong qua cong)
+sol_sha512                                   | 85 + tong max(10, len div 2) tren tung lat           | nhu sol_sha256                                             | co (enable_sha512_syscall, epoch 1103, slot 476.496.000)
+sol_blake3                                   | 85 + tong max(10, len div 2) tren tung lat           | nhu sol_sha256                                             | CHUA (blake3_syscall_enabled chua dang ky)
+sol_create_program_address                   | 1.500                                                | 1.500                                                      | co (khong qua cong)
+sol_try_find_program_address                 | 1.500 * so lan thu                                   | 1 lan: 1.500; 2 lan: 3.000; 13 lan: 19.500; het 255 bump: 384.000 | co (khong qua cong)
+sol_secp256k1_recover                        | 25.000                                               | 25.000                                                     | co (khong qua cong)
+sol_curve_validate_point Edwards             | hang so                                              | 159                                                        | co (curve25519_syscall_enabled, epoch 637, slot 275.184.000)
+sol_curve_group_op Edwards cong/tru/nhan     | hang so                                              | 473 / 475 / 2.177                                          | co (curve25519_syscall_enabled, epoch 637, slot 275.184.000)
+sol_curve_multiscalar_mul Edwards            | 2.273 + 758 * (n - 1), n <= 512                      | n=1: 2.273; n=2: 3.031; n=10: 9.095; n=512: 389.611        | co (curve25519_syscall_enabled, epoch 637, slot 275.184.000)
+sol_curve_validate_point Ristretto           | hang so                                              | 169                                                        | co (curve25519_syscall_enabled, epoch 637, slot 275.184.000)
+sol_curve_group_op Ristretto cong/tru/nhan   | hang so                                              | 521 / 519 / 2.208                                          | co (curve25519_syscall_enabled, epoch 637, slot 275.184.000)
+sol_curve_multiscalar_mul Ristretto          | 2.303 + 788 * (n - 1), n <= 512                      | n=1: 2.303; n=2: 3.091; n=10: 9.395; n=512: 404.971        | co (curve25519_syscall_enabled, epoch 637, slot 275.184.000)
+sol_curve_group_op BLS12-381 G1 cong/tru/nhan | hang so                                              | 128 / 129 / 4.627                                          | co (enable_bls12_381_syscall, epoch 986, slot 425.952.004)
+sol_curve_decompress BLS12-381 G1            | hang so                                              | 2.100                                                      | co (enable_bls12_381_syscall, epoch 986, slot 425.952.004)
+sol_curve_validate_point BLS12-381 G1        | hang so                                              | 1.565                                                      | co (enable_bls12_381_syscall, epoch 986, slot 425.952.004)
+sol_curve_group_op BLS12-381 G2 cong/tru/nhan | hang so                                              | 203 / 204 / 8.255                                          | co (enable_bls12_381_syscall, epoch 986, slot 425.952.004)
+sol_curve_decompress BLS12-381 G2            | hang so                                              | 3.050                                                      | co (enable_bls12_381_syscall, epoch 986, slot 425.952.004)
+sol_curve_validate_point BLS12-381 G2        | hang so                                              | 1.968                                                      | co (enable_bls12_381_syscall, epoch 986, slot 425.952.004)
+sol_curve_pairing_map BLS12-381              | 25.445 + 13.023 * (k - 1), k <= 8                    | 1 cap: 25.445; 2 cap: 38.468; 8 cap: 116.606               | co (enable_bls12_381_syscall, epoch 986, slot 425.952.004)
+sol_curve_group_op secp256r1 cong/tru/nhan   | hang so                                              | 520 / 520 / 9.000                                          | CHUA (secp256r1_syscall_enabled chua dang ky)
+sol_curve_multiscalar_mul secp256r1          | 9.000 + 3.800 * (n - 1)                              | n=1: 9.000; n=2: 12.800                                    | CHUA (secp256r1_syscall_enabled chua dang ky)
+sol_curve_validate_point/decompress secp256r1 | hang so                                              | 20 / 610                                                   | CHUA (secp256r1_syscall_enabled chua dang ky)
+sol_alt_bn128_group_op G1 cong/nhan          | hang so                                              | 334 / 3.840                                                | co (enable_alt_bn128_syscall, epoch 638, slot 275.616.000)
+sol_alt_bn128_group_op G2 cong/nhan          | hang so                                              | 535 / 15.670                                               | co (enable_alt_bn128_g2_syscalls, epoch 985, slot 425.520.000)
+sol_alt_bn128_group_op ghep cap              | 36.364 + 12.121 * (k - 1) + 85 + 192 * k + 32        | 1 cap: 36.673; 2 cap: 48.986; 4 cap: 73.612                | co (enable_alt_bn128_syscall, epoch 638, slot 275.616.000)
+sol_alt_bn128_group_op ma little-endian      | nhu ma big-endian                                    |                                                            | co (alt_bn128_little_endian, epoch 984, slot 425.088.000)
+sol_alt_bn128_compression G1 nen/giai nen    | 100 + hang so                                        | 130 / 498                                                  | co (enable_alt_bn128_compression_syscall, epoch 641, slot 276.912.000)
+sol_alt_bn128_compression G2 nen/giai nen    | 100 + hang so                                        | 186 / 13.710                                               | co (enable_alt_bn128_compression_syscall, epoch 641, slot 276.912.000)
+sol_poseidon                                 | 61 * n^2 + 542, n <= 12                              | n=1: 603; n=2: 786; n=3: 1.091; n=12: 9.326                | co (enable_poseidon_syscall, epoch 644, slot 278.208.000)
+sol_big_mod_exp                              | 50 + chi phi theo do dai (de chuong 13)              |                                                            | CHUA (enable_big_mod_exp_syscall chua dang ky)
+
+== Vi du bam nhieu lat
+SHA-256 khong lat nao: 85 ; mot lat 0 byte: 95 ; mot lat 19 byte: 95 ; mot lat 20 byte: 95 ; mot lat 22 byte: 96
+SHA-256 hai lat 32 byte: 117 ; mot lat 64 byte: 117
+SHA-256 bon lat cua mot PDA (5 + 1 + 32 + 21 byte, tinh bang sol_sha256): 131 ; so voi sol_create_program_address: 1500
+
+== Bai toan: so cap BN254 toi da trong 1.400.000 CU (mot loi goi, chua ke chi phi lenh)
+k = 111: 1.391.103 CU; k = 112: 1.403.416 CU
+gia moi cap them: 12.313 CU (12.121 + 192)
+BLS12-381: toi da 8 cap moi loi goi = 116.606 CU; so loi goi 8 cap trong 1.400.000 CU: 12
+kiem chu ky BLS (2 cap) bang syscall: 38.468 CU; Groth16 tren BN254 (4 cap): 73.612 CU

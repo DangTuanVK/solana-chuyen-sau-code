@@ -1,0 +1,36 @@
+# phan_vung
+## 1. So khoi chia thuong: cong thuc clamp(ceil(N / 2.048), 1, max(so slot cua epoch / 10, 1))
+N | so khoi (epoch 432.000 slot) | thoi gian o 200 ms moi khoi (s)
+1 | 1 | 0,2
+2.048 | 1 | 0,2
+2.049 | 2 | 0,4
+4.097 | 3 | 0,6
+1.000.000 | 489 | 97,8
+2.000.000 | 977 | 195,4
+88.473.600 | 43.200 | 8640,0
+88.473.601 | 43.200 | 8640,0
+200.000.000 | 43.200 | 8640,0
+(tran 43.200 khoi ung voi N > 43.200 x 2.048 = 88.473.600)
+
+## 2. Bank that: N tai khoan stake nhan thuong, vuot ranh gioi epoch 1 -> 2
+so slot moi epoch | N | num_partitions cua sysvar EpochRewards | cong thuc | so muc thuong Staking o cac khoi sau khoi dau epoch | du doan bang EpochRewardsHasher | total_rewards | distributed_rewards cuoi | active cuoi
+432.000 | 5 | 1 | 1 | [5, 0] | [5] | 87.535.819.285.328 | 202.629.209 | false
+432.000 | 2.048 | 1 | 1 | [2048, 0] | [2048] | 87.714.653.999.102 | 203.042.297 | false
+432.000 | 2.049 | 2 | 2 | [1012, 1037, 0] | [1012, 1037] | 87.714.741.534.449 | 203.042.500 | false
+432.000 | 4.097 | 3 | 3 | [1378, 1322, 1397, 0] | [1378, 1322, 1397] | 87.894.013.924.958 | 203.454.889 | false
+32 | 8.193 | 3 | 3 | [2780, 2708, 2705, 0] | [2780, 2708, 2705] | 6.543.046.364 | 204.469.096 | false
+(moi dong: khoi thu k sau khoi dau epoch chia phan vung k - 1; khoi cuoi cung trong danh sach khong con phan vung nao)
+
+## 3. EpochRewardsHasher: SipHash-1-3 (khoa 0) tren parent_blockhash || dia chi; phan vung = floor(p x h / 2^64)
+parent_blockhash = SHA-256("ch10 parent_blockhash") = 0bb3a82e2625f78b3d60e01fb3854f775a889f92ee3d52e3f1201b06a119cd9b
+dia chi | hex | h (u64) | p = 2 | p = 489 | p = 43.200
+stake A | 3ef08959033028c8fc6fc6d491a12548e78df6aefb2d7c2c190c3f78cef3f50b | 5499182123803340830 | 0 | 145 | 12878
+stake B | c050c5637a44fa8629fff3cccce2300cb362a63d99d95fc54145266f4332445a | 3265658731579788615 | 0 | 86 | 7647
+stake C | 2012cb90ca60e8e5d8daf66e2272d2233e0486d557e8c66141ed8920177d7eb7 | 563404382328186156 | 0 | 14 | 1319
+stake D | f80cccdce4ae1c07ae208a2adf99a310ae4207e0306fa0236110b06827bbb8d0 | 14311119203150058699 | 1 | 379 | 33514
+stake E | 9f49439e9db095bc4111ed25d35795d831bc55a047f4b1d7f6aee3777bb41220 | 2406295966982904763 | 0 | 63 | 5635
+32 byte 0x00 | 0000000000000000000000000000000000000000000000000000000000000000 | 12483919661617414856 | 1 | 330 | 29235
+32 byte 0x01 | 0101010101010101010101010101010101010101010101010101010101010101 | 4443849192977270351 | 0 | 117 | 10406
+32 byte 0xff | ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff | 5923707986944105056 | 0 | 157 | 13872
+phan vung tinh bang floor(p x h / 2^64) trung voi EpochRewardsHasher::hash_address_to_partition o moi dong: dung
+100.000 dia chi tat dinh vao 489 phan vung: nho nhat 159, lon nhat 250, trung binh 204,5

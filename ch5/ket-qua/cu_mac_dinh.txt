@@ -1,0 +1,80 @@
+# CU mac dinh va phi CU cua CPI, tinh theo ma Agave v4.5.0
+  CU_LENH_BUILTIN    =     3.000  agave:program-runtime/src/execution_budget.rs:34
+  CU_LENH_THUONG     =   200.000  agave:program-runtime/src/execution_budget.rs:31
+  CU_TOI_DA          = 1.400.000  agave:program-runtime/src/execution_budget.rs:26
+  CU_GOI_CHEO        =       946  agave:program-runtime/src/execution_budget.rs:21
+  BYTE_MOI_CU        =       250  agave:program-runtime/src/execution_budget.rs:239
+  CO_ACCOUNT_META    =        34  agave:program-runtime/src/cpi.rs:808
+  CO_ACCOUNT_INFO    =        80  agave:program-runtime/src/cpi.rs:69
+  CU_DAN_XUAT_PDA    =     1.500  agave:program-runtime/src/execution_budget.rs:234
+  CU_SYSTEM          =       150  agave:programs/system/src/system_processor.rs:317
+  CU_COMPUTE_BUDGET  =       150  agave:programs/compute-budget/src/lib.rs:4
+  CU_VOTE            =     2.100  agave:programs/vote/src/vote_processor.rs:84
+  CU_LOADER_V3       =     2.370  agave:programs/bpf_loader/src/lib.rs:39
+  CU_LOADER_V2       =       570  agave:programs/bpf_loader/src/lib.rs:35
+  CU_LOADER_V1       =     1.140  agave:programs/bpf_loader/src/lib.rs:37
+
+== 1. Bang chuong trinh duoc cap 3.000 CU moi lenh (agave:builtins-default-costs/src/lib.rs:94-120)
+khong di tru (8): system_program, compute_budget, bpf_loader_upgradeable, bpf_loader_deprecated, bpf_loader, loader_v4, secp256k1_program, ed25519_program
+di tru: vote, cong bls_pubkey_management_in_vote_account: da bat, slot 431.568.000, epoch 999 -> mot lenh vote duoc cap 200.000 CU
+khong co trong bang (duoc cap 200.000 CU): zk_elgamal_proof_program, secp256r1_program, moi chuong trinh SBF
+CU tieu thu thuc te khi chay: system 150, compute_budget 150, vote 2.100, loader v3 2.370, loader v2 570, loader v1 1.140; precompile khong tru CU (process_precompile, invoke_context.rs:614-627)
+
+== 2. Gioi han CU mac dinh (khong co SetComputeUnitLimit) = min(3.000 x n_builtin + 200.000 x n_thuong, 1.400.000)
+G1: 1 lenh System                                                      1 x 3.000 + 0 x 200.000 =     3.000
+1 lenh System + 1 lenh SBF                                             1 x 3.000 + 1 x 200.000 =   203.000
+SetComputeUnitPrice + 2 lenh SBF                                       1 x 3.000 + 2 x 200.000 =   403.000
+SetComputeUnitPrice + SetLoadedAccountsDataSizeLimit + 1 lenh System   3 x 3.000 + 0 x 200.000 =     9.000
+bai toan 2: 2 lenh ComputeBudget + 1 lenh System + 2 lenh SBF          3 x 3.000 + 2 x 200.000 =   409.000
+1 lenh Vote (cong SIMD-0387 da bat)                                    0 x 3.000 + 1 x 200.000 =   200.000
+1 lenh zk-elgamal-proof                                                0 x 3.000 + 1 x 200.000 =   200.000
+1 lenh ed25519 + 1 lenh SBF                                            1 x 3.000 + 1 x 200.000 =   203.000
+1 lenh secp256r1 + 1 lenh SBF                                          0 x 3.000 + 2 x 200.000 =   400.000
+7 lenh SBF                                                             0 x 3.000 + 7 x 200.000 = 1.400.000
+8 lenh SBF                                                             0 x 3.000 + 8 x 200.000 = 1.600.000 -> chan 1.400.000
+64 lenh System                                                         64 x 3.000 + 0 x 200.000 =   192.000
+doi chieu: 1 lenh Vote khi cong SIMD-0387 chua bat = 3.000
+G2 cua vi du xuyen suot (2 lenh ComputeBudget + 1 lenh System):
+  neu mot trong hai lenh la SetComputeUnitLimit(L): gioi han = min(L, 1.400.000), khong dung cong thuc mac dinh
+  neu khong lenh nao la SetComputeUnitLimit: gioi han = 9.000
+  CU tieu thu: 2 x 150 + 150 = 450 (khop 450 CU cua svm-thu)
+
+== 3. Phi CU cua rieng mot CPI
+bai toan 2: CPI toi System Program (lenh Transfer: 12 byte du lieu, 2 AccountMeta), 3 AccountInfo, hai tai khoan 165 va 82 byte:
+    946 + (floor(12/250) + floor(2x34/250) = 0) + (floor(3x80/250) = 0) + (floor(165/250) + floor(82/250) = 0) = 946 CU
+    cong 150 CU cua System Program: 1.096 CU cho ca loi goi
+nhu tren, mot tai khoan dai 10.000 byte:
+    946 + (floor(12/250) + floor(2x34/250) = 0) + (floor(3x80/250) = 0) + (floor(10.000/250) + floor(82/250) = 40) = 986 CU
+    them 40 CU so voi truong hop truoc
+cac nguong lam tron:
+  4 AccountInfo (320 byte):
+    946 + (floor(0/250) + floor(0x34/250) = 0) + (floor(4x80/250) = 1) + (0 = 0) = 947 CU
+  7 AccountMeta (238 byte):
+    946 + (floor(0/250) + floor(7x34/250) = 0) + (floor(0x80/250) = 0) + (0 = 0) = 946 CU
+  8 AccountMeta (272 byte):
+    946 + (floor(0/250) + floor(8x34/250) = 1) + (floor(0x80/250) = 0) + (0 = 0) = 947 CU
+  du lieu lenh 249 byte:
+    946 + (floor(249/250) + floor(0x34/250) = 0) + (floor(0x80/250) = 0) + (0 = 0) = 946 CU
+  du lieu lenh 250 byte:
+    946 + (floor(250/250) + floor(0x34/250) = 1) + (floor(0x80/250) = 0) + (0 = 0) = 947 CU
+  du lieu lenh 10.240 byte (toi da):
+    946 + (floor(10.240/250) + floor(0x34/250) = 40) + (floor(0x80/250) = 0) + (0 = 0) = 986 CU
+  255 AccountMeta + 255 AccountInfo:
+    946 + (floor(0/250) + floor(255x34/250) = 34) + (floor(255x80/250) = 81) + (0 = 0) = 1.061 CU
+  mot tai khoan 10 MiB:
+    946 + (floor(0/250) + floor(1x34/250) = 0) + (floor(1x80/250) = 0) + (floor(10.485.760/250) = 41.943) = 42.889 CU
+bang theo do dai du lieu tai khoan (1 tai khoan, 1 AccountMeta, 1 AccountInfo, du lieu lenh 8 byte):
+           0 byte ->    946 CU
+         165 byte ->    946 CU
+         249 byte ->    946 CU
+         250 byte ->    947 CU
+       1.000 byte ->    950 CU
+      10.000 byte ->    986 CU
+     100.000 byte ->  1.346 CU
+   1.048.576 byte ->  5.140 CU
+  10.485.760 byte -> 42.889 CU
+
+== 4. Dan xuat PDA trong chuong trinh
+sol_create_program_address: 1.500 CU moi lan goi (agave:syscalls/src/lib.rs:819-822)
+sol_try_find_program_address: 1.500 CU moi bump thu (agave:syscalls/src/lib.rs:859-862 va vong lap sau do); bump tim thay sau k lan thu ton k x 1.500 CU
+ky thay qua invoke_signed khong tru 1.500 CU: translate_signers goi Pubkey::create_program_address phia may chu (cpi.rs:770), khong qua syscall

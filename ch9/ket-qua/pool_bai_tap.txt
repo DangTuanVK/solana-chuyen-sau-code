@@ -1,0 +1,70 @@
+# MO PHONG CUA SACH (Python): bang va loi giai kiem bang chuong trinh, chep quy tac tu ma Agave v4.5.0.
+# Vi du: A=30, B=25, C=20, D=15, E=10, W = 100.
+
+## Bang phieu mau thuan (bls-sigverify/src/vote_pool.rs:44-153), doc bang cach chay BoLocMauThuan
+# hang: phieu da co cua cung mot nut trong slot; cot: phieu den. nhan = duoc giu; Dup = Duplicate (bo, khong cam);
+# INV = Invalid (bo va cam ket noi 10 giay, bls_sigverifier.rs:541-548). b, b', b1..b3 la cac khoi khac nhau.
+da co                           Notarize(b)   NotarFb(b)         Skip       SkipFb     Finalize
+(chua co phieu)                        nhan         nhan         nhan         nhan         nhan
+Notarize(b)                             Dup          INV          INV         nhan         nhan
+Notarize(b')                            INV         nhan          INV         nhan         nhan
+NotarizeFallback(b)                     INV          Dup         nhan         nhan          INV
+NotarizeFallback(b')                   nhan         nhan         nhan         nhan          INV
+3 NotarizeFallback(b1..b3)             nhan          INV         nhan         nhan          INV
+Skip                                    INV         nhan          Dup          INV          INV
+SkipFallback                           nhan         nhan          INV          Dup          INV
+Finalize                               nhan          INV          INV          INV          Dup
+Notarize(b) + Finalize                  Dup          INV          INV          INV          Dup
+Notarize(b) + SkipFallback              Dup          INV          INV          Dup          INV
+Skip + NotarizeFallback(b)              INV          Dup          Dup          INV          INV
+Genesis(g)                              INV          INV          INV          INV          INV
+cap phieu don (x truoc y) va (y truoc x) cho ket qua khac nhau: 0 cap tren 42 cap co thu tu -> voi hai phieu, ket qua khong phu thuoc thu tu den
+cap phieu cung ton tai duoc (11 cap): Notarize(b) + NotarizeFallback(b'); Notarize(b) + SkipFallback(8); Notarize(b) + Finalize(8); Notarize(b') + NotarizeFallback(b); Notarize(b') + SkipFallback(8); Notarize(b') + Finalize(8); NotarizeFallback(b) + NotarizeFallback(b'); NotarizeFallback(b) + Skip(8); NotarizeFallback(b) + SkipFallback(8); NotarizeFallback(b') + Skip(8); NotarizeFallback(b') + SkipFallback(8)
+
+## Bai tap 1 (kich ban 2): xem ket-qua/kich_ban_2.txt
+D bo Skip(8) truoc; khi notar(b) = 55 >= 40, pool cua D phat SafeToNotar(b); D bo NotarizeFallback(b);
+b duoc chot cham bang Notarize(b) 75 va Finalize(8) 75 cua A, B, C. D khong bo Finalize (bad_window).
+
+## Bai tap 2: phan bo phieu vong mot de SafeToNotar(b) thoa nho dieu kien (ii) ma khong thoa (i)
+# moi nut chon mot trong: N = Notarize(b), N' = Notarize(b'), S = Skip, - = chua bo phieu
+so phan bo thoa (tren 4^5 = 1024): 123; notar(b) nhan cac gia tri [20, 25, 30, 35]
+  A:N, B:S, C:S, D:S, E:S -> notar(b) = 30 (>= 20, < 40), skip = 70, tong 100 >= 60; nut nhan su kien: BCDE
+  A:S, B:N, C:S, D:S, E:N -> notar(b) = 35 (>= 20, < 40), skip = 65, tong 100 >= 60; nut nhan su kien: ACD
+  A:S, B:N, C:S, D:S, E:S -> notar(b) = 25 (>= 20, < 40), skip = 75, tong 100 >= 60; nut nhan su kien: ACDE
+  A:S, B:S, C:N, D:N, E:S -> notar(b) = 35 (>= 20, < 40), skip = 65, tong 100 >= 60; nut nhan su kien: ABE
+  A:S, B:S, C:N, D:S, E:N -> notar(b) = 30 (>= 20, < 40), skip = 70, tong 100 >= 60; nut nhan su kien: ABD
+  A:S, B:S, C:N, D:S, E:S -> notar(b) = 20 (>= 20, < 40), skip = 80, tong 100 >= 60; nut nhan su kien: ABDE
+loi giai dua vao sach: B notarize b (25); A, C, D, E skip (75): 25 >= 20, 25 < 40, 25 + 75 = 100 >= 60.
+
+## Bai tap 3: NotarizeFallback(b) va Notarize(b) cua cung mot nut, hai thu tu
+NotarizeFallback(b) truoc, Notarize(b) sau: phieu sau la Invalid (vote_pool.rs:116)
+Notarize(b) truoc, NotarizeFallback(b) sau: phieu sau la Invalid (vote_pool.rs:144-148)
+Hai thu tu cho cung ket qua: phieu den sau bi danh Invalid, nguoi gui bi cam ket noi 10 giay; phieu den truoc
+van duoc giu. Khac nhau chi o phieu nao duoc dem: thu tu thu nhat giu phieu du phong, thu tu thu hai giu phieu
+notarize (duoc tinh vao notar(b) va vao chung chi Notarize/FinalizeFast).
+So sanh: Notarize(b') roi NotarizeFallback(b): nhan; phieu NotarizeFallback thu tu: Invalid.
+
+## Bai tap 4: neu b co chung chi chot nhanh thi khong khoi b' khac cung slot co chung chi notar-fallback
+# kiem bang liet ke tren vi du: tap Byzantine F co co phan < 20 (nut Byzantine bo moi loai phieu, ke ca hai
+# phieu notarize); moi nut dung bo dung mot phieu vong mot (Bo de 20) trong N(b), N(b'), Skip.
+tap F xet: ['(rong)', 'D', 'E'] (co phan [0, 15, 10])
+so cau hinh co notar(b) >= 80: 17; truong hop xau nhat: F = D, notar(b') = 35, skip = 15, SafeToNotar(b') = khong; co phan toi da cho chung chi NotarizeFallback(b') = 35 < 60
+Lap luan tong quat (sach trang, Bo de 21): notar(b) >= 80 va f < 20 nen cac nut dung da notarize b giu hon 60;
+phan con lai (ke ca Byzantine) duoi 40, nen notar(b') < 40 va skip + notar(b') < 40 < 60: SafeToNotar(b') khong
+the phat o nut dung; phieu cho b' chi con notar(b') va phieu cua Byzantine, tong duoi 40 < 60.
+
+## Bang giao quorum: co phan giao toi thieu cua hai chung chi
+# cong thuc: |Q1 giao Q2| >= t1 + t2 - 100; cot 'vi du' la gia tri nho nhat tren moi cap tap con cua A-E dat nguong.
+# Co phan Byzantine < 20; trong vi du, tap Byzantine lon nhat la {D} = 15.
+cap chung chi                                t1+t2-100  vi du  ket luan
+FinalizeFast(b) va Notarize(b')                     40     40  giao >= 40 > 20: co nut dung bo hai phieu notarize -> trai Bo de 20; khong the cung ton tai
+FinalizeFast(b) va Skip(s)                          40     40  phieu skip/skip-fallback can 60 trong khi ngoai nhom dung da notarize b chi con < 40; nut dung da notarize b
+                                                               chi bo skip-fallback khi SafeToSkip, ma gia tri do < 40 (Bo de 21.iii)
+FinalizeFast(b) va NotarizeFallback(b')             40     40  khong the: bai tap 4 (Bo de 21.ii)
+Notarize(b) va Notarize(b')                         20     20  giao >= 20 > co phan Byzantine: co nut dung bo hai phieu notarize -> khong the (Bo de 23, 24)
+Finalize(s) va Skip(s)                              20     20  giao >= 20: co nut dung vua finalize vua skip/skip-fallback -> trai Bo de 20, 22 (Bo de 26.iii)
+Finalize(s) va NotarizeFallback(b')                 20     20  nut dung da finalize da notarize b va khong bo notar-fallback (Bo de 22, 26.ii) -> khong the
+Notarize(b) va Skip(s)                              20     20  cung ton tai duoc: nut dung notarize b roi skip-fallback la hop le; khi do khong ai finalize
+NotarizeFallback(b) va Skip(s)                      20     20  cung ton tai duoc (kich ban 3: 75 va 80)
+NotarizeFallback(b) va NotarizeFallback(b')         20     20  cung ton tai duoc; MAX_NOTAR_FALLBACK_BLOCKS = 4 gioi han so khoi nhu vay trong mot slot
+vi du giao nho nhat 80/60: ABDE (80) va ACE (60) giao AE = 40; 60/60: ACE (60) va BCD (60) giao C = 20

@@ -1,0 +1,17 @@
+test delegate_bi_xoa_sau_khi_chuyen_het_han_muc ... ok
+test delegate_vuot_han_muc_insufficient_funds ... ok
+test ky_quy_huy_tra_lai_nguoi_ban ... ok
+test ky_quy_khoi_tao_nhan_chuyen_dung_token ... ok
+test ky_quy_nhan_co_3_lenh_trong_do_cao_2 ... ok
+test ky_quy_sdk_chan_tan_cong_quan_he_va_chu_ky ... ok
+test ky_quy_sdk_cung_ket_qua_va_ton_cu_hon ... ok
+test tan_cong_bump_bi_chan_tren_ban_dung ... ok
+test tan_cong_chu_ky_bi_chan_tren_ban_dung ... ok
+test tan_cong_chu_ky_thanh_cong_tren_ban_loi ... ok
+test tan_cong_cpi_bi_chan_tren_ban_dung ... ok
+test tan_cong_quan_he_bi_chan_tren_ban_dung ... ok
+test tan_cong_quan_he_thanh_cong_tren_ban_loi ... ok
+test tan_cong_xoa_ban_dung_xoa_du_lieu ... ok
+test tan_cong_xoa_ban_loi_giu_du_lieu ... ok
+test transfer_cu_khop_simd_0266 ... ok
+tong: 16/16 kiem thu dat

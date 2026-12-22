@@ -1,0 +1,84 @@
+# Hang so cua chuong 10, doc lai tu ma nguon (Agave v4.5.0, kho stake b24552c6, solana-sdk theo the Agave ghim).
+# Day la gia tri doc tu ma, khong phai so do. Moi dong: ten = gia tri   [tep:dong].
+BASIS_POINTS_PER_UNIT = 10.000   [stake:interface/src/warmup_cooldown_allowance.rs:3]
+ORIGINAL_WARMUP_COOLDOWN_RATE_BPS = 2.500   [stake:interface/src/warmup_cooldown_allowance.rs:4]
+TOWER_WARMUP_COOLDOWN_RATE_BPS = 900   [stake:interface/src/warmup_cooldown_allowance.rs:5]
+PERPETUAL_NEW_WARMUP_COOLDOWN_RATE_EPOCH = 0   [stake:program/src/lib.rs:19]
+PSEUDO_RENT_EXEMPT_RESERVE = 2.282.880   [stake:program/src/lib.rs:28]
+MINIMUM_DELEGATION_SOL = 1   [stake:program/src/lib.rs:36]
+StakeStateV2::size_of = 200   [stake:interface/src/state.rs:260]
+MINIMUM_DELINQUENT_EPOCHS_FOR_DEACTIVATION = 5   [stake:interface/src/lib.rs:29]
+CHAN_LENH_KHI_CHIA_THUONG = 1   [stake:program/src/processor.rs:1466]
+StakeHistory::MAX_ENTRIES = 512   [sdk:stake-history/src/lib.rs:22]
+EPOCH_AND_ENTRY_SERIALIZED_SIZE = 32   [sdk:stake-history/src/lib.rs:25]
+StakeHistory::SIZE = 16.392   [sdk:stake-history/src/lib.rs:33]
+VoteStateV4::size_of = 3.762   [sdk:vote-interface/src/state/vote_state_v4.rs:82]
+MAX_EPOCH_CREDITS_HISTORY = 64   [sdk:vote-interface/src/state/mod.rs:40]
+BLS_PUBLIC_KEY_COMPRESSED_SIZE = 48   [sdk:vote-interface/src/state/mod.rs:30]
+ACCOUNT_STORAGE_OVERHEAD = 128   [sdk:rent/src/lib.rs:86]
+set_lamports_per_byte_to_2575::LAMPORTS_PER_BYTE = 2.575   [agave:feature-set/src/lib.rs:1430]
+DEFAULT_INITIAL = 0.08 (= 2/25)   [sdk:inflation/src/lib.rs:34]
+DEFAULT_TERMINAL = 0.015 (= 3/200)   [sdk:inflation/src/lib.rs:35]
+DEFAULT_TAPER = 0.15 (= 3/20)   [sdk:inflation/src/lib.rs:36]
+DEFAULT_FOUNDATION = 0.05 (= 1/20)   [sdk:inflation/src/lib.rs:37]
+DEFAULT_FOUNDATION_TERM = 7   [sdk:inflation/src/lib.rs:38]
+Inflation::full.foundation = 0   [sdk:inflation/src/lib.rs:86]
+double_disinflation_rate::TAPER = 0.3 (= 3/10)   [agave:feature-set/src/lib.rs:1538]
+INITIAL_RATE = 80.000.000.000.000   [agave:runtime/src/bank.rs:265]
+TERMINAL_RATE = 15.000.000.000.000   [agave:runtime/src/bank.rs:266]
+SECONDS_PER_YEAR_365_25 = 365.25 (= 1461/4)   [agave:runtime/src/bank.rs:264]
+ns_per_slot_400 = 400.000.000   [agave:runtime/src/slot_params.rs:124]
+slots_per_year_400 = 78892314.984 (= 9861539373/125)   [agave:runtime/src/slot_params.rs:125]
+stores_per_block_400 = 4.096   [agave:runtime/src/slot_params.rs:131]
+vat_to_burn_per_epoch_400 = 1.600.000.000   [agave:runtime/src/slot_params.rs:132]
+ns_per_slot_350 = 350.000.000   [agave:runtime/src/slot_params.rs:136]
+slots_per_year_350 = 90162645.696 (= 11270330712/125)   [agave:runtime/src/slot_params.rs:137]
+stores_per_block_350 = 3.584   [agave:runtime/src/slot_params.rs:143]
+vat_to_burn_per_epoch_350 = 1.400.000.000   [agave:runtime/src/slot_params.rs:144]
+ns_per_slot_300 = 300.000.000   [agave:runtime/src/slot_params.rs:148]
+slots_per_year_300 = 105189753.312 (= 13148719164/125)   [agave:runtime/src/slot_params.rs:149]
+stores_per_block_300 = 3.072   [agave:runtime/src/slot_params.rs:155]
+vat_to_burn_per_epoch_300 = 1.200.000.000   [agave:runtime/src/slot_params.rs:156]
+ns_per_slot_250 = 250.000.000   [agave:runtime/src/slot_params.rs:160]
+slots_per_year_250 = 126227703.974 (= 63113851987/500)   [agave:runtime/src/slot_params.rs:161]
+stores_per_block_250 = 2.560   [agave:runtime/src/slot_params.rs:167]
+vat_to_burn_per_epoch_250 = 1.000.000.000   [agave:runtime/src/slot_params.rs:168]
+ns_per_slot_200 = 200.000.000   [agave:runtime/src/slot_params.rs:172]
+slots_per_year_200 = 157784629.968 (= 19723078746/125)   [agave:runtime/src/slot_params.rs:173]
+stores_per_block_200 = 2.048   [agave:runtime/src/slot_params.rs:179]
+vat_to_burn_per_epoch_200 = 800.000.000   [agave:runtime/src/slot_params.rs:180]
+MAX_ALPENGLOW_VOTE_ACCOUNTS = 2.000   [agave:runtime/src/bank.rs:274]
+MAX_LEADER_SCHEDULE_STAKES = 5   [agave:runtime/src/bank.rs:268]
+REWARD_CALCULATION_NUM_BLOCKS = 1   [agave:runtime/src/bank/partitioned_epoch_rewards/mod.rs:26]
+MAX_FACTOR_OF_REWARD_BLOCKS_IN_EPOCH = 10   [agave:runtime/src/bank/partitioned_epoch_rewards/mod.rs:430]
+MAX_INERT_STAKES_REMOVED_PER_EPOCH = 10.000   [agave:runtime/src/stakes.rs:55]
+MAX_BPS = 10.000   [agave:runtime/src/inflation_rewards/mod.rs:20]
+NUM_SLOTS_FOR_REWARD = 8   [agave:votor-messages/src/reward_certificate.rs:20]
+AG_MIGRATION_EPOCH_CREDIT_BA_MAX = 1   [agave:votor-messages/src/migration.rs:78]
+THUONG_CHIA_DOI = 2   [agave:runtime/src/block_component_processor/vote_reward.rs:504]
+NUM_CONSECUTIVE_LEADER_SLOTS = 4   [agave:leader-schedule/src/lib.rs:20]
+DEFAULT_SLOTS_PER_EPOCH = 432.000   [sdk:clock/src/lib.rs:114]
+DEFAULT_LEADER_SCHEDULE_SLOT_OFFSET_BANG_EPOCH = 1   [sdk:epoch-schedule/src/lib.rs:38]
+MAX_SCHEDULES = 10   [agave:ledger/src/leader_schedule_cache.rs:20]
+DEFAULT_BURN_PERCENT = 50   [sdk:fee-calculator/src/lib.rs:74]
+alpenglow::ID = A1pengvuM6JEcyNuTnMqepBKhwHE3N6PmUrdATGawhJS   [agave:feature-set/src/lib.rs:1291]
+HAT_PDA_vote_reward_account = vote_reward_account   [agave:runtime/src/block_component_processor/vote_reward/epoch_inflation_account_state.rs:20]
+HAT_PDA_reward_epoch_delegated_stakes = reward_epoch_delegated_stakes   [agave:runtime/src/alpenglow_epoch_type.rs:39]
+
+# Gia tri suy ra
+uy quyen toi thieu = 1.000.000.000 lamport
+tien giu cho thuc cua tai khoan stake 200 byte o gia 2.575 lamport/byte = 844.600 lamport (gia tri ghi trong Meta la 2.282.880)
+tien giu cho cua tai khoan vote 3762 byte = 10.016.750 lamport; so du toi thieu de qua loc VAT = 810.016.750 lamport
+do dai epoch tinh theo nam d = 432000 / 157784629.968 = 0.0027379092633269355
+slots_per_year(200 ms) / slots_per_year(400 ms) = 2
+so ngay moi nam ung voi slots_per_year: 365.24219899999997 (hang SECONDS_PER_YEAR dung 365,25)
+tran so khoi chia thuong = 43.200; VAT toi da moi epoch = 2000 x 0.8 = 1600 SOL
+
+# So cua mang chinh dung trong chuong (khong doc tu ma; nguon: phan-tich/cong-tinh-nang.txt, slot 484.308.550)
+slot kich hoat full_inflation = 64.800.004 (epoch 150); moc bat dau lam phat (slot dau epoch lien truoc) = 64.368.000
+slot 400 ms co hieu luc tu slot 0 (epoch 0)
+slot 350 ms co hieu luc tu slot 440.640.000 (epoch 1020)
+slot 300 ms co hieu luc tu slot 442.368.000 (epoch 1024)
+slot 250 ms co hieu luc tu slot 447.984.000 (epoch 1037)
+slot 200 ms co hieu luc tu slot 454.896.000 (epoch 1053)
+cong alpenglow bat o slot 459.648.000; slot G = 459.652.999; epoch chuyen doi = 1064

@@ -1,0 +1,28 @@
+# VAT va gioi han so tai khoan vote: MO PHONG CUA SACH (Python); so cua vi du la so minh hoa.
+# quy tac: agave:vote/src/vote_account.rs:212-279, agave:runtime/src/bank.rs:2797-2856, :6786-6796; agave:runtime/src/bank.rs:274; agave:runtime/src/slot_params.rs:180
+# so du toi thieu = tien giu cho cua 3762 byte + VAT = 10.016.750 + 800.000.000 = 810.016.750 lamport (gia thue 2.575 lamport/byte)
+
+## 1. Vi du thu nho: giu toi da 3; A-E va F (co phan bang C); G khong co khoa BLS, H thieu so du, K co phan 0
+buoc 1 (ba dieu kien): con 6 tai khoan: A=30, B=25, C=20, D=15, E=10, F=20
+buoc 2: 6 > 3 nen lay co phan cua phan tu thu 4 khi xep giam dan (30, 25, 20, 20, 15, 10): floor_stake = 20
+buoc 3: giu cac tai khoan co co phan > 20: A=30, B=25 -> con 2 tai khoan (it hon 3)
+        C va F cung bi loai du mot trong hai co the dung vi tri thu 3: ma khong phan xu hoa (vote_account.rs:205-208)
+buoc 4: RewardInfo(pubkey=A, reward_type=VATDebit, lamports=-800.000.000, post_balance=4.200.000.000)
+buoc 4: RewardInfo(pubkey=B, reward_type=VATDebit, lamports=-800.000.000, post_balance=4.200.000.000)
+        incinerator nhan 1.600.000.000 lamport; Bank::freeze tru so nay khoi capitalization
+khong co hoa: giu toi da 3 trong A-E -> A, B, C
+so tai khoan hop le <= gioi han thi khong cat: giu toi da 6 trong A-F -> A, B, C, D, E, F
+
+## 2. Bai tap 3: 2003 tai khoan du dieu kien, vi tri 1999..2003 (xep giam dan) co co phan bang nhau
+2003 > 2000: floor_stake = co phan cua vi tri 2001 = 500; giu co phan > 500: con 1998 tai khoan
+ca nam vi tri 1999..2003 bi loai (ke ca 1999 va 2000 von nam trong 2000 vi tri dau): ket qua 1998 < 2000
+doi chung: hoa chi nam o vi tri 2001..2003 -> floor_stake = 500, con 2000 tai khoan
+truong hop bien: 2001 tai khoan cung co phan -> con 0 tai khoan (ma chi ghi log loi, vote_account.rs:261-267)
+
+## 3. VAT theo do dai slot va tong moi epoch
+  slot 400 ms: VAT = 1.6 SOL moi epoch (2.00 ngay) = 0.80 SOL moi ngay; toi da 2000 x 1.6 = 3200 SOL moi epoch
+  slot 350 ms: VAT = 1.4 SOL moi epoch (1.75 ngay) = 0.80 SOL moi ngay; toi da 2000 x 1.4 = 2800 SOL moi epoch
+  slot 300 ms: VAT = 1.2 SOL moi epoch (1.50 ngay) = 0.80 SOL moi ngay; toi da 2000 x 1.2 = 2400 SOL moi epoch
+  slot 250 ms: VAT = 1.0 SOL moi epoch (1.25 ngay) = 0.80 SOL moi ngay; toi da 2000 x 1.0 = 2000 SOL moi epoch
+  slot 200 ms: VAT = 0.8 SOL moi epoch (1.00 ngay) = 0.80 SOL moi ngay; toi da 2000 x 0.8 = 1600 SOL moi epoch
+  mot trinh xac thuc trong mot nam (365,2422 epoch 200 ms): 292.2 SOL

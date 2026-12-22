@@ -1,0 +1,57 @@
+== 1. Bang quyet dinh: hang = phieu da co cua nut, cot = phieu den sau (cung nut, cung slot 8)
+da co \ den          | Notarize(b)         | Notarize(b')        | Skip(8)             | NotarizeFallback(b) | NotarizeFallback(b') | SkipFallback(8)     | Finalize(8)         | Genesis(b)         
+Notarize(b)          | Duplicate           | Invalid             | Invalid             | Invalid             | nhan                | nhan                | nhan                | Invalid            
+Notarize(b')         | Invalid             | Duplicate           | Invalid             | nhan                | Invalid             | nhan                | nhan                | Invalid            
+Skip(8)              | Invalid             | Invalid             | Duplicate           | nhan                | nhan                | Invalid             | Invalid             | Invalid            
+NotarizeFallback(b)  | Invalid             | nhan                | nhan                | Duplicate           | nhan                | nhan                | Invalid             | Invalid            
+NotarizeFallback(b') | nhan                | Invalid             | nhan                | nhan                | Duplicate           | nhan                | Invalid             | Invalid            
+SkipFallback(8)      | nhan                | nhan                | Invalid             | nhan                | nhan                | Duplicate           | Invalid             | Invalid            
+Finalize(8)          | nhan                | nhan                | Invalid             | Invalid             | Invalid             | Invalid             | Duplicate           | Invalid            
+Genesis(b)           | Invalid             | Invalid             | Invalid             | Invalid             | Invalid             | Invalid             | Invalid             | Duplicate          
+nhan: phieu duoc chuyen tiep sang kiem chu ky; Duplicate: bo, khong phat; Invalid: bo va cam ket noi cua nguoi gui (BAN_TIMEOUT = 10 s, bls_sigverifier.rs:84)
+
+== 2. Thu tu den quyet dinh ket qua
+  NotarizeFallback(b)  truoc, Notarize(b)          sau -> Invalid
+  Notarize(b)          truoc, NotarizeFallback(b)  sau -> Invalid
+  Notarize(b)          truoc, NotarizeFallback(b') sau -> nhan
+  NotarizeFallback(b') truoc, Notarize(b)          sau -> nhan
+  Notarize(b)          truoc, Skip(8)              sau -> Invalid
+  Notarize(b)          truoc, SkipFallback(8)      sau -> nhan
+  SkipFallback(8)      truoc, Notarize(b)          sau -> nhan
+  Skip(8)              truoc, SkipFallback(8)      sau -> Invalid
+  SkipFallback(8)      truoc, Skip(8)              sau -> Invalid
+  Notarize(b)          truoc, Finalize(8)          sau -> nhan
+  Finalize(8)          truoc, Notarize(b)          sau -> nhan
+  Finalize(8)          truoc, Notarize(b')         sau -> nhan
+
+== 3. Toi da 3 phieu notar-fallback moi nut moi slot (MAX_NOTAR_FALLBACK_ENTRIES)
+  NotarizeFallback cho khoi thu 1 cua slot 8 -> nhan
+  NotarizeFallback cho khoi thu 2 cua slot 8 -> nhan
+  NotarizeFallback cho khoi thu 3 cua slot 8 -> nhan
+  NotarizeFallback cho khoi thu 4 cua slot 8 -> Invalid
+  NotarizeFallback cho khoi thu 5 cua slot 8 -> Invalid
+  (tang Votor: ParentReadyTracker nhan toi da MAX_NOTAR_FALLBACK_BLOCKS = 4 khoi co chung chi moi slot)
+
+== 4. Mot chuoi phieu hop le cua nut dung trong kich ban 3 (nut C)
+  Notarize(b')         -> nhan
+  NotarizeFallback(b)  -> nhan
+  SkipFallback(8)      -> nhan
+  va cua nut D (skip truoc):
+  Skip(8)              -> nhan
+  NotarizeFallback(b)  -> nhan
+  Finalize(8)          -> Invalid
+
+== 5. Rank ngoai bang va cat tia
+  rank 5 trong bang 5 nut -> Invalid
+  co phieu cho slot 1, 8, 9, 16, 17, 40: 6 slot duoc giu
+  prune(goc = 17): giu slot >= 17 - NUM_SLOTS_FOR_REWARD (8) = 9: con 4 slot
+
+== 6. Gioi han slot tuong lai (bls_sigverifier.rs:55-80)
+NUM_SLOTS_FOR_VERIFY = 30000 (chung chi: goc + 30000)
+MAX_VOTE_SLOT_DISTANCE_FROM_ROOT = 30041 = 30000 + 1 + 40
+slot phieu lon nhat duoc nhan = min(max(goc, parent-ready cao nhat) + 40, goc + 30041):
+  goc 0, parent-ready cao nhat 8 -> 48
+  goc 7, parent-ready cao nhat 8 -> 48
+  goc 7, parent-ready cao nhat 12 -> 52
+  goc 100, parent-ready cao nhat 8 -> 140
+  goc 100, parent-ready cao nhat 40000 -> 30141

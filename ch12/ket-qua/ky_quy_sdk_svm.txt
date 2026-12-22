@@ -1,0 +1,16 @@
+# Chuong trinh ky quy: ban no_std (tu doc vung dau vao, sol_invoke_signed_c) va ban SDK
+# (entrypoint! + AccountInfo + solana_cpi::invoke_signed), SBPF v3, tren SVM cua Agave v4.5.0
+# voi p-token cua mang chinh. Cung giao dich, cung tai khoan, cung phep kiem va ma loi.
+kich thuoc ELF: no_std 31656 byte ; SDK 37464 byte ; hieu +5808 byte
+lenh (CU)                                    |  no_std |     SDK |    hieu |  ti le
+khoi_tao, ca giao dich 4 lenh                |    4095 |    5274 |   +1179 |   1.29
+khoi_tao, rieng chuong trinh ky quy          |    3562 |    4741 |   +1179 |   1.33
+nhan (3 CPI)                                 |    6413 |    8843 |   +2430 |   1.38
+huy (2 CPI)                                  |    4777 |    6455 |   +1678 |   1.35
+so du token sau nhan [seller_x, buyer_x, seller_y, buyer_y, kho]: no_std [0, 100, 30, 0, 0] ; SDK [0, 100, 30, 0, 0] ; giong nhau: true
+so du token sau huy  [seller_x, buyer_x, seller_y, buyer_y, kho]: no_std [100, 0, 0, 30, 0] ; SDK [100, 0, 0, 30, 0] ; giong nhau: true
+lamport sau nhan [nguoi ban, nguoi mua, trang thai, kho]: no_std [2001377625, 2000000000, 0, 0] ; SDK [2001377625, 2000000000, 0, 0] ; giong nhau: true
+ghi chu: phan CPI (946 CU moi lan goi + CU cua p-token: Transfer 76, CloseAccount 118) nhu nhau o hai ban;
+  hieu CU den tu viec giai tuan tu vung dau vao thanh AccountInfo, cap phat (Vec cua Instruction, Rc<RefCell>)
+  va kiem muon (borrow) luc chay. Ban SDK dung heap (bump allocator cua entrypoint!); ban no_std khong dung.
+  Dung luong heap da dung khong do duoc tu ngoai may ao.

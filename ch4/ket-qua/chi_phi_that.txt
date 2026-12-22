@@ -1,0 +1,78 @@
+== 1. Chi phi tung thanh phan (don vi: CU; cap phat: byte)
+[chuyen SOL mac dinh]
+  calculate_cost chu_ky=720 khoa_ghi=600 du_lieu=3 chuong_trinh=3000 nap_du_lieu=16384 | tong=20707 | cap_phat=0 byte
+  du_tru (QoS)  chu_ky=720 khoa_ghi=600 du_lieu=3 chuong_trinh=3000 nap_du_lieu=16384 | tong=20707 | cap_phat=0 byte
+  uu_tien: thuong=2500 lamport, chi_phi=20707, uu_tien=120726
+[chuyen SOL + SetComputeUnitLimit(1000) + SetComputeUnitPrice(2000000)]
+  calculate_cost chu_ky=720 khoa_ghi=600 du_lieu=6 chuong_trinh=1000 nap_du_lieu=16384 | tong=18710 | cap_phat=0 byte
+  du_tru (QoS)  chu_ky=720 khoa_ghi=600 du_lieu=6 chuong_trinh=1000 nap_du_lieu=16384 | tong=18710 | cap_phat=0 byte
+  uu_tien: thuong=4500 lamport, chi_phi=18710, uu_tien=240500
+[chuyen SOL + SetComputeUnitPrice(2000000), khong dat gioi han CU]
+  calculate_cost chu_ky=720 khoa_ghi=600 du_lieu=5 chuong_trinh=6000 nap_du_lieu=16384 | tong=23709 | cap_phat=0 byte
+  du_tru (QoS)  chu_ky=720 khoa_ghi=600 du_lieu=5 chuong_trinh=6000 nap_du_lieu=16384 | tong=23709 | cap_phat=0 byte
+  uu_tien: thuong=14500 lamport, chi_phi=23709, uu_tien=611556
+[chuyen SOL + SetLoadedAccountsDataSizeLimit(32768)]
+  calculate_cost chu_ky=720 khoa_ghi=600 du_lieu=4 chuong_trinh=6000 nap_du_lieu=8 | tong=7332 | cap_phat=0 byte
+  du_tru (QoS)  chu_ky=720 khoa_ghi=600 du_lieu=4 chuong_trinh=6000 nap_du_lieu=8 | tong=7332 | cap_phat=0 byte
+  uu_tien: thuong=2500 lamport, chi_phi=7332, uu_tien=340924
+[chuyen SOL + SetLoadedAccountsDataSizeLimit(32769)]
+  calculate_cost chu_ky=720 khoa_ghi=600 du_lieu=4 chuong_trinh=6000 nap_du_lieu=16 | tong=7340 | cap_phat=0 byte
+  du_tru (QoS)  chu_ky=720 khoa_ghi=600 du_lieu=4 chuong_trinh=6000 nap_du_lieu=16 | tong=7340 | cap_phat=0 byte
+  uu_tien: thuong=2500 lamport, chi_phi=7340, uu_tien=340553
+[chuyen SOL + SetComputeUnitLimit(450) + SetLoadedAccountsDataSizeLimit(299)]
+  calculate_cost chu_ky=720 khoa_ghi=600 du_lieu=5 chuong_trinh=450 nap_du_lieu=8 | tong=1783 | cap_phat=0 byte
+  du_tru (QoS)  chu_ky=720 khoa_ghi=600 du_lieu=5 chuong_trinh=450 nap_du_lieu=8 | tong=1783 | cap_phat=0 byte
+  uu_tien: thuong=2500 lamport, chi_phi=1783, uu_tien=1401345
+[goi chuong trinh nguoi dung (8 byte du lieu, ghi X), mac dinh 200000 CU]
+  calculate_cost chu_ky=720 khoa_ghi=600 du_lieu=2 chuong_trinh=200000 nap_du_lieu=16384 | tong=217706 | cap_phat=0 byte
+  du_tru (QoS)  chu_ky=720 khoa_ghi=600 du_lieu=2 chuong_trinh=200000 nap_du_lieu=16384 | tong=217706 | cap_phat=0 byte
+  uu_tien: thuong=2500 lamport, chi_phi=217706, uu_tien=11483
+[goi chuong trinh + SetComputeUnitLimit(200000) + SetLoadedAccountsDataSizeLimit(32768)]
+  calculate_cost chu_ky=720 khoa_ghi=600 du_lieu=4 chuong_trinh=200000 nap_du_lieu=8 | tong=201332 | cap_phat=0 byte
+  du_tru (QoS)  chu_ky=720 khoa_ghi=600 du_lieu=4 chuong_trinh=200000 nap_du_lieu=8 | tong=201332 | cap_phat=0 byte
+  uu_tien: thuong=2500 lamport, chi_phi=201332, uu_tien=12417
+[CreateAccount 80 byte (2 chu ky)]
+  calculate_cost chu_ky=1440 khoa_ghi=600 du_lieu=13 chuong_trinh=3000 nap_du_lieu=16384 | tong=21437 | cap_phat=80 byte
+  du_tru (QoS)  chu_ky=1440 khoa_ghi=600 du_lieu=13 chuong_trinh=3000 nap_du_lieu=16384 | tong=21437 | cap_phat=80 byte
+  uu_tien: thuong=5000 lamport, chi_phi=21437, uu_tien=233230
+[V1 chuyen SOL: CU 1000, phi uu tien 2000 lamport, gioi han nap 149]
+  calculate_cost chu_ky=720 khoa_ghi=600 du_lieu=3 chuong_trinh=1000 nap_du_lieu=8 | tong=2331 | cap_phat=0 byte
+  du_tru (QoS)  chu_ky=720 khoa_ghi=600 du_lieu=3 chuong_trinh=1000 nap_du_lieu=8 | tong=2331 | cap_phat=0 byte
+  uu_tien: thuong=4500 lamport, chi_phi=2331, uu_tien=1929674
+[V1 chuyen SOL: cau hinh rong]
+  calculate_cost chu_ky=720 khoa_ghi=600 du_lieu=3 chuong_trinh=0 nap_du_lieu=0 | tong=1323 | cap_phat=0 byte
+  du_tru (QoS)  chu_ky=720 khoa_ghi=600 du_lieu=3 chuong_trinh=0 nap_du_lieu=8 | tong=1331 | cap_phat=0 byte
+  uu_tien: thuong=2500 lamport, chi_phi=1323, uu_tien=1888217
+
+== 2. Gioi han cua CostTracker tren mang chinh (SLOT_PARAMS_200MS x 100/60)
+  tai_khoan_ghi=20000000 khoi=50000000 cap_phat=50000000 byte
+  mac dinh cua CostTracker::default(): tai_khoan_ghi=24000000 khoi=60000000 cap_phat=100000000
+
+== 3. Nap toi khi bi tu choi (chi phi du tru, moi giao dich mot nguoi tra phi rieng)
+[i. goi chuong trinh 200000 CU, cung ghi X] chi_phi_moi_giao_dich=217706 so_giao_dich_nhan=91 loi_o_giao_dich_ke_tiep=WouldExceedAccountMaxLimit
+  chi_phi_khoi=19811246 tai_khoan_ghi_dat_nhat=19811246
+[i'. nhu i, co SetComputeUnitLimit(200000) + SetLoadedAccountsDataSizeLimit(32768)] chi_phi_moi_giao_dich=201332 so_giao_dich_nhan=99 loi_o_giao_dich_ke_tiep=WouldExceedAccountMaxLimit
+  chi_phi_khoi=19931868 tai_khoan_ghi_dat_nhat=19931868
+[ii. goi chuong trinh 200000 CU, moi giao dich ghi mot tai khoan rieng] chi_phi_moi_giao_dich=217706 so_giao_dich_nhan=229 loi_o_giao_dich_ke_tiep=WouldExceedBlockMaxLimit
+  chi_phi_khoi=49854674 tai_khoan_ghi_dat_nhat=217706
+[ii'. nhu ii, co SetComputeUnitLimit(200000) + SetLoadedAccountsDataSizeLimit(32768)] chi_phi_moi_giao_dich=201332 so_giao_dich_nhan=248 loi_o_giao_dich_ke_tiep=WouldExceedBlockMaxLimit
+  chi_phi_khoi=49930336 tai_khoan_ghi_dat_nhat=201332
+[iii. chuyen SOL mac dinh, nguoi gui va nguoi nhan rieng] chi_phi_moi_giao_dich=20707 so_giao_dich_nhan=2414 loi_o_giao_dich_ke_tiep=WouldExceedBlockMaxLimit
+  chi_phi_khoi=49986698 tai_khoan_ghi_dat_nhat=20707
+[iii'. chuyen SOL mac dinh, cung nguoi nhan B] chi_phi_moi_giao_dich=20707 so_giao_dich_nhan=965 loi_o_giao_dich_ke_tiep=WouldExceedAccountMaxLimit
+  chi_phi_khoi=19982255 tai_khoan_ghi_dat_nhat=19982255
+
+== 4. Thu tu kiem cua try_add_cost
+  mot giao dich co tong 20017706 > gioi han tai khoan: Err(WouldExceedAccountMaxLimit)
+  mot giao dich co tong 50017706 > gioi han khoi: Err(WouldExceedBlockMaxLimit)
+  CreateAccount 10485760 byte: nhan 4 giao dich, giao dich ke tiep: WouldExceedAccountDataBlockLimit; da cap phat 41943040 byte, chi_phi_khoi=85748
+  Y da co 19917706 CU; giao dich ghi (nguoi tra phi, X, Y) chi phi 218006: Err(WouldExceedAccountMaxLimit); chi_phi_khoi 19917706 -> 19917706, so tai khoan co chi phi 1 -> 1
+
+== 5. Du tru truoc thuc thi, sua sau thuc thi (thuc thi bang SVM)
+[chuyen SOL mac dinh] trang_thai=Ok(()) CU_da_dung=150 byte_nap=149
+  du_tru=20707 (chuong_trinh+nap = 19384) -> sau thuc thi 1481 (chuong_trinh+nap = 158)
+  chi_phi_khoi: 0 -> 20707 (du tru) -> 1481 (da sua); calculate_cost_for_executed_transaction=1481
+[goi toi_thieu, mac dinh 200000 CU] trang_thai=Ok(()) CU_da_dung=3 byte_nap=1081
+  du_tru=217404 (chuong_trinh+nap = 216384) -> sau thuc thi 1031 (chuong_trinh+nap = 11)
+  chi_phi_khoi: 1481 -> 218885 (du tru) -> 2512 (da sua); calculate_cost_for_executed_transaction=1031
+  chuyen SOL (150 CU, 213 byte nap): chi phi sau thuc thi 1481; gioi han khoi / chi phi = 33760 giao dich; theo chi phi du tru 20707 = 2414 giao dich

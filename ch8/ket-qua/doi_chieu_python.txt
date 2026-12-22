@@ -1,0 +1,36 @@
+== 1. poh_thu_nho.txt: moi gia tri bam 64 hex cua tep duoc tinh lai bang ma that
+  trung  0b0c03bc3b8d3c4fda248924524cb996f63c9940afc15b3f27c407c5e00e61ac  slot mot lan ghi: bam thu 6
+  trung  403580638fce6c48161612340e26786e815dc967ffd14d3211e853328b04a4a5  slot hai lan ghi, lan hai bi tu choi: bam thu 8
+  trung  5172d5bc6fda808874adc7dedfe9edc8aa84217519e4ab8dd5b1045e21104f91  slot mot lan ghi: bam thu 8
+  trung  531cc11524b81aaef33705658c516b55b5f3ac26b9a68ad935d9c68240f97b2d  slot mot lan ghi: bam thu 2
+  trung  54e0d90c180bd1e0d44682a9bf5eefed470d494f9668b37a7b8d24788b870103  slot hai lan ghi lien tiep: bam thu 8
+  trung  5d3425fe759b53a6cb0009868c81447ffe70699cbee85cbf4690dfc91630acf9  slot mot lan ghi: bam thu 4
+  trung  5fd225588fad88a72c6446b1bdb98da23aa7b40d4c0427b8e74a3fb44c3755c7  khoi alpentick: entry 1
+  trung  66b7951dd76719588a1e36c49b7c7ae88dc4a9d463b03d7e8def377792ec35cc  hash_signatures 3 chu ky
+  trung  80c231dc33f4bf82e87b4f1d484173834ba4e938b06a392523df2535eaf50bde  hash_signatures 2 chu ky
+  trung  81e98cfadf9e50948c3e3a2733df6538f2f24f50fbc0eac5a4e3347e43c68da6  slot hai lan ghi, lan hai bi tu choi: bam thu 5
+  trung  89e34acf9e0b8954c7b5cd05f1c032ae692c766925cab2e4701a1a046ca8a6b8  slot hai lan ghi, lan hai bi tu choi: bam thu 3
+  trung  8b13ad1cd15ef19f504c78ee990bd84560aee81a267ad0a506c3d936d3d5a3e7  slot mot lan ghi: bam thu 3
+  trung  8e78c858b8a911c85998a6b0e7f5e3f0760f14a4c3903a934c5e65244a76914e  slot hai lan ghi, lan hai bi tu choi: bam thu 4
+  trung  934d716ced0f24e46e07ecc1cb8358c26db8519a30c0029cc2f598c9d2b8bb47  slot hai lan ghi lien tiep: bam thu 4
+  trung  958cdde61594209e343b7e924e384ad9414da38edca8f837522449d59341cbf1  khoi alpentick: entry 0
+  trung  aca07f6033239cfcc7117044764764119d4795787d23e339fe9e7fa2b1584211  khoi alpentick: entry 2
+  trung  bc984787b122e432a2d01340821a099fcd77ae4196b343eba680876f4fe10ff8  slot mot lan ghi: bam thu 5
+  trung  c1d8cf8ab421f2b5c91570744aac21ea00644514c18382adbf8c491851714b70  chuoi thuan h1
+  trung  c3881e70ea086fbcedd49316ae4aef578d7717a39d1ba1b8eb58e7ca9f1ed072  hash_signatures 1 chu ky
+  trung  c3b9c2853f38657e92af31d289be5670eb92e4a3758d9b4095d8f62df4d2aa5a  m2
+  trung  caa1630b91357ae29e2e0c0b94d881d277c6d4397b3cf6f6ff9882b19bf0777a  h0 (hat giong)
+  trung  cfc03961bf6164fe3b94fff4de83ec9408902ce312aab4c5ea3647bc45f4b7ca  slot mot lan ghi: bam thu 7
+  trung  d5ae5e56825e0cdbfe65503f9b0405d89781870e27c771b9e986a7ad958bcc1d  m1
+  trung  dabef331db9b7b9acd11ebc492bcdae82f8d78af5d6955565a8920a73c944bca  khoi alpentick rong: tick
+  trung  f0ca76f93b0a1d492bd14ca2f80d85077b5b3fc6e2e8a59c23b3ec9540676b53  slot hai lan ghi lien tiep: bam thu 3
+poh_thu_nho.txt: 25/25 gia tri bam 64 hex trung voi ma that
+
+== 2. thap_phieu.txt
+  (a) buoc bo phieu "phieu S: ... -> thap, goc": 13/13 trung (VoteStateHandler::process_next_vote_slot)
+  (b) dong "slot S tren nhanh moi": 4/4 trung (thap thu va Tower::is_locked_out)
+  (c) bang credit theo do tre: 22/22 trung (credit cong khi phieu thanh goc)
+  (d) dong "phieu N: goc moi = R; day (slot, conf)" sau N phieu lien tiep: 2/2 trung (Tower::record_vote)
+thap_phieu.txt: 41/41 gia tri trung voi ma that
+
+tong: 66/66 gia tri cua phan Python trung voi ma Agave v4.5.0

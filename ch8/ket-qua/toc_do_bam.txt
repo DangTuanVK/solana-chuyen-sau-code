@@ -1,0 +1,6 @@
+CPU: Intel(R) Xeon(R) Gold 6336Y CPU @ 2.40GHz
+ban dung: release (opt-level 3)
+Poh::hash trong 1.001 s: 14000000 bam -> 13991348 bam/giay (mot nhan)
+compute_hash_time(1_000_000) = 70.3 ms -> 14215408 bam/giay
+DEFAULT_HASHES_PER_SECOND = 10000000; ti le may nay / chuan = 1.40
+mot slot 200 ms can 2000000 bam: may nay sinh trong 142.9 ms

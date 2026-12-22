@@ -1,0 +1,89 @@
+# Kich thuoc du lieu nap (SIMD-0186), tinh tay theo agave:svm/src/account_loader.rs (Agave v4.5.0)
+hang so doc lai tu ma:
+  CO_SO_TAI_KHOAN          =          64  byte co so moi tai khoan nap; agave:svm/src/account_loader.rs:41
+  CO_SO_BANG_TRA           =       8.248  byte moi bang tra dia chi (8.192 + 56); agave:svm/src/account_loader.rs:53
+  CO_PROGRAMDATA_METADATA  =          45  san cua do dai programdata (size_of_programdata_metadata); registry:solana-loader-v3-interface-9.0.0/src/state.rs:51
+  CO_TAI_KHOAN_PROGRAM     =          36  do dai tai khoan chuong trinh loader v3 (size_of_program); registry:solana-loader-v3-interface-9.0.0/src/state.rs:56
+  GIOI_HAN_NAP_MAC_DINH    =  67.108.864  gioi han mac dinh, 64 MiB; agave:program-runtime/src/execution_budget.rs:41
+  CO_TAI_KHOAN_TOI_DA      =  10.485.760  do dai toi da cua mot tai khoan, 10 MiB; agave:transaction-context/src/lib.rs:19
+
+== 1. Vi du cua chuong: 1 bang tra + nguoi tra phi + token 165 byte + chuong trinh loader v3 + programdata N byte
+phan co dinh = 8.248 + 64 + (64 + 165) + (64 + 36) + 64 = 8.705 byte; S(T) = 8.705 + N (N >= 45)
+gioi han 64 MiB (mac dinh) = 67.108.864: N lon nhat = 67.108.864 - 8.705 = 67.100.159 byte
+  kiem bang ham: N = 67.100.159 -> tong 67.108.864, loi None; N = 67.100.160 -> tong 67.108.865, loi MaxLoadedAccountsDataSizeExceeded
+gioi han 32 KiB = 32.768: N lon nhat = 32.768 - 8.705 = 24.063 byte
+  kiem bang ham: N = 24.063 -> tong 32.768, loi None; N = 24.064 -> tong 32.769, loi MaxLoadedAccountsDataSizeExceeded
+so voi tran mot tai khoan: 67.100.159 > 10.485.760 (10 MiB), nen voi giao dich nay gioi han mac dinh khong rang buoc; tong lon nhat co the = 10.494.465 byte
+luu y: giao dich legacy/V0 ha gioi han bang lenh SetLoadedAccountsDataSizeLimit; lenh do dua tai khoan ComputeBudget (64 + 22 = 86 byte) vao phep cong, nen voi 32 KiB: N lon nhat = 32.768 - 8.705 - 86 = 23.977 (khop code/ch5/ket-qua/kich_thuoc_nap.txt, muc 4)
+chay tung buoc voi N = 20.000 va gioi han 32 KiB:
+    +      8.248  1 bang tra dia chi x 8.248                                 tong = 8.248
+    +         64  nguoi tra phi: 64 + 0                                      tong = 8.312
+    +        229  tai khoan token: 64 + 165                                  tong = 8.541
+    +        100  chuong trinh loader v3: 64 + 36                            tong = 8.641
+    +     20.064  programdata: 64 + max(20.000, 45)                          tong = 28.705
+    => nap duoc; kich thuoc du lieu nap = 28.705 byte (gioi han 32.768)
+chay tung buoc voi N = 30.000 va gioi han 32 KiB:
+    +      8.248  1 bang tra dia chi x 8.248                                 tong = 8.248
+    +         64  nguoi tra phi: 64 + 0                                      tong = 8.312
+    +        229  tai khoan token: 64 + 165                                  tong = 8.541
+    +        100  chuong trinh loader v3: 64 + 36                            tong = 8.641
+    +     30.064  programdata: 64 + max(30.000, 45)                          tong = 38.705
+    => MaxLoadedAccountsDataSizeExceeded (tong 38.705 > gioi han 32.768); ket cuc chi-thu-phi; loaded_accounts_data_size ghi lai = 32.768
+
+== 2. Bai tap 1: nhu tren, programdata 300.000 byte
+    +      8.248  1 bang tra dia chi x 8.248                                 tong = 8.248
+    +         64  nguoi tra phi: 64 + 0                                      tong = 8.312
+    +        229  tai khoan token: 64 + 165                                  tong = 8.541
+    +        100  chuong trinh loader v3: 64 + 36                            tong = 8.641
+    +    300.064  programdata: 64 + max(300.000, 45)                         tong = 308.705
+    => nap duoc; kich thuoc du lieu nap = 308.705 byte (gioi han 67.108.864)
+gioi han nho nhat phai khai bao (SetLoadedAccountsDataSizeLimit, don vi byte) = 308.705
+neu lam tron len boi cua 32 KiB: 10 trang = 327.680 byte (mo hinh chi phi cua chuong 4 tinh theo trang 32 KiB)
+khai bao 308.704: loi MaxLoadedAccountsDataSizeExceeded, loaded_accounts_data_size ghi lai = 308.704
+
+== 3. Ba truong hop bien cua programdata
+a) programdata cung nam trong khoa cua giao dich (vi du lenh nang cap): chi tinh mot lan
+    +          0  0 bang tra dia chi x 8.248                                 tong = 0
+    +         64  nguoi tra phi: 64 + 0                                      tong = 64
+    +        100  chuong trinh loader v3: 64 + 36                            tong = 164
+      (programdata co trong khoa cua giao dich: tinh o luot cua chinh no)
+    +    300.064  programdata: 64 + 300.000                                  tong = 300.228
+    => nap duoc; kich thuoc du lieu nap = 300.228 byte (gioi han 67.108.864)
+b) hai chuong trinh cung tro toi mot programdata: cong mot lan
+    +          0  0 bang tra dia chi x 8.248                                 tong = 0
+    +         64  nguoi tra phi: 64 + 0                                      tong = 64
+    +        100  chuong trinh P1: 64 + 36                                   tong = 164
+    +      1.064  programdata: 64 + max(1.000, 45)                           tong = 1.228
+    +        100  chuong trinh P2: 64 + 36                                   tong = 1.328
+      (programdata da duoc cong: khong cong lan hai)
+    => nap duoc; kich thuoc du lieu nap = 1.328 byte (gioi han 67.108.864)
+c) programdata chua ton tai (da dong): van tinh 64 + 45
+    +          0  0 bang tra dia chi x 8.248                                 tong = 0
+    +         64  nguoi tra phi: 64 + 0                                      tong = 64
+    +        100  chuong trinh loader v3: 64 + 36                            tong = 164
+    +        109  programdata: 64 + max(0, 45)                               tong = 273
+    => nap duoc; kich thuoc du lieu nap = 273 byte (gioi han 67.108.864)
+
+== 4. Doi chieu ba con so tai_khoan_nap cua svm-thu (code/svm-thu/ket-qua/chuyen_sol.txt)
+svm-thu dat du lieu tai khoan builtin la ten builtin (code/svm-thu/src/lib.rs, ham dang ky builtin; cung ten voi agave:builtins/src/lib.rs:34, 84):
+  System Program: "solana_system_program" = 21 byte; ComputeBudget: "compute_budget_program" = 22 byte
+G1 (A chuyen cho B, B chua ton tai): ky vong 149
+    +          0  0 bang tra dia chi x 8.248                                 tong = 0
+    +         64  A (nguoi tra phi): 64 + 0                                  tong = 64
+    +          0  B: chua ton tai, tai khoan mac dinh                        tong = 64
+    +         85  System Program: 64 + 21                                    tong = 149
+    => nap duoc; kich thuoc du lieu nap = 149 byte (gioi han 67.108.864)
+G2 (them hai lenh ComputeBudget, B da ton tai): ky vong 299
+    +          0  0 bang tra dia chi x 8.248                                 tong = 0
+    +         64  A (nguoi tra phi): 64 + 0                                  tong = 64
+    +         64  B: 64 + 0                                                  tong = 128
+    +         85  System Program: 64 + 21                                    tong = 213
+    +         86  ComputeBudget: 64 + 22                                     tong = 299
+    => nap duoc; kich thuoc du lieu nap = 299 byte (gioi han 67.108.864)
+G3 (chuyen qua so du, B da ton tai): ky vong 213
+    +          0  0 bang tra dia chi x 8.248                                 tong = 0
+    +         64  A (nguoi tra phi): 64 + 0                                  tong = 64
+    +         64  B: 64 + 0                                                  tong = 128
+    +         85  System Program: 64 + 21                                    tong = 213
+    => nap duoc; kich thuoc du lieu nap = 213 byte (gioi han 67.108.864)
+khop svm-thu (149, 299, 213): True

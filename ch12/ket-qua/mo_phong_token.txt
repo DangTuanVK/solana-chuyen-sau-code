@@ -1,0 +1,93 @@
+# MO PHONG CUA SACH (Python) cac phep kiem cua p-token; khong phai ma cua p-token, khong do CU.
+# nguon thu tu phep kiem va ma loi: token:pinocchio/program/src/processor/shared/transfer.rs:15-192; processor/mod.rs:91-152;
+#   processor/batch.rs:15-110; processor/close_account.rs:15-62; entrypoint.rs:243-381. So lieu: kich_ban.py (minh hoa).
+# Ma loi: TokenError::X (Custom n) la ProgramError::Custom(n); ProgramError::Y (dung san n) la bien the dung san.
+## 1. Chay tay: D (delegate, han muc 30) chuyen 30 tu A (100 X) sang B (5 X)
+truoc: TK_A: amount 100, delegate UY_QUYEN_D, delegated_amount 30, state 1 | TK_B: amount 5, delegate None, delegated_amount 0, state 1
+  buoc 1: 3 tai khoan, can 3
+  buoc 2: nguon dai 165 byte, state = 1, amount = 100
+  buoc 3: self_transfer = False
+  buoc 4b: dich da khoi tao, hai tai khoan khong dong bang, 100 - 30 = 70, cung mint
+  buoc 5: Transfer khong kem mint: bo qua
+  buoc 6a: quyen la delegate, da ky; delegated_amount con 0; xoa delegate
+  buoc 7b: ghi so du: nguon = 70, dich = 35
+  buoc 8: khong phai SOL boc: khong chuyen lamport
+sau:   TK_A: amount 70, delegate None, delegated_amount 0, state 1 | TK_B: amount 35, delegate None, delegated_amount 0, state 1
+byte 72-107 cua A sau khi xoa delegate: the = 00 00 00 00, 32 byte khoa van la UY_QUYEN_D (clear_delegate chi dat byte the ve 0, account.rs:79-81)
+## 2. Cac nhanh loi cua process_transfer (moi dong dung lai kich ban ban dau)
+# truong hop | ket qua | buoc
+Transfer chi co 2 tai khoan | loi ProgramError::NotEnoughAccountKeys (dung san 11) | 1
+A dai 164 byte | loi ProgramError::InvalidAccountData (dung san 4) | 2
+A co state = 0 | loi ProgramError::UninitializedAccount (dung san 10) | 2
+B bi dong bang va so luong 1.000 > so du (loi nao truoc) | loi TokenError::AccountFrozen (Custom 17) | 4b
+D chuyen 101 (vuot so du 100) | loi TokenError::InsufficientFunds (Custom 1) | 4b
+dich la tai khoan cua mint Y | loi TokenError::MintMismatch (Custom 3) | 4b
+TransferChecked voi tai khoan mint la MINT_Y (khoa sai) | loi TokenError::MintMismatch (Custom 3) | 5
+TransferChecked voi decimals = 9 (mint ghi 6) | loi TokenError::MintDecimalsMismatch (Custom 18) | 5
+TransferChecked dung (decimals = 6) | thanh cong | -
+D co mat nhung khong ky | loi ProgramError::MissingRequiredSignature (dung san 8) | 6a
+D chuyen 31 (vuot han muc 30, khong vuot so du) | loi TokenError::InsufficientFunds (Custom 1) | 6a
+NGUOI_LA ky (khong phai delegate, khong phai owner) | loi TokenError::OwnerMismatch (Custom 4) | 6b
+NGUOI_BAN (owner) co mat nhung khong ky | loi ProgramError::MissingRequiredSignature (dung san 8) | 6b
+NGUOI_BAN (owner) ky, chuyen 100 | thanh cong | -
+D tu chuyen 30 tu A sang A | thanh cong | -
+  sau tu chuyen: TK_A: amount 100, delegate UY_QUYEN_D, delegated_amount 30, state 1 (han muc KHONG bi tru: transfer.rs:141)
+D tu chuyen 31 tu A sang A (vuot han muc) | loi TokenError::InsufficientFunds (Custom 1) | 6a
+nguon GIA (165 byte, do chuong trinh khac so huu, amount 1.000.000), chuyen 0 | loi ProgramError::IncorrectProgramId (dung san 7) | 7a
+nguon GIA, chuyen 30 (co ghi) | runtime tu choi: InstructionError::ExternalAccountDataModified (chuong trinh khong tra loi; voi anh xa truc tiep du lieu tai khoan, loi phat sinh ngay tai lenh ghi) | 7b roi runtime
+nguon GIA tu chuyen 30 | loi ProgramError::IncorrectProgramId (dung san 7) | 7a
+thu tu phep kiem quyet dinh ma loi: dong bang (17) truoc so du (1); so du (1) truoc mint (3); mint/decimals truoc quyen.
+## 3. validate_owner voi multisig 2-trong-3 (DA_KY: m = 2, n = 3, khoa KY_1, KY_2, KY_3; 99 byte dung trong 355)
+du lieu multisig: 3 byte dau 02 03 01 (m, n, is_initialized); 3 + 3 x 32 = 99 byte co nghia, 256 byte con lai bang 0: True
+(a) KY_1 va KY_2 cung ky: dat
+    tai khoan 1 (KY_1) khop vi tri 0, co ky -> matched = [1, 0, 0], num_signers = 1
+    tai khoan 2 (KY_2) khop vi tri 1, co ky -> matched = [1, 1, 0], num_signers = 2
+(b) KY_1 xuat hien hai lan (deu ky): loi ProgramError::MissingRequiredSignature (dung san 8)
+    tai khoan 1 (KY_1) khop vi tri 0, co ky -> matched = [1, 0, 0], num_signers = 1
+    tai khoan 2 (KY_1) khop vi tri 0 nhung vi tri da tinh -> bo qua
+    num_signers = 1 < m = 2 -> loi
+(c) KY_1 ky, KY_2 co mat nhung khong ky: loi ProgramError::MissingRequiredSignature (dung san 8)
+    tai khoan 1 (KY_1) khop vi tri 0, co ky -> matched = [1, 0, 0], num_signers = 1
+    tai khoan 2 (KY_2) khop vi tri 1, KHONG ky -> loi ngay
+(d) KY_1 ky va NGUOI_LA ky: loi ProgramError::MissingRequiredSignature (dung san 8)
+    tai khoan 1 (KY_1) khop vi tri 0, co ky -> matched = [1, 0, 0], num_signers = 1
+    tai khoan 2 (NGUOI_LA) khong thuoc 3 khoa -> bo qua
+    num_signers = 1 < m = 2 -> loi
+(e) ca ba khoa ky: dat
+    tai khoan 1 (KY_1) khop vi tri 0, co ky -> matched = [1, 0, 0], num_signers = 1
+    tai khoan 2 (KY_2) khop vi tri 1, co ky -> matched = [1, 1, 0], num_signers = 2
+    tai khoan 3 (KY_3) khop vi tri 2, co ky -> matched = [1, 1, 1], num_signers = 3
+(f) KY_2 khong ky dung truoc, KY_1 va KY_3 ky: loi ProgramError::MissingRequiredSignature (dung san 8)
+    tai khoan 1 (KY_2) khop vi tri 1, KHONG ky -> loi ngay
+(g) khong kem tai khoan ky nao: loi ProgramError::MissingRequiredSignature (dung san 8)
+    num_signers = 0 < m = 2 -> loi
+multisig do Token-2022 so huu, KY_1 va KY_2 ky: dat
+tai khoan 355 byte do chuong trinh khac (KY_QUY) so huu, KY_1 va KY_2 ky: loi ProgramError::MissingRequiredSignature (dung san 8)
+multisig co is_initialized = 0: loi ProgramError::UninitializedAccount (dung san 10)
+khoa mong doi la NGUOI_BAN nhung tai khoan quyen la DA_KY: loi TokenError::OwnerMismatch (Custom 4)
+tai khoan 355 byte khong do Token/Token-2022 so huu bi coi la khoa don: phai tu ky, ma multisig khong ky duoc.
+## 4. Batch: hai Transfer trong mot lenh, 6 tai khoan
+du lieu lenh (23 byte): ff 03 09 03 0a 00 00 00 00 00 00 00 03 09 03 1e 00 00 00 00 00 00 00
+ket qua: thanh cong
+  lenh con 1: 3 tai khoan [TK_A, TK_B, NGUOI_BAN], du lieu 03 0a 00 00 00 00 00 00 00; kiem chu so huu tai khoan o vi tri [0, 1]
+  lenh con 2: 3 tai khoan [TK_Y_MUA, TK_Y_BAN, NGUOI_MUA], du lieu 03 1e 00 00 00 00 00 00 00; kiem chu so huu tai khoan o vi tri [0, 1]
+  sau: TK_A: amount 90, delegate UY_QUYEN_D, delegated_amount 30, state 1 | TK_B: amount 15, delegate None, delegated_amount 0, state 1 | TK_Y_MUA: amount 0, delegate None, delegated_amount 0, state 1 | TK_Y_BAN: amount 30, delegate None, delegated_amount 0, state 1
+# truong hop loi cua Batch | ket qua | dong ma
+Batch long Batch: lenh con co so lenh 255 | loi TokenError::InvalidInstruction (Custom 12) | entrypoint.rs:500
+lenh con co do dai du lieu 0 | loi TokenError::InvalidInstruction (Custom 12) | batch.rs:30-32
+du lieu bi cat (thieu 4 byte cuoi) | loi TokenError::InvalidInstruction (Custom 12) | batch.rs:30-32
+chi con 1 byte sau lenh con dau | loi TokenError::InvalidInstruction (Custom 12) | batch.rs:19-22
+lenh con thu hai doi 3 tai khoan nhung chi con 2 | loi ProgramError::NotEnoughAccountKeys (dung san 11) | batch.rs:34-36
+lenh con thu hai loi (chuyen 31 Y, so du 30) | loi TokenError::InsufficientFunds (Custom 1) | transfer.rs:102-105
+  A sau lenh loi: amount 100 (lenh con thu nhat da tru 10 nhung ca lenh bi huy)
+lenh con thu hai dung nguon GIA do chuong trinh khac so huu | loi ProgramError::IncorrectProgramId (dung san 7) | batch.rs:67
+ly do ghi trong ma (batch.rs:49-51): runtime chi kiem quyen so huu khi ca lenh Batch ket thuc, nen truoc moi lenh con co ghi, process_batch tu goi check_account_owner (batch.rs:56-95).
+## 5. Dong tai khoan (CloseAccount) va tai khoan sau khi dong
+A con 100 X, NGUOI_BAN dong ve vi cua minh: loi TokenError::NonNativeHasBalance (Custom 11)
+YB (0 Y) dong vao chinh YB: loi ProgramError::InvalidAccountData (dung san 4)
+YB (0 Y), NGUOI_LA ky: loi TokenError::OwnerMismatch (Custom 4)
+YB (0 Y), NGUOI_BAN ky, lamport ve vi NGUOI_BAN: thanh cong
+  sau: TK_Y_BAN: 0 byte, chu HE_THONG, 0 lamport; vi NGUOI_BAN 1.000.000 -> 3.039.280 lamport
+  cung giao dich, mot lenh sau nap lai 2.039.280 lamport cho YB (tai khoan 'hoi sinh'): tai khoan thuoc System Program, du lieu 0 byte
+  Transfer 0 tu YB hoi sinh: loi ProgramError::InvalidAccountData (dung san 4) (load kiem do dai 165 truoc moi phep kiem khac)
+tai khoan token co owner = System Program (token gui nham), ai cung dong duoc nhung dich phai la incinerator: loi ProgramError::InvalidAccountData (dung san 4)

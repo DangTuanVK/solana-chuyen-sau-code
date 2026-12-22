@@ -1,0 +1,109 @@
+# Hang so chuong 8 doc lai tu ma nguon (Agave v4.5.0; solana-clock 4.0.0, solana-vote-interface 7.3.0)
+SO_TICK_MOI_SLOT               =                                             64   sdk:clock/src/lib.rs:34
+SO_BAM_MOI_GIAY                =                                     10.000.000   sdk:clock/src/lib.rs:84
+BAM_MOI_TICK_400MS             =                                         62.500   sdk:clock/src/lib.rs:88
+BAM_MOI_TICK_350MS             =                                         54.687   sdk:clock/src/lib.rs:89
+BAM_MOI_TICK_300MS             =                                         46.875   sdk:clock/src/lib.rs:90
+BAM_MOI_TICK_250MS             =                                         39.062   sdk:clock/src/lib.rs:91
+BAM_MOI_TICK_200MS             =                                         31.250   sdk:clock/src/lib.rs:92
+BAM_MOI_TICK_CU                =                                         62.500   agave:runtime/src/slot_params.rs:122
+NS_MOI_SLOT_200                =                                    200.000.000   agave:runtime/src/slot_params.rs:172
+BAM_MOI_TICK_200_AGAVE         =                                         31.250   agave:runtime/src/slot_params.rs:174
+NS_MOI_SLOT_400                =                                    400.000.000   agave:runtime/src/slot_params.rs:124
+CHE_DO_TIET_KIEM               =                                       u64::MAX   agave:entry/src/poh.rs:9
+LO_BAM_MICRO_GIAY              =                                             50   agave:poh/src/poh_service.rs:38
+BU_SLOT_NS                     =                                     50.000.000   agave:poh/src/poh_service.rs:47
+KENH_POH_CONTROLLER            =                                             16   agave:poh/src/poh_controller.rs:33
+KENH_RECORD_RECEIVER           =                                              1   agave:core/src/validator.rs:1600
+THAP_TOI_DA                    =                                             31   sdk:vote-interface/src/state/mod.rs:36
+KHOA_BAN_DAU                   =                                              2   sdk:vote-interface/src/state/mod.rs:37
+SO_EPOCH_GIU_CREDIT            =                                             64   sdk:vote-interface/src/state/mod.rs:40
+CREDIT_AN_HAN                  =                                              2   sdk:vote-interface/src/state/mod.rs:46
+CREDIT_TOI_DA                  =                                             16   sdk:vote-interface/src/state/mod.rs:49
+DO_SAU_NGUONG                  =                                              8   agave:core/src/consensus.rs:161
+DO_SAU_NGUONG_NONG             =                                              4   agave:core/src/consensus.rs:160
+NGUONG_DOI_NHANH               =                                           0.38   agave:core/src/consensus.rs:162
+NGUONG_BO_PHIEU                =                             0.6666666666666666   agave:runtime/src/commitment.rs:9
+NGUONG_THIEU_SO                =                             0.3333333333333333   agave:core/src/replay_stage.rs:135
+NGUONG_SONG_TRUNG              =                                            0.1   agave:core/src/replay_stage.rs:137
+NGUONG_TRUNG                   =                                           0.52   agave:core/src/replay_stage.rs:138
+SO_CHU_KY_PHIEU_THEO_DOI       =                                            200   agave:core/src/replay_stage.rs:141
+GUI_LAI_PHIEU_MS               =                                          5.000   agave:core/src/replay_stage.rs:142
+GUI_LAI_PHIEU_SO_KHOI          =                                             16   agave:core/src/replay_stage.rs:146
+CU_CHUONG_TRINH_VOTE           =                                          2.100   agave:programs/vote/src/vote_processor.rs:84
+KHOANG_CHUYEN_DOI              =                                          5.000   agave:votor-messages/src/migration.rs:71
+KHOANG_CHUYEN_DOI_KIEM_THU     =                                             32   agave:votor-messages/src/migration.rs:75
+NGUONG_GENESIS                 =                                          41/50   agave:votor-messages/src/migration.rs:87
+NGUONG_GIAN_DOI                =                                            1/5   agave:votor-messages/src/migration.rs:81
+CHU_KY_PHIEU_GENESIS_MS        =                                            400   agave:votor-messages/src/migration.rs:90
+HAT_GIONG_TAI_KHOAN            =                                 b'carlgration'   agave:votor-messages/src/migration.rs:95
+CONG_ALPENGLOW                 =   A1pengvuM6JEcyNuTnMqepBKhwHE3N6PmUrdATGawhJS   agave:feature-set/src/lib.rs:1291
+SO_SLOT_MOI_CUA_SO             =                                              4   agave:leader-schedule/src/lib.rs:20
+KENH_BLS                       =                                          1.000   agave:core/src/tvu.rs:105
+KENH_PHIEU_CUA_MINH            =                                         10.000   agave:core/src/tvu.rs:101
+NGUONG_Finalize                =                                            3/5   agave:votor-messages/src/certificate.rs:113
+NGUONG_Skip                    =                                            3/5   agave:votor-messages/src/certificate.rs:114
+NGUONG_Notarize                =                                            3/5   agave:votor-messages/src/certificate.rs:115
+NGUONG_NotarizeFallback        =                                            3/5   agave:votor-messages/src/certificate.rs:116
+NGUONG_FinalizeFast            =                                            4/5   agave:votor-messages/src/certificate.rs:117
+NGUONG_Genesis_DUNG_HANG       =                                              1   agave:votor-messages/src/certificate.rs:118
+NGUONG_AN_TOAN_NOTAR           =                                            2/5   agave:votor/src/common.rs:12
+NGUONG_AN_TOAN_NOTAR_KEM_SKIP  =                                            1/5   agave:votor/src/common.rs:14
+NGUONG_NOTAR_VA_SKIP           =                                            3/5   agave:votor/src/common.rs:15
+NGUONG_AN_TOAN_SKIP            =                                            2/5   agave:votor/src/common.rs:17
+DELTA_MS                       =                                            250   agave:votor/src/common.rs:20
+DELTA_TIMEOUT_MS               =                                            400   agave:votor/src/common.rs:25
+DELTA_STANDSTILL_MS            =                                         10.000   agave:votor/src/common.rs:28
+
+# PoH: so bam moi tick va moi slot
+slot 400 ms: 62.500 bam/tick x 64 tick = 4.000.000 bam/slot; 10^7 x 400/1000 / 64 =  62500.00 (bang dung); toc do = 10.000.000 bam/giay
+slot 350 ms: 54.687 bam/tick x 64 tick = 3.499.968 bam/slot; 10^7 x 350/1000 / 64 =  54687.50 (lam tron xuong tu 54687.5); toc do = 9.999.909 bam/giay
+slot 300 ms: 46.875 bam/tick x 64 tick = 3.000.000 bam/slot; 10^7 x 300/1000 / 64 =  46875.00 (bang dung); toc do = 10.000.000 bam/giay
+slot 250 ms: 39.062 bam/tick x 64 tick = 2.499.968 bam/slot; 10^7 x 250/1000 / 64 =  39062.50 (lam tron xuong tu 39062.5); toc do = 9.999.872 bam/giay
+slot 200 ms: 31.250 bam/tick x 64 tick = 2.000.000 bam/slot; 10^7 x 200/1000 / 64 =  31250.00 (bang dung); toc do = 10.000.000 bam/giay
+thoi gian mot tick: 400 ms / 64 = 6.25 ms; 200 ms / 64 = 3.125 ms
+lo bam giua hai lan kiem kenh ghi: 50 micro giay x 10^7 / 10^6 = 500 bam   agave:poh/src/poh_service.rs:38
+dich moi tick sau khi bu 50 ms moi slot: slot 400 ms -> 5.46875 ms; slot 200 ms -> 2.34375 ms
+
+# Thap phieu: thoi gian toi goc
+goc khi thap du 31 phieu va co phieu thu 32: 32 slot lien tiep
+  32 x 400 ms = 12.8 giay; 31 x 400 ms = 12.4 giay
+  32 x 200 ms = 6.4 giay; 31 x 200 ms = 6.2 giay
+khoa cua phieu day khi conf = 31: 2^31 = 2.147.483.648 slot = 27.2 nam o slot 400 ms, 13.6 nam o slot 200 ms
+khoa cua phieu o do sau 8 (dem tu 0 o dinh), thap lien tuc: conf = 9, 2^9 = 512 slot = 204.8 giay (400 ms), 102.4 giay (200 ms)
+
+# Nguong
+VOTE_THRESHOLD_SIZE = 2/3 = 0.6666666666666666 (f64, so sanh >)   agave:core/src/consensus.rs:1368
+SWITCH_FORK_THRESHOLD = 0.38 (f64, so sanh >)   agave:core/src/consensus.rs:1216
+DUPLICATE_THRESHOLD = 1.0 - 0.38 - 0.1 = 0.52 (f64)
+xac nhan lac quan: nguong [DUPLICATE_THRESHOLD, VOTE_THRESHOLD_SIZE]   agave:core/src/cluster_info_vote_listener.rs:57; dieu kien old_stake <= floor(total x nguong) < new_stake   agave:core/src/consensus/vote_stake_tracker.rs:31
+super-OC va chung chi Genesis: Fraction(stake, total) >= 82/100 (so nguyen)   agave:core/src/consensus.rs:551
+chung chi Alpenglow: chua du khi observed_fraction < threshold (tuc du khi >=)   agave:votor/src/aggregate_accumulator.rs:104
+SWITCH_FORK_THRESHOLD - (1 - GENESIS_VOTE_THRESHOLD) = 38% - 18% = 1/5 = MIGRATION_MALICIOUS_THRESHOLD (1/5)
+
+# Chuyen doi tren mang chinh
+trang thai cong: phan-tich/cong-tinh-nang.txt (lay luc slot 484308550 epoch 1121)
+slot kich hoat cong alpenglow X = 459.648.000 (epoch 1064; slot dau epoch 1064 = 459.648.000)
+migration_slot S = X + 5.000 = 459.653.000 (epoch 1064)
+slot 200 ms: cong bat o slot 454.464.000 (epoch 1052), hieu luc tu slot dau epoch 1053 = 454.896.000; X thuoc epoch 1064 nen khi chuyen doi slot dai 200 ms
+5.000 slot x 0,2 giay = 1000 giay = 16.67 phut (x 0,4 giay = 2000 giay = 33.33 phut)
+chu ky phieu Genesis 400 ms = 2 slot 200 ms
+epoch Alpenglow day du dau tien: 1065 (slot dau 460.080.000)
+
+# Cong tinh nang lien quan
+cot: ten cong | slot bat (epoch) | so tep .rs ngoai feature-set con doc cong
+  alpenglow                            459.648.000 (epoch 1064)  18 tep: cli/src/vote.rs, core/src/replay_stage.rs, genesis/src/main.rs
+  validator_admission_ticket           434.592.000 (epoch 1006)  0 tep
+  reduce_slot_time_to_350ms            440.208.000 (epoch 1019)  2 tep: runtime/src/slot_params.rs, watchtower/src/main.rs
+  reduce_slot_time_to_300ms            441.936.000 (epoch 1023)  2 tep: runtime/src/slot_params.rs, watchtower/src/main.rs
+  reduce_slot_time_to_250ms            447.552.000 (epoch 1036)  3 tep: runtime/src/block_component_processor/vote_reward/epoch_inflation_account_state.rs, runtime/src/slot_params.rs, watchtower/src/main.rs
+  reduce_slot_time_to_200ms            454.464.000 (epoch 1052)  3 tep: runtime/src/bank/tests.rs, runtime/src/slot_params.rs, watchtower/src/main.rs
+  timely_vote_credits                  303.696.000 (epoch  703)  1 tep: cli/src/vote.rs
+  deprecate_legacy_vote_ixs          chua bat                    4 tep
+  update_hashes_per_tick               232.848.000 (epoch  539)  0 tep
+  update_hashes_per_tick2              253.584.001 (epoch  587)  0 tep
+  update_hashes_per_tick3              255.312.004 (epoch  591)  0 tep
+  update_hashes_per_tick4              255.744.008 (epoch  592)  0 tep
+  update_hashes_per_tick5              257.040.000 (epoch  595)  0 tep
+  update_hashes_per_tick6              257.904.000 (epoch  597)  0 tep
+  alpenglow_fast_leader_handover     chua bat                    6 tep

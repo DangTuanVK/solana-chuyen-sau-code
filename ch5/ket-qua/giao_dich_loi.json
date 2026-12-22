@@ -1,0 +1,668 @@
+{
+ "nguon": "# nguon: https://api.mainnet-beta.solana.com; slot 484555814; epoch 1121; lay luc 22/12/2026 09:53 UTC",
+ "slot_dau": 484553376,
+ "slot_cuoi": 484553395,
+ "slot_co_khoi": [
+  484553376,
+  484553377,
+  484553378,
+  484553379,
+  484553380,
+  484553381,
+  484553382,
+  484553383,
+  484553384,
+  484553385,
+  484553386,
+  484553387,
+  484553388,
+  484553389,
+  484553390,
+  484553391,
+  484553392,
+  484553393,
+  484553394,
+  484553395
+ ],
+ "blockTime_dau": 1797932423,
+ "blockTime_cuoi": 1797932427,
+ "tung_slot": [
+  {
+   "slot": 484553376,
+   "blockTime": 1797932423,
+   "so_gd": 302,
+   "so_loi": 87,
+   "so_phieu": 0,
+   "phi": 3735245,
+   "phi_loi": 600246,
+   "cu": 9877364,
+   "cu_loi": 1304983,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553377,
+   "blockTime": 1797932424,
+   "so_gd": 258,
+   "so_loi": 74,
+   "so_phieu": 0,
+   "phi": 8159966,
+   "phi_loi": 636589,
+   "cu": 8282060,
+   "cu_loi": 1380660,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553378,
+   "blockTime": 1797932424,
+   "so_gd": 283,
+   "so_loi": 80,
+   "so_phieu": 0,
+   "phi": 9239082,
+   "phi_loi": 1986243,
+   "cu": 11504678,
+   "cu_loi": 3358715,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553379,
+   "blockTime": 1797932424,
+   "so_gd": 368,
+   "so_loi": 138,
+   "so_phieu": 0,
+   "phi": 9159793,
+   "phi_loi": 2368263,
+   "cu": 17629594,
+   "cu_loi": 9452815,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553380,
+   "blockTime": 1797932424,
+   "so_gd": 599,
+   "so_loi": 139,
+   "so_phieu": 0,
+   "phi": 13912190,
+   "phi_loi": 1381564,
+   "cu": 21963390,
+   "cu_loi": 3399561,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553381,
+   "blockTime": 1797932425,
+   "so_gd": 364,
+   "so_loi": 124,
+   "so_phieu": 0,
+   "phi": 4491519,
+   "phi_loi": 991172,
+   "cu": 11581299,
+   "cu_loi": 2980176,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553382,
+   "blockTime": 1797932425,
+   "so_gd": 359,
+   "so_loi": 125,
+   "so_phieu": 0,
+   "phi": 5993870,
+   "phi_loi": 1584896,
+   "cu": 12010186,
+   "cu_loi": 2334440,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553383,
+   "blockTime": 1797932426,
+   "so_gd": 310,
+   "so_loi": 110,
+   "so_phieu": 0,
+   "phi": 4468207,
+   "phi_loi": 2098054,
+   "cu": 7991771,
+   "cu_loi": 1282013,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553384,
+   "blockTime": 1797932426,
+   "so_gd": 343,
+   "so_loi": 116,
+   "so_phieu": 0,
+   "phi": 6437845,
+   "phi_loi": 1656302,
+   "cu": 10850098,
+   "cu_loi": 1671836,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553385,
+   "blockTime": 1797932426,
+   "so_gd": 732,
+   "so_loi": 349,
+   "so_phieu": 0,
+   "phi": 10592481,
+   "phi_loi": 4992010,
+   "cu": 33699737,
+   "cu_loi": 20998354,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553386,
+   "blockTime": 1797932426,
+   "so_gd": 357,
+   "so_loi": 127,
+   "so_phieu": 0,
+   "phi": 5640517,
+   "phi_loi": 1450484,
+   "cu": 15482133,
+   "cu_loi": 6572446,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553387,
+   "blockTime": 1797932426,
+   "so_gd": 362,
+   "so_loi": 101,
+   "so_phieu": 0,
+   "phi": 4319714,
+   "phi_loi": 864844,
+   "cu": 13695785,
+   "cu_loi": 2103844,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553388,
+   "blockTime": 1797932426,
+   "so_gd": 298,
+   "so_loi": 125,
+   "so_phieu": 0,
+   "phi": 8847869,
+   "phi_loi": 981716,
+   "cu": 9272150,
+   "cu_loi": 2295015,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553389,
+   "blockTime": 1797932426,
+   "so_gd": 294,
+   "so_loi": 134,
+   "so_phieu": 0,
+   "phi": 3377904,
+   "phi_loi": 1855995,
+   "cu": 8160017,
+   "cu_loi": 1809433,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553390,
+   "blockTime": 1797932426,
+   "so_gd": 253,
+   "so_loi": 126,
+   "so_phieu": 0,
+   "phi": 3637002,
+   "phi_loi": 1775219,
+   "cu": 6757194,
+   "cu_loi": 1319105,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553391,
+   "blockTime": 1797932427,
+   "so_gd": 321,
+   "so_loi": 129,
+   "so_phieu": 0,
+   "phi": 4542170,
+   "phi_loi": 780291,
+   "cu": 8638435,
+   "cu_loi": 1668377,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553392,
+   "blockTime": 1797932427,
+   "so_gd": 403,
+   "so_loi": 95,
+   "so_phieu": 0,
+   "phi": 6448961,
+   "phi_loi": 1397472,
+   "cu": 15551904,
+   "cu_loi": 1873432,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553393,
+   "blockTime": 1797932427,
+   "so_gd": 475,
+   "so_loi": 211,
+   "so_phieu": 0,
+   "phi": 5640950,
+   "phi_loi": 2370982,
+   "cu": 24743796,
+   "cu_loi": 13811976,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553394,
+   "blockTime": 1797932427,
+   "so_gd": 375,
+   "so_loi": 121,
+   "so_phieu": 0,
+   "phi": 3848573,
+   "phi_loi": 821765,
+   "cu": 13040168,
+   "cu_loi": 3806474,
+   "ung_vien": 0
+  },
+  {
+   "slot": 484553395,
+   "blockTime": 1797932427,
+   "so_gd": 337,
+   "so_loi": 79,
+   "so_phieu": 0,
+   "phi": 3688818,
+   "phi_loi": 512010,
+   "cu": 10582204,
+   "cu_loi": 1691573,
+   "ung_vien": 0
+  }
+ ],
+ "tong": {
+  "so_gd": 7393,
+  "so_loi": 2590,
+  "so_phieu": 0,
+  "phi": 126182676,
+  "phi_loi": 31106117,
+  "cu": 271313963,
+  "cu_loi": 85115228,
+  "trung_vi_cu_loi": 1502.0,
+  "trung_vi_cu_thanh_cong": 3227
+ },
+ "loi_cap_giao_dich": {
+  "InstructionError": 2590
+ },
+ "ma_loi": [
+  {
+   "ma": "InstructionError/Custom(6001 = 0x1771)",
+   "so_gd": 493,
+   "phi": 4871287
+  },
+  {
+   "ma": "InstructionError/Custom(11 = 0xb)",
+   "so_gd": 230,
+   "phi": 1858067
+  },
+  {
+   "ma": "InstructionError/Custom(6004 = 0x1774)",
+   "so_gd": 220,
+   "phi": 2141555
+  },
+  {
+   "ma": "InstructionError/Custom(3 = 0x3)",
+   "so_gd": 178,
+   "phi": 1249748
+  },
+  {
+   "ma": "InstructionError/Custom(101 = 0x65)",
+   "so_gd": 129,
+   "phi": 645129
+  },
+  {
+   "ma": "InstructionError/Custom(1448083472 = 0x56500010)",
+   "so_gd": 125,
+   "phi": 848162
+  },
+  {
+   "ma": "InstructionError/Custom(7010 = 0x1b62)",
+   "so_gd": 114,
+   "phi": 4323070
+  },
+  {
+   "ma": "InstructionError/Custom(314 = 0x13a)",
+   "so_gd": 112,
+   "phi": 700190
+  },
+  {
+   "ma": "InstructionError/Custom(7 = 0x7)",
+   "so_gd": 84,
+   "phi": 621074
+  },
+  {
+   "ma": "InstructionError/Custom(2 = 0x2)",
+   "so_gd": 75,
+   "phi": 383330
+  },
+  {
+   "ma": "InstructionError/Custom(56 = 0x38)",
+   "so_gd": 66,
+   "phi": 417443
+  },
+  {
+   "ma": "InstructionError/Custom(5457 = 0x1551)",
+   "so_gd": 61,
+   "phi": 326199
+  },
+  {
+   "ma": "InstructionError/Custom(6042 = 0x179a)",
+   "so_gd": 57,
+   "phi": 510483
+  },
+  {
+   "ma": "InstructionError/Custom(38 = 0x26)",
+   "so_gd": 56,
+   "phi": 280000
+  },
+  {
+   "ma": "InstructionError/Custom(1 = 0x1)",
+   "so_gd": 54,
+   "phi": 495300
+  },
+  {
+   "ma": "InstructionError/Custom(57005 = 0xdead)",
+   "so_gd": 41,
+   "phi": 221989
+  },
+  {
+   "ma": "InstructionError/Custom(7012 = 0x1b64)",
+   "so_gd": 37,
+   "phi": 1091869
+  },
+  {
+   "ma": "InstructionError/Custom(6040 = 0x1798)",
+   "so_gd": 35,
+   "phi": 175844
+  },
+  {
+   "ma": "InstructionError/Custom(2768240640 = 0xa5000000)",
+   "so_gd": 34,
+   "phi": 175456
+  },
+  {
+   "ma": "InstructionError/ComputationalBudgetExceeded",
+   "so_gd": 32,
+   "phi": 312800
+  },
+  {
+   "ma": "InstructionError/InvalidInstructionData",
+   "so_gd": 28,
+   "phi": 1116704
+  },
+  {
+   "ma": "InstructionError/Custom(6 = 0x6)",
+   "so_gd": 27,
+   "phi": 176959
+  },
+  {
+   "ma": "InstructionError/ProgramFailedToComplete",
+   "so_gd": 26,
+   "phi": 132993
+  },
+  {
+   "ma": "InstructionError/Custom(1004 = 0x3ec)",
+   "so_gd": 20,
+   "phi": 139525
+  },
+  {
+   "ma": "InstructionError/Custom(1448083463 = 0x56500007)",
+   "so_gd": 18,
+   "phi": 156471
+  },
+  {
+   "ma": "InstructionError/Custom(6000 = 0x1770)",
+   "so_gd": 17,
+   "phi": 4311494
+  },
+  {
+   "ma": "InstructionError/Custom(6003 = 0x1773)",
+   "so_gd": 17,
+   "phi": 263734
+  },
+  {
+   "ma": "InstructionError/Custom(8 = 0x8)",
+   "so_gd": 16,
+   "phi": 89000
+  },
+  {
+   "ma": "InstructionError/Custom(93 = 0x5d)",
+   "so_gd": 15,
+   "phi": 75011
+  },
+  {
+   "ma": "InstructionError/Custom(13 = 0xd)",
+   "so_gd": 13,
+   "phi": 73055
+  },
+  {
+   "ma": "InstructionError/Custom(6039 = 0x1797)",
+   "so_gd": 10,
+   "phi": 54762
+  },
+  {
+   "ma": "InstructionError/Custom(24843 = 0x610b)",
+   "so_gd": 8,
+   "phi": 40000
+  },
+  {
+   "ma": "InstructionError/Custom(3012 = 0xbc4)",
+   "so_gd": 7,
+   "phi": 105000
+  },
+  {
+   "ma": "InstructionError/Custom(0 = 0x0)",
+   "so_gd": 7,
+   "phi": 45902
+  },
+  {
+   "ma": "InstructionError/Custom(6037 = 0x1795)",
+   "so_gd": 7,
+   "phi": 65091
+  },
+  {
+   "ma": "InstructionError/Custom(6002 = 0x1772)",
+   "so_gd": 7,
+   "phi": 841512
+  },
+  {
+   "ma": "InstructionError/Custom(24578 = 0x6002)",
+   "so_gd": 7,
+   "phi": 186927
+  },
+  {
+   "ma": "InstructionError/Custom(6034 = 0x1792)",
+   "so_gd": 7,
+   "phi": 101791
+  },
+  {
+   "ma": "InstructionError/Custom(6036 = 0x1794)",
+   "so_gd": 6,
+   "phi": 392600
+  },
+  {
+   "ma": "InstructionError/Custom(3489660928 = 0xd0000000)",
+   "so_gd": 6,
+   "phi": 30006
+  },
+  {
+   "ma": "InstructionError/Custom(100 = 0x64)",
+   "so_gd": 5,
+   "phi": 25004
+  },
+  {
+   "ma": "InstructionError/Custom(117440257 = 0x6ffff01)",
+   "so_gd": 5,
+   "phi": 50440
+  },
+  {
+   "ma": "InstructionError/Custom(10 = 0xa)",
+   "so_gd": 5,
+   "phi": 26000
+  },
+  {
+   "ma": "InstructionError/Custom(1006 = 0x3ee)",
+   "so_gd": 5,
+   "phi": 28105
+  },
+  {
+   "ma": "InstructionError/Custom(1510146049 = 0x5a030001)",
+   "so_gd": 5,
+   "phi": 36693
+  },
+  {
+   "ma": "InstructionError/Custom(6011 = 0x177b)",
+   "so_gd": 4,
+   "phi": 73747
+  },
+  {
+   "ma": "InstructionError/Custom(1801 = 0x709)",
+   "so_gd": 4,
+   "phi": 112229
+  },
+  {
+   "ma": "InstructionError/Custom(15 = 0xf)",
+   "so_gd": 4,
+   "phi": 26709
+  },
+  {
+   "ma": "InstructionError/Custom(6006 = 0x1776)",
+   "so_gd": 4,
+   "phi": 30295
+  },
+  {
+   "ma": "InstructionError/Custom(28676 = 0x7004)",
+   "so_gd": 3,
+   "phi": 29578
+  },
+  {
+   "ma": "InstructionError/Custom(6014 = 0x177e)",
+   "so_gd": 3,
+   "phi": 85366
+  },
+  {
+   "ma": "InstructionError/Custom(15001 = 0x3a99)",
+   "so_gd": 3,
+   "phi": 80002
+  },
+  {
+   "ma": "InstructionError/Custom(2290614273 = 0x88880001)",
+   "so_gd": 3,
+   "phi": 28503
+  },
+  {
+   "ma": "InstructionError/Custom(1448083473 = 0x56500011)",
+   "so_gd": 2,
+   "phi": 23388
+  },
+  {
+   "ma": "InstructionError/Custom(67 = 0x43)",
+   "so_gd": 2,
+   "phi": 30002
+  },
+  {
+   "ma": "InstructionError/Custom(24844 = 0x610c)",
+   "so_gd": 2,
+   "phi": 10006
+  },
+  {
+   "ma": "InstructionError/Custom(202 = 0xca)",
+   "so_gd": 2,
+   "phi": 11111
+  },
+  {
+   "ma": "InstructionError/Custom(1263992838 = 0x4b570006)",
+   "so_gd": 2,
+   "phi": 61200
+  },
+  {
+   "ma": "InstructionError/Custom(170 = 0xaa)",
+   "so_gd": 2,
+   "phi": 10000
+  },
+  {
+   "ma": "InstructionError/Custom(6010 = 0x177a)",
+   "so_gd": 2,
+   "phi": 133187
+  },
+  {
+   "ma": "InstructionError/Custom(431136 = 0x69420)",
+   "so_gd": 2,
+   "phi": 30000
+  },
+  {
+   "ma": "InstructionError/Custom(21 = 0x15)",
+   "so_gd": 2,
+   "phi": 20298
+  },
+  {
+   "ma": "InstructionError/Custom(265 = 0x109)",
+   "so_gd": 2,
+   "phi": 11182
+  },
+  {
+   "ma": "InstructionError/Custom(1035 = 0x40b)",
+   "so_gd": 2,
+   "phi": 12620
+  },
+  {
+   "ma": "InstructionError/Custom(1038 = 0x40e)",
+   "so_gd": 2,
+   "phi": 13458
+  },
+  {
+   "ma": "InstructionError/Custom(4 = 0x4)",
+   "so_gd": 1,
+   "phi": 5001
+  },
+  {
+   "ma": "InstructionError/Custom(200 = 0xc8)",
+   "so_gd": 1,
+   "phi": 5196
+  },
+  {
+   "ma": "InstructionError/Custom(6020 = 0x1784)",
+   "so_gd": 1,
+   "phi": 6000
+  },
+  {
+   "ma": "InstructionError/Custom(509 = 0x1fd)",
+   "so_gd": 1,
+   "phi": 6741
+  },
+  {
+   "ma": "InstructionError/Custom(175 = 0xaf)",
+   "so_gd": 1,
+   "phi": 5000
+  },
+  {
+   "ma": "InstructionError/Custom(110 = 0x6e)",
+   "so_gd": 1,
+   "phi": 5000
+  },
+  {
+   "ma": "InstructionError/Custom(3506438145 = 0xd1000001)",
+   "so_gd": 1,
+   "phi": 5001
+  },
+  {
+   "ma": "InstructionError/Custom(9 = 0x9)",
+   "so_gd": 1,
+   "phi": 5939
+  },
+  {
+   "ma": "InstructionError/Custom(3539992575 = 0xd2ffffff)",
+   "so_gd": 1,
+   "phi": 5001
+  },
+  {
+   "ma": "InstructionError/Custom(6013 = 0x177d)",
+   "so_gd": 1,
+   "phi": 5083
+  },
+  {
+   "ma": "InstructionError/Custom(6019 = 0x1783)",
+   "so_gd": 1,
+   "phi": 5500
+  }
+ ],
+ "ung_vien_chi_thu_phi": []
+}

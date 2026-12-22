@@ -1,0 +1,204 @@
+# Hang so chuong 6 doc lai tu ma nguon (sbpf v0.27.0, Agave v4.5.0, registry cua cargo)
+so voi registry: 25 tep .rs trong src/ cua code-solana/sbpf trung tung byte voi solana-sbpf-0.27.0
+INSN_SIZE                  =              8   sbpf:src/ebpf.rs:28
+PROG_MAX_INSNS             =         65.536   sbpf:src/ebpf.rs:26
+FRAME_PTR_REG              =             10   sbpf:src/ebpf.rs:30
+FIRST_SCRATCH_REG          =              6   sbpf:src/ebpf.rs:32
+SCRATCH_REGS               =              4   sbpf:src/ebpf.rs:34
+HOST_ALIGN                 =             16   sbpf:src/ebpf.rs:36
+VIRTUAL_ADDRESS_BITS       =             32   sbpf:src/ebpf.rs:38
+MM_REGION_SIZE             =    0x100000000   sbpf:src/ebpf.rs:41
+MM_RODATA_START            =            0x0   sbpf:src/ebpf.rs:43
+MM_BYTECODE_START          =    0x100000000   sbpf:src/ebpf.rs:45
+MM_STACK_START             =    0x200000000   sbpf:src/ebpf.rs:47
+MM_HEAP_START              =    0x300000000   sbpf:src/ebpf.rs:49
+MM_INPUT_START             =    0x400000000   sbpf:src/ebpf.rs:51
+CO_FRAME                   =          4.096   sbpf:src/vm.rs:52
+SO_FRAME_TOI_DA            =             64   agave:program-runtime/src/execution_budget.rs:24
+SO_FRAME_MAC_DINH_SBPF     =             64   sbpf:src/vm.rs:156
+CO_NGAN_XEP                =        262.144   sbpf:src/vm.rs:149
+HEAP_MAC_DINH              =         32.768   registry:solana-program-entrypoint-3.1.1/src/lib.rs:39
+HEAP_TOI_DA                =        262.144   agave:program-runtime/src/execution_budget.rs:35
+GIA_HEAP                   =              8   agave:program-runtime/src/execution_budget.rs:30
+TRANG_HEAP_KIB             =             32   agave:program-runtime/src/vm.rs:38
+DU_TRU_REALLOC             =         10.240   registry:solana-account-info-3.1.1/src/lib.rs:23
+CO_TAI_KHOAN_TOI_DA        =     10.485.760   registry:solana-system-interface-3.3.0/src/lib.rs:22
+CO_PROGRAMDATA_METADATA    =             45   registry:solana-loader-v3-interface-9.0.0/src/state.rs:51
+CU_MOI_LENH                =              1   sbpf:src/interpreter.rs:216
+KHOANG_KIEM_JIT_AGAVE      =         10.000   agave:syscalls/src/lib.rs:344
+KHOANG_KIEM_JIT_SBPF       =          1.000   sbpf:src/vm.rs:159
+TI_LE_NOP_AGAVE            =            256   agave:syscalls/src/lib.rs:347
+TI_LE_NOP_SBPF             =            256   sbpf:src/vm.rs:164
+JIT_MA_RONG                =          4.096   sbpf:src/jit.rs:43
+JIT_MOI_LENH               =            110   sbpf:src/jit.rs:45
+JIT_MOI_DIEM_KIEM          =             24   sbpf:src/jit.rs:47
+JIT_DEM_DAU                =            256   sbpf:src/jit.rs:49
+BO_DEM_TRA_VUNG            =              4   sbpf:src/memory_region.rs:1113
+TRE_HIEU_LUC               =              1   agave:program-runtime/src/program_cache_entry.rs:21
+KHOA_ENTRYPOINT            =     0x71e3cf81   agave:program-runtime/src/invoke_context.rs:654
+CU_LOADER_V3               =          2.370   agave:programs/bpf_loader/src/lib.rs:39
+R10_DAU_V0_V3              =    0x200001000   sbpf:src/vm.rs:380
+R10_DAU_V1_V2              =    0x200040000   sbpf:src/vm.rs:380
+R1_DAU                     =    0x400000000   agave:program-runtime/src/vm.rs:323
+R2_DAU                       (xem ma)        agave:program-runtime/src/vm.rs:324
+ngan xep = 64 x 4.096 = 262.144 byte; dia chi cuoi + 1 = 0x200040000
+ELF toi da qua loader v3 = 10.485.760 - 45 = 10.485.715 byte
+phi heap (CU): 32 KiB -> 0, 33 KiB -> 8, 64 KiB -> 8, 128 KiB -> 24, 256 KiB -> 56
+
+# Bang opcode dung trong chuong (tinh lai tu cac hang pub const cua sbpf:src/ebpf.rs)
+  LD_DW_IMM    = 0x18   lop 0   ebpf.rs:213
+  LD_B_REG     = 0x71   lop 1   ebpf.rs:215
+  LD_H_REG     = 0x69   lop 1   ebpf.rs:217
+  LD_W_REG     = 0x61   lop 1   ebpf.rs:219
+  LD_DW_REG    = 0x79   lop 1   ebpf.rs:221
+  ST_B_IMM     = 0x72   lop 2   ebpf.rs:223
+  ST_H_IMM     = 0x6a   lop 2   ebpf.rs:225
+  ST_W_IMM     = 0x62   lop 2   ebpf.rs:227
+  ST_DW_IMM    = 0x7a   lop 2   ebpf.rs:229
+  ST_B_REG     = 0x73   lop 3   ebpf.rs:231
+  ST_H_REG     = 0x6b   lop 3   ebpf.rs:233
+  ST_W_REG     = 0x63   lop 3   ebpf.rs:235
+  ST_DW_REG    = 0x7b   lop 3   ebpf.rs:237
+  ADD32_IMM    = 0x04   lop 4   ebpf.rs:265
+  ADD32_REG    = 0x0c   lop 4   ebpf.rs:267
+  SUB32_IMM    = 0x14   lop 4   ebpf.rs:269
+  SUB32_REG    = 0x1c   lop 4   ebpf.rs:271
+  MOV32_IMM    = 0xb4   lop 4   ebpf.rs:307
+  MOV32_REG    = 0xbc   lop 4   ebpf.rs:309
+  LE           = 0xd4   lop 4   ebpf.rs:345
+  BE           = 0xdc   lop 4   ebpf.rs:347
+  ADD64_IMM    = 0x07   lop 7   ebpf.rs:350
+  ADD64_REG    = 0x0f   lop 7   ebpf.rs:352
+  SUB64_IMM    = 0x17   lop 7   ebpf.rs:354
+  SUB64_REG    = 0x1f   lop 7   ebpf.rs:356
+  MUL64_IMM    = 0x27   lop 7   ebpf.rs:358
+  MUL64_REG    = 0x2f   lop 7   ebpf.rs:360
+  DIV64_IMM    = 0x37   lop 7   ebpf.rs:362
+  DIV64_REG    = 0x3f   lop 7   ebpf.rs:364
+  OR64_IMM     = 0x47   lop 7   ebpf.rs:366
+  AND64_IMM    = 0x57   lop 7   ebpf.rs:370
+  LSH64_IMM    = 0x67   lop 7   ebpf.rs:374
+  LSH64_REG    = 0x6f   lop 7   ebpf.rs:376
+  RSH64_IMM    = 0x77   lop 7   ebpf.rs:378
+  NEG64        = 0x87   lop 7   ebpf.rs:382
+  MOD64_IMM    = 0x97   lop 7   ebpf.rs:384
+  MOD64_REG    = 0x9f   lop 7   ebpf.rs:386
+  XOR64_IMM    = 0xa7   lop 7   ebpf.rs:388
+  MOV64_IMM    = 0xb7   lop 7   ebpf.rs:392
+  MOV64_REG    = 0xbf   lop 7   ebpf.rs:394
+  ARSH64_IMM   = 0xc7   lop 7   ebpf.rs:396
+  HOR64_IMM    = 0xf7   lop 7   ebpf.rs:400
+  DIV32_IMM    = 0x34   lop 4   ebpf.rs:277
+  DIV32_REG    = 0x3c   lop 4   ebpf.rs:279
+  UDIV32_IMM   = 0x46   lop 6   ebpf.rs:324
+  UDIV64_IMM   = 0x56   lop 6   ebpf.rs:411
+  UDIV64_REG   = 0x5e   lop 6   ebpf.rs:413
+  SDIV64_IMM   = 0xd6   lop 6   ebpf.rs:423
+  SDIV64_REG   = 0xde   lop 6   ebpf.rs:425
+  UHMUL64_IMM  = 0x36   lop 6   ebpf.rs:407
+  LMUL64_IMM   = 0x96   lop 6   ebpf.rs:403
+  JA           = 0x05   lop 5   ebpf.rs:477
+  JEQ64_IMM    = 0x15   lop 5   ebpf.rs:479
+  JEQ64_REG    = 0x1d   lop 5   ebpf.rs:481
+  JGT64_IMM    = 0x25   lop 5   ebpf.rs:483
+  JGE64_IMM    = 0x35   lop 5   ebpf.rs:487
+  JSET64_IMM   = 0x45   lop 5   ebpf.rs:499
+  JNE64_IMM    = 0x55   lop 5   ebpf.rs:503
+  JNE64_REG    = 0x5d   lop 5   ebpf.rs:505
+  JSGT64_IMM   = 0x65   lop 5   ebpf.rs:507
+  JLT64_IMM    = 0xa5   lop 5   ebpf.rs:491
+  JEQ32_IMM    = 0x16   lop 6   ebpf.rs:432
+  JEQ32_REG    = 0x1e   lop 6   ebpf.rs:434
+  JGT32_IMM    = 0x26   lop 6   ebpf.rs:436
+  JGE32_IMM    = 0x36   lop 6   ebpf.rs:440
+  JSET32_IMM   = 0x46   lop 6   ebpf.rs:452
+  JNE32_IMM    = 0x56   lop 6   ebpf.rs:456
+  JNE32_REG    = 0x5e   lop 6   ebpf.rs:458
+  JSGT32_IMM   = 0x66   lop 6   ebpf.rs:460
+  JSLE32_IMM   = 0xd6   lop 6   ebpf.rs:472
+  JSLE32_REG   = 0xde   lop 6   ebpf.rs:474
+  CALL_IMM     = 0x85   lop 5   ebpf.rs:523
+  CALL_REG     = 0x8d   lop 5   ebpf.rs:525
+  EXIT         = 0x95   lop 5   ebpf.rs:527
+  LD_1B_REG    = 0x2c   lop 4   ebpf.rs:240
+  LD_8B_REG    = 0x9c   lop 4   ebpf.rs:246
+  ST_1B_IMM    = 0x27   lop 7   ebpf.rs:248
+  ST_8B_IMM    = 0x97   lop 7   ebpf.rs:254
+  ST_8B_REG    = 0x9f   lop 7   ebpf.rs:262
+so hang opcode trong ebpf.rs: 150; so gia tri byte khac nhau: 124
+cac byte mang hai ten (nghia phu thuoc phien ban):
+  0x27: ST_1B_IMM = MUL64_IMM
+  0x2c: LD_1B_REG = MUL32_REG
+  0x2f: ST_1B_REG = MUL64_REG
+  0x36: UHMUL64_IMM = JGE32_IMM
+  0x37: ST_2B_IMM = DIV64_IMM
+  0x3c: LD_2B_REG = DIV32_REG
+  0x3e: UHMUL64_REG = JGE32_REG
+  0x3f: ST_2B_REG = DIV64_REG
+  0x46: UDIV32_IMM = JSET32_IMM
+  0x4e: UDIV32_REG = JSET32_REG
+  0x56: UDIV64_IMM = JNE32_IMM
+  0x5e: UDIV64_REG = JNE32_REG
+  0x66: UREM32_IMM = JSGT32_IMM
+  0x6e: UREM32_REG = JSGT32_REG
+  0x76: UREM64_IMM = JSGE32_IMM
+  0x7e: UREM64_REG = JSGE32_REG
+  0x87: ST_4B_IMM = NEG64
+  0x97: ST_8B_IMM = MOD64_IMM
+  0x9c: LD_8B_REG = MOD32_REG
+  0x9f: ST_8B_REG = MOD64_REG
+  0xb6: SHMUL64_IMM = JLE32_IMM
+  0xbe: SHMUL64_REG = JLE32_REG
+  0xc6: SDIV32_IMM = JSLT32_IMM
+  0xce: SDIV32_REG = JSLT32_REG
+  0xd6: SDIV64_IMM = JSLE32_IMM
+  0xde: SDIV64_REG = JSLE32_REG
+
+# Syscall dang ky trong create_program_runtime_environment
+ham o agave:syscalls/src/lib.rs:312-528; trang thai cong: phan-tich/cong-tinh-nang.txt (lay luc slot 484308550 epoch 1121)
+   363  abort                                  co   khong dieu kien
+   366  sol_panic_                             co   khong dieu kien
+   369  sol_log_                               co   khong dieu kien
+   370  sol_log_64_                            co   khong dieu kien
+   371  sol_log_pubkey                         co   khong dieu kien
+   372  sol_log_compute_units_                 co   khong dieu kien
+   375  sol_create_program_address             co   khong dieu kien
+   376  sol_try_find_program_address           co   khong dieu kien
+   379  sol_sha256                             co   khong dieu kien
+   382  sol_keccak256                          co   khong dieu kien
+   385  sol_secp256k1_recover                  co   khong dieu kien
+   391  sol_blake3                             KHONG  blake3_syscall_enabled: chua bat
+   399  sol_sha512                             co   enable_sha512_syscall: bat o slot 476.496.000 (epoch 1103)
+   404  sol_curve_validate_point               co   khong dieu kien
+   405  sol_curve_group_op                     co   khong dieu kien
+   406  sol_curve_multiscalar_mul              co   khong dieu kien
+   407  sol_curve_decompress                   co   khong dieu kien
+   408  sol_curve_pairing_map                  co   khong dieu kien
+   411  sol_get_clock_sysvar                   co   khong dieu kien
+   412  sol_get_epoch_schedule_sysvar          co   khong dieu kien
+   416  sol_get_fees_sysvar                    KHONG  KHONG disable_fees_sysvar: bat o slot 208.656.004 (epoch 483)
+   419  sol_get_rent_sysvar                    co   khong dieu kien
+   424  sol_get_last_restart_slot              co   last_restart_slot_sysvar: bat o slot 282.096.004 (epoch 653)
+   428  sol_get_epoch_rewards_sysvar           co   khong dieu kien
+   431  sol_memcpy_                            co   khong dieu kien
+   432  sol_memmove_                           co   khong dieu kien
+   433  sol_memset_                            co   khong dieu kien
+   434  sol_memcmp_                            co   khong dieu kien
+   439  sol_get_processed_sibling_instruction  co   khong dieu kien
+   443  sol_get_stack_height                   co   khong dieu kien
+   446  sol_set_return_data                    co   khong dieu kien
+   447  sol_get_return_data                    co   khong dieu kien
+   450  sol_invoke_signed_c                    co   khong dieu kien
+   451  sol_invoke_signed_rust                 co   khong dieu kien
+   456  sol_invoke_signed_v2                   KHONG  invoke_signed_v2: chua bat
+   464  sol_alloc_free_                        co   chi co o moi truong thuc thi (tham so reject_deployment_of_broken_elfs = false)
+   472  sol_alt_bn128_group_op                 co   enable_alt_bn128_syscall: bat o slot 275.616.000 (epoch 638)
+   480  sol_big_mod_exp                        KHONG  enable_big_mod_exp_syscall: chua bat
+   488  sol_poseidon                           co   enable_poseidon_syscall: bat o slot 278.208.000 (epoch 644)
+   496  sol_remaining_compute_units            KHONG  remaining_compute_units_syscall_enabled: chua bat
+   504  sol_alt_bn128_compression              co   enable_alt_bn128_compression_syscall: bat o slot 276.912.000 (epoch 641)
+   512  sol_get_sysvar                         co   get_sysvar_syscall_enabled: bat o slot 321.840.000 (epoch 745)
+   520  sol_get_epoch_stake                    co   enable_get_epoch_stake_syscall: bat o slot 330.912.000 (epoch 766)
+   525  sol_log_data                           co   khong dieu kien
+tong so loi goi dang ky trong ham: 44; dang ky tren mang chinh (moi truong thuc thi): 39; chua dang ky: 5 (sol_blake3, sol_get_fees_sysvar, sol_invoke_signed_v2, sol_big_mod_exp, sol_remaining_compute_units)
+moi truong trien khai (morph_into_deployment_environment bo sol_alloc_free_): 38

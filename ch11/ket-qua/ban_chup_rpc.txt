@@ -1,0 +1,36 @@
+# SO DO tu RPC cong khai cua mang chinh (chi doc), khong phai mo phong. Mot diem RPC, mot thoi diem.
+# nguon: https://api.mainnet-beta.solana.com; slot 484654839; epoch 1121; lay tu 22/12/2026 15:51:00 UTC den 22/12/2026 15:51:40 UTC
+# phien ban nut RPC: 4.5.1; quy tac: agave:runtime/src/snapshot_controller.rs:92-104; agave:snapshots/src/snapshot_config.rs:10; agave:snapshots/src/snapshot_config.rs:12
+
+## 1. getHighestSnapshotSlot
+   getRecentPerformanceSamples (5 mau): 1369 slot trong 300 s = 219.1 ms moi slot
+   ban day du: slot 484.598.649 (cach slot hien tai 56.190 slot ~ 205.2 phut)
+      chieu cao khoi 462.600.000; gio khoi 22/12/2026 12:23:39 UTC; chieu cao mod 200.000 = 0 -> dung chu ky mac dinh
+      slot - chieu cao = 21.998.649 slot khong co khoi tu genesis; chu ky tinh theo chieu cao nen khong roi vao slot tron
+   ban tang dan: slot 484.654.673 (cach slot hien tai 166 slot ~ 0.6 phut)
+      chieu cao khoi 462.656.000; gio khoi 22/12/2026 15:46:14 UTC; chieu cao mod 200 = 0 -> dung chu ky mac dinh
+      slot - chieu cao = 21.998.673 slot khong co khoi tu genesis; chu ky tinh theo chieu cao nen khong roi vao slot tron
+   khoang cach ban tang dan - ban day du = 56.024 slot ~ 3.41 gio
+   quy doi chu ky mac dinh theo toc do do duoc: 200.000 khoi ~ 12.2 gio; 200 khoi ~ 44 s (ca slot khong co khoi nen thoi gian that dai hon 200 ms x so khoi)
+   RPC khong tra ten tep ban chup, bam ban chup hay kich thuoc tep.
+
+## 2. Quy mo trang thai qua cac phuong thuc cong khai
+   getSupply (slot 484.654.891): total = 639.676.743.157.316.154 lamport = 639.676.743 SOL (bang capitalization ma buoc nap ban chup so lai; < 2^64 = 18.446.744.073.709.551.616: True)
+   getMinimumBalanceForRentExemption(0) = 329.600 lamport = 2575 lamport x (128 + 0) byte
+   getMinimumBalanceForRentExemption(165) = 754.475 lamport = 2575 lamport x (128 + 165) byte
+   getProgramAccounts(chuong trinh Feature, dataSlice rong): 323 tai khoan, tong 751.622.583 lamport, so tai khoan theo kich thuoc du lieu {'9': 323}
+      323 tai khoan 9 byte: moi ban ghi AppendVec 152 byte, tong 49.096 byte
+
+## 3. Phuong thuc ma diem RPC cong khai tu choi (tai thoi diem do)
+   getProgramAccounts(chuong trinh Token, dataSlice rong): HTTP Error 403: Forbidden
+   getLargestAccounts: HTTP Error 429: Too Many Requests
+   khong co phuong thuc RPC nao tra so tai khoan cua toan mang, dung luong AccountsDb, LtHash cua bank hay checksum.
+
+## 4. h(t) cua vai tai khoan that (tinh lai tu du lieu RPC; KHONG doi chieu duoc voi mang)
+   getMultipleAccounts o slot 484.655.000
+   LTHasHQX6661DaDD4S6A2TFi6QBuiwXKv66fB1obfHq: 1.058.520 lamport, 9 byte, executable False, owner Feature1..
+      dau vao bam 82 byte; h: 4 phan tu dau = [0811, db58, ab89, caa2]; ban ghi AppendVec 152 byte
+   Feature111111111111111111111111111111111111: 1.141.440 lamport, 36 byte, executable True, owner BPFLoade..
+      dau vao bam 109 byte; h: 4 phan tu dau = [355d, bf05, cb92, 0481]; ban ghi AppendVec 176 byte
+   EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v: 564.602.980.175 lamport, 82 byte, executable False, owner Tokenkeg..
+      dau vao bam 155 byte; h: 4 phan tu dau = [4b75, 7aea, b862, c80b]; ban ghi AppendVec 224 byte

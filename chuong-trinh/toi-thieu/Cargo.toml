@@ -1,0 +1,17 @@
+# Chương trình trên chuỗi nhỏ nhất: không dùng thư viện nào, đọc số tài khoản từ vùng tham số.
+[package]
+name = "toi-thieu"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+
+[workspace]

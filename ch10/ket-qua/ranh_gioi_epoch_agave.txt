@@ -1,0 +1,134 @@
+# ranh_gioi_epoch: cum A-E, epoch 432.000 slot, cong tinh nang nhu mang chinh ngay 22/12/2026
+## 0. Genesis (slot 0, epoch 0)
+capitalization = 600.000.000.059.909.960 lamport; block_height = 0
+epoch_stakes co cac epoch: [0, 1]
+  epoch_stakes[0]: 5 tai khoan vote; co phan (SOL): A 120.000.000, B 100.000.000, C 80.000.000, D 60.000.000, E 40.000.000; tong W = 400.000.000.000.000.000 lamport
+  epoch_stakes[1]: 5 tai khoan vote; co phan (SOL): A 120.000.000, B 100.000.000, C 80.000.000, D 60.000.000, E 40.000.000; tong W = 400.000.000.000.000.000 lamport
+tai khoan stake: A = 100.000.000 SOL, A2 = 20.000.000 SOL (cung uy quyen cho vote A); hoa hong moi tai khoan vote = 750 bps
+cong alpenglow: true; block_revenue_sharing: false; remove_runtime_float_ops: false
+
+## 1. Nhay toi epoch 2153 (slot 930.096.000) va vuot ranh gioi vao epoch K = 2154 (slot 930.528.000)
+block_height: slot 930.096.000 -> 1, slot 930.528.000 -> 2
+Bank o dau epoch K: epoch_stakes co cac epoch: [2154, 2155]
+  epoch_stakes[2154]: 5 tai khoan vote; co phan (SOL): A 120.000.000, B 100.000.000, C 80.000.000, D 60.000.000, E 40.000.000; tong W = 400.000.000.000.000.000 lamport
+  epoch_stakes[2155]: 5 tai khoan vote; co phan (SOL): A 120.000.000, B 100.000.000, C 80.000.000, D 60.000.000, E 40.000.000; tong W = 400.000.000.000.000.000 lamport
+slot_in_year_for_inflation = 5,900194 nam; ti le = 3,066535 %
+ngan sach I cua epoch K (tai khoan 3vJzniWALu2qGFJ1ZY6JD3Y2ZmA5zWqmVdDX7yBXHgu7): 50.375.366.920.392 lamport = 50.375,366920392 SOL
+  = calculate_epoch_inflation_rewards(capitalization cua khoi cha + thuong da tra o ranh gioi = 599.999.996.656.662.230 + 0, K) = 50.375.366.920.392
+muc thuong cua khoi dau epoch K (epoch 2153 khong co credit nao):
+  VATDebit | vote A | lamports = -800.000.000 | post_balance = 98.400.000.000 | commission_bps = None
+  VATDebit | vote B | lamports = -800.000.000 | post_balance = 98.400.000.000 | commission_bps = None
+  VATDebit | vote C | lamports = -800.000.000 | post_balance = 98.400.000.000 | commission_bps = None
+  VATDebit | vote D | lamports = -800.000.000 | post_balance = 98.400.000.000 | commission_bps = None
+  VATDebit | vote E | lamports = -800.000.000 | post_balance = 98.400.000.000 | commission_bps = None
+sysvar EpochRewards cua khoi dau epoch K (total_rewards la ngan sach cua epoch 2153):
+  EpochRewards (slot 930.528.000): active = true, distribution_starting_block_height = 3, num_partitions = 1, total_points = 0, total_rewards = 50.397.787.350.489, distributed_rewards = 0, parent_blockhash = BydNkFnkqC4KyJp6ZS2t3mZ5GXAZjpUFBHvLYCE2JTHt
+
+## 2. Trong epoch K
+  EpochRewards (slot 930.528.001): active = false, distribution_starting_block_height = 3, num_partitions = 1, total_points = 0, total_rewards = 50.397.787.350.489, distributed_rewards = 0, parent_blockhash = BydNkFnkqC4KyJp6ZS2t3mZ5GXAZjpUFBHvLYCE2JTHt
+slot 930.528.001: DelegateStake 2.000.000 SOL -> vote E: Ok(()); activation_epoch = 2154, delegation.stake = 2.000.000.000.000.000 lamport
+slot 930.528.008: chung chi thuong cua slot 930.528.000 (ca nam nut Notarize); ghi 5 tai khoan vote
+slot 930.528.009: chung chi thuong cua slot 930.528.001 (A, B, C Notarize; D, E Skip); ghi 5 tai khoan vote
+slot 930.528.010: chung chi thuong cua slot 930.528.002 (A, B, C Notarize; D, E vang); ghi 3 tai khoan vote
+slot 930.528.011: chung chi thuong cua slot 930.528.003 (A, B, C, D Notarize; E vang); ghi 4 tai khoan vote
+credit (lamport) cua epoch K sau bon slot: A 282.778.389, B 58.304.820, C 46.643.856, D 26.237.169, E 11.660.964
+tong credit = 425.625.198 lamport; I / n_E x 4 slot = 466.438.580 lamport
+epoch_credits cua vote A: [(2154, 282778389, 0)]
+
+## 3. Ranh gioi K -> K + 1 (slot 930.960.000)
+capitalization: khoi cha (slot 930.528.011) = 599.999.992.657.606.290 lamport (chua dong bang: false)
+capitalization: khoi dau epoch K + 1, truoc freeze = 599.999.992.689.528.183 lamport
+StakeHistory[2153]: effective = 400.000.000 SOL, activating = 0 SOL, deactivating = 0 SOL
+StakeHistory[2154]: effective = 400.000.000 SOL, activating = 2.000.000 SOL, deactivating = 0 SOL
+epoch_stakes co cac epoch: [2154, 2155, 2156] (MAX_LEADER_SCHEDULE_STAKES = 5)
+  epoch_stakes[2154]: 5 tai khoan vote; co phan (SOL): A 120.000.000, B 100.000.000, C 80.000.000, D 60.000.000, E 40.000.000; tong W = 400.000.000.000.000.000 lamport
+  epoch_stakes[2155]: 5 tai khoan vote; co phan (SOL): A 120.000.000, B 100.000.000, C 80.000.000, D 60.000.000, E 40.000.000; tong W = 400.000.000.000.000.000 lamport
+  epoch_stakes[2156]: 5 tai khoan vote; co phan (SOL): A 120.000.000, B 100.000.000, C 80.000.000, D 60.000.000, E 42.000.000; tong W = 402.000.000.000.000.000 lamport
+bang rank cua epoch K + 2 (BLSPubkeyToRankMap): rank | tai khoan vote | co phan (lamport)
+  0 | vote A | 120.000.000.000.000.000
+  1 | vote B | 100.000.000.000.000.000
+  2 | vote C | 80.000.000.000.000.000
+  3 | vote D | 60.000.000.000.000.000
+  4 | vote E | 42.000.000.000.000.000
+lich lanh dao epoch 2155: 16 slot dau: B B B B E E E E E E E E B B B B; so slot cua A..E: 130.436, 107.592, 85.396, 64.788, 43.788
+lich lanh dao epoch 2156: 16 slot dau: B B B B B B B B C C C C B B B B; so slot cua A..E: 129.024, 107.360, 86.620, 63.980, 45.016
+leader_schedule(K + 3): None (chua co epoch_stakes[K + 3])
+muc thuong cua khoi dau epoch K + 1 (Bank::rewards):
+  VATDebit | vote A | lamports = -800.000.000 | post_balance = 97.600.000.000 | commission_bps = None
+  VATDebit | vote B | lamports = -800.000.000 | post_balance = 97.600.000.000 | commission_bps = None
+  VATDebit | vote C | lamports = -800.000.000 | post_balance = 97.600.000.000 | commission_bps = None
+  VATDebit | vote D | lamports = -800.000.000 | post_balance = 97.600.000.000 | commission_bps = None
+  VATDebit | vote E | lamports = -800.000.000 | post_balance = 97.600.000.000 | commission_bps = None
+  Voting | vote A | lamports = 21.208.380 | post_balance = 97.621.208.380 | commission_bps = None
+  Voting | vote B | lamports = 4.372.862 | post_balance = 97.604.372.862 | commission_bps = None
+  Voting | vote C | lamports = 3.498.290 | post_balance = 97.603.498.290 | commission_bps = None
+  Voting | vote D | lamports = 1.967.788 | post_balance = 97.601.967.788 | commission_bps = None
+  Voting | vote E | lamports = 874.573 | post_balance = 97.600.874.573 | commission_bps = None
+nut | so du vote truoc | + hoa hong | - VAT | so du vote sau
+  A | 98.400.000.000 | 21.208.380 | 800.000.000 | 97.621.208.380
+  B | 98.400.000.000 | 4.372.862 | 800.000.000 | 97.604.372.862
+  C | 98.400.000.000 | 3.498.290 | 800.000.000 | 97.603.498.290
+  D | 98.400.000.000 | 1.967.788 | 800.000.000 | 97.601.967.788
+  E | 98.400.000.000 | 874.573 | 800.000.000 | 97.600.874.573
+tai khoan ["reward_epoch_delegated_stakes"]: epoch = 2154 (epoch duoc thuong); tong co phan uy quyen cua tung tai khoan vote (SOL): A 120.000.000, B 100.000.000, C 80.000.000, D 60.000.000, E 40.000.000
+ngan sach: I(K) = 50.375.366.920.392 lamport (con luu o muc prev), I(K + 1) = 50.352.956.478.531 lamport
+  EpochRewards (slot 930.960.000): active = true, distribution_starting_block_height = 9, num_partitions = 1, total_points = 0, total_rewards = 50.375.366.920.392, distributed_rewards = 31.921.893, parent_blockhash = BydNkFnkqC4KyJp6ZS2t3mZ5GXAZjpUFBHvLYCE2JTHt
+du doan thuong tai khoan stake (cong thuc cua calculate_alpenglow_points va commission_split_preserve_lamports):
+tai khoan stake | vote | credit cua vote (lamport) | co phan / tong cua vote (SOL) | thuong = floor(credit x co phan / tong) | nguoi uy quyen | tai khoan vote
+  stake A | A | 282.778.389 | 100.000.000 / 120.000.000 | 235.648.657 | 217.975.007 | 17.673.650
+  stake A2 | A | 282.778.389 | 20.000.000 / 120.000.000 | 47.129.731 | 43.595.001 | 3.534.730
+  stake B | B | 58.304.820 | 100.000.000 / 100.000.000 | 58.304.820 | 53.931.958 | 4.372.862
+  stake C | C | 46.643.856 | 80.000.000 / 80.000.000 | 46.643.856 | 43.145.566 | 3.498.290
+  stake D | D | 26.237.169 | 60.000.000 / 60.000.000 | 26.237.169 | 24.269.381 | 1.967.788
+  stake E | E | 11.660.964 | 40.000.000 / 40.000.000 | 11.660.964 | 10.786.391 | 874.573
+  stake moi (-> E) | E | 11.660.964 | 0 / 40.000.000 | 0 | 0 | 0
+tong hoa hong du doan theo tai khoan vote: 21.208.380, 4.372.862, 3.498.290, 1.967.788, 874.573; Bank ghi: 21.208.380, 4.372.862, 3.498.290, 1.967.788, 874.573
+DelegateStake trong khoi dau epoch K + 1 (EpochRewards.active = true): Err("InstructionError(0, Custom(16))")
+  (Custom(16) = StakeError::EpochRewardsActive)
+capitalization: khoi dau epoch K + 1 sau freeze = 599.999.988.689.525.683 lamport (thay doi khi freeze: -4.000.002.500)
+
+## 4. Khoi chia thuong (slot 930.960.001 tro di)
+slot 930.960.001: block_height = 9
+muc thuong cua khoi (Bank::rewards):
+  Staking | stake A | lamports = 217.975.007 | post_balance = 100.000.000.218.819.607 | commission_bps = None
+  Staking | stake A2 | lamports = 43.595.001 | post_balance = 20.000.000.044.439.601 | commission_bps = None
+  Staking | stake B | lamports = 53.931.958 | post_balance = 100.000.000.054.776.558 | commission_bps = None
+  Staking | stake C | lamports = 43.145.566 | post_balance = 80.000.000.043.990.166 | commission_bps = None
+  Staking | stake D | lamports = 24.269.381 | post_balance = 60.000.000.025.113.981 | commission_bps = None
+  Staking | stake E | lamports = 10.786.391 | post_balance = 40.000.000.011.630.991 | commission_bps = None
+doi chieu voi du doan: tai khoan stake | du doan | Bank tra | delegation.stake truoc -> sau | credits_observed truoc -> sau
+  stake A | 217.975.007 | 217.975.007 | 100.000.000.000.000.000 -> 100.000.000.217.975.007 | 0 -> 282.778.389
+  stake A2 | 43.595.001 | 43.595.001 | 20.000.000.000.000.000 -> 20.000.000.043.595.001 | 0 -> 282.778.389
+  stake B | 53.931.958 | 53.931.958 | 100.000.000.000.000.000 -> 100.000.000.053.931.958 | 0 -> 58.304.820
+  stake C | 43.145.566 | 43.145.566 | 80.000.000.000.000.000 -> 80.000.000.043.145.566 | 0 -> 46.643.856
+  stake D | 24.269.381 | 24.269.381 | 60.000.000.000.000.000 -> 60.000.000.024.269.381 | 0 -> 26.237.169
+  stake E | 10.786.391 | 10.786.391 | 40.000.000.000.000.000 -> 40.000.000.010.786.391 | 0 -> 11.660.964
+  stake moi (-> E) | 0 | 0 | 2.000.000.000.000.000 -> 2.000.000.000.000.000 | 0 -> 11.660.964
+  EpochRewards (slot 930.960.001): active = false, distribution_starting_block_height = 9, num_partitions = 1, total_points = 0, total_rewards = 50.375.366.920.392, distributed_rewards = 425.625.197, parent_blockhash = BydNkFnkqC4KyJp6ZS2t3mZ5GXAZjpUFBHvLYCE2JTHt
+DelegateStake trong khoi chia thuong cuoi cung (sysvar da het active): Ok(())
+  EpochRewards (slot 930.960.002): active = false, distribution_starting_block_height = 9, num_partitions = 1, total_points = 0, total_rewards = 50.375.366.920.392, distributed_rewards = 425.625.197, parent_blockhash = BydNkFnkqC4KyJp6ZS2t3mZ5GXAZjpUFBHvLYCE2JTHt
+muc thuong cua slot 930.960.002:
+  (khong co muc thuong nao)
+
+## 5. Can doi cung tien qua ranh gioi K -> K + 1
+capitalization cuoi epoch K (khoi cha)        = 599.999.992.657.606.290
++ hoa hong tra cho tai khoan vote             = 31.921.893
++ thuong tra cho tai khoan stake              = 393.703.304
+- VAT dot (5 x 800.000.000)                   = 4.000.000.000
+capitalization sau khoi chia thuong (slot 930.960.001) = 599.999.989.083.226.487
+chenh lech con lai = 5.000 lamport = phi co ban bi dot cua 2 giao dich DelegateStake (moi giao dich 5.000 lamport, dot 50%)
+luong duc trong ca epoch K: 425.625.197 lamport tren ngan sach I(K) = 50.375.366.920.392 lamport (4 slot co thuong tren 432.000)
+phan ngan sach khong ai kiem duoc, khong duoc duc: 50.374.941.295.195 lamport
+
+## 6. Ranh gioi K + 1 -> K + 2: thuong da cong vao co phan
+  epoch_stakes[2156]: 5 tai khoan vote; co phan (SOL): A 120.000.000, B 100.000.000, C 80.000.000, D 60.000.000, E 42.000.000; tong W = 402.000.000.000.000.000 lamport
+  epoch_stakes[2157]: 5 tai khoan vote; co phan (SOL): A 120.000.000, B 100.000.000, C 80.000.000, D 60.000.000, E 42.000.010; tong W = 402.000.010.393.703.304 lamport
+co phan trong epoch_stakes[K + 3] (lamport): A 120.000.000.261.570.008, B 100.000.000.053.931.958, C 80.000.000.043.145.566, D 60.000.000.024.269.381, E 42.000.010.010.786.391
+ti le tren 100: A 29,8507, B 24,8756, C 19,9005, D 14,9254, E 10,4478
+muc thuong cua khoi dau epoch K + 2 (epoch K + 1 khong co chung chi thuong nao):
+  VATDebit | vote A | lamports = -800.000.000 | post_balance = 96.821.208.380 | commission_bps = None
+  VATDebit | vote B | lamports = -800.000.000 | post_balance = 96.804.372.862 | commission_bps = None
+  VATDebit | vote C | lamports = -800.000.000 | post_balance = 96.803.498.290 | commission_bps = None
+  VATDebit | vote D | lamports = -800.000.000 | post_balance = 96.801.967.788 | commission_bps = None
+  VATDebit | vote E | lamports = -800.000.000 | post_balance = 96.800.874.573 | commission_bps = None
+  Voting | vote E | lamports = 0 | post_balance = 96.800.874.573 | commission_bps = None

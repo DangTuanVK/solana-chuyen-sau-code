@@ -1,0 +1,79 @@
+# thuong_slot
+## 1. So minh hoa cua chuong: I = 50.376.959.280.913 lamport, nut X giu 1% trong 400 trieu SOL co phan
+Bank o slot 432.008 (epoch 1), lanh dao la nut Y; ngan sach Bank tu tinh cho epoch 1: 131.302.743.233.666 lamport
+ghi de ngan sach trong tai khoan ["vote_reward_account"] (3vJzniWALu2qGFJ1ZY6JD3Y2ZmA5zWqmVdDX7yBXHgu7) thanh I = 50.376.959.280.913
+tong co phan W cua epoch 1 = 400.000.000.000.000.000 lamport; co phan cua X = 4.000.000.000.000.000 lamport
+chung chi thuong cua slot 432.000 do X va Y ky Notarize; so tai khoan vote duoc ghi: 2
+X (1%): credit tang 583.066 lamport; cong thuc: floor(I x co phan / (432.000 x W)) = 1.166.133 -> nguoi bo phieu 583.066, lanh dao 583.067
+Y (99%, lanh dao): credit tang 116.030.265 lamport = phan bo phieu cua Y 57.723.599 + phan lanh dao tu X 583.067 + phan lanh dao tu Y 57.723.599
+X bo phieu du 432.000 slot: 583.066 x 432.000 = 251.884.512.000 lamport = 251,884512000 SOL
+tong hai phan cua X trong mot epoch: 503.769.456.000 lamport; I x 1% = 503.769.592.809 lamport
+
+## 2. Cum A-E (30/25/20/15/10 x 4 trieu SOL), epoch 2154
+slot dau epoch = 930.528.000; I cua epoch (tai khoan vote_reward_account) = 50.375.366.920.392 lamport = 50.375,366920392 SOL
+capitalization cua khoi cha (cuoi epoch 2153) = 599.999.996.656.662.230 lamport
+W = 400.000.000.000.000.000 lamport; n_E = 432.000
+thuong moi slot theo calculate_reward (cong thuc): nut | co phan (lamport) | floor(I x co phan / (n_E x W)) | nguoi bo phieu | lanh dao
+A | 120.000.000.000.000.000 | 34.982.893 | 17.491.446 | 17.491.447
+B | 100.000.000.000.000.000 | 29.152.411 | 14.576.205 | 14.576.206
+C | 80.000.000.000.000.000 | 23.321.929 | 11.660.964 | 11.660.965
+D | 60.000.000.000.000.000 | 17.491.446 | 8.745.723 | 8.745.723
+E | 40.000.000.000.000.000 | 11.660.964 | 5.830.482 | 5.830.482
+tong ca nam nut moi slot = 116.609.643 lamport; I / n_E = 116.609.645 lamport
+
+slot cua khoi | slot duoc thuong | lanh dao | nguoi ky | credit tang cua A, B, C, D, E (lamport)
+930.528.008 | 930.528.000 | A | ca nam nut ky Notarize | 75.796.269; 14.576.205; 11.660.964; 8.745.723; 5.830.482 (ghi 5 tai khoan)
+930.528.009 | 930.528.001 | A | A, B, C ky Notarize; D, E ky Skip | 75.796.269; 14.576.205; 11.660.964; 8.745.723; 5.830.482 (ghi 5 tai khoan)
+930.528.010 | 930.528.002 | A | A, B, C ky Notarize; D, E vang | 61.220.064; 14.576.205; 11.660.964; 0; 0 (ghi 3 tai khoan)
+930.528.011 | 930.528.003 | E | lanh dao E khong co trong chung chi; B, C, D ky Notarize | 0; 14.576.205; 11.660.964; 8.745.723; 34.982.894 (ghi 4 tai khoan)
+epoch_credits cua tai khoan vote A sau bon slot: [(2154, 212812602, 0)]
+epoch_credits cua tai khoan vote E sau bon slot: [(2154, 46643858, 0)]
+so du tai khoan vote A khong doi trong epoch (thuong chi la credit): 98.400.000.000 lamport
+
+cung cum, ghi de I = 50.376.959.280.913 (so minh hoa cua chuong), ca nam nut ky, lanh dao A:
+nut | floor(I x co phan / (n_E x W)) | nguoi bo phieu | lanh dao | credit tang trong Bank
+A | 34.983.999 | 17.491.999 | 17.492.000 | 75.798.665
+B | 29.153.332 | 14.576.666 | 14.576.666 | 14.576.666
+C | 23.322.666 | 11.661.333 | 11.661.333 | 11.661.333
+D | 17.491.999 | 8.745.999 | 8.746.000 | 8.745.999
+E | 11.661.333 | 5.830.666 | 5.830.667 | 5.830.666
+tong phan nguoi bo phieu = 58.306.663; tong phan lanh dao = 58.306.666; tong = 116.613.329; I / n_E = 116.613.331
+
+cac truong hop bi tu choi (ValidatedRewardCert::try_new):
+chung chi cua slot (slot khoi - 7): skip or notar certs have invalid slot numbers: cur=930528013, notar=Some(930528006), skip=None
+bitmap ghi them D (khong ky): bls cert verification failed with verify signature failed with VerificationFailed
+shred_version khac: bls cert verification failed with verify signature failed with VerificationFailed
+khong co chung chi nao: Ok(None), khong ai duoc thuong
+
+## 3. Chia hoa hong: (phan tai khoan vote; phan nguoi uy quyen)
+thuong (lamport) | bps | commission_split_preserve_lamports | commission_split (TowerBFT) | lamport mat o ban cu
+1.000.003 | 750 | (75.001; 925.002) | (75.000; 925.002) | 1
+1.000.003 | 0 | (0; 1.000.003) | (0; 1.000.003) | 0
+1.000.003 | 1 | (101; 999.902) | (100; 999.902) | 1
+1.000.003 | 5.000 | (500.002; 500.001) | (500.001; 500.001) | 1
+1.000.003 | 9.999 | (999.903; 100) | (999.902; 100) | 1
+1.000.003 | 10.000 | (1.000.003; 0) | (1.000.003; 0) | 0
+1 | 750 | (1; 0) | (0; 0) | 1
+13 | 750 | (1; 12) | (0; 12) | 1
+583.066 | 750 | (43.730; 539.336) | (43.729; 539.336) | 1
+
+## 4. calc_earned_credits qua redeem_rewards (epoch Alpenglow): tai khoan stake 1.000 SOL trong 4.000 SOL uy quyen cho mot tai khoan vote
+muc epoch_credits cua tai khoan vote: (epoch 7, cuoi = 9.000.012, dau = 5.000.000); hoa hong 750 bps
+credits_observed | truong hop | credit kiem duoc | diem = credit x 1.000 / 4.000 | (nguoi uy quyen; tai khoan vote) | credits_observed moi | delegation.stake moi
+0 | < dau | 4.000.012 | 1.000.003 | (925.002; 75.001) | 9.000.012 | 1.000.000.925.002
+5.000.000 | = dau | 4.000.012 | 1.000.003 | (925.002; 75.001) | 9.000.012 | 1.000.000.925.002
+7.000.000 | giua dau va cuoi | 2.000.012 | 500.003 | (462.502; 37.501) | 9.000.012 | 1.000.000.462.502
+9.000.012 | = cuoi | - | - | Custom(0) | - | -
+    su kien: ["EffectiveStakeAtRewardedEpoch(1000000000000)", "PriorTotalLamports(1000000844600)", "CommissionBps(750)", "CreditsObserved(9000012, None)", "Skipped(ZeroCreditsAndReturnCurrent)", "Skipped(ZeroPoints)"]
+9.500.000 | > cuoi | - | - | (0; 0) | 9.000.012 | 1.000.000.000.000
+    su kien: ["EffectiveStakeAtRewardedEpoch(1000000000000)", "PriorTotalLamports(1000000844600)", "CommissionBps(750)", "CreditsObserved(9500000, None)", "Skipped(ZeroCreditsAndReturnRewound)", "CreditsObserved(9500000, Some(9000012))"]
+muc cuoi cua epoch_credits thuoc epoch khac epoch duoc thuong (tai khoan vote khong co credit trong epoch):
+  ket qua: Err("Custom(0)"); su kien: ["EffectiveStakeAtRewardedEpoch(1000000000000)", "PriorTotalLamports(1000000844600)", "CommissionBps(750)", "CreditsObserved(0, None)", "Skipped(ZeroPoints)"]
+su kien cua truong hop credits_observed = 0:
+  EffectiveStakeAtRewardedEpoch(1000000000000)
+  PriorTotalLamports(1000000844600)
+  CommissionBps(750)
+  CreditsObserved(0, None)
+  CalculatedPoints(7, 1000000000000, 4000012, 1000003)
+  SplitRewards(1000003, 75001, 925002, PointValue { rewards: 1, points: 0 })
+  CreditsObserved(0, Some(9000012))

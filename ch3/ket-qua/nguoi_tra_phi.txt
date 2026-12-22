@@ -1,0 +1,81 @@
+lamports_per_byte=2575 so_du_toi_thieu: 0 byte=329600 80 byte=535600 phi=5000
+== loat 1: Transfer 0 lamport tu P sang B
+[1a vi 334600] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du P: truoc=334600 sau=329600 con_trong_kho=true
+[1b vi 334599] loai=bi-loai trang_thai=Err(InsufficientFundsForRent { account_index: 0 })
+  don_vi_tinh_toan=0 phi_chu_ky=0 phi_uu_tien=0 tai_khoan_nap=0 byte
+  so_du P: truoc=334599 sau=334599 con_trong_kho=true
+[1c vi 329600] loai=bi-loai trang_thai=Err(InsufficientFundsForRent { account_index: 0 })
+  don_vi_tinh_toan=0 phi_chu_ky=0 phi_uu_tien=0 tai_khoan_nap=0 byte
+  so_du P: truoc=329600 sau=329600 con_trong_kho=true
+[1d vi 10000] loai=bi-loai trang_thai=Err(InsufficientFundsForRent { account_index: 0 })
+  don_vi_tinh_toan=0 phi_chu_ky=0 phi_uu_tien=0 tai_khoan_nap=0 byte
+  so_du P: truoc=10000 sau=10000 con_trong_kho=true
+[1e vi 5000] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du P: truoc=5000 sau=0 con_trong_kho=false
+[1f vi 4999] loai=bi-loai trang_thai=Err(InsufficientFundsForFee)
+  don_vi_tinh_toan=0 phi_chu_ky=0 phi_uu_tien=0 tai_khoan_nap=0 byte
+  so_du P: truoc=4999 sau=4999 con_trong_kho=true
+[1g vi 0 lamport] loai=bi-loai trang_thai=Err(InvalidAccountForFee)
+  don_vi_tinh_toan=0 phi_chu_ky=0 phi_uu_tien=0 tai_khoan_nap=0 byte
+  so_du P: truoc=0 sau=0 con_trong_kho=true
+[1h khong ton tai] loai=bi-loai trang_thai=Err(InvalidAccountForFee)
+  don_vi_tinh_toan=0 phi_chu_ky=0 phi_uu_tien=0 tai_khoan_nap=0 byte
+  so_du P: truoc=khong co sau=0 con_trong_kho=false
+[1i chu la ct khac] loai=bi-loai trang_thai=Err(InvalidAccountForFee)
+  don_vi_tinh_toan=0 phi_chu_ky=0 phi_uu_tien=0 tai_khoan_nap=0 byte
+  so_du P: truoc=1000000000 sau=1000000000 con_trong_kho=true
+[1k System, 10 byte] loai=bi-loai trang_thai=Err(InvalidAccountForFee)
+  don_vi_tinh_toan=0 phi_chu_ky=0 phi_uu_tien=0 tai_khoan_nap=0 byte
+  so_du P: truoc=1000000000 sau=1000000000 con_trong_kho=true
+== loat 2: P la tai khoan nonce 80 byte, lenh SetComputeUnitLimit(1000)
+[2a nonce 540600] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=230 byte
+  | Program ComputeBudget111111111111111111111111111111 invoke [1]
+  | Program ComputeBudget111111111111111111111111111111 success
+  so_du P: truoc=540600 sau=535600 con_trong_kho=true
+[2b nonce 540599] loai=bi-loai trang_thai=Err(InsufficientFundsForFee)
+  don_vi_tinh_toan=0 phi_chu_ky=0 phi_uu_tien=0 tai_khoan_nap=0 byte
+  so_du P: truoc=540599 sau=540599 con_trong_kho=true
+[2c 80 byte toan 0] loai=bi-loai trang_thai=Err(InvalidAccountForFee)
+  don_vi_tinh_toan=0 phi_chu_ky=0 phi_uu_tien=0 tai_khoan_nap=0 byte
+  so_du P: truoc=1000000000 sau=1000000000 con_trong_kho=true
+== loat 3: Transfer 1 lamport tu P sang B
+[3a vi 334601] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du P: truoc=334601 sau=329600 con_trong_kho=true
+[3b vi 334600] loai=thuc-thi trang_thai=Err(InsufficientFundsForRent { account_index: 0 })
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du P: truoc=334600 sau=329600 con_trong_kho=true
+[3c vi 5001] loai=bi-loai trang_thai=Err(InsufficientFundsForRent { account_index: 0 })
+  don_vi_tinh_toan=0 phi_chu_ky=0 phi_uu_tien=0 tai_khoan_nap=0 byte
+  so_du P: truoc=5001 sau=5001 con_trong_kho=true
+== bang tong hop
+truong hop             |  so du dau | ket cuc     | phi thu |  so du sau | loi
+1a vi 334600           |     334600 | thuc-thi    |    5000 |     329600 | -
+1b vi 334599           |     334599 | bi-loai     |       0 |     334599 | InsufficientFundsForRent { account_index: 0 }
+1c vi 329600           |     329600 | bi-loai     |       0 |     329600 | InsufficientFundsForRent { account_index: 0 }
+1d vi 10000            |      10000 | bi-loai     |       0 |      10000 | InsufficientFundsForRent { account_index: 0 }
+1e vi 5000             |       5000 | thuc-thi    |    5000 |          0 | -
+1f vi 4999             |       4999 | bi-loai     |       0 |       4999 | InsufficientFundsForFee
+1g vi 0 lamport        |          0 | bi-loai     |       0 |          0 | InvalidAccountForFee
+1h khong ton tai       |   khong co | bi-loai     |       0 |          0 | InvalidAccountForFee
+1i chu la ct khac      | 1000000000 | bi-loai     |       0 | 1000000000 | InvalidAccountForFee
+1k System, 10 byte     | 1000000000 | bi-loai     |       0 | 1000000000 | InvalidAccountForFee
+2a nonce 540600        |     540600 | thuc-thi    |    5000 |     535600 | -
+2b nonce 540599        |     540599 | bi-loai     |       0 |     540599 | InsufficientFundsForFee
+2c 80 byte toan 0      | 1000000000 | bi-loai     |       0 | 1000000000 | InvalidAccountForFee
+3a vi 334601           |     334601 | thuc-thi    |    5000 |     329600 | -
+3b vi 334600           |     334600 | thuc-thi    |    5000 |     329600 | InsufficientFundsForRent { account_index: 0 }
+3c vi 5001             |       5001 | bi-loai     |       0 |       5001 | InsufficientFundsForRent { account_index: 0 }
+so_du B cuoi cung: 1000000001

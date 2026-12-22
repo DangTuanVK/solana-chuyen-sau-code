@@ -1,0 +1,122 @@
+# Ma hoa lenh SBPF (sbpf v0.27.0); opcode lay tu hang_so.OPCODE, da doi chieu voi src/ebpf.rs
+bo cuc o lenh: byte 0 opcode | byte 1 (src << 4) | dst | byte 2-3 off (i16 LE) | byte 4-7 imm (i32 LE)
+
+## 1. Chuong trinh tong_n voi n = 4
+  pc 0  mov64 r0, 0      b7 00 00 00 00 00 00 00   opc=0xb7 dst=0 src=0 off=0 imm=0
+  pc 1  mov64 r1, 4      b7 01 00 00 04 00 00 00   opc=0xb7 dst=1 src=0 off=0 imm=4
+  pc 2  add64 r0, r1     0f 10 00 00 00 00 00 00   opc=0x0f dst=0 src=1 off=0 imm=0
+  pc 3  add64 r1, -1     07 01 00 00 ff ff ff ff   opc=0x07 dst=1 src=0 off=0 imm=-1
+  pc 4  jne r1, 0, -3    55 01 fd ff 00 00 00 00   opc=0x55 dst=1 src=0 off=-3 imm=0
+  pc 5  exit             95 00 00 00 00 00 00 00   opc=0x95 dst=0 src=0 off=0 imm=0
+tong cong 48 byte: b700000000000000b7010000040000000f1000000000000007010000ffffffff5501fdff000000009500000000000000
+trung voi 48 byte ghi trong dan y chuong
+
+## 2. Giai ma b7 12 56 34 de bc 9a 78 (vi du trong chu thich cua src/ebpf.rs, ham get_insn)
+  opc = 0xb7 (MOV64_IMM, lop 7), dst = 2, src = 1, off = 0x3456, imm = 0x789abcde
+
+## 3. Chay tay tong_n theo Interpreter::step
+ngan sach 15 CU:
+  buoc  pc  lenh                 r0   r1 CU da dung
+     1   0  mov64 r0, 0           0    0          1
+     2   1  mov64 r1, 4           0    4          2
+     3   2  add64 r0, r1          4    4          3
+     4   3  add64 r1, -1          4    3          4
+     5   4  jne r1, 0, -3         4    3          5
+     6   2  add64 r0, r1          7    3          6
+     7   3  add64 r1, -1          7    2          7
+     8   4  jne r1, 0, -3         7    2          8
+     9   2  add64 r0, r1          9    2          9
+    10   3  add64 r1, -1          9    1         10
+    11   4  jne r1, 0, -3         9    1         11
+    12   2  add64 r0, r1         10    1         12
+    13   3  add64 r1, -1         10    0         13
+    14   4  jne r1, 0, -3        10    0         14
+    15   5  exit                 10    0         15
+  ket qua: Ok, r0 = 10, CU da dung = 15, pc luc dung = 5, so buoc = 15
+ngan sach 14 CU:
+  buoc  pc  lenh                 r0   r1 CU da dung
+     1   0  mov64 r0, 0           0    0          1
+     2   1  mov64 r1, 4           0    4          2
+     3   2  add64 r0, r1          4    4          3
+     4   3  add64 r1, -1          4    3          4
+     5   4  jne r1, 0, -3         4    3          5
+     6   2  add64 r0, r1          7    3          6
+     7   3  add64 r1, -1          7    2          7
+     8   4  jne r1, 0, -3         7    2          8
+     9   2  add64 r0, r1          9    2          9
+    10   3  add64 r1, -1          9    1         10
+    11   4  jne r1, 0, -3         9    1         11
+    12   2  add64 r0, r1         10    1         12
+    13   3  add64 r1, -1         10    0         13
+    14   4  jne r1, 0, -3        10    0         14
+    15   5  -> ExceededMaxInstructions (due_insn_count = 14, ngan sach = 14)
+  ket qua: ExceededMaxInstructions, r0 = 10, CU da dung = 14, pc luc dung = 5, so lenh da thuc hien = 14
+so lenh theo n (3n + 3) va r0 = n(n+1)/2:
+  n =   1: r0 =     1, CU =    6
+  n =   2: r0 =     3, CU =    9
+  n =   4: r0 =    10, CU =   15
+  n =  10: r0 =    55, CU =   33
+  n = 100: r0 =  5050, CU =  303
+
+## 4. Khoa murmur3 32 bit cua loi goi he thong (hash_symbol_name)
+  abort                    0xb6fc1a11   call V3: 85 00 00 00 11 1a fc b6
+  sol_log_                 0x207559bd   call V3: 85 00 00 00 bd 59 75 20
+  entrypoint               0x71e3cf81   call V3: 85 00 00 00 81 cf e3 71
+  sol_memcpy_              0x717cc4a3   call V3: 85 00 00 00 a3 c4 7c 71
+  sol_invoke_signed_rust   0xd7449092   call V3: 85 00 00 00 92 90 44 d7
+  sol_alloc_free_          0x83f00e8f   call V3: 85 00 00 00 8f 0e f0 83
+  entrypoint trung ENTRYPOINT_KEY (agave:program-runtime/src/invoke_context.rs:654); abort trung vi du 85 00 00 00 11 1a fc b6 cua SIMD-0178
+  44 ten syscall trong create_program_runtime_environment cho 44 khoa khac nhau
+
+## 5. Bai tap 1: mov64 r0, 7 / lsh64 r0, 3 / exit
+  pc 0  mov64 r0, 7    b7 00 00 00 07 00 00 00
+  pc 1  lsh64 r0, 3    67 00 00 00 03 00 00 00
+  pc 2  exit           95 00 00 00 00 00 00 00
+  ket qua: Ok, r0 = 56, CU = 3
+  doi 3 thanh 64: 67 00 00 00 40 00 00 00; check_imm_shift (src/verifier.rs:195-203) tra ShiftWithOverflow(64, 64, 1) vi imm >= 64
+
+## 6. Bien the tong_n co jne r1, 0, +5 (kiem tra tinh)
+  55 01 05 00 00 00 00 00; dich = 4 + 1 + 5 = 10, chuong trinh co 6 lenh (pc 0..5) -> check_jmp_offset (src/verifier.rs:150-172) tra JumpOutOfCode(10, 4)
+
+## 7. Dong ho lenh cua JIT (mo phong; gia dinh neu trong docstring cua dong_ho_jit)
+bai toan 1: mov64 r0, 0 / add64 r0, 1 / add64 r0, 1 / ja -3 (ja o pc 3 nhay ve pc 1), ngan sach 10
+  ma: b7 00 00 00 00 00 00 00 07 00 00 00 01 00 00 00 07 00 00 00 01 00 00 00 05 00 fd ff 00 00 00 00
+  khoi tao M = 10 + 0 = 10
+  pc 3 ja -3            kiem M > pc: 10 > 3 dung; M += 1 - 4 -> 7
+  pc 3 ja -3            kiem M > pc: 7 > 3 dung; M += 1 - 4 -> 4
+  pc 3 ja -3            kiem M > pc: 4 > 3 dung; M += 1 - 4 -> 1
+  pc 3 ja -3            kiem M > pc: 1 > 3 sai -> ExceededMaxInstructions; pc bao ve = M = 1; so lenh bao ve = 10
+  JIT: ExceededMaxInstructions, pc bao ve 1, so lenh bao ve 10, so lenh ma may da chay that 12 (r0 = 8)
+  thong dich: ExceededMaxInstructions o lenh thu 11, pc 1, CU 10, r0 = 6
+  lenh JIT chay vuot ngan sach truoc khi phat hien: 2 (pc [1, 2])
+tong_n, ngan sach 15:
+  khoi tao M = 15 + 0 = 15
+  pc 4 jne r1, 0, -3    kiem M > pc: 15 > 4 dung; M += 2 - 5 -> 12
+  pc 4 jne r1, 0, -3    kiem M > pc: 12 > 4 dung; M += 2 - 5 -> 9
+  pc 4 jne r1, 0, -3    kiem M > pc: 9 > 4 dung; M += 2 - 5 -> 6
+  pc 4 jne r1, 0, -3    kiem M > pc: 6 > 4 dung; M += 2 - 5 -> 3; khong nhay, hoan 5 - 2 -> 6
+  pc 5 exit             kiem M > pc: 6 > 5 dung; M += 0 - 6 -> 0; so lenh = 15 - 0 = 15
+  JIT: Ok, pc bao ve 5, so lenh bao ve 15, lenh da chay that 15; thong dich: Ok, pc 5, CU 15, lenh da thuc hien 15
+tong_n, ngan sach 14:
+  khoi tao M = 14 + 0 = 14
+  pc 4 jne r1, 0, -3    kiem M > pc: 14 > 4 dung; M += 2 - 5 -> 11
+  pc 4 jne r1, 0, -3    kiem M > pc: 11 > 4 dung; M += 2 - 5 -> 8
+  pc 4 jne r1, 0, -3    kiem M > pc: 8 > 4 dung; M += 2 - 5 -> 5
+  pc 4 jne r1, 0, -3    kiem M > pc: 5 > 4 dung; M += 2 - 5 -> 2; khong nhay, hoan 5 - 2 -> 5
+  pc 5 exit             kiem M > pc: 5 > 5 sai -> ExceededMaxInstructions; pc bao ve = M = 5; so lenh bao ve = 14
+  JIT: ExceededMaxInstructions, pc bao ve 5, so lenh bao ve 14, lenh da chay that 14; thong dich: ExceededMaxInstructions, pc 5, CU 14, lenh da thuc hien 14
+tong_n, ngan sach 13:
+  khoi tao M = 13 + 0 = 13
+  pc 4 jne r1, 0, -3    kiem M > pc: 13 > 4 dung; M += 2 - 5 -> 10
+  pc 4 jne r1, 0, -3    kiem M > pc: 10 > 4 dung; M += 2 - 5 -> 7
+  pc 4 jne r1, 0, -3    kiem M > pc: 7 > 4 dung; M += 2 - 5 -> 4
+  pc 4 jne r1, 0, -3    kiem M > pc: 4 > 4 sai -> ExceededMaxInstructions; pc bao ve = M = 4; so lenh bao ve = 13
+  JIT: ExceededMaxInstructions, pc bao ve 4, so lenh bao ve 13, lenh da chay that 13; thong dich: ExceededMaxInstructions, pc 4, CU 13, lenh da thuc hien 13
+tong_n, ngan sach 12:
+  khoi tao M = 12 + 0 = 12
+  pc 4 jne r1, 0, -3    kiem M > pc: 12 > 4 dung; M += 2 - 5 -> 9
+  pc 4 jne r1, 0, -3    kiem M > pc: 9 > 4 dung; M += 2 - 5 -> 6
+  pc 4 jne r1, 0, -3    kiem M > pc: 6 > 4 dung; M += 2 - 5 -> 3
+  pc 4 jne r1, 0, -3    kiem M > pc: 3 > 4 sai -> ExceededMaxInstructions; pc bao ve = M = 3; so lenh bao ve = 12
+  JIT: ExceededMaxInstructions, pc bao ve 3, so lenh bao ve 12, lenh da chay that 13; thong dich: ExceededMaxInstructions, pc 3, CU 12, lenh da thuc hien 12
+ca hai che do bao cung ket qua, cung so CU va cung pc; khac nhau o so lenh da chay that truoc khi dung.

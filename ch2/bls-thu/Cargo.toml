@@ -1,0 +1,24 @@
+# Ví dụ chữ ký gộp BLS của chương 2, sách "Solana chuyên sâu". Dùng crate solana-bls-signatures
+# đúng phiên bản Agave v4.5.0 ghim (4.0.2, từ crates.io) và crate agave-votor-messages của Agave
+# (qua đường dẫn) để lấy đúng dãy byte của phiếu. Cargo.lock chép từ workspace Agave.
+[package]
+name = "bls-thu"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[dependencies]
+agave-bls-cert-verify = { path = "../../../code-solana/agave/bls-cert-verify", features = ["agave-unstable-api"] }
+agave-votor-messages = { path = "../../../code-solana/agave/votor-messages", features = ["agave-unstable-api"] }
+bitvec = "1.1.1"
+solana-bls-signatures = { version = "=4.0.2", features = ["solana-signer-derive"] }
+solana-hash = "4.7.0"
+solana-keypair = "4.0.0"
+solana-pubkey = "4.4.0"
+solana-signer = "4.0.0"
+solana-signer-store = "0.1.0"
+
+# Như [patch.crates-io] của Agave, để Cargo.lock trùng phiên bản với workspace Agave.
+[patch.crates-io]
+crossbeam-epoch = { git = "https://github.com/anza-xyz/crossbeam", rev = "5ee1c6ec671d94db14ed9238eb99e59a84555aad" }

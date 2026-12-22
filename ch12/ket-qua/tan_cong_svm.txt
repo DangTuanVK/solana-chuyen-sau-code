@@ -1,0 +1,46 @@
+# Tan cong chuong trinh ky quy tren SVM cua Agave v4.5.0 voi p-token mang chinh
+# Vi du thu nho: nguoi ban khoa 100 X, gia 30 Y. Moi bien the loi la mot ELF dung bang co cargo.
+
+== (vi) bo_quan_he: bo kiem quan he mint/chu cua seller_y va kho (ma loi dung: Custom(10))
+   Khai thac: nguoi mua tu tao mint Z vo gia tri, dung mot tai khoan Z cua minh lam seller_y.
+  [BAN LOI ] ket qua = Ok
+          buyer_x(X): 0->100 ; seller_y(Y that): 0->0 ; buyer_z(Z): 30->0
+          => KHAI THAC THANH CONG: nguoi mua nhan 100 X, nguoi ban nhan 0 Y (chi mat 30 Z vo gia tri).
+  [BAN DUNG] ket qua = InstructionError(0, Custom(10))
+          buyer_x(X): 0->0 ; seller_y(Y that): 0->0 ; buyer_z(Z): 30->30
+
+== (ii) bo_chu_ky: bo kiem chu ky nguoi ban o lenh huy (ma loi dung: Custom(1))
+   Khai thac: ke gian goi huy, seller_x = tai khoan X cua minh, nguoi ban KHONG ky.
+  [BAN LOI ] ket qua = Ok ; attacker_x(X): 0->100
+          => KHAI THAC THANH CONG: ke gian rut 100 X ma khong co chu ky nguoi ban.
+  [BAN DUNG] ket qua = InstructionError(0, Custom(1)) ; attacker_x(X): 0->0
+
+== (iii) bo_bump: nhan bump tu du lieu lenh thay cho bump chuan (ma loi dung: Custom(6))
+  [BAN LOI ] bump chuan=255 bump phi chuan=253 -> InstructionError(0, Custom(4))
+  [BAN DUNG] bump chuan=255 bump phi chuan=253 -> InstructionError(0, Custom(6))
+   (ghi chu: ban dung chan bang Custom(6). Ban loi nhan PDA phi chuan nhung kho do PDA CHUAN
+    lam chu, nen CPI Transfer tu kho van that bai o tang p-token (OwnerMismatch). Khai thac tron
+    ven can ke gian dat san kho duoi PDA phi chuan — khong dung duoc trong mot van tu chua.)
+
+== (iv) bo_cpi: bo kiem chuong trinh dich cua CPI (ma loi dung: Custom(7))
+   Khai thac: truyen chuong trinh 'token gia' (tra 0 cho moi lenh) thay cho Tokenkeg.
+  [BAN LOI ] token gia -> Ok ; seller_x(X): 0->0 ; kho con: 100 X
+          => Chuong trinh "thanh cong" nhung token gia khong chuyen gi: kho VAN giu 100 X,
+             trang thai van bi dong. Day la dau hieu CPI ton thuong: lenh bao thanh cong ma khong co hieu luc that.
+  [BAN DUNG] token gia -> InstructionError(0, Custom(7)) ; seller_x(X): 0->0 ; kho con: 100 X
+
+== (i) bo_owner: bo kiem chu so huu tai khoan trang thai (ma loi dung: Custom(2))
+   Khai thac: ke gian nhoi mot 'trang thai' gia do System so huu (khong phai ky quy).
+  [BAN LOI ] trang thai gia do System so huu -> InstructionError(0, Custom(4))
+  [BAN DUNG] trang thai gia do System so huu -> InstructionError(0, Custom(2))
+   (ghi chu: ban dung chan bang Custom(2). Ban loi vuot kiem chu so huu nhung kho that do PDA cua
+    TRANG THAI THAT lam chu, nen PDA cua trang thai gia khong ky duoc lenh rut kho. Khai thac tron ven
+    can ke gian dung san kho duoi PDA cua trang thai gia — minh hoa dung o cong kiem chu so huu.)
+
+== (v) bo_xoa: dong tai khoan trang thai nhung khong xoa du lieu (hoi sinh)
+   svm-thu xoa tai khoan 0 lamport; de quan sat, cung giao dich nap lai state 1 trieu lamport.
+  [BAN LOI ] huy + nap lai -> Ok ; state con=true init_byte=1 dai=114
+          => du lieu ky quy (init=1) CON NGUYEN sau khi dong: tai khoan bi hoi sinh voi trang thai cu.
+  [BAN DUNG] huy + nap lai -> Ok ; state con=true init_byte=0 dai=114
+          => du lieu da bi xoa (init=0): du duoc nap lai lamport, khong con la ky quy hop le.
+

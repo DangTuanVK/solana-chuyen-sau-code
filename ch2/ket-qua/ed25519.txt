@@ -1,0 +1,90 @@
+# Ed25519 thuan Python theo RFC 8032 muc 5.1; vec-to kiem thu 1 (muc 7.1), thong diep rong
+p = 57896044618658097711785492504343953926634992332820282019728792003956564819949
+L = 7237005577332262213973186563042994240857116359379907606001950938285454250989
+d = 37095705934669439343138083508754565189542113879843219016388785533085940283555
+B (nen) = 5866666666666666666666666666666666666666666666666666666666666666
+kiem [L]B = O: True
+
+== 1. Sinh khoa (muc 5.1.5)
+hat giong (khoa bi mat) = 9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60
+SHA-512(hat giong)      = 357c83864f2833cb427a2ef1c00a013cfdff2768d980c0a3a520f006904de90f9b4f0afe280b746a778684e75442502057b7473a03f08f96f5a38e9287e01f8f
+vo huong a (da kep)     = 36144925721603087658594284515452164870581325872720374094707712194495455132720
+a (32 byte LE)          = 307c83864f2833cb427a2ef1c00a013cfdff2768d980c0a3a520f006904de94f
+tien to (32 byte sau)   = 9b4f0afe280b746a778684e75442502057b7473a03f08f96f5a38e9287e01f8f
+A = [a]B (nen)          = d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a
+khop khoa cong khai cua RFC: True
+
+== 2. Ky (muc 5.1.6)
+r = SHA-512(tien to || M) mod L = 2015312323900227545039973048451112962192803170366412514267238242679089760755
+R = [r]B (nen)                  = e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e06522490155
+h = SHA-512(R || A || M) mod L  = 1958233733501237659471134851339390337284068724042047466985993338226439154310
+h (hex)                         = 0454522e167e3e8a132cec316125d8f86cdf00c6e70405293d19964c8ebcea86
+S = (r + h*a) mod L             = 5004556735901913393272427758925840403246877222315506387332009764265656498271
+S (32 byte LE)                  = 5fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b
+chu ky R || S                   = e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b
+khop chu ky cua RFC: True
+
+== 3. Kiem (muc 5.1.7): [S]B = R + [h]A
+[S]B (nen)     = fe6c8a99af92f9e5f16dc1c5366f9c2cd9c5e890f27544e542cfa5d6dddd9427
+[h]A (nen)     = 9d890a59a69e9fc6e2901b2f8467fc5cdf215e9965e91e4fc4b5ba332adece0d
+R + [h]A (nen) = fe6c8a99af92f9e5f16dc1c5366f9c2cd9c5e890f27544e542cfa5d6dddd9427
+hai ve bang nhau: True
+kiem kieu tu-do  : True
+kiem kieu rfc    : True
+kiem kieu strict : True
+kiem kieu nhan-8 : True
+
+== 4. Doi chieu voi solders (Keypair.from_seed, sign_message)
+khoa cong khai solders = d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a | khop: True
+khoa cong khai base58  = FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z
+chu ky solders khop    : True
+Signature.verify       : True
+Keypair 64 byte        = 9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a
+32 byte dau = hat giong: True | 32 byte sau = khoa cong khai: True
+
+== 5. Tinh de uon: S' = S + L
+S' = S + L      = 12241562313234175607245614321968834644103993581695413993333960702551110749260
+S' (32 byte LE) = 4c8c7872aa064e049dbb3013fbf29380d25bf5f0595bbe24655141438e7a101b
+S' < 2^253: True | ba bit cao cua byte cuoi: 000
+kiem kieu tu-do  : True
+kiem kieu rfc    : False
+kiem kieu strict : False
+kiem kieu nhan-8 : False
+solders Signature.verify: False
+so S trong [0, L) ma S + L >= 2^253: 55484635554744707071703875581767296986 (xap xi 2^125, ti le 2^-127)
+
+== 6. Tam diem bac nho
+diem bac 8 lay tu [L]P voi P co y = 3
+[0]T bac 1: 0100000000000000000000000000000000000000000000000000000000000000 | 8P = O: True | solders is_on_curve: True | SIMD-0376 dong 293, bac 1
+[1]T bac 8: c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac037a | 8P = O: True | solders is_on_curve: True | SIMD-0376 dong 296, bac 8
+[2]T bac 4: 0000000000000000000000000000000000000000000000000000000000000080 | 8P = O: True | solders is_on_curve: True | SIMD-0376 dong 292, bac 4
+[3]T bac 8: 26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc05 | 8P = O: True | solders is_on_curve: True | SIMD-0376 dong 294, bac 8
+[4]T bac 2: ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f | 8P = O: True | solders is_on_curve: True | SIMD-0376 dong 298, bac 2
+[5]T bac 8: 26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc85 | 8P = O: True | solders is_on_curve: True | SIMD-0376 dong 295, bac 8
+[6]T bac 4: 0000000000000000000000000000000000000000000000000000000000000000 | 8P = O: True | solders is_on_curve: True | SIMD-0376 dong 291, bac 4
+[7]T bac 8: c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac03fa | 8P = O: True | solders is_on_curve: True | SIMD-0376 dong 297, bac 8
+tap ma hoa khop tam dong cua SIMD-0376: True
+dia chi 32 byte 0 (System Program) la ma hoa cua diem bac: 4
+
+== 7. Chu ky gia voi khoa bac nho
+A = R = 0100000000000000000000000000000000000000000000000000000000000000 ; S = 0 ; thong diep = b'thong diep bat ky'
+kiem kieu tu-do  : True
+kiem kieu rfc    : True
+kiem kieu strict : False
+kiem kieu nhan-8 : True
+solders Signature.verify: False
+
+== 8. Ma hoa khong chinh tac (y >= p)
+y = p +  0: edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f | RFC: loai | dalek: nhan | bac nho: True | solders is_on_curve: True
+y = p +  1: eeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f | RFC: loai | dalek: nhan | bac nho: True | solders is_on_curve: True
+y = p +  3: f0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f | RFC: loai | dalek: nhan | bac nho: False | solders is_on_curve: True
+y = p +  4: f1ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f | RFC: loai | dalek: nhan | bac nho: False | solders is_on_curve: True
+y = p +  5: f2ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f | RFC: loai | dalek: nhan | bac nho: False | solders is_on_curve: True
+y = p +  6: f3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f | RFC: loai | dalek: nhan | bac nho: False | solders is_on_curve: True
+y = p +  9: f6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f | RFC: loai | dalek: nhan | bac nho: False | solders is_on_curve: True
+y = p + 10: f7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f | RFC: loai | dalek: nhan | bac nho: False | solders is_on_curve: True
+y = p + 14: fbffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f | RFC: loai | dalek: nhan | bac nho: False | solders is_on_curve: True
+y = p + 15: fcffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f | RFC: loai | dalek: nhan | bac nho: False | solders is_on_curve: True
+y = p + 16: fdffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f | RFC: loai | dalek: nhan | bac nho: False | solders is_on_curve: True
+y = p + 18: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f | RFC: loai | dalek: nhan | bac nho: False | solders is_on_curve: True
+x = 0 kem bit dau 1: 0100000000000000000000000000000000000000000000000000000000000080 | RFC: loai | dalek: nhan | solders is_on_curve: True

@@ -1,0 +1,18 @@
+# Chương trình dùng sol_invoke_signed_c để một PDA ký lệnh Transfer của System Program.
+# Không dùng thư viện nào (no_std).
+[package]
+name = "ky-thay"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+
+[workspace]

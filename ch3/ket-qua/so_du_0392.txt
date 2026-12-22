@@ -1,0 +1,127 @@
+== mang chinh: lamports_per_byte=2575 toi_thieu(0 byte)=329600 toi_thieu(10 byte)=355350
+[a X rut con 329600] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=277 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  X: truoc=700000 sau=329600 kich_thuoc=0 con_trong_kho=true | F sau=999990000
+[b X rut con 329599] loai=thuc-thi trang_thai=Err(InsufficientFundsForRent { account_index: 1 })
+  don_vi_tinh_toan=150 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=277 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  X: truoc=700000 sau=700000 kich_thuoc=0 con_trong_kho=true | F sau=999990000
+[c X rut ve 0] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=277 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  X: truoc=700000 sau=0 kich_thuoc=0 con_trong_kho=false | F sau=999990000
+[d N moi nhan 1] loai=thuc-thi trang_thai=Err(InsufficientFundsForRent { account_index: 1 })
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  N: truoc=0 sau=0 kich_thuoc=0 con_trong_kho=false | F sau=999995000
+[e N moi nhan 329599] loai=thuc-thi trang_thai=Err(InsufficientFundsForRent { account_index: 1 })
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  N: truoc=0 sau=0 kich_thuoc=0 con_trong_kho=false | F sau=999995000
+[f N moi nhan 329600] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  N: truoc=0 sau=329600 kich_thuoc=0 con_trong_kho=true | F sau=999665400
+[g U nhan 1] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  U: truoc=100000 sau=100001 kich_thuoc=0 con_trong_kho=true | F sau=999994999
+[h U giu nguyen] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=277 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  U: truoc=100000 sau=100000 kich_thuoc=0 con_trong_kho=true | F sau=999990000
+[i U rut 1] loai=thuc-thi trang_thai=Err(InsufficientFundsForRent { account_index: 1 })
+  don_vi_tinh_toan=150 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=277 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  U: truoc=100000 sau=100000 kich_thuoc=0 con_trong_kho=true | F sau=999990000
+[k U rut ve 0] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=277 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  U: truoc=100000 sau=0 kich_thuoc=0 con_trong_kho=false | F sau=999990000
+[l U cap 10 byte] loai=thuc-thi trang_thai=Err(InsufficientFundsForRent { account_index: 1 })
+  don_vi_tinh_toan=150 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  U: truoc=100000 sau=100000 kich_thuoc=0 con_trong_kho=true | F sau=999990000
+[m U doi chu] loai=thuc-thi trang_thai=Err(InsufficientFundsForRent { account_index: 1 })
+  don_vi_tinh_toan=150 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  U: truoc=100000 sau=100000 kich_thuoc=0 con_trong_kho=true | F sau=999990000
+[n X cap 10 byte] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  X: truoc=700000 sau=700000 kich_thuoc=10 con_trong_kho=true | F sau=999990000
+[o X doi chu] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  X: truoc=700000 sau=700000 kich_thuoc=0 con_trong_kho=true | F sau=999990000
+[p U cap 10 byte + nap bu] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=300 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  U: truoc=100000 sau=355350 kich_thuoc=10 con_trong_kho=true | F sau=999734650
+-- bang tong hop (mang chinh)
+truong hop                 |     truoc |       sau | ket cuc  | loi
+a X rut con 329600         |    700000 |    329600 | duoc     | -
+b X rut con 329599         |    700000 |    700000 | tu choi  | InsufficientFundsForRent { account_index: 1 }
+c X rut ve 0               |    700000 |         0 | duoc     | -
+d N moi nhan 1             |         0 |         0 | tu choi  | InsufficientFundsForRent { account_index: 1 }
+e N moi nhan 329599        |         0 |         0 | tu choi  | InsufficientFundsForRent { account_index: 1 }
+f N moi nhan 329600        |         0 |    329600 | duoc     | -
+g U nhan 1                 |    100000 |    100001 | duoc     | -
+h U giu nguyen             |    100000 |    100000 | duoc     | -
+i U rut 1                  |    100000 |    100000 | tu choi  | InsufficientFundsForRent { account_index: 1 }
+k U rut ve 0               |    100000 |         0 | duoc     | -
+l U cap 10 byte            |    100000 |    100000 | tu choi  | InsufficientFundsForRent { account_index: 1 }
+m U doi chu                |    100000 |    100000 | tu choi  | InsufficientFundsForRent { account_index: 1 }
+n X cap 10 byte            |    700000 |    700000 | duoc     | -
+o X doi chu                |    700000 |    700000 | duoc     | -
+p U cap 10 byte + nap bu   |    100000 |    355350 | duoc     | -
+== gia dinh gia 6960 (cong chua dang ky): lamports_per_byte=6960 toi_thieu(0 byte)=890880 toi_thieu(10 byte)=960480
+[a X rut con 329600] loai=thuc-thi trang_thai=Err(InsufficientFundsForRent { account_index: 1 })
+  don_vi_tinh_toan=150 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=277 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  X: truoc=700000 sau=700000 kich_thuoc=0 con_trong_kho=true | F sau=999990000
+[c X rut ve 0] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=277 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  X: truoc=700000 sau=0 kich_thuoc=0 con_trong_kho=false | F sau=999990000
+[n X cap 10 byte] loai=thuc-thi trang_thai=Err(InsufficientFundsForRent { account_index: 1 })
+  don_vi_tinh_toan=150 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  X: truoc=700000 sau=700000 kich_thuoc=0 con_trong_kho=true | F sau=999990000
+[o X doi chu] loai=thuc-thi trang_thai=Err(InsufficientFundsForRent { account_index: 1 })
+  don_vi_tinh_toan=150 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  X: truoc=700000 sau=700000 kich_thuoc=0 con_trong_kho=true | F sau=999990000
+-- bang tong hop (gia dinh gia 6960 (cong chua dang ky))
+truong hop                 |     truoc |       sau | ket cuc  | loi
+a X rut con 329600         |    700000 |    700000 | tu choi  | InsufficientFundsForRent { account_index: 1 }
+c X rut ve 0               |    700000 |         0 | duoc     | -
+n X cap 10 byte            |    700000 |    700000 | tu choi  | InsufficientFundsForRent { account_index: 1 }
+o X doi chu                |    700000 |    700000 | tu choi  | InsufficientFundsForRent { account_index: 1 }
+[q X nhan 1 (gia 6960)] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  X: truoc=700000 sau=700001

@@ -1,0 +1,61 @@
+# Thoi gian cho cua Votor: TINH TAY, kiem bang Python (khong phai so do, khong chay ma Agave).
+# Nguon: DELTA_TIMEOUT agave:votor/src/common.rs:25; delta_block agave:runtime/src/slot_params.rs:172;
+#   he so agave:votor/src/timer_manager/timers.rs:29; tran agave:votor/src/timer_manager/timers.rs:14; DELTA_STANDSTILL agave:votor/src/common.rs:28;
+#   cong thuc: agave:votor/src/timer_manager/timers.rs:42-53, 88-160; sach trang Dinh nghia 17 (dong 1113-1117).
+
+## 1. Khong dung yen (w = 0), ms ke tu ParentReady cua cua so 8-11
+mang chinh / Agave: delta_timeout = 400 ms, delta_block = 200 ms
+  TimeoutCrashedLeader(8) = 400 + 200 = 600 ms
+  Timeout(8), Timeout(9), Timeout(10), Timeout(11) = 600, 800, 1000, 1200 ms
+  han hoan thanh khoi cua lanh dao (tu block_timer): 144, 344, 544, 744 ms; khoang du toi Timeout: 456, 456, 456, 456 ms
+sach trang (tham so mo phong; Bang 10 dong 2159: delta_block = 400 ms; dong 462: Delta ~ 400 ms; dong 1110-1112: delta_timeout co the dat 1 Delta + 2 Delta = 1200 ms):
+  Timeout cua bon slot = 1600, 2000, 2400, 2800 ms (cong thuc Dinh nghia 17; sach trang khong co TimeoutCrashedLeader)
+
+## 2. Dung yen: delta_timeout = min(400 x 1,05^w, 3.600.000) ms
+  w     he so    delta_timeout (ms)   Timeout slot 0..3 (ms ke tu ParentReady)
+   0     1.0000             400.000   600.0, 800.0, 1000.0, 1200.0
+   1     1.0500             420.000   620.0, 820.0, 1020.0, 1220.0
+   2     1.1025             441.000   641.0, 841.0, 1041.0, 1241.0
+   3     1.1576             463.050   663.1, 863.1, 1063.1, 1263.1
+   4     1.2155             486.203   686.2, 886.2, 1086.2, 1286.2
+   5     1.2763             510.513   710.5, 910.5, 1110.5, 1310.5
+  10     1.6289             651.558   851.6, 1051.6, 1251.6, 1451.6
+  15     2.0789             831.571   1031.6, 1231.6, 1431.6, 1631.6
+  16     2.1829             873.150   1073.1, 1273.1, 1473.1, 1673.1
+  20     2.6533            1061.319   1261.3, 1461.3, 1661.3, 1861.3
+  21     2.7860            1114.385   1314.4, 1514.4, 1714.4, 1914.4
+  50    11.4674            4586.960   4787.0, 4987.0, 5187.0, 5387.0
+ 100   131.5013           52600.503   52800.5, 53000.5, 53200.5, 53400.5
+ 150  1507.9775          603190.998   603391.0, 603591.0, 603791.0, 603991.0
+ 186  8733.9284         3493571.358   3493771.4, 3493971.4, 3494171.4, 3494371.4
+ 187  9170.6248         3600000.000   3600200.0, 3600400.0, 3600600.0, 3600800.0
+ 200  17292.5808         3600000.000   3600200.0, 3600400.0, 3600600.0, 3600800.0
+400 x 1,05^20 = 1061.319 ms (xap xi 1.061 ms)
+cham tran: 1,05^w >= 3.600.000 / 400 = 9000  <=>  w >= ln(9000) / ln(1,05) = 186.62  ->  w = 187 (w = 186: 3493.6 s; w = 187: 3600 s)
+w = 187 tuong ung slot dau cua so cach standstill_slot tu 748 slot
+
+## 3. Chuoi cua so khong co khoi nao (moi nut Skip ca cua so tai Timeout(slot dau); do tre mang 50 ms)
+# T_1 = 0; T_(k+1) = T_k + delta_timeout_k + 200 + 50; delta_timeout_k = 400 neu T_k < 10.000 ms (chua phat hien
+# dung yen), nguoc lai 400 x 1,05^w voi w = (slot dau - 7) div 4 = k - 1 (standstill_slot = 7).
+  cua so   1 (slot    8): ParentReady tai        0.0 ms, w =   -, delta_timeout =   400.000 ms, Skip tai      600.0 ms
+  cua so   2 (slot   12): ParentReady tai      650.0 ms, w =   -, delta_timeout =   400.000 ms, Skip tai     1250.0 ms
+  cua so   3 (slot   16): ParentReady tai     1300.0 ms, w =   -, delta_timeout =   400.000 ms, Skip tai     1900.0 ms
+  cua so  16 (slot   68): ParentReady tai     9750.0 ms, w =   -, delta_timeout =   400.000 ms, Skip tai    10350.0 ms
+  cua so  17 (slot   72): ParentReady tai    10400.0 ms, w =  16, delta_timeout =   873.150 ms, Skip tai    11473.1 ms
+  cua so  18 (slot   76): ParentReady tai    11523.1 ms, w =  17, delta_timeout =   916.807 ms, Skip tai    12640.0 ms
+  cua so  19 (slot   80): ParentReady tai    12690.0 ms, w =  18, delta_timeout =   962.648 ms, Skip tai    13852.6 ms
+  cua so  20 (slot   84): ParentReady tai    13902.6 ms, w =  19, delta_timeout =  1010.780 ms, Skip tai    15113.4 ms
+  cua so  21 (slot   88): ParentReady tai    15163.4 ms, w =  20, delta_timeout =  1061.319 ms, Skip tai    16424.7 ms
+  cua so  22 (slot   92): ParentReady tai    16474.7 ms, w =  21, delta_timeout =  1114.385 ms, Skip tai    17789.1 ms
+  cua so  23 (slot   96): ParentReady tai    17839.1 ms, w =  22, delta_timeout =  1170.104 ms, Skip tai    19209.2 ms
+  cua so  24 (slot  100): ParentReady tai    19259.2 ms, w =  23, delta_timeout =  1228.610 ms, Skip tai    20687.8 ms
+  cua so dau tien cham tran: cua so 188 (w = 187), bat dau sau 20.39 gio dung yen lien tuc
+  delta_timeout vuot 1 s tu cua so 20 (w = 19, sau 13.9 s); vuot 10 s tu cua so 67 (w = 66, sau 205.7 s)
+
+## 4. Doi chieu
+kiem thu Rust timer_state_with_multiplier (timers.rs:402-448): delta_timeout 100 ms, first_fec_set 10 ms, delta_block 50 ms, w = 1: TimeoutCrashedLeader tai 115.000 ms (mong doi 105 + 10), Timeout(slot dau) tai 155.000 ms (mong doi 155)  DAT
+kiem thu Rust test_calculate_timeout_multiplier (timers.rs:450-475): (100, None) -> 1.000000; (0, 0) -> 1.000000; (4, 0) -> 1.050000; (8, 0) -> 1.102500; (40, 0) -> 1.628895; (28, 20) -> 1.102500  DAT
+kiem thu Rust timer_state_caps_at_max_timeout (timers.rs:477-507): slot 1000, standstill_slot 0: w = 250, 400 x 1,05^250 = 7.932e+07 ms -> cat ve 3600 s; TimeoutCrashedLeader tai MAX_TIMEOUT + delta_first_fec_set  DAT
+votor_nut.py bai-toan-2: 24 cua so, ParentReady va delta_timeout trung voi cong thuc muc 3: DAT
+
+da ghi ket-qua/timers.csv: w = 0..200, 7 cot (w, he_so, delta_timeout_ms, timeout_slot_0..3_ms); dong dau la ten cot

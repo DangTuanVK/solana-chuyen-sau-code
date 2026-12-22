@@ -1,0 +1,33 @@
+# LtHash: CAI LAI CUA SACH bang Python (goi blake3 1.0.12), doi chieu voi vecto kiem thu cua Agave.
+# quy tac: agave:lattice-hash/src/lt_hash.rs:28-57 (with, mix_in, mix_out, checksum); agave:lattice-hash/src/lt_hash.rs:16 (1.024 phan tu); SIMD-0215 dong 80-89
+# dau vao la hai chuoi cua kiem thu test_hello_world; khong co so ngau nhien.
+
+## 1. Doi chieu voi test_hello_world
+ham kiem thu o agave:lattice-hash/src/lt_hash.rs:266
+"hello": 4 phan tu dau = [8fea, 3d16, 86b3, 9282], 4 phan tu cuoi = [8458, ec68, ba3f, 9924]
+   khop 1024 phan tu (mang o dong 267): True
+   checksum = 4f9c1ab89ccd5ed0b6eb21936f99e598cf854b6db6c6773d0b51294618576455
+   checksum Base58 = 6MmGXJNfa8JKF5XhtHuKEhnLmr38vcyqBCwEXCCFnRVN; khop mang 32 byte o dong 363: True
+"world!": 4 phan tu dau = [56dc, 1d98, 5420, 810d], 4 phan tu cuoi = [2f9d, 2b55, 6811, 171f]
+   khop 1024 phan tu (mang o dong 368): True
+   checksum = ab35b90ab3313097572b8d0d2b987901900778bc73f8d6dce5d2af86d7e712f5
+   checksum Base58 = CXLEHXcpmgXvtrwc4y5VG2iy1hKKCxETFroN4aatZGB6; khop mang 32 byte o dong 464: True
+so vecto khop: 2
+
+## 2. Che do dau ra dai (XOF) cua BLAKE3
+so byte lay ra = 2048 = 2 x 1024
+32 byte dau cua dau ra dai trung voi ma bam BLAKE3 32 byte thuong: True
+64 byte dau la tien to cua 2048 byte: True
+hai byte dau ea8f doc byte thap truoc thanh phan tu dau 8fea; doc byte cao truoc se la ea8f (khong khop kiem thu)
+
+## 3. Tinh chat nhom tren 1.024 phan tu
+giao hoan  h(hello) + h(world!) = h(world!) + h(hello): True
+ket hop    (h + w) + h = h + (w + h): True
+nghich dao (h(hello) + h(world!)) - h(world!) = h(hello): True
+don vi     h(hello) + 0 = h(hello): True
+checksum cua phan tu don vi (Base58) = DoL6fvKuTpTQCyUh83NxQw2ewKzWYtq9gsTKp1eQiGC2
+so toa do bi tran khi cong h(hello) + h(world!): 519 / 1024
+
+## 4. So voi ban cua chuong 2 (code/ch2/ket-qua/lthash.txt)
+checksum Base58 cua "hello" co trong tep cua chuong 2: True
+checksum Base58 cua "world!" co trong tep cua chuong 2: True

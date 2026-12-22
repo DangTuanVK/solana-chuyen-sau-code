@@ -1,0 +1,57 @@
+# lich_lanh_dao: LeaderSchedule::new tren A-E, co phan 30/25/20/15/10
+NUM_CONSECUTIVE_LEADER_SLOTS = 4
+
+## 1. Epoch thu nho 16 slot (4 cua so lanh dao), trong so 30/25/20/15/10
+epoch    0: C C C C A A A A A A A A D D D D
+epoch    1: C C C C B B B B B B B B C C C C
+epoch    2: A A A A E E E E C C C C B B B B
+epoch 1121: D D D D A A A A A A A A B B B B
+goi lai voi cung epoch cho cung lich: dung (da kiem bang assert)
+
+## 2. Day so ngau nhien tho (ChaCha20, hat giong = epoch (u64 LE) + 24 byte 0) va cach anh xa
+thu tu sau sort_stakes: co phan giam dan (hoa thi dia chi vote giam dan) = A B C D E; tong tien to = 30, 55, 75, 90; tong W = 100
+UniformU64Sampler::new_like_instance_sample(100): zone = u64::MAX - ((2^64 - 100) mod 100) = 18446744073709551599
+epoch 0: so lan goi next_u64 = 4
+  lan | x (u64)              | hi = floor(x*100/2^64) | lo = x*100 mod 2^64   | lo <= zone | nut
+    0 | 10393729187455219830 |                     56 |  6355250617787092504 |       true | C
+    1 |  2935650227004792128 |                     15 | 16863861594835938560 |       true | A
+    2 |  1940362735889535677 |                     10 |  9568832851858051540 |       true | A
+    3 | 14343251830567286440 |                     77 | 13925889381093169568 |       true | D
+  lich dung lai tu day so: C C C C A A A A A A A A D D D D; trung LeaderSchedule::new: true
+epoch 1: so lan goi next_u64 = 4
+  lan | x (u64)              | hi = floor(x*100/2^64) | lo = x*100 mod 2^64   | lo <= zone | nut
+    0 | 10597511851372368837 |                     57 |  8286772935792441588 |       true | C
+    1 |  9609124134916180088 |                     52 |  1681721658721324768 |       true | B
+    2 |  6166705676165771586 |                     33 |  7928013184161955272 |       true | B
+    3 | 13644755190629147368 |                     73 | 17863201682117468832 |       true | C
+  lich dung lai tu day so: C C C C B B B B B B B B C C C C; trung LeaderSchedule::new: true
+epoch 2: so lan goi next_u64 = 4
+  lan | x (u64)              | hi = floor(x*100/2^64) | lo = x*100 mod 2^64   | lo <= zone | nut
+    0 |  4142360511309225834 |                     22 |  8407681509312447848 |       true | A
+    1 | 17654497129118898498 |                     95 | 13009025909482446280 |       true | E
+    2 | 12218006855304899749 |                     66 |  4315576665659568244 |       true | C
+    3 |  6870464444243061191 |                     37 |  4516913697052709308 |       true | B
+  lich dung lai tu day so: A A A A E E E E C C C C B B B B; trung LeaderSchedule::new: true
+32 byte dau cua dong khoa ChaCha20 voi hat giong epoch 0 (4 so u64 LE dau):
+  903df1a0ade0b876 28bd8653e56a5d40 1aed8da0b819d2bd c70d778bccef36a8
+
+## 3. Epoch 432.000 slot (108.000 lan lay mau), trong so 30/25/20/15/10
+epoch | so slot cua A, B, C, D, E | ti le (%)
+    0 | 128.892, 108.884, 86.608, 64.396, 43.220 | 29,836; 25,205; 20,048; 14,906; 10,005
+    1 | 129.196, 107.680, 87.060, 65.860, 42.204 | 29,906; 24,926; 20,153; 15,245; 9,769
+    2 | 129.692, 107.588, 86.940, 64.896, 42.884 | 30,021; 24,905; 20,125; 15,022; 9,927
+ 1121 | 129.220, 107.216, 86.764, 65.156, 43.644 | 29,912; 24,819; 20,084; 15,082; 10,103
+ 1122 | 128.352, 108.572, 86.168, 65.020, 43.888 | 29,711; 25,132; 19,946; 15,051; 10,159
+16 slot dau cua lich 432.000 slot trung voi lich 16 slot cung epoch: dung
+
+## 4. Lich cua Bank that (co phan tinh bang lamport: 30/25/20/15/10 x 4 trieu SOL)
+leader_schedule_utils::leader_schedule(0, bank): 432.000 slot; 16 slot dau: C C C C A A A A A A A A D D D D
+so slot khac nhau giua trong so lamport va trong so 30/25/20/15/10 trong 432.000 slot cua epoch 0: 332760
+  ly do: voi W = 400.000.000.000.000.000 lamport, moi so u64 bi loai voi xac suat (2^64 mod W) / 2^64 = 0,00253; 108.000 lan lay mau da goi next_u64 108.305 lan; lan lay mau dau tien co so bi loai: Some(798); tu do hai day lech nhau mot so
+epoch_stakes(0): tong co phan = 400.000.000.000.000.000 lamport
+
+## 5. Hoa co phan: C va D cung 20 (thu tu theo dia chi vote giam dan)
+dia chi vote C = 7LSfLv2S6K7zMPrgmJDkZoJNhWvWRzpU7qt9uMR5yz8G, D = 2btLJAAb1S3x6hZYdVyAePjqtQYi2ZBSRGy4569RZu8h: C truoc D
+epoch 0, 16 slot: C C C C A A A A A A A A D D D D
+
+## 6. repeat = 1 (moi slot mot lan lay mau), epoch 0, 16 slot: C A A D C A A B B A B E A D A B

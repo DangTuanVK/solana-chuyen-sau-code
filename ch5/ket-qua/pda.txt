@@ -1,0 +1,32 @@
+# PDA cua vi du ky thay (chuong 5); solders 0.29.0
+program id = 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu (tat dinh tu b'ky-thay-chuong-5')
+nguoi dung = C6GtRW31n8wstWEtkE84ba7tjo6vA75XfaYrLgELX3La (tat dinh tu b'nguoi-dung-chuong-5')
+hat giong  = [b"kho" (3 byte), khoa nguoi dung (32 byte)]
+  dang hex: 6b686f | a4ca6c5b045fe2aab949bcc466f21c154b4b540cb44eddb747fdc258d13586f7
+dau vao bam = hat giong || bump (1 byte) || program id (32 byte) || b'ProgramDerivedAddress' (89 byte)
+
+== 1. Tim bump (cai dat tay, bump tu 255 giam dan)
+  bump 255: SHA-256 = 879790585f5b5f88fbfac43d827a56185e070a38c9b48e50800e1e8dacb8ba64  TREN duong cong -> loai
+  bump 254: SHA-256 = 540902da1864183b7b3f1eedddca17eeccb7463e79be4d207c1e24eca2a7edd9  NGOAI duong cong -> nhan
+PDA = 6f3DXzgrwdJhzKQwc3xR68kfaSwxjZuUSLGs9HP2fegG ; bump = 254 ; cac bump bi loai: [255]
+so lan thu = 2; sol_try_find_program_address ton 2 x 1.500 = 3.000 CU; sol_create_program_address voi bump da biet ton 1.500 CU
+
+== 2. Doi chieu solders
+solders.find_program_address = 6f3DXzgrwdJhzKQwc3xR68kfaSwxjZuUSLGs9HP2fegG 254 | khop: True
+solders.create_program_address voi bump 254 = 6f3DXzgrwdJhzKQwc3xR68kfaSwxjZuUSLGs9HP2fegG | khop: True
+PDA nam ngoai duong cong (solders.is_on_curve): True
+code/ch2/pda.py try_find_program_address khop: True
+
+== 3. Ba cach ky thay sai
+a) dung bump bi loai (diem tren duong cong): create_program_address tra InvalidSeeds -> CPI tra BadSeeds
+   bump 255: cai dat tay: loi InvalidSeeds | solders: loi PubkeyError
+b) dung hat giong khac (dia chi hop le nhung khac PDA can ky) -> PrivilegeEscalation
+   [b"khac", nguoi dung] -> 2W1wNh6UXyQnUhe13akvwELV5V2Mi6ffN6uDFa8Fy45U (bump 252); khac PDA: True
+   cung hat giong, bump 251 (ngoai duong cong nhung khong phai bump chuan) -> 9JhA38dGFyvYnkKNxfh6QkgvikshCewA57dUTpJe4XBr; khac PDA: True
+c) chuong trinh khac dung cung hat giong: dia chi dan xuat voi program id cua chuong trinh goi
+   System Program (11111111111111111111111111111111): 7oEgeiJk683WnWY4pyEr3BcxiKtrEkcXp2FD11U2UUGd (bump 254, 2 lan thu); khac PDA: True
+   chuong trinh tat dinh b'chuong-trinh-khac' (4omWrbMcmzY4txyFRYvAsSLyFZYfMG2xQDN94Xci1tRM): HEAFXu7yNvjh2brJGaJcy4Js4MP3aWAJfQCju2eQ5SG2 (bump 254, 2 lan thu); khac PDA: True
+
+== 4. Gioi han cua mot loi goi ky thay
+toi da 16 bo hat giong moi CPI (agave:program-runtime/src/cpi.rs:63); moi bo toi da 16 hat giong, moi hat giong toi da 32 byte (registry:solana-address-2.9.0/src/lib.rs:60, 58)
+bo hat giong cua vi du: 3 hat giong (ke ca bump), dai nhat 32 byte

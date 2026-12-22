@@ -1,0 +1,49 @@
+# Dau khoi BlockHeaderV1 va UpdateParentV1 (SIMD-0337). TINH TAY bang struct theo dac ta va bo cuc trong ma Agave;
+# khong goi ma Agave/Firedancer. Slot va block id la SO LIEU MINH HOA cua sach (block id = SHA-256 cua mot chuoi).
+# nguon bo cuc: simd:0337-parent-ready-update-marker.md:80, simd:0337-parent-ready-update-marker.md:179, agave:entry/src/block_component.rs:406-411, fd:src/flamenco/alpenglow/fd_block_marker_serde.h:91
+
+== 1. Kich thuoc
+than co phien ban: 1 + 8 + 32 = 41 byte (SIMD-0337: 41; Firedancer: 41)
+trong BlockComponent: 8 + 2 + 1 + 2 + 41 = 54 byte (SIMD-0337: 54; Firedancer: 13 + 41)
+
+== 2. Bang truong (offset trong BlockComponent | kich thuoc | truong | gia tri cua vi du BlockHeader)
+  0 |  8 | so muc (Entry Count) = 0 | 00 00 00 00 00 00 00 00
+  8 |  2 | phien ban dau (Marker Version) = 1 | 01 00
+ 10 |  1 | the bien the: 1 BlockHeader, 2 UpdateParent | 01
+ 11 |  2 | do dai than (Length) = 41 | 29 00
+ 13 |  1 | phien ban than (Version) = 1 | 01
+ 14 |  8 | slot cha = 484308551 | 47 f6 dd 1c 00 00 00 00
+ 22 | 32 | block id cha | ce8ab817b67f0e71...5b8b08b3
+
+== 3. BlockHeaderV1: cua so bat dau o slot S = 484308552; khoi cha tam o slot S - 1 = 484308551
+block id cha tam = ce8ab817b67f0e71f7b3f199c2354fbadd2e6cf8ab3e371ac0952f4c5b8b08b3
+  00 00 00 00 00 00 00 00 01 00 01 29 00 01 47 f6
+  dd 1c 00 00 00 00 ce 8a b8 17 b6 7f 0e 71 f7 b3
+  f1 99 c2 35 4f ba dd 2e 6c f8 ab 3e 37 1a c0 95
+  2f 4c 5b 8b 08 b3
+giai ma lai: BlockHeader, slot cha 484308551, block id khop: True
+
+== 4. UpdateParentV1: ParentReady chi khoi o slot S - 5 = 484308547 (cua so truoc bi bo qua)
+block id cha moi = ca043a6d80a78999dc3bff75a5941939cb3d4289f2fd9d1ba735406d0129f56e
+  00 00 00 00 00 00 00 00 01 00 02 29 00 01 43 f6
+  dd 1c 00 00 00 00 ca 04 3a 6d 80 a7 89 99 dc 3b
+  ff 75 a5 94 19 39 cb 3d 42 89 f2 fd 9d 1b a7 35
+  40 6d 01 29 f5 6e
+giai ma lai: UpdateParent, slot cha moi 484308547, block id khop: True
+hai dau khac nhau o 34 byte; ngoai slot va block id chi khac byte 10 (the bien the): 1 -> 2
+
+== 5. Bai tap 3: giai ma than 41 byte cua UpdateParentV1
+dau vao 41 byte: 01 43 f6 dd 1c 00 00 00 00 | ca043a6d80a78999...
+ket qua: slot cha moi = 484308547; block id = ca043a6d80a78999dc3bff75a5941939cb3d4289f2fd9d1ba735406d0129f56e
+
+== 6. Truong hop loi cua bo giai ma
+cat con 53 byte: truong do dai 41 khong khop than 40 byte
+truong do dai ghi 40: truong do dai 40 khong khop than 41 byte
+phien ban than = 2: UpdateParent: phien ban 2 khong ho tro
+the bien the = 0 (BlockFooter): bien the 0 (BlockFooter) khong phai dau chi khoi cha
+so muc = 1: so muc khac 0: day la lo muc, khong phai dau khoi
+phien ban dau = 2: phien ban dau 2 khong ho tro
+
+== 7. Chi phi trong khoi
+SIMD-0337 dong 184-185 dat BlockHeader o dau nhom FEC dau tien; Firedancer ghi ca nhom 32 shred chi chua dau nay, phan con lai la dem (fd:src/discof/motor/fd_motor_tile.c:17-20).
+moi khoi them 54 byte cho BlockHeader; khoi dau cua so co doi cha them 54 byte nua (toi da mot UpdateParent moi khoi, chi o slot dau cua cua so 4 slot).

@@ -1,0 +1,72 @@
+A = AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9
+B = 9hSR6S7WPtxmTojgo6GG3k4yDPecgJY292j7xrsUGWBu
+C = 8SFqwqnq4whPhs8icwHA2hQg3hUoN1qrCLK1SBx3WKwe
+slot=484308550 lamports_per_byte=2575 so_du_toi_thieu_0_byte=329600 cong relax_fee_payer_constraint (SIMD-0290) dang bat: false
+== 1. mot lo nam giao dich
+[G1 chuyen] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  kieu: Executed, thanh cong
+  so_du: a 1000000000 -> 989995000; b 0 -> 10000000
+  tai_khoan_ghi: [A, B]
+[G2 chuyen+ngan_sach] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=450 phi_chu_ky=5000 phi_uu_tien=2000 tai_khoan_nap=299 byte
+  | Program ComputeBudget111111111111111111111111111111 invoke [1]
+  | Program ComputeBudget111111111111111111111111111111 success
+  | Program ComputeBudget111111111111111111111111111111 invoke [1]
+  | Program ComputeBudget111111111111111111111111111111 success
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  kieu: Executed, thanh cong
+  so_du: a 989995000 -> 979988000; b 10000000 -> 20000000
+  tai_khoan_ghi: [A, B]
+[G3 chuyen_qua_so_du] loai=thuc-thi trang_thai=Err(InstructionError(0, Custom(1)))
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Transfer: insufficient lamports 979983000, need 5000000000
+  | Program 11111111111111111111111111111111 failed: custom program error: 0x1
+  kieu: Executed, loi
+  so_du: a 979988000 -> 979983000; b 20000000 -> 20000000
+  tai_khoan_ghi: [A]
+[G4 chuong_trinh_khong_ton_tai] loai=chi-thu-phi trang_thai=Err(ProgramAccountNotFound)
+  don_vi_tinh_toan=0 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=64 byte
+  kieu: FeesOnly
+  so_du: a 979983000 -> 979978000; b 20000000 -> 20000000
+  tai_khoan_ghi: [A]
+[G6 nguoi_tra_phi_thieu_tien] loai=bi-loai trang_thai=Err(InsufficientFundsForFee)
+  don_vi_tinh_toan=0 phi_chu_ky=0 phi_uu_tien=0 tai_khoan_nap=0 byte
+  kieu: bi loai (Err, khong vao khoi)
+  so_du: a 979978000 -> 979978000; b 20000000 -> 20000000
+  tai_khoan_ghi: []
+== bang tong hop cua lo
+giao dich                     | kieu ket qua                  | loi                               |   CU |   phi |  nap |      A sau |      B sau |   A giam | ghi
+G1 chuyen                     | Executed, thanh cong          | -                                 |  150 |  5000 |  149 |  989995000 |   10000000 | 10005000 | A,B
+G2 chuyen+ngan_sach           | Executed, thanh cong          | -                                 |  450 |  7000 |  299 |  979988000 |   20000000 | 10007000 | A,B
+G3 chuyen_qua_so_du           | Executed, loi                 | InstructionError(0, Custom(1))    |  150 |  5000 |  213 |  979983000 |   20000000 |     5000 | A
+G4 chuong_trinh_khong_ton_tai | FeesOnly                      | ProgramAccountNotFound            |    0 |  5000 |   64 |  979978000 |   20000000 |     5000 | A
+G6 nguoi_tra_phi_thieu_tien   | bi loai (Err, khong vao khoi) | InsufficientFundsForFee           |    0 |     0 |    0 |  979978000 |   20000000 |        0 | 
+so du trong kho sau lo: a=979978000 b=20000000 c=4000
+A giam tong cong 20022000 = 2 x 10000000 (chuyen) + 22000 (phi)
+phi cua lo: chu ky 20000 + uu tien 2000 = 22000; theo cong thuc chia phi (khong chay Bank): dot 10000, nguoi dan khoi nhan 12000
+rieng G1-G3: phi 17000 = 15000 + 2000; dot 7500, nguoi dan khoi nhan 9500
+== 2. giao dich dung nonce ben, that bai khi thuc thi
+N = 7MNnTJmxb2vJ7WWi15fNMHYhwvmvJyY5XMegUjDKEKKT (80 byte, 535600 lamport)
+blockhash cua moi truong: US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx
+nonce truoc: 2ygqgjCqNMQc85K36PfGBhuf5K5gco1Wq3Qpg4cLqjU9
+[nonce + chuyen_qua_so_du] loai=thuc-thi trang_thai=Err(InstructionError(1, Custom(1)))
+  don_vi_tinh_toan=300 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=469 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Transfer: insufficient lamports 979973000, need 5000000000
+  | Program 11111111111111111111111111111111 failed: custom program error: 0x1
+  kieu: Executed, loi
+  so_du: a 979978000 -> 979973000; b 20000000 -> 20000000; n 535600 -> 535600
+  tai_khoan_ghi: [A, N]
+nonce sau:   J3iBb43PEz1oC886Q8Tn9DPXDt725A57V7DjBkU8aUKG
+  nonce sau = DurableNonce::from_blockhash(blockhash cua moi truong): true; lenh AdvanceNonceAccount (lenh 0) da bi hoan lai cung giao dich, gia tri moi do SVM ghi qua tai khoan hoan lai
+[gui lai giao dich nonce] loai=bi-loai trang_thai=Err(BlockhashNotFound)
+  don_vi_tinh_toan=0 phi_chu_ky=0 phi_uu_tien=0 tai_khoan_nap=0 byte
+  kieu: bi loai (Err, khong vao khoi)
+  so_du: a=979973000 b=20000000

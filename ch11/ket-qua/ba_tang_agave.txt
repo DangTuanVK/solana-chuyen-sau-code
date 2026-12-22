@@ -1,0 +1,180 @@
+# ba_tang: AccountsDb that cua Agave v4.5.0 voi A, B, C o slot 10, 11, 12 va 12'
+cau hinh: ACCOUNTS_DB_CONFIG_FOR_TESTING, doi accounts_file_provider thanh AppendVec; BankId = so slot, rieng bank 12' co BankId 13
+thu muc tai khoan: <tmp>/kho-thu-ba-tang
+so bin cua chi muc (cau hinh kiem thu): 2
+## 1. Slot 10: ghi A, B, C vao bo dem ghi
+  bo dem ghi: 1 SlotCache, 247 byte; goc chua flush = []; max_root = 0
+  slot list A: (khong co muc trong chi muc)
+  slot list B: (khong co muc trong chi muc)
+  slot list C: (khong co muc trong chi muc)
+so tep luu tru: 0
+  load voi to tien {10}:
+    A: lamports = 5000000000, data_len = 0, slot 10  <- bo dem ghi
+    B: lamports = 2039280, data_len = 165, byte dau 0x00, slot 10  <- bo dem ghi
+    C: lamports = 1461600, data_len = 82, byte dau 0x00, slot 10  <- bo dem ghi
+## 2. Slot 10 thanh goc (add_root) va duoc flush rieng (flush_accounts_cache(true, Some(10)))
+sau add_root, truoc flush:
+  bo dem ghi: 1 SlotCache, 247 byte; goc chua flush = [slot 10 (BankId 10)]; max_root = 10
+  slot list A: (khong co muc trong chi muc)
+  slot list B: (khong co muc trong chi muc)
+  slot list C: (khong co muc trong chi muc)
+sau flush:
+  bo dem ghi: 0 SlotCache, 0 byte; goc chua flush = []; max_root = 10
+so tep luu tru: 1
+  tep "10.0" (slot 10, id 0, AppendVec): len = 664, num_stored_bytes = 664, song = 664 byte / 3 tai khoan, alive_bytes_after_shrink = 664
+    ban ghi A: lamports = 5000000000, data_len = 0, luu 136 byte
+    ban ghi B: lamports = 2039280, data_len = 165, luu 304 byte
+    ban ghi C: lamports = 1461600, data_len = 82, luu 224 byte
+    [do] thu tu trong tep (ten@offset byte): C@0, A@224, B@360
+  slot list A: [(10, tep id 0)]
+    [do] offset byte tuong ung: [224]
+  slot list B: [(10, tep id 0)]
+    [do] offset byte tuong ung: [360]
+  slot list C: [(10, tep id 0)]
+    [do] offset byte tuong ung: [0]
+kich thuoc mot muc chi muc (size_of_val): 48 byte
+  load voi to tien {10}:
+    A: lamports = 5000000000, data_len = 0, slot 10  <- chi muc + tep (hoac bo dem doc)
+    B: lamports = 2039280, data_len = 165, byte dau 0x00, slot 10  <- chi muc + tep (hoac bo dem doc)
+    C: lamports = 1461600, data_len = 82, byte dau 0x00, slot 10  <- chi muc + tep (hoac bo dem doc)
+[do] thoi gian load B (trung binh 2.000 lan, ns): bo dem ghi = 907, chi muc + tep = 3444, bo dem doc = 684
+## 3. Slot 11 (A, B), slot 12 (A, dong C), slot 12' (B): chua slot nao thanh goc
+  bo dem ghi: 3 SlotCache, 330 byte; goc chua flush = []; max_root = 10
+  chi muc chi chua slot da flush:
+  slot list A: [(10, tep id 0)]
+    [do] offset byte tuong ung: [224]
+  slot list B: [(10, tep id 0)]
+    [do] offset byte tuong ung: [360]
+  slot list C: [(10, tep id 0)]
+    [do] offset byte tuong ung: [0]
+  load voi to tien nhanh 12 = {10, 11, 12}:
+    A: lamports = 3000000000, data_len = 0, slot 12  <- bo dem ghi
+    B: lamports = 2039280, data_len = 165, byte dau 0xFF, slot 11  <- bo dem ghi
+    C: None  <- bo dem ghi co ban zero-lamport o slot 12; load loc thanh None
+  load voi to tien nhanh 12' = {10, 11, 12'}:
+    A: lamports = 4000000000, data_len = 0, slot 11  <- bo dem ghi
+    B: lamports = 2039280, data_len = 165, byte dau 0xEE, slot 12  <- bo dem ghi
+    C: lamports = 1461600, data_len = 82, byte dau 0x00, slot 10  <- chi muc + tep (hoac bo dem doc)
+  load voi to tien {10, 11}:
+    A: lamports = 4000000000, data_len = 0, slot 11  <- bo dem ghi
+    B: lamports = 2039280, data_len = 165, byte dau 0xFF, slot 11  <- bo dem ghi
+    C: lamports = 1461600, data_len = 82, byte dau 0x00, slot 10  <- chi muc + tep (hoac bo dem doc)
+  load voi to tien {10}:
+    A: lamports = 5000000000, data_len = 0, slot 10  <- chi muc + tep (hoac bo dem doc)
+    B: lamports = 2039280, data_len = 165, byte dau 0x00, slot 10  <- chi muc + tep (hoac bo dem doc)
+    C: lamports = 1461600, data_len = 82, byte dau 0x00, slot 10  <- chi muc + tep (hoac bo dem doc)
+## 4. 11 va 12 thanh goc, bank 12' bi loai (purge_slot), flush CO DON ca lo {11, 12}
+  bo dem ghi: 2 SlotCache, 165 byte; goc chua flush = [slot 11 (BankId 11), slot 12 (BankId 12)]; max_root = 12
+  load voi to tien {12} (truoc flush):
+    A: lamports = 3000000000, data_len = 0, slot 12  <- bo dem ghi
+    B: lamports = 2039280, data_len = 165, byte dau 0xFF, slot 11  <- bo dem ghi
+    C: None  <- bo dem ghi co ban zero-lamport o slot 12; load loc thanh None
+sau flush_accounts_cache(true, Some(12)):
+  bo dem ghi: 0 SlotCache, 0 byte; goc chua flush = []; max_root = 12
+so tep luu tru: 2
+  tep "11.1" (slot 11, id 1, AppendVec): len = 304, num_stored_bytes = 304, song = 304 byte / 1 tai khoan, alive_bytes_after_shrink = 304
+    ban ghi B: lamports = 2039280, data_len = 165, luu 304 byte
+    [do] thu tu trong tep (ten@offset byte): B@0
+  tep "12.2" (slot 12, id 2, AppendVec): len = 272, num_stored_bytes = 272, song = 272 byte / 2 tai khoan, alive_bytes_after_shrink = 136
+    ban ghi A: lamports = 3000000000, data_len = 0, luu 136 byte
+    ban ghi C: lamports = 0, data_len = 0, luu 136 byte [bia mo]
+    [do] thu tu trong tep (ten@offset byte): C@0, A@136
+    tombstone_offsets tro toi ban ghi cua: [C]
+  slot list A: [(12, tep id 2)]
+    [do] offset byte tuong ung: [136]
+  slot list B: [(11, tep id 1)]
+    [do] offset byte tuong ung: [0]
+  slot list C: (khong co muc trong chi muc)
+  load voi to tien {12} (sau flush):
+    A: lamports = 3000000000, data_len = 0, slot 12  <- chi muc + tep (hoac bo dem doc)
+    B: lamports = 2039280, data_len = 165, byte dau 0xFF, slot 11  <- chi muc + tep (hoac bo dem doc)
+    C: None  <- khong co o tang nao
+tep slot 12: latest_full_snapshot_slot = None: alive_bytes_after_shrink = 136
+tep slot 12: latest_full_snapshot_slot = Some(11): alive_bytes_after_shrink = 272
+tep slot 12: latest_full_snapshot_slot = Some(12): alive_bytes_after_shrink = 136
+ung vien thu nho (shrink_candidate_slots): [12]
+shrink_candidate_slots() thu nho 1 tep; sau do:
+so tep luu tru: 2
+  tep "11.1" (slot 11, id 1, AppendVec): len = 304, num_stored_bytes = 304, song = 304 byte / 1 tai khoan, alive_bytes_after_shrink = 304
+    ban ghi B: lamports = 2039280, data_len = 165, luu 304 byte
+    [do] thu tu trong tep (ten@offset byte): B@0
+  tep "12.3" (slot 12, id 3, AppendVec): len = 136, num_stored_bytes = 136, song = 136 byte / 1 tai khoan, alive_bytes_after_shrink = 136
+    ban ghi A: lamports = 3000000000, data_len = 0, luu 136 byte
+    [do] thu tu trong tep (ten@offset byte): A@0
+  slot list A: [(12, tep id 3)]
+    [do] offset byte tuong ung: [0]
+  slot list B: [(11, tep id 1)]
+    [do] offset byte tuong ung: [0]
+  slot list C: (khong co muc trong chi muc)
+## 5. Bien the: cung kich ban, flush KHONG DON (flush_rooted_accounts_cache_without_clean)
+  bo dem ghi: 0 SlotCache, 0 byte; goc chua flush = []; max_root = 12
+so tep luu tru: 3
+  tep "10.0" (slot 10, id 0, AppendVec): len = 664, num_stored_bytes = 664, song = 664 byte / 3 tai khoan, alive_bytes_after_shrink = 664
+    ban ghi A: lamports = 5000000000, data_len = 0, luu 136 byte
+    ban ghi B: lamports = 2039280, data_len = 165, luu 304 byte
+    ban ghi C: lamports = 1461600, data_len = 82, luu 224 byte
+    [do] thu tu trong tep (ten@offset byte): C@0, B@224, A@528
+  tep "11.1" (slot 11, id 1, AppendVec): len = 440, num_stored_bytes = 440, song = 440 byte / 2 tai khoan, alive_bytes_after_shrink = 440
+    ban ghi A: lamports = 4000000000, data_len = 0, luu 136 byte
+    ban ghi B: lamports = 2039280, data_len = 165, luu 304 byte
+    [do] thu tu trong tep (ten@offset byte): B@0, A@304
+  tep "12.2" (slot 12, id 2, AppendVec): len = 272, num_stored_bytes = 272, song = 272 byte / 2 tai khoan, alive_bytes_after_shrink = 272
+    ban ghi A: lamports = 3000000000, data_len = 0, luu 136 byte
+    ban ghi C: lamports = 0, data_len = 0, luu 136 byte
+    [do] thu tu trong tep (ten@offset byte): C@0, A@136
+  slot list A: [(10, tep id 0), (11, tep id 1), (12, tep id 2)]
+    [do] offset byte tuong ung: [528, 304, 136]
+  slot list B: [(10, tep id 0), (11, tep id 1)]
+    [do] offset byte tuong ung: [224, 0]
+  slot list C: [(10, tep id 0), (12, tep id 2, zero-lamport)]
+    [do] offset byte tuong ung: [0, 0]
+  load voi to tien {12}:
+    A: lamports = 3000000000, data_len = 0, slot 12  <- chi muc + tep (hoac bo dem doc)
+    B: lamports = 2039280, data_len = 165, byte dau 0xFF, slot 11  <- chi muc + tep (hoac bo dem doc)
+    C: None  <- khong co o tang nao
+  load voi to tien {11} (max_root cua phep tra = 11):
+    A: lamports = 4000000000, data_len = 0, slot 11  <- chi muc + tep (hoac bo dem doc)
+    B: lamports = 2039280, data_len = 165, byte dau 0xFF, slot 11  <- chi muc + tep (hoac bo dem doc)
+    C: lamports = 1461600, data_len = 82, byte dau 0x00, slot 10  <- chi muc + tep (hoac bo dem doc)
+sau clean_accounts(12):
+so tep luu tru: 2
+  tep "11.1" (slot 11, id 1, AppendVec): len = 440, num_stored_bytes = 440, song = 304 byte / 1 tai khoan, alive_bytes_after_shrink = 304
+    ban ghi A: lamports = 4000000000, data_len = 0, luu 136 byte [loi thoi]
+    ban ghi B: lamports = 2039280, data_len = 165, luu 304 byte
+    [do] thu tu trong tep (ten@offset byte): B@0, A@304
+    obsolete_accounts = [(A, data_len 0, danh dau o slot 12)]
+  tep "12.2" (slot 12, id 2, AppendVec): len = 272, num_stored_bytes = 272, song = 272 byte / 2 tai khoan, alive_bytes_after_shrink = 136
+    ban ghi A: lamports = 3000000000, data_len = 0, luu 136 byte
+    ban ghi C: lamports = 0, data_len = 0, luu 136 byte [bia mo]
+    [do] thu tu trong tep (ten@offset byte): C@0, A@136
+    tombstone_offsets tro toi ban ghi cua: [C]
+  slot list A: [(12, tep id 2)]
+    [do] offset byte tuong ung: [136]
+  slot list B: [(11, tep id 1)]
+    [do] offset byte tuong ung: [0]
+  slot list C: (khong co muc trong chi muc)
+ung vien thu nho: [11, 12]
+shrink_candidate_slots() thu nho 2 tep: tong num_stored_bytes 712 -> 440
+so tep luu tru: 2
+  tep "11.4" (slot 11, id 4, AppendVec): len = 304, num_stored_bytes = 304, song = 304 byte / 1 tai khoan, alive_bytes_after_shrink = 304
+    ban ghi B: lamports = 2039280, data_len = 165, luu 304 byte
+    [do] thu tu trong tep (ten@offset byte): B@0
+  tep "12.3" (slot 12, id 3, AppendVec): len = 136, num_stored_bytes = 136, song = 136 byte / 1 tai khoan, alive_bytes_after_shrink = 136
+    ban ghi A: lamports = 3000000000, data_len = 0, luu 136 byte
+    [do] thu tu trong tep (ten@offset byte): A@0
+  slot list A: [(12, tep id 3)]
+    [do] offset byte tuong ung: [0]
+  slot list B: [(11, tep id 4)]
+    [do] offset byte tuong ung: [0]
+  slot list C: (khong co muc trong chi muc)
+  load voi to tien {12}:
+    A: lamports = 3000000000, data_len = 0, slot 12  <- chi muc + tep (hoac bo dem doc)
+    B: lamports = 2039280, data_len = 165, byte dau 0xFF, slot 11  <- chi muc + tep (hoac bo dem doc)
+    C: None  <- khong co o tang nao
+## 6. latest_slot (bai tap 2): slot list [(10, x), (12, y)]
+  to tien {10, 11}, max_root = 10: latest_slot = Some(0) -> muc cua slot 10
+  to tien {10, 12}, max_root = 10: latest_slot = Some(1) -> muc cua slot 12
+  to tien {11}, max_root = 11: latest_slot = Some(0) -> muc cua slot 10
+  to tien {13}, max_root = 13: latest_slot = Some(1) -> muc cua slot 12
+  to tien {9}, max_root = 9: latest_slot = None -> khong co
+  (get_with_and_then dat max_root = ancestors.min_slot(), accounts_index.rs:279)

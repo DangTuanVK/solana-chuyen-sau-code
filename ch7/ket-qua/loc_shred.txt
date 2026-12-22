@@ -1,0 +1,91 @@
+== ngu canh A: nhu mang chinh (stricter_shred_validation tat)
+   goc = slot 0, shred version = 0x1234; lich epoch: slot dau epoch 1 = 32, epoch cua slot 1000 = 5
+   truong hop                                       kq    bo dem tang
+   shred du lieu hop le (index 5)                   nhan  num_shreds_merkle_data_chained
+   shred du lieu cuoi nhom (index 31, flags 0xc1)   nhan  num_shreds_merkle_data_chained
+   shred ma hop le (index 3)                        nhan  num_shreds_merkle_code_chained
+   cat con 70 byte                                  LOAI  index_overrun
+   cat con 80 byte                                  LOAI  fec_set_index_bad_deserialize
+   version 0x1235                                   LOAI  shred_version_mismatch
+   variant 0xa5 (legacy data)                       LOAI  bad_shred_type
+   variant 0x5a (legacy code)                       LOAI  bad_shred_type
+   variant 0x86 (data khong chained)                LOAI  bad_shred_type
+   variant 0x46 (code khong chained)                LOAI  bad_shred_type
+   variant 0xb6 (data resigned), shred day          LOAI  invalid_data_size
+   variant 0xb6 (data resigned), shred rong         nhan  num_shreds_merkle_data_chained
+   variant 0x76 (code resigned)                     nhan  num_shreds_merkle_code_chained
+   variant 0x95 (proof 5), slot 1000                LOAI  invalid_proof_size
+   variant 0x95 (proof 5), slot 10 (epoch 0)        nhan  num_shreds_merkle_data_chained, invalid_proof_size
+   variant 0x97 (proof 7), slot 1000                LOAI  invalid_proof_size
+   slot = goc + 30000                               nhan  num_shreds_merkle_data_chained
+   slot = goc + 30001                               LOAI  slot_out_of_range
+   data: index 16383, fec_set_index 16352           nhan  num_shreds_merkle_data_chained
+   data: index 16384, fec_set_index 16384           LOAI  index_out_of_bounds
+   code: index 16384, fec_set_index 16384           LOAI  index_out_of_bounds
+   data: fec_set_index 1 (khong la boi cua 32)      LOAI  misaligned_fec_set
+   data: index 40, fec_set_index 0                  LOAI  misaligned_fec_set
+   data: index 5, fec_set_index 32                  LOAI  misaligned_fec_set
+   data: parent_offset 0                            LOAI  slot_out_of_range
+   data: parent_offset 1001 (> slot)                LOAI  bad_parent_offset
+   data: slot 0, parent_offset 0                    nhan  num_shreds_merkle_data_chained
+   data: flags 0x81 (bit 7 khong kem bit 6)         LOAI  invalid_shred_flags
+   data: flags 0x41 (DATA_COMPLETE) o index 5       LOAI  unexpected_data_complete_shred
+   data: flags 0xc1 (LAST_IN_SLOT) o index 5        LOAI  unexpected_data_complete_shred
+   data: flags 0x01 o index 31 (bo DATA_COMPLETE)   nhan  num_shreds_merkle_data_chained
+   data: flags 0xc1, index 32, fec_set_index 1      LOAI  misaligned_last_data_index
+   data: size 50 (< 88)                             LOAI  invalid_data_size
+   data: size 1052 (> 1051)                         LOAI  invalid_data_size
+   code: num_data_shreds 31                         LOAI  misaligned_erasure_config
+   code: num_coding_shreds 33                       LOAI  misaligned_erasure_config
+   code: position 4 (index - fec_set_index = 3)     nhan  num_shreds_merkle_code_chained, misaligned_coding_position
+   code: slot 0 (<= goc)                            LOAI  slot_out_of_range
+   data: sua 1 byte than (byte 500)                 nhan  num_shreds_merkle_data_chained
+   data: sua 1 byte chu ky (byte 10)                nhan  num_shreds_merkle_data_chained
+
+== ngu canh B: moi cong bat (khoi nguyen thuy kiem thu)
+   goc = slot 0, shred version = 0x1234; lich epoch: slot dau epoch 1 = 32, epoch cua slot 1000 = 5
+   truong hop                                       kq    bo dem tang
+   shred du lieu hop le (index 5)                   nhan  num_shreds_merkle_data_chained
+   shred du lieu cuoi nhom (index 31, flags 0xc1)   nhan  num_shreds_merkle_data_chained
+   shred ma hop le (index 3)                        nhan  num_shreds_merkle_code_chained
+   cat con 70 byte                                  LOAI  index_overrun
+   cat con 80 byte                                  LOAI  fec_set_index_bad_deserialize
+   version 0x1235                                   LOAI  shred_version_mismatch
+   variant 0xa5 (legacy data)                       LOAI  bad_shred_type
+   variant 0x5a (legacy code)                       LOAI  bad_shred_type
+   variant 0x86 (data khong chained)                LOAI  bad_shred_type
+   variant 0x46 (code khong chained)                LOAI  bad_shred_type
+   variant 0xb6 (data resigned), shred day          LOAI  invalid_data_size
+   variant 0xb6 (data resigned), shred rong         nhan  num_shreds_merkle_data_chained
+   variant 0x76 (code resigned)                     nhan  num_shreds_merkle_code_chained
+   variant 0x95 (proof 5), slot 1000                LOAI  invalid_proof_size
+   variant 0x95 (proof 5), slot 10 (epoch 0)        nhan  num_shreds_merkle_data_chained, invalid_proof_size
+   variant 0x97 (proof 7), slot 1000                LOAI  invalid_proof_size
+   slot = goc + 30000                               nhan  num_shreds_merkle_data_chained
+   slot = goc + 30001                               LOAI  slot_out_of_range
+   data: index 16383, fec_set_index 16352           nhan  num_shreds_merkle_data_chained
+   data: index 16384, fec_set_index 16384           LOAI  index_out_of_bounds
+   code: index 16384, fec_set_index 16384           LOAI  index_out_of_bounds
+   data: fec_set_index 1 (khong la boi cua 32)      LOAI  misaligned_fec_set
+   data: index 40, fec_set_index 0                  LOAI  misaligned_fec_set
+   data: index 5, fec_set_index 32                  LOAI  misaligned_fec_set
+   data: parent_offset 0                            LOAI  slot_out_of_range
+   data: parent_offset 1001 (> slot)                LOAI  bad_parent_offset
+   data: slot 0, parent_offset 0                    nhan  num_shreds_merkle_data_chained
+   data: flags 0x81 (bit 7 khong kem bit 6)         LOAI  invalid_shred_flags
+   data: flags 0x41 (DATA_COMPLETE) o index 5       LOAI  unexpected_data_complete_shred
+   data: flags 0xc1 (LAST_IN_SLOT) o index 5        LOAI  unexpected_data_complete_shred
+   data: flags 0x01 o index 31 (bo DATA_COMPLETE)   nhan  num_shreds_merkle_data_chained
+   data: flags 0xc1, index 32, fec_set_index 1      LOAI  misaligned_last_data_index
+   data: size 50 (< 88)                             LOAI  invalid_data_size
+   data: size 1052 (> 1051)                         LOAI  invalid_data_size
+   code: num_data_shreds 31                         LOAI  misaligned_erasure_config
+   code: num_coding_shreds 33                       LOAI  misaligned_erasure_config
+   code: position 4 (index - fec_set_index = 3)     LOAI  misaligned_coding_position
+   code: slot 0 (<= goc)                            LOAI  slot_out_of_range
+   data: sua 1 byte than (byte 500)                 nhan  num_shreds_merkle_data_chained
+   data: sua 1 byte chu ky (byte 10)                nhan  num_shreds_merkle_data_chained
+
+ghi chu: should_discard_shred chi doc header; hai hang cuoi (sua than, sua chu ky) duoc nhan o buoc nay va bi
+         loai o buoc kiem chu ky (xem khoi_phuc.txt). kq 'nhan' kem bo dem invalid_proof_size hoac
+         misaligned_coding_position la nhanh chi dem, chua loai.

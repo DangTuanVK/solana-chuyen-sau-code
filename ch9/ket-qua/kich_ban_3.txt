@@ -1,0 +1,65 @@
+# MO PHONG CUA SACH (Python), khong phai so do tren mang va khong chay ma Agave.
+# Quy tac chep tu: agave:votor/src/consensus_pool.rs:296-338 (thu tu: cong phieu -> thu dung chung chi ->
+# SafeToNotar/SafeToSkip -> chen chung chi), consensus_pool/vote_pool.rs:41-145 (thu tu thu chung chi),
+# consensus_pool/slot_stake_counters.rs:116-160 (Dinh nghia 16), bls-sigverify/src/vote_pool.rs:44-153.
+# Vi du: A=30, B=25, C=20, D=15, E=10 (rank 0-4), W = 100; khoi cha p o slot 7; b, b' o slot 8.
+# Moi phieu den moi pool cung luc va theo dung thu tu ghi; khong co do tre mang (vet co do tre: votor_nut.py).
+
+## Kich ban 3: lanh dao gui hai khoi b va b' o slot 8; A, B notarize b; C notarize b'; D, E skip
+ 1. A bo Notarize(b)
+ 2. B bo Notarize(b)
+ 3. C bo Notarize(b')
+      pool C: SafeToNotar(b)   (notar(b) = 55, skip = 0: (i) 55 >= 40)
+ 4. D bo Skip(8)
+      pool D: SafeToNotar(b)   (notar(b) = 55, skip = 15: (i) 55 >= 40)
+ 5. E bo Skip(8)
+      pool A: SafeToSkip(8)   (skip + tong notar - notar lon nhat = 25 + 75 - 55 = 45 >= 40)
+      pool B: SafeToSkip(8)   (skip + tong notar - notar lon nhat = 25 + 75 - 55 = 45 >= 40)
+      pool C: SafeToSkip(8)   (skip + tong notar - notar lon nhat = 25 + 75 - 55 = 45 >= 40)
+      pool E: SafeToNotar(b)   (notar(b) = 55, skip = 25: (i) 55 >= 40)
+    -- het vong mot: notar(b) = 55, notar(b') = 20, skip(8) = 25; khong chung chi nao (55 < 60, 25 < 60)
+ 6. C bo NotarizeFallback(b)   [C xu ly SafeToNotar(b)]
+      CHUNG CHI NotarizeFallback(b): co phan 75 >= 60, nguoi ky AB + du phong C, base3, bitmap [01 03 00 16]   (pool ABCDE)
+      su kien: BlockNotarFallback(b)
+ 7. D bo NotarizeFallback(b)   [D xu ly SafeToNotar(b)]
+ 8. E bo NotarizeFallback(b)   [E xu ly SafeToNotar(b)]
+ 9. A bo SkipFallback(8)   [A xu ly SafeToSkip(8)]
+10. B bo SkipFallback(8)   [B xu ly SafeToSkip(8)]
+      CHUNG CHI Skip(8): co phan 80 >= 60, nguoi ky DE + du phong AB, base3, bitmap [01 05 00 74]   (pool ABCDE)
+      su kien: (khong co)
+11. C bo SkipFallback(8)   [C xu ly SafeToSkip(8)]
+chung chi theo thu tu dung:
+  NotarizeFallback(b): co phan 75 >= 60, nguoi ky AB + du phong C, base3, bitmap [01 03 00 16]
+  Skip(8): co phan 80 >= 60, nguoi ky DE + du phong AB, base3, bitmap [01 05 00 74]
+slot chot cao nhat: khong co
+bo dem vong mot cua slot 8: notar(b) = 55, notar(b') = 20; skip(8) = 25
+
+tong phieu cuoi cung: Notarize(b) 55 + NotarizeFallback(b) 45 = 100; Skip(8) 25 + SkipFallback(8) 75 = 100.
+Chung chi duoc dung ngay khi tong vuot nguong va chi dung mot lan, nen co phan ghi trong chung chi la 75 va 80,
+khong phai 100 (vote_pool.rs:79-87, 107-110, 124-127: da co chung chi thi tra None).
+notar(b') = 20: dieu kien (i) 20 < 40; dieu kien (ii) can skip + notar(b') = 25 + 20 = 45 < 60 -> khong co
+SafeToNotar(b').
+Khong co BlockNotarized nen khong nut nao bo Finalize; moi nut deu o trang thai bad_window(8).
+Neu slot 9, 10, 11 cung co chung chi skip: su kien ParentReady{12, b}, ParentReady{12, p};
+block_production_parent(12) = p (phan tu nho nhat theo slot, parent_ready_tracker.rs:277).
+
+KET QUA: dong thoi co NotarizeFallback(b) va Skip(8); khong co Notarize, FinalizeFast hay Finalize;
+         cua so ke tiep xay tren p (slot 7), bo qua b.
+
+## Kich ban 3': cung cac phieu, phieu du phong den theo thu tu khac (D, E, C va C, B, A)
+ 6. D bo NotarizeFallback(b)
+      CHUNG CHI NotarizeFallback(b): co phan 70 >= 60, nguoi ky AB + du phong D, base3, bitmap [01 04 00 3a]   (pool ABCDE)
+      su kien: BlockNotarFallback(b)
+ 7. E bo NotarizeFallback(b)
+ 8. C bo NotarizeFallback(b)
+ 9. C bo SkipFallback(8)
+10. B bo SkipFallback(8)
+      CHUNG CHI Skip(8): co phan 70 >= 60, nguoi ky DE + du phong BC, base3, bitmap [01 05 00 84]   (pool ABCDE)
+      su kien: (khong co)
+11. A bo SkipFallback(8)
+chung chi theo thu tu dung:
+  NotarizeFallback(b): co phan 70 >= 60, nguoi ky AB + du phong D, base3, bitmap [01 04 00 3a]
+  Skip(8): co phan 70 >= 60, nguoi ky DE + du phong BC, base3, bitmap [01 05 00 84]
+slot chot cao nhat: khong co
+bo dem vong mot cua slot 8: notar(b) = 55, notar(b') = 20; skip(8) = 25
+KET QUA: loai chung chi khong doi; tap nguoi ky va co phan trong chung chi phu thuoc thu tu den (70 va 70).

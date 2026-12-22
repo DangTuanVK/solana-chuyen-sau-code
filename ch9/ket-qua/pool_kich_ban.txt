@@ -1,0 +1,151 @@
+ConsensusPool::add_pool_msg (agave:votor/src/consensus_pool.rs:254) tren cum A-E 30/25/20/15/10.
+Moi Pool co goc slot 0; phieu ky BLS that; 'cong don' la tong co phan do vi du tu cong de doi chieu.
+
+== Kich ban 1a: A, B, C, D notarize b (Pool cua A)
+  + Notarize(b) cua A (chinh nut quan sat) | cong don: Notarize(b)=30 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua B | cong don: Notarize(b)=55 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua C | cong don: Notarize(b)=75 | su kien: [BlockNotarized(b)] | chung chi moi: [Notarize(b) [base2: A,B,C] bitmap=00030007]
+  + Notarize(b) cua D | cong don: Notarize(b)=90 | su kien: [Finalized(b, nhanh=true)] | chung chi moi: [FinalizeFast(b) [base2: A,B,C,D] bitmap=0004000f] | slot chot cao nhat moi: 8
+  slot chot cao nhat: Some("Fast(8)")
+  them: A, B, C finalize slot 8 sau khi da co chung chi FinalizeFast
+  + Finalize(8) cua A (chinh nut quan sat) | cong don: Notarize(b)=90 Finalize(8)=30 | su kien: [] | chung chi moi: []
+  + Finalize(8) cua B | cong don: Notarize(b)=90 Finalize(8)=55 | su kien: [] | chung chi moi: []
+  + Finalize(8) cua C | cong don: Notarize(b)=90 Finalize(8)=75 | su kien: [Finalized(b, nhanh=false)] | chung chi moi: [Finalize(8) [base2: A,B,C] bitmap=00030007]
+  slot chot cao nhat: Some("Fast(8)")
+
+== Kich ban 1b: chi A, B, C notarize b, sau do A, B, C finalize (Pool cua A)
+  + Notarize(b) cua A (chinh nut quan sat) | cong don: Notarize(b)=30 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua B | cong don: Notarize(b)=55 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua C | cong don: Notarize(b)=75 | su kien: [BlockNotarized(b)] | chung chi moi: [Notarize(b) [base2: A,B,C] bitmap=00030007]
+  slot chot cao nhat: None
+  + Finalize(8) cua A (chinh nut quan sat) | cong don: Notarize(b)=75 Finalize(8)=30 | su kien: [] | chung chi moi: []
+  + Finalize(8) cua B | cong don: Notarize(b)=75 Finalize(8)=55 | su kien: [] | chung chi moi: []
+  + Finalize(8) cua C | cong don: Notarize(b)=75 Finalize(8)=75 | su kien: [Finalized(b, nhanh=false)] | chung chi moi: [Finalize(8) [base2: A,B,C] bitmap=00030007] | slot chot cao nhat moi: 8
+  slot chot cao nhat: Some("Slow(8)")
+
+== Kich ban 1c: thu tu khac: D, C, B, A notarize b (Pool cua A)
+  + Notarize(b) cua D | cong don: Notarize(b)=15 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua C | cong don: Notarize(b)=35 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua B | cong don: Notarize(b)=60 | su kien: [BlockNotarized(b)] | chung chi moi: [Notarize(b) [base2: B,C,D] bitmap=0004000e]
+  + Notarize(b) cua A (chinh nut quan sat) | cong don: Notarize(b)=90 | su kien: [Finalized(b, nhanh=true)] | chung chi moi: [FinalizeFast(b) [base2: A,B,C,D] bitmap=0004000f] | slot chot cao nhat moi: 8
+
+== Kich ban 1a': bon phieu A, B, C, D den Pool cua E trong mot lo (mot VoteAggregate cua bls-sigverify)
+  + Notarize(b) cua A+B+C+D (90) | su kien: [Finalized(b, nhanh=true)] | chung chi moi: [FinalizeFast(b) [base2: A,B,C,D] bitmap=0004000f]
+  (try_produce_cert thu FinalizeFast truoc va tra ve ngay: khong co chung chi Notarize(b), khong co BlockNotarized)
+
+== Kich ban 1d: phieu finalize den truoc chung chi Notarize (Pool cua A)
+  + Finalize(8) cua A (chinh nut quan sat) | cong don: Finalize(8)=30 | su kien: [] | chung chi moi: []
+  + Finalize(8) cua B | cong don: Finalize(8)=55 | su kien: [] | chung chi moi: []
+  + Finalize(8) cua C | cong don: Finalize(8)=75 | su kien: [] | chung chi moi: [Finalize(8) [base2: A,B,C] bitmap=00030007]
+  slot chot cao nhat: None
+  + Notarize(b) cua A (chinh nut quan sat) | cong don: Finalize(8)=75 Notarize(b)=30 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua B | cong don: Finalize(8)=75 Notarize(b)=55 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua C | cong don: Finalize(8)=75 Notarize(b)=75 | su kien: [BlockNotarized(b), Finalized(b, nhanh=false)] | chung chi moi: [Notarize(b) [base2: A,B,C] bitmap=00030007] | slot chot cao nhat moi: 8
+  slot chot cao nhat: Some("Slow(8)")
+
+== Nguong dung bang: A, C, E = 60 %; A, B, D, E = 80 % (Pool cua A)
+  + Notarize(b) cua A (chinh nut quan sat) | cong don: Notarize(b)=30 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua C | cong don: Notarize(b)=50 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua E | cong don: Notarize(b)=60 | su kien: [BlockNotarized(b)] | chung chi moi: [Notarize(b) [base2: A,C,E] bitmap=00050015]
+  + Notarize(b) cua A (chinh nut quan sat) | cong don: Notarize(b)=30 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua B | cong don: Notarize(b)=55 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua D | cong don: Notarize(b)=70 | su kien: [BlockNotarized(b)] | chung chi moi: [Notarize(b) [base2: A,B,D] bitmap=0004000b]
+  + Notarize(b) cua E | cong don: Notarize(b)=80 | su kien: [Finalized(b, nhanh=true)] | chung chi moi: [FinalizeFast(b) [base2: A,B,D,E] bitmap=0005001b] | slot chot cao nhat moi: 8
+
+== Kich ban 2: E ngung chay, D bo Skip(8) truoc khi nhan khoi (Pool cua D)
+  + Skip(8) cua D (chinh nut quan sat) | cong don: Skip(8)=15 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua A | cong don: Skip(8)=15 Notarize(b)=30 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua B | cong don: Skip(8)=15 Notarize(b)=55 | su kien: [SafeToNotar(b)] | chung chi moi: []
+  + Notarize(b) cua C | cong don: Skip(8)=15 Notarize(b)=75 | su kien: [BlockNotarized(b)] | chung chi moi: [Notarize(b) [base2: A,B,C] bitmap=00030007]
+  D bo phieu du phong sau su kien SafeToNotar(b); A, B, C finalize:
+  + NotarizeFallback(b) cua D (chinh nut quan sat) | cong don: Skip(8)=15 Notarize(b)=75 NotarizeFallback(b)=15 | su kien: [] | chung chi moi: []
+  + Finalize(8) cua A | cong don: Skip(8)=15 Notarize(b)=75 NotarizeFallback(b)=15 Finalize(8)=30 | su kien: [] | chung chi moi: []
+  + Finalize(8) cua B | cong don: Skip(8)=15 Notarize(b)=75 NotarizeFallback(b)=15 Finalize(8)=55 | su kien: [] | chung chi moi: []
+  + Finalize(8) cua C | cong don: Skip(8)=15 Notarize(b)=75 NotarizeFallback(b)=15 Finalize(8)=75 | su kien: [Finalized(b, nhanh=false)] | chung chi moi: [Finalize(8) [base2: A,B,C] bitmap=00030007] | slot chot cao nhat moi: 8
+  slot chot cao nhat: Some("Slow(8)")
+  cung cac phieu, Pool cua A (A da notarize b):
+  + Skip(8) cua D | cong don: Skip(8)=15 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua A (chinh nut quan sat) | cong don: Skip(8)=15 Notarize(b)=30 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua B | cong don: Skip(8)=15 Notarize(b)=55 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua C | cong don: Skip(8)=15 Notarize(b)=75 | su kien: [BlockNotarized(b)] | chung chi moi: [Notarize(b) [base2: A,B,C] bitmap=00030007]
+
+== Kich ban 3: A, B notarize b; C notarize b'; D, E skip. Phieu vong mot, lan luot Pool cua tung nut
+ Pool cua A:
+  + Notarize(b) cua A (chinh nut quan sat) | cong don: Notarize(b)=30 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua B | cong don: Notarize(b)=55 | su kien: [] | chung chi moi: []
+  + Notarize(b') cua C | cong don: Notarize(b)=55 Notarize(b')=20 | su kien: [] | chung chi moi: []
+  + Skip(8) cua D | cong don: Notarize(b)=55 Notarize(b')=20 Skip(8)=15 | su kien: [] | chung chi moi: []
+  + Skip(8) cua E | cong don: Notarize(b)=55 Notarize(b')=20 Skip(8)=25 | su kien: [SafeToSkip(8)] | chung chi moi: []
+ Pool cua B:
+  + Notarize(b) cua A | cong don: Notarize(b)=30 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua B (chinh nut quan sat) | cong don: Notarize(b)=55 | su kien: [] | chung chi moi: []
+  + Notarize(b') cua C | cong don: Notarize(b)=55 Notarize(b')=20 | su kien: [] | chung chi moi: []
+  + Skip(8) cua D | cong don: Notarize(b)=55 Notarize(b')=20 Skip(8)=15 | su kien: [] | chung chi moi: []
+  + Skip(8) cua E | cong don: Notarize(b)=55 Notarize(b')=20 Skip(8)=25 | su kien: [SafeToSkip(8)] | chung chi moi: []
+ Pool cua C:
+  + Notarize(b) cua A | cong don: Notarize(b)=30 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua B | cong don: Notarize(b)=55 | su kien: [] | chung chi moi: []
+  + Notarize(b') cua C (chinh nut quan sat) | cong don: Notarize(b)=55 Notarize(b')=20 | su kien: [SafeToNotar(b)] | chung chi moi: []
+  + Skip(8) cua D | cong don: Notarize(b)=55 Notarize(b')=20 Skip(8)=15 | su kien: [] | chung chi moi: []
+  + Skip(8) cua E | cong don: Notarize(b)=55 Notarize(b')=20 Skip(8)=25 | su kien: [SafeToSkip(8)] | chung chi moi: []
+ Pool cua D:
+  + Notarize(b) cua A | cong don: Notarize(b)=30 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua B | cong don: Notarize(b)=55 | su kien: [] | chung chi moi: []
+  + Notarize(b') cua C | cong don: Notarize(b)=55 Notarize(b')=20 | su kien: [] | chung chi moi: []
+  + Skip(8) cua D (chinh nut quan sat) | cong don: Notarize(b)=55 Notarize(b')=20 Skip(8)=15 | su kien: [SafeToNotar(b)] | chung chi moi: []
+  + Skip(8) cua E | cong don: Notarize(b)=55 Notarize(b')=20 Skip(8)=25 | su kien: [] | chung chi moi: []
+ Pool cua E:
+  + Notarize(b) cua A | cong don: Notarize(b)=30 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua B | cong don: Notarize(b)=55 | su kien: [] | chung chi moi: []
+  + Notarize(b') cua C | cong don: Notarize(b)=55 Notarize(b')=20 | su kien: [] | chung chi moi: []
+  + Skip(8) cua D | cong don: Notarize(b)=55 Notarize(b')=20 Skip(8)=15 | su kien: [] | chung chi moi: []
+  + Skip(8) cua E (chinh nut quan sat) | cong don: Notarize(b)=55 Notarize(b')=20 Skip(8)=25 | su kien: [SafeToNotar(b)] | chung chi moi: []
+ Pool cua C, them phieu du phong: C, D, E notar-fallback b; A, B, C skip-fallback 8
+  + NotarizeFallback(b) cua C (chinh nut quan sat) | cong don: Notarize(b)=55 Notarize(b')=20 Skip(8)=25 NotarizeFallback(b)=20 | su kien: [BlockNotarFallback(b)] | chung chi moi: [NotarizeFallback(b) [base3: chinh A,B | du phong C] bitmap=01030016]
+  + NotarizeFallback(b) cua D | cong don: Notarize(b)=55 Notarize(b')=20 Skip(8)=25 NotarizeFallback(b)=35 | su kien: [] | chung chi moi: []
+  + NotarizeFallback(b) cua E | cong don: Notarize(b)=55 Notarize(b')=20 Skip(8)=25 NotarizeFallback(b)=45 | su kien: [] | chung chi moi: []
+  + SkipFallback(8) cua A | cong don: Notarize(b)=55 Notarize(b')=20 Skip(8)=25 NotarizeFallback(b)=45 SkipFallback(8)=30 | su kien: [] | chung chi moi: []
+  + SkipFallback(8) cua B | cong don: Notarize(b)=55 Notarize(b')=20 Skip(8)=25 NotarizeFallback(b)=45 SkipFallback(8)=55 | su kien: [] | chung chi moi: [Skip(8) [base3: chinh D,E | du phong A,B] bitmap=01050074]
+  + SkipFallback(8) cua C (chinh nut quan sat) | cong don: Notarize(b)=55 Notarize(b')=20 Skip(8)=25 NotarizeFallback(b)=45 SkipFallback(8)=75 | su kien: [] | chung chi moi: []
+  slot chot cao nhat: None; cha de dan khoi cho slot 12: ParentNotReady
+  phieu finalize cua A, B (55 %) va ca C (75 %) neu co nut bo (nut dung khong bo vi da bo phieu du phong):
+  + Finalize(8) cua A | cong don: Notarize(b)=55 Notarize(b')=20 Skip(8)=25 NotarizeFallback(b)=45 SkipFallback(8)=75 Finalize(8)=30 | su kien: [] | chung chi moi: []
+  + Finalize(8) cua B | cong don: Notarize(b)=55 Notarize(b')=20 Skip(8)=25 NotarizeFallback(b)=45 SkipFallback(8)=75 Finalize(8)=55 | su kien: [] | chung chi moi: []
+  + Finalize(8) cua C (chinh nut quan sat) | cong don: Notarize(b)=55 Notarize(b')=20 Skip(8)=25 NotarizeFallback(b)=45 SkipFallback(8)=75 Finalize(8)=75 | su kien: [] | chung chi moi: [Finalize(8) [base2: A,B,C] bitmap=00030007]
+  slot chot cao nhat: None
+
+== SafeToNotar theo dieu kien thu hai (notar(b) >= 20 % va skip + notar(b) >= 60 %, notar(b) < 40 %)
+ B notarize b (25); A, E skip (40); Pool cua A:
+  + Notarize(b) cua B | cong don: Notarize(b)=25 | su kien: [] | chung chi moi: []
+  + Skip(8) cua A (chinh nut quan sat) | cong don: Notarize(b)=25 Skip(8)=30 | su kien: [] | chung chi moi: []
+  + Skip(8) cua E | cong don: Notarize(b)=25 Skip(8)=40 | su kien: [SafeToNotar(b)] | chung chi moi: []
+ C notarize b (20); A, E skip (40): tong dung 60 %; Pool cua A:
+  + Notarize(b) cua C | cong don: Notarize(b)=20 | su kien: [] | chung chi moi: []
+  + Skip(8) cua A (chinh nut quan sat) | cong don: Notarize(b)=20 Skip(8)=30 | su kien: [] | chung chi moi: []
+  + Skip(8) cua E | cong don: Notarize(b)=20 Skip(8)=40 | su kien: [SafeToNotar(b)] | chung chi moi: []
+ D notarize b (15 < 20); A, B skip (55): Pool cua A:
+  + Notarize(b) cua D | cong don: Notarize(b)=15 | su kien: [] | chung chi moi: []
+  + Skip(8) cua A (chinh nut quan sat) | cong don: Notarize(b)=15 Skip(8)=30 | su kien: [] | chung chi moi: []
+  + Skip(8) cua B | cong don: Notarize(b)=15 Skip(8)=55 | su kien: [] | chung chi moi: []
+ A, E notarize b (dung 40 %); Pool cua B, B notarize b' sau cung:
+  + Notarize(b) cua A | cong don: Notarize(b)=30 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua E | cong don: Notarize(b)=40 | su kien: [] | chung chi moi: []
+  + Notarize(b') cua B (chinh nut quan sat) | cong don: Notarize(b)=40 Notarize(b')=25 | su kien: [SafeToNotar(b)] | chung chi moi: []
+ SafeToSkip dung 40 %: A notarize b (30); B notarize b' (25); D skip (15): 15 + 55 - 30 = 40; Pool cua A:
+  + Notarize(b) cua A (chinh nut quan sat) | cong don: Notarize(b)=30 | su kien: [] | chung chi moi: []
+  + Notarize(b') cua B | cong don: Notarize(b)=30 Notarize(b')=25 | su kien: [] | chung chi moi: []
+  + Skip(8) cua D | cong don: Notarize(b)=30 Notarize(b')=25 Skip(8)=15 | su kien: [SafeToSkip(8)] | chung chi moi: []
+
+== Phieu lap va phieu mau thuan dua thang vao Pool (bo qua bls-sigverify), Pool cua E
+  ConsensusPool khong tu loc phieu lap cua nut khac: PoolVote::External duoc cong thang vao bo gop;
+  viec loc thuoc bls-sigverify (xem vi du mau_thuan). 'cong don' duoi day trung voi cach Pool dem.
+  + Notarize(b) cua A | cong don: Notarize(b)=30 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua A | cong don: Notarize(b)=60 | su kien: [BlockNotarized(b)] | chung chi moi: [Notarize(b) [base2: A] bitmap=00010001]
+  + Notarize(b') cua A | cong don: Notarize(b)=60 Notarize(b')=30 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua B | cong don: Notarize(b)=85 Notarize(b')=30 | su kien: [Finalized(b, nhanh=true)] | chung chi moi: [FinalizeFast(b) [base2: A,B] bitmap=00020003] | slot chot cao nhat moi: 8
+  phieu cua chinh nut (PoolVote::Own) lap lai thi bi tu choi (AggregateAccumulatorError::Duplicate):
+  + Notarize(b) cua E (chinh nut quan sat) | cong don: Notarize(b)=10 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua E (chinh nut quan sat) | cong don: Notarize(b)=20 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua A | cong don: Notarize(b)=50 | su kien: [] | chung chi moi: []
+  + Notarize(b) cua C | cong don: Notarize(b)=70 | su kien: [BlockNotarized(b)] | chung chi moi: [Notarize(b) [base2: A,C,E] bitmap=00050015]
+  (cong don cua vi du ghi 80; Pool chi tinh 60 nen chi co chung chi Notarize, khong co FinalizeFast)

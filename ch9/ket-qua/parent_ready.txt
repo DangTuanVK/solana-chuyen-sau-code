@@ -1,0 +1,46 @@
+# Parent-ready: MO PHONG CUA SACH (Python), chep theo agave:votor/src/consensus_pool/parent_ready_tracker.rs
+# (add_notar_fallback_or_stronger 133-170, add_new_skip 173-237, block_production_parent 263-282).
+# Khong chay ma Agave. Cac kiem thu duoi day doc tu mod tests cua chinh tep do: moi buoc duoc so nguyen van
+# voi dong Rust truoc khi chay; phep assert cua Rust duoc chay tren lop Python.
+
+## 1. Kiem thu co san trong tep Rust (ten, dong, so buoc da so, so assert dat)
+basic                                      parent_ready_tracker.rs:316-328   8 dong da so,  2 assert  DAT
+skips                                      parent_ready_tracker.rs:345-360  11 dong da so,  3 assert  DAT
+    su kien: ParentReady{4, block}, ParentReady{4, genesis}
+out_of_order                               parent_ready_tracker.rs:363-380  12 dong da so,  4 assert  DAT
+    su kien: ParentReady{4, block}, ParentReady{4, genesis}
+snapshot_wfsm                              parent_ready_tracker.rs:383-409  18 dong da so,  9 assert  DAT
+root_notar_fallback_seeds_parent_ready     parent_ready_tracker.rs:412-440  14 dong da so,  6 assert  DAT
+restored_parent_ready                      parent_ready_tracker.rs:443-455   6 dong da so,  3 assert  DAT
+highest_parent_ready_out_of_order          parent_ready_tracker.rs:458-478  12 dong da so,  6 assert  DAT
+    su kien: ParentReady{4, genesis}
+missed_window                              parent_ready_tracker.rs:481-509  12 dong da so,  7 assert  DAT
+pick_more_skips                            parent_ready_tracker.rs:512-542  11 dong da so,  4 assert  DAT
+    su kien: 11 su kien ParentReady{12, khoi o slot 0..10}
+    slot cua khoi cha trong 11 su kien: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; block_production_parent(12) = khoi o slot 0 (nho nhat)
+test_too_many_notar_fallback_blocks        parent_ready_tracker.rs:334-342   5 dong da so, dung o khoi thu 5 cua slot 1  DAT
+    assert! that bai nhu mong doi: status.notar_fallbacks.len() <= MAX_NOTAR_FALLBACK_BLOCKS
+tong: 10 kiem thu cua tep Rust chay lai tren lop Python, tat ca dat
+
+## 2. Vi du cua chuong (goc va khoi cha p o slot 7; ParentReady{8, p} co san; cua so 8-11)
+- lanh dao hong: Skip(8), Skip(9), Skip(10), Skip(11)
+    su kien phat ra: ParentReady{12, p}
+    block_production_parent(12) = Parent(p); highest_with_parent_ready = 12
+- nhu tren, thu tu den 11, 10, 9, 8
+    su kien phat ra: ParentReady{12, p}
+    block_production_parent(12) = Parent(p); highest_with_parent_ready = 12
+- kich ban 3: NotarizeFallback(b), Skip(8), Skip(9), Skip(10), Skip(11)
+    su kien phat ra: ParentReady{12, b}, ParentReady{12, p}
+    block_production_parent(12) = Parent(p); highest_with_parent_ready = 12
+- NotarizeFallback(b), Skip(9), Skip(10), Skip(11); khong co Skip(8)
+    su kien phat ra: ParentReady{12, b}
+    block_production_parent(12) = Parent(b); highest_with_parent_ready = 12
+- binh thuong: Notarize(b8), Notarize(b9), Notarize(b10), Notarize(b11)
+    su kien phat ra: ParentReady{12, b11}
+    block_production_parent(12) = Parent(b11); highest_with_parent_ready = 12
+- Notarize(b8), Notarize(b9), Skip(10), Skip(11)
+    su kien phat ra: ParentReady{12, b9}
+    block_production_parent(12) = Parent(b9); highest_with_parent_ready = 12
+
+Ghi chu: su kien ParentReady chi phat cho slot chia het cho 4 (dong 156, 227). Khi slot 12 co hai ung vien cha
+(b o slot 8 va p o slot 7), block_production_parent lay phan tu nho nhat theo (slot, block_id), tuc p (dong 277).

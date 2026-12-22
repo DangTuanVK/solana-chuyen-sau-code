@@ -1,0 +1,39 @@
+# Dan thu nho n = 4, mo-dun 2^16 = 65536: TINH TAY kiem bang Python; so do sach tu dat (vi du minh hoa).
+# quy tac: agave:lattice-hash/src/lt_hash.rs:38-51 (mix_in = wrapping_add, mix_out = wrapping_sub tren u16)
+
+## 1. Cong va tru
+a = h(A)  = [65530, 3, 40000, 7]
+b = h(B)  = [10, 65535, 30000, 1]
+a + b     = [4, 2, 4464, 8]
+    65530 + 10 = 65540 - 65536 -> 4
+    3 + 65535 = 65538 - 65536 -> 2
+    40000 + 30000 = 70000 - 65536 -> 4464
+    7 + 1 = 8 -> 8
+(a + b) - b = [65530, 3, 40000, 7] | bang a: True
+    4 - 10 = -6 + 65536 -> 65530
+    2 - 65535 = -65533 + 65536 -> 3
+    4464 - 30000 = -25536 + 65536 -> 40000
+    8 - 1 = 7 -> 7
+b + a     = [4, 2, 4464, 8] | giao hoan: True
+
+## 2. Cap nhat mot phan tu: A doi so du, h(A) = a doi thanh h(A') = c (bai toan co loi giai 2)
+Lambda = a + b = [4, 2, 4464, 8]
+c = h(A')      = [100, 65000, 12345, 65535]
+Lambda - a     = [10, 65535, 30000, 1] (mix_out ban cu)
+    4 - 65530 = -65526 + 65536 -> 10
+    2 - 3 = -1 + 65536 -> 65535
+    4464 - 40000 = -35536 + 65536 -> 30000
+    8 - 7 = 1 -> 1
+(Lambda - a) + c = [110, 64999, 42345, 0] (mix_in ban moi)
+    10 + 100 = 110 -> 110
+    65535 + 65000 = 130535 - 65536 -> 64999
+    30000 + 12345 = 42345 -> 42345
+    1 + 65535 = 65536 - 65536 -> 0
+bam lai tu dau b + c = [110, 64999, 42345, 0] | trung nhau: True
+doi thu tu: (Lambda + c) - a = [110, 64999, 42345, 0] | trung: True
+
+## 3. Tai khoan bi dong: ma bam la vec-to 0
+Lambda - b + 0 = [65530, 3, 40000, 7] | bang a: True
+
+## 4. Byte cua vec-to (moi phan tu 2 byte, byte thap truoc)
+a + b -> 0400020070110800 (8 byte; ban that la 2048 byte)

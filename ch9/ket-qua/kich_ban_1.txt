@@ -1,0 +1,48 @@
+# MO PHONG CUA SACH (Python), khong phai so do tren mang va khong chay ma Agave.
+# Quy tac chep tu: agave:votor/src/consensus_pool.rs:296-338 (thu tu: cong phieu -> thu dung chung chi ->
+# SafeToNotar/SafeToSkip -> chen chung chi), consensus_pool/vote_pool.rs:41-145 (thu tu thu chung chi),
+# consensus_pool/slot_stake_counters.rs:116-160 (Dinh nghia 16), bls-sigverify/src/vote_pool.rs:44-153.
+# Vi du: A=30, B=25, C=20, D=15, E=10 (rank 0-4), W = 100; khoi cha p o slot 7; b, b' o slot 8.
+# Moi phieu den moi pool cung luc va theo dung thu tu ghi; khong co do tre mang (vet co do tre: votor_nut.py).
+
+## Kich ban 1a: A, B, C, D notarize b, phieu den lan luot
+ 1. A bo Notarize(b)
+ 2. B bo Notarize(b)
+ 3. C bo Notarize(b)
+      CHUNG CHI Notarize(b): co phan 75 >= 60, nguoi ky ABC, base2, bitmap [00 03 00 07]   (pool ABCDE)
+      su kien: BlockNotarized(b)
+ 4. D bo Notarize(b)
+      CHUNG CHI FinalizeFast(b): co phan 90 >= 80, nguoi ky ABCD, base2, bitmap [00 04 00 0f]   (pool ABCDE)
+      su kien: Finalized(b, nhanh)
+chung chi theo thu tu dung:
+  Notarize(b): co phan 75 >= 60, nguoi ky ABC, base2, bitmap [00 03 00 07]
+  FinalizeFast(b): co phan 90 >= 80, nguoi ky ABCD, base2, bitmap [00 04 00 0f]
+slot chot cao nhat: 8 (nhanh)
+bo dem vong mot cua slot 8: notar(b) = 90; skip(8) = 0
+
+## Kich ban 1a': bon phieu notarize den pool cua E trong mot lo (mot VoteAggregate)
+ 1. pool E nhan Notarize(b) cua A+B+C+D (co phan 90) trong mot lan goi add_pool_vote
+      CHUNG CHI FinalizeFast(b): co phan 90 >= 80, nguoi ky ABCD, base2, bitmap [00 04 00 0f]
+      su kien: Finalized(b, nhanh)
+      chung chi trong pool: ['FinalizeFast(b)']; khong co Notarize(b) vi try_produce_cert
+      thu FinalizeFast truoc va tra ve ngay (vote_pool.rs:50-59); khong co su kien BlockNotarized
+
+## Kich ban 1b: chi A, B, C notarize b; sau do A, B, C bo Finalize(8)
+ 1. A bo Notarize(b)
+ 2. B bo Notarize(b)
+ 3. C bo Notarize(b)
+      CHUNG CHI Notarize(b): co phan 75 >= 60, nguoi ky ABC, base2, bitmap [00 03 00 07]   (pool ABCDE)
+      su kien: BlockNotarized(b)
+ 4. A bo Finalize(8)   [sau BlockNotarized(b): try_final]
+ 5. B bo Finalize(8)   [sau BlockNotarized(b): try_final]
+ 6. C bo Finalize(8)   [sau BlockNotarized(b): try_final]
+      CHUNG CHI Finalize(8): co phan 75 >= 60, nguoi ky ABC, base2, bitmap [00 03 00 07]   (pool ABCDE)
+      su kien: Finalized(b, cham)
+chung chi theo thu tu dung:
+  Notarize(b): co phan 75 >= 60, nguoi ky ABC, base2, bitmap [00 03 00 07]
+  Finalize(8): co phan 75 >= 60, nguoi ky ABC, base2, bitmap [00 03 00 07]
+slot chot cao nhat: 8 (cham)
+bo dem vong mot cua slot 8: notar(b) = 75; skip(8) = 0
+
+KET QUA: 1a: Notarize(b) o 75, FinalizeFast(b) o 90 >= 80 -> chot nhanh; 1b: Notarize(b) 75 va Finalize(8) 75
+         -> chot cham; 75 < 80 nen khong co FinalizeFast.

@@ -1,0 +1,17 @@
+test bang_rank_va_chung_chi_notarize_abc ... ok
+test bitmap_base2_base3 ... ok
+test bo_hen_gio_dung_yen_20_cua_so ... ok
+test hang_so ... ok
+test kich_thuoc_tren_day ... ok
+test lich_su_phieu_bat_bien ... ok
+test mang_chia_doi_va_khoi_cho ... ok
+test mang_kich_ban_1_va_2 ... ok
+test mang_kich_ban_3_hai_khoi ... ok
+test mang_lanh_dao_hong_va_bo_hen_gio_that ... ok
+test noi_dung_ky_11_va_43_byte ... ok
+test parent_ready_hai_ung_vien_cha ... ok
+test phieu_mau_thuan_bls_sigverify ... ok
+test pool_kich_ban_1_chot_nhanh_va_cham ... ok
+test pool_kich_ban_3_safe_to_notar_va_safe_to_skip ... ok
+test pool_safe_to_notar_dieu_kien_hai_va_bien ... ok
+tong: 16/16 kiem thu dat

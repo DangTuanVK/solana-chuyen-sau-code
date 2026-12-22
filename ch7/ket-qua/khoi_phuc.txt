@@ -1,0 +1,30 @@
+nhom FEC mau: D = 30.816 byte, 64 shred, goc Merkle = 577f77b83c84a37ccbd3980b20086e72f46ad285cd4431cecc7cbad7cc6ca487
+vi tri 0..31 la shred du lieu, 32..63 la shred ma; ngu canh: ngan hang goc slot 0, cong stricter_shred_validation tat
+
+== bo k shred va goi ShredRecoveryContext::recover
+mat  1 shred (shred du lieu 5; 1 du lieu + 0 ma): ket qua = Ok(()); dung lai 1 shred (1 du lieu), trung tung byte voi ban goc: 1/1
+mat  1 shred (shred ma 40; 0 du lieu + 1 ma): ket qua = Ok(()); dung lai 1 shred (0 du lieu), trung tung byte voi ban goc: 1/1
+mat 16 shred (du lieu 0..15; 16 du lieu + 0 ma): ket qua = Ok(()); dung lai 16 shred (16 du lieu), trung tung byte voi ban goc: 16/16
+mat 32 shred (moi shred du lieu; 32 du lieu + 0 ma): ket qua = Ok(()); dung lai 32 shred (32 du lieu), trung tung byte voi ban goc: 32/32
+mat 32 shred (moi shred ma; 0 du lieu + 32 ma): ket qua = Ok(()); dung lai 32 shred (0 du lieu), trung tung byte voi ban goc: 32/32
+mat 32 shred (vi tri chan; 16 du lieu + 16 ma): ket qua = Ok(()); dung lai 32 shred (16 du lieu), trung tung byte voi ban goc: 32/32
+mat 32 shred ((7 i + 3) mod 64 < 32; 20 du lieu + 12 ma): ket qua = Ok(()); dung lai 32 shred (20 du lieu), trung tung byte voi ban goc: 32/32
+mat 33 shred (du lieu 0..31 va ma 32; 32 du lieu + 1 ma): ket qua = Err(Erasure(TooFewShardsPresent)); dung lai 0 shred (0 du lieu), trung tung byte voi ban goc: 0/0
+mat 33 shred (vi tri chan va vi tri 1; 17 du lieu + 16 ma): ket qua = Err(Erasure(TooFewShardsPresent)); dung lai 0 shred (0 du lieu), trung tung byte voi ban goc: 0/0
+mat  0 shred (khong mat shred nao; 0 du lieu + 0 ma): ket qua = Ok(()); dung lai 0 shred (0 du lieu), trung tung byte voi ban goc: 0/0
+
+== sua mot byte cua shred du lieu 3 (XOR 0x01), sau do kiem tung buoc
+   buoc 1 = Shred::new_from_serialized_shred (phan tich va sanitize); buoc 2 = goc Merkle tinh lai tu proof so voi goc that;
+   buoc 3 = Shred::verify (chu ky lanh dao tren goc tinh lai); buoc 4 = recover voi 31 shred du lieu dung + shred sua + shred ma 32..63 bi bo
+sua than, byte 500                  : buoc 1 = Ok; buoc 2 goc khop = false; buoc 3 chu ky = false; buoc 4 = Err(InvalidMerkleRoot), dung lai 0
+sua header: index, byte 73          : buoc 1 = Ok; buoc 2 goc khop = false; buoc 3 chu ky = false; buoc 4 = Err(Erasure(InvalidIndex)), dung lai 0
+sua header: flags, byte 85          : buoc 1 = Ok; buoc 2 goc khop = false; buoc 3 chu ky = false; buoc 4 = Err(InvalidMerkleRoot), dung lai 0
+sua chained merkle root, byte 1060  : buoc 1 = Ok; buoc 2 goc khop = false; buoc 3 chu ky = false; buoc 4 = Err(InvalidMerkleRoot), dung lai 0
+sua merkle proof, byte 1090         : buoc 1 = Ok; buoc 2 goc khop = false; buoc 3 chu ky = false; buoc 4 = Err(InvalidMerkleRoot), dung lai 0
+sua chu ky, byte 10                 : buoc 1 = Ok; buoc 2 goc khop = true; buoc 3 chu ky = false; buoc 4 = Err(InvalidMerkleRoot), dung lai 0
+
+== sua mot byte than cua shred du lieu 3, bo shred du lieu 4: 31 du lieu (1 sai) + 32 ma
+ket qua = Err(InvalidMerkleRoot), dung lai 0 shred
+
+== tron shred cua hai nhom khac nhau (31 shred cua nhom mau + 1 shred cua nhom khac cung slot, cung fec_set_index, khac du lieu)
+ket qua = Err(InvalidMerkleRoot)

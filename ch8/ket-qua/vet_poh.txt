@@ -1,0 +1,80 @@
+##### Phan 1: slot thu nho co mot lan ghi, sau do Entry::verify ba entry (tham so vet_poh)
+== diem dung 1, lan 1: Poh::hash (entry/src/poh.rs:70)
+#0  solana_entry::poh::Poh::hash  [src/poh.rs:70]
+#1  dung_slot  [src/lib.rs:109]
+#2  dong_thuan_thu::slot_mot_lan_ghi  [src/lib.rs:124]
+#3  ch8::main  [examples/ch8/main.rs:23]
+== diem dung 2, lan 1: Poh::record (poh.rs:83)
+#0  solana_entry::poh::Poh::record  [src/poh.rs:83]
+#1  dung_slot  [src/lib.rs:90]
+#2  dong_thuan_thu::slot_mot_lan_ghi  [src/lib.rs:124]
+#3  ch8::main  [examples/ch8/main.rs:23]
+== diem dung 3, lan 1: Poh::tick (poh.rs:99)
+#0  solana_entry::poh::Poh::tick  [src/poh.rs:99]
+#1  dung_slot  [src/lib.rs:114]
+#2  dong_thuan_thu::slot_mot_lan_ghi  [src/lib.rs:124]
+#3  ch8::main  [examples/ch8/main.rs:23]
+== diem dung 4, lan 1: next_hash_with_signatures (entry/src/entry.rs:417)
+#0  next_hash_with_signatures  [src/entry.rs:417]
+#1  verify  [src/entry.rs:174]
+#2  solana_entry::entry::Entry::verify  [src/entry.rs:385]
+#3  ch8::main::{closure#0}  [examples/ch8/main.rs:28]
+#14 ch8::main  [examples/ch8/main.rs:28]
+== so lan dung:
+  diem dung 1 (Poh::hash): 13 lan
+  diem dung 2 (Poh::record): 3 lan
+  diem dung 3 (Poh::tick): 6 lan
+  diem dung 4 (next_hash_with_signatures): 3 lan
+ghi chu: lan dung dau cua moi diem thuoc buoc sinh slot (dung_slot); so lan dung gom ca hai buoc:
+         sinh hai slot [2g,2t,4t] (mixin tho va mixin tu chu ky): moi slot 5 lan hash(1), 1 record, 2 tick;
+         kiem ba entry: moi entry mot lan next_hash_with_signatures = Poh::new + hash(n-1) + tick/record.
+         tong: hash 2 x 5 + 3 = 13; record 2 + 1 = 3; tick 2 x 2 + 2 = 6.
+
+##### Phan 2: Tower::record_vote cho slot 1, 2, 3, 4, 9 (tham so vet_thap)
+== diem dung 1, lan 1: TowerVoteState::process_next_vote_slot (core/src/consensus/tower_vote_state.rs:38)
+#0  process_next_vote_slot  [src/consensus/tower_vote_state.rs:38]
+#1  record_bank_vote_and_update_lockouts  [src/consensus.rs:724]
+#2  solana_core::consensus::Tower::record_vote  [src/consensus.rs:743]
+#3  dong_thuan_thu::bo_phieu::{closure#0}  [src/lib.rs:257]
+#14 dong_thuan_thu::bo_phieu  [src/lib.rs:260]
+#15 ch8::main  [examples/ch8/main.rs:33]
+== diem dung 2, lan 1: pop_expired_votes, dong while (tower_vote_state.rs:61)
+#0  solana_core::consensus::tower_vote_state::TowerVoteState::pop_expired_votes  [src/consensus/tower_vote_state.rs:61]
+#1  process_next_vote_slot  [src/consensus/tower_vote_state.rs:45]
+#2  record_bank_vote_and_update_lockouts  [src/consensus.rs:724]
+#3  solana_core::consensus::Tower::record_vote  [src/consensus.rs:743]
+#4  dong_thuan_thu::bo_phieu::{closure#0}  [src/lib.rs:257]
+#15 dong_thuan_thu::bo_phieu  [src/lib.rs:260]
+#16 ch8::main  [examples/ch8/main.rs:33]
+== diem dung 4, lan 1: double_lockouts (tower_vote_state.rs:71)
+#0  solana_core::consensus::tower_vote_state::TowerVoteState::double_lockouts  [src/consensus/tower_vote_state.rs:71]
+#1  process_next_vote_slot  [src/consensus/tower_vote_state.rs:53]
+#2  record_bank_vote_and_update_lockouts  [src/consensus.rs:724]
+#3  solana_core::consensus::Tower::record_vote  [src/consensus.rs:743]
+#4  dong_thuan_thu::bo_phieu::{closure#0}  [src/lib.rs:257]
+#15 dong_thuan_thu::bo_phieu  [src/lib.rs:260]
+#16 ch8::main  [examples/ch8/main.rs:33]
+== diem dung 5, lan 1: increase_confirmation_count (tower_vote_state.rs:81)
+#0  solana_core::consensus::tower_vote_state::TowerVoteState::double_lockouts  [src/consensus/tower_vote_state.rs:81]
+#1  process_next_vote_slot  [src/consensus/tower_vote_state.rs:53]
+#2  record_bank_vote_and_update_lockouts  [src/consensus.rs:724]
+#3  solana_core::consensus::Tower::record_vote  [src/consensus.rs:743]
+#4  dong_thuan_thu::bo_phieu::{closure#0}  [src/lib.rs:257]
+#15 dong_thuan_thu::bo_phieu  [src/lib.rs:260]
+#16 ch8::main  [examples/ch8/main.rs:33]
+== diem dung 3, lan 1: go phieu het han: votes.pop_back (tower_vote_state.rs:63)
+#0  solana_core::consensus::tower_vote_state::TowerVoteState::pop_expired_votes  [src/consensus/tower_vote_state.rs:63]
+#1  process_next_vote_slot  [src/consensus/tower_vote_state.rs:45]
+#2  record_bank_vote_and_update_lockouts  [src/consensus.rs:724]
+#3  solana_core::consensus::Tower::record_vote  [src/consensus.rs:743]
+#4  dong_thuan_thu::bo_phieu::{closure#0}  [src/lib.rs:257]
+#15 dong_thuan_thu::bo_phieu  [src/lib.rs:260]
+#16 ch8::main  [examples/ch8/main.rs:33]
+== so lan dung:
+  diem dung 1 (TowerVoteState::process_next_vote_slot): 5 lan
+  diem dung 2 (pop_expired_votes, dong while): 7 lan
+  diem dung 3 (go phieu het han: votes.pop_back): 2 lan
+  diem dung 4 (double_lockouts): 5 lan
+  diem dung 5 (increase_confirmation_count): 6 lan
+ghi chu: 5 phieu -> 5 lan process_next_vote_slot va double_lockouts; 2 lan go phieu (phieu 4 va 3 khi bo phieu 9);
+         conf tang 0 + 1 + 2 + 3 + 0 = 6 lan (phieu 9 khong lam tang conf nao).

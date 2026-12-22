@@ -1,0 +1,76 @@
+# Kich thuoc tren day: TINH TAY tu dinh nghia kieu (agave:votor-messages/src/wire.rs), kiem bang Python.
+# Khong phai so do. [*] = phu thuoc gia dinh tien to do dai Vec<u8> dai 8 byte, cho phep do cua
+# code/ch9/votor-thu/ (ket-qua/votor_thu.txt) xac nhan.
+# Nguon hang so: chu ky affine sdk:bls-signatures/src/signature/bytes.rs:22; MTU agave:votor-transport/src/transport.rs:24; noi dung ky agave:votor-messages/src/wire.rs:523.
+
+## 1. Noi dung duoc ky (VotePayloadToSign; khong di tren day, chi la dau vao cua phep ky BLS)
+phieu theo slot (Finalize, Skip, SkipFallback):            the 1 + slot 8 + shred_version 2 = 11 byte
+phieu theo khoi (Notarize, NotarizeFallback, Genesis):     the 1 + slot 8 + block_id 32 + shred_version 2 = 43 byte
+
+## 2. Phieu tren day (khong co truong dinh danh nguoi ky, rank hay co phan)
+phieu theo slot: phien ban 1 + the 1 + slot 8 + chu ky 192 + shred_version 2 = 204 byte
+phieu theo khoi: phien ban 1 + the 1 + slot 8 + block_id 32 + chu ky 192 + shred_version 2 = 236 byte
+  the  1 NotarVote          236 byte
+  the  4 NotarFallbackVote  236 byte
+  the  6 GenesisVote        236 byte
+  the  2 FinalizeVote       204 byte
+  the  3 SkipVote           204 byte
+  the  5 SkipFallbackVote   204 byte
+
+## 3. Bitmap nguoi ky (solana-signer-store): 3 byte dau + du lieu; n = rank lon nhat da ky + 1
+     n   base2 = 3 + ceil(n/8)   base3 = 3 + ceil(n/5)
+     3                     4                     4
+     5                     4                     4
+   100                    16                    23
+   500                    66                   103
+   688                    89                   141
+  1000                   128                   203
+  1500                   191                   303
+  2000                   253                   403
+
+## 4. Chung chi tren day [*]: phien ban 1 + the 1 + (slot 8 | khoi 40) + chu ky gop 192 + do dai 8 + bitmap + shred_version 2
+chung chi theo slot = 212 + bitmap; chung chi theo khoi = 244 + bitmap
+loai (the)               doi tuong            ma hoa       n=5     n=688    n=1500    n=2000
+FastFinalizeCert (8)          khoi             base2       248       333       435       497
+NotarCert (9)                 khoi             base2       248       333       435       497
+NotarFallbackCert (10)        khoi  base2 hoac base3   248/248   333/385   435/547   497/647
+GenesisCert (12)              khoi             base2       248       333       435       497
+FinalizeCert (7)              slot             base2       216       301       403       465
+SkipCert (11)                 slot  base2 hoac base3   216/216   301/353   403/515   465/615
+chung chi lon nhat voi n = 2.000: NotarFallbackCert base3 = 244 + 403 = 647 byte < MTU 1.280 byte cua kenh datagram
+so trinh xac thuc lon nhat de chung chi base3 theo khoi con vua MTU: n = 5.165 (gioi han cua giao thuc la 2.000)
+
+## 5. Vi du nam nut (rank 0-4): bitmap tung byte va kich thuoc chung chi [*]
+Notarize(b), A B C ky                            bitmap [00 03 00 07] (4 byte) -> chung chi 248 byte
+FinalizeFast(b), A B C D ky                      bitmap [00 04 00 0f] (4 byte) -> chung chi 248 byte
+Finalize(8), A B C ky                            bitmap [00 03 00 07] (4 byte) -> chung chi 216 byte
+NotarizeFallback(b), A B notarize + C du phong   bitmap [01 03 00 16] (4 byte) -> chung chi 248 byte
+NotarizeFallback(b), A B notarize + D du phong   bitmap [01 04 00 3a] (4 byte) -> chung chi 248 byte
+Skip(8), D E skip + A B du phong                 bitmap [01 05 00 74] (4 byte) -> chung chi 216 byte
+Skip(8), A B C skip (khong co phieu du phong)    bitmap [00 03 00 07] (4 byte) -> chung chi 216 byte
+byte dau: 00 = base2, 01 = base3; hai byte ke: so bit (little-endian); base2 07 = 0b00000111 (rank 0, 1, 2);
+base3 0x16 = 22 = 1 + 1x3 + 2x9 (rank 0, 1 ky phieu chinh, rank 2 ky phieu du phong);
+base3 0x74 = 116 = 2 + 2x3 + 0x9 + 1x27 + 1x81 (rank 0, 1 du phong; rank 3, 4 phieu chinh).
+doi chieu cheo voi pool.py: bitmap cua chung chi trong kich ban 1 va 3 trung voi bang tren  DAT
+
+## 6. So voi uoc luong cua sach trang (Bang 11, dong 2243-2252 cua refs/txt/alpenglow-v1.1.txt; n = 1.500)
+# sach trang: chu ky BLS 96 byte (dang nen), cong 32 byte MAC va 28 byte tieu de; Agave: chu ky 192 byte trong tai
+# trong ung dung, chua tinh tieu de QUIC/UDP/IP.
+thong diep                            sach trang   Agave (tai trong) [*]
+notar. vote                                  196                     236
+final. vote / skip vote                      164                     204
+notar. cert. / fast-final. cert.             384                     435
+final. cert. / skip cert.                    352                     403
+bitmap n = 1.500: sach trang 188 byte (1500 / 8 lam tron len); signer-store base2 191 byte (them 3 byte dau)
+
+## 7. Luu luong phat cua mot nut trong mot slot binh thuong (UOC LUONG CUA SACH, tinh tay) [*]
+# gia dinh: moi slot nut phat 2 phieu (Notarize, Finalize) va 3 chung chi moi biet (Notarize, FinalizeFast,
+# Finalize) toi n - 1 peer, nhu vet binh thuong cua votor_nut.py; tai trong ung dung, chua tinh QUIC/UDP/IP.
+n =     5: 236 + 204 + 2 x 248 + 216 = 1.152 byte moi peer moi slot; x 4 peer / 200 ms =     0.18 Mbit/s
+n =   688: 236 + 204 + 2 x 333 + 301 = 1.407 byte moi peer moi slot; x 687 peer / 200 ms =    38.66 Mbit/s   (n = so tai khoan bo phieu co co phan theo code/ch7/ket-qua/co_phan.json, slot 484.579.249, 22/12/2026 11:17 UTC; la chan tren cua bang rank)
+n =  1500: 236 + 204 + 2 x 435 + 403 = 1.713 byte moi peer moi slot; x 1499 peer / 200 ms =   102.71 Mbit/s
+n =  2000: 236 + 204 + 2 x 497 + 465 = 1.899 byte moi peer moi slot; x 1999 peer / 200 ms =   151.84 Mbit/s
+sach trang (dong 2176-2178): (196 + 384 + 384 + 164) x 1.500 = 1.692.000 byte moi slot 400 ms = 33.84 x 10^6 bit/s = 32.27 Mbit/s neu 1 Mbit = 2^20 bit (sach trang ghi 32,27)
+gioi han toc do nhan moi peer cua Agave: 50 goi/giay (votor_rate_limit_pps); binh thuong 5 goi moi slot x 5 slot/giay = 25 goi/giay
+
+chu ky BLS dang nen 96 byte dung trong chung chi thuong (agave:votor-messages/src/reward_certificate.rs:38-39; chuong 10); phieu va chung chi tren kenh Votor dung dang affine 192 byte.

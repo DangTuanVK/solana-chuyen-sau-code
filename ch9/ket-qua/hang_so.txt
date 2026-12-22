@@ -1,0 +1,90 @@
+# Hang so chuong 9 doc lai tu ma nguon (Agave v4.5.0, commit 889c59a6; solana-bls-signatures 4.0.2;
+# solana-signer-store: nhanh chinh cua solana-sdk, ham ma hoa trung ban 0.1.0 ma Agave ghim).
+# Moi dong: ten = gia tri, tep:dong da doc lai. Gia tri 1 o cac dong *_DUNG_HANG, *_CONG_THUC nghia la dong ma
+# co dung bieu thuc mong doi.
+NGUONG_Finalize                                  =          3/5   agave:votor-messages/src/certificate.rs:113
+NGUONG_Skip                                      =          3/5   agave:votor-messages/src/certificate.rs:114
+NGUONG_Notarize                                  =          3/5   agave:votor-messages/src/certificate.rs:115
+NGUONG_NotarizeFallback                          =          3/5   agave:votor-messages/src/certificate.rs:116
+NGUONG_FinalizeFast                              =          4/5   agave:votor-messages/src/certificate.rs:117
+NGUONG_Genesis_DUNG_HANG                         =            1   agave:votor-messages/src/certificate.rs:118
+NGUONG_Genesis                                   =        41/50   agave:votor-messages/src/migration.rs:87
+MAX_NOTAR_FALLBACK_BLOCKS                        =            4   agave:votor/src/common.rs:10
+SAFE_TO_NOTAR_MIN_NOTARIZE_ONLY                  =          2/5   agave:votor/src/common.rs:12
+SAFE_TO_NOTAR_MIN_NOTARIZE_FOR_NOTARIZE_OR_SKIP  =          1/5   agave:votor/src/common.rs:14
+SAFE_TO_NOTAR_MIN_NOTARIZE_AND_SKIP              =          3/5   agave:votor/src/common.rs:15
+SAFE_TO_SKIP_THRESHOLD                           =          2/5   agave:votor/src/common.rs:17
+DELTA_MS                                         =          250   agave:votor/src/common.rs:20
+DELTA_TIMEOUT_MS                                 =          400   agave:votor/src/common.rs:25
+DELTA_STANDSTILL_MS                              =       10.000   agave:votor/src/common.rs:28
+MAX_TIMEOUT_S                                    =        3.600   agave:votor/src/timer_manager/timers.rs:14
+HE_SO_GIAN                                       =        21/20   agave:votor/src/timer_manager/timers.rs:29
+DELTA_FIRST_FEC_SET_BANG_DELTA_BLOCK             =            1   agave:votor/src/event_handler.rs:257
+TIMER_DUNG_DELTA_TIMEOUT                         =            1   agave:votor/src/timer_manager.rs:45
+TIMER_NGU_KHI_RONG_MS                            =          100   agave:votor/src/timer_manager.rs:69
+NS_MOI_SLOT_200                                  =  200.000.000   agave:runtime/src/slot_params.rs:172
+NUM_CONSECUTIVE_LEADER_SLOTS                     =            4   agave:leader-schedule/src/lib.rs:20
+DEFAULT_SLOTS_PER_EPOCH                          =      432.000   sdk:clock/src/lib.rs:114
+TIME_TO_COMPLETE_BLOCK_BROADCAST_MS              =            6   agave:core/src/block_creation_loop.rs:82
+BLOCK_PRODUCTION_BUFFER_MS                       =           50   agave:core/src/block_creation_loop.rs:88
+MAX_NOTAR_FALLBACK_ENTRIES                       =            3   agave:bls-sigverify/src/vote_pool.rs:12
+NUM_SLOTS_FOR_VERIFY                             =       30.000   agave:ledger/src/shred/filter.rs:34
+NUM_SLOTS_FOR_VERIFY_DUNG_HANG                   =            1   agave:bls-sigverify/src/bls_sigverifier.rs:60
+MAX_VOTE_SLOT_DISTANCE_FROM_PARENT_READY         =           40   agave:bls-sigverify/src/bls_sigverifier.rs:64
+MAX_VOTE_SLOT_DISTANCE_FROM_ROOT_CONG_THUC       =            1   agave:bls-sigverify/src/bls_sigverifier.rs:73
+BAN_TIMEOUT_S                                    =           10   agave:bls-sigverify/src/bls_sigverifier.rs:84
+SOFT_RECEIVE_CAP                                 =        5.000   agave:bls-sigverify/src/bls_sigverifier.rs:202
+NUM_SLOTS_FOR_REWARD                             =            8   agave:votor-messages/src/reward_certificate.rs:20
+MAX_MESSAGES_PER_RECEIVE                         =          128   agave:votor/src/consensus_pool_service.rs:79
+NEW_PACKETS_PER_SLOT                             =            6   agave:votor/src/voting_service.rs:30
+STANDSTILL_REFRESH_BATCH_SIZE                    =           20   agave:votor/src/voting_service.rs:33
+STANDSTILL_REFRESH_INTERVAL_S                    =            1   agave:votor/src/voting_service.rs:69
+MAX_ALPENGLOW_PACKET_NUM                         =       10.000   agave:core/src/tvu.rs:101
+MAX_BLS_MESSAGES_TO_SEND                         =        1.000   agave:core/src/tvu.rs:105
+MAX_CERTIFICATES_FROM_BLOCKSTORE                 =        1.024   agave:core/src/tvu.rs:108
+KENH_votor_event                                 =        1.000   agave:core/src/validator.rs:1698
+KENH_leader_window_info                          =            7   agave:core/src/validator.rs:1604
+KENH_repair_event                                =          100   agave:core/src/tvu.rs:433
+KENH_commitment                                  =        1.000   agave:core/src/commitment_service.rs:90
+MAX_ALPENGLOW_VOTE_ACCOUNTS                      =        2.000   agave:runtime/src/bank.rs:274
+MAX_ALPENGLOW_VOTE_ACCOUNTS_BAN_SAO              =        2.000   agave:votor-transport/src/lib.rs:40
+MAX_INBOUND_CONNECTIONS_PER_PEER                 =            2   agave:votor-transport/src/lib.rs:46
+BAN_CHANNEL_CAPACITY_CONG_THUC                   =            1   agave:votor-transport/src/endpoint.rs:375
+KENH_egress_CONG_THUC                            =            5   agave:votor-transport/src/endpoint.rs:114
+DATAGRAM_MTU                                     =        1.280   agave:votor-transport/src/transport.rs:24
+VotePayloadToSign_MAX_SERIALIZED_SIZE            =           43   agave:votor-messages/src/wire.rs:523
+BLS_SIGNATURE_AFFINE_SIZE                        =          192   sdk:bls-signatures/src/signature/bytes.rs:22
+BLS_SIGNATURE_COMPRESSED_SIZE                    =           96   sdk:bls-signatures/src/signature/bytes.rs:16
+THE_DAY_NotarVote                                =            1   agave:votor-messages/src/wire.rs:156
+THE_DAY_FinalizeVote                             =            2   agave:votor-messages/src/wire.rs:158
+THE_DAY_SkipVote                                 =            3   agave:votor-messages/src/wire.rs:160
+THE_DAY_NotarFallbackVote                        =            4   agave:votor-messages/src/wire.rs:162
+THE_DAY_SkipFallbackVote                         =            5   agave:votor-messages/src/wire.rs:164
+THE_DAY_GenesisVote                              =            6   agave:votor-messages/src/wire.rs:166
+THE_DAY_FinalizeCert                             =            7   agave:votor-messages/src/wire.rs:169
+THE_DAY_FastFinalizeCert                         =            8   agave:votor-messages/src/wire.rs:171
+THE_DAY_NotarCert                                =            9   agave:votor-messages/src/wire.rs:173
+THE_DAY_NotarFallbackCert                        =           10   agave:votor-messages/src/wire.rs:175
+THE_DAY_SkipCert                                 =           11   agave:votor-messages/src/wire.rs:177
+THE_DAY_GenesisCert                              =           12   agave:votor-messages/src/wire.rs:179
+THE_PHIEN_BAN_V1                                 =            1   agave:votor-messages/src/wire.rs:340
+signer_store_VERSION_BYTE_LEN                    =            1   sdk:signer-store/src/lib.rs:47
+signer_store_LENGTH_PREFIX_LEN                   =            2   sdk:signer-store/src/lib.rs:48
+signer_store_Version_Base2                       =            0   sdk:signer-store/src/lib.rs:55
+signer_store_Version_Base3                       =            1   sdk:signer-store/src/lib.rs:56
+signer_store_BASE3_SYMBOLS_PER_BYTE              =            5   sdk:signer-store/src/lib.rs:73
+VOTE_HISTORY_SHRED_VERSION                       =            0   agave:votor/src/vote_history.rs:22
+
+# Gia tri suy ra
+MAX_VOTE_SLOT_DISTANCE_FROM_ROOT = 30.000 + 1 + 40 = 30.041   agave:bls-sigverify/src/bls_sigverifier.rs:73
+VOTE_POOLS_CAPACITY = 30.041 + 1 = 30.042   agave:votor/src/consensus_pool/vote_pool.rs:184
+delta_block = delta_first_fec_set = ns_per_slot = 200 ms   agave:runtime/src/slot_params.rs:172; agave:votor/src/event_handler.rs:257
+votor_rate_limit_pps = ceil(6 x 1000 / 200) + 20 = 50 goi/giay   agave:votor/src/voting_service.rs:41-66
+kenh egress (tokio mpsc) = 50 x 5 = 250   agave:votor-transport/src/endpoint.rs:114
+kenh ban_sender (tokio mpsc) = 2.000 x 2 = 4.000   agave:votor-transport/src/endpoint.rs:375
+noi dung ky: phieu theo slot 1 + 8 + 2 = 11 byte; phieu theo khoi 1 + 8 + 32 + 2 = 43 byte   agave:votor-messages/src/wire.rs:523
+han hoan thanh khoi cua lanh dao (ms tu block_timer): 144, 344, 544, 744   agave:core/src/block_creation_loop.rs:465-470
+the tren day: NotarVote=1, FinalizeVote=2, SkipVote=3, NotarFallbackVote=4, SkipFallbackVote=5, GenesisVote=6, FinalizeCert=7, FastFinalizeCert=8, NotarCert=9, NotarFallbackCert=10, SkipCert=11, GenesisCert=12
+
+# Vi du thu nho: A=30 (rank 0), B=25 (rank 1), C=20 (rank 2), D=15 (rank 3), E=10 (rank 4); W = 100; cua so slot 8-11, khoi cha p o slot 7
+# Tham so cua sach trang (Bang 10, mo phong so bo): delta_block_ms=400, epoch_slot=18.000, epsilon=1/20, standstill_s=10, n_max=2.000, cua_so=4

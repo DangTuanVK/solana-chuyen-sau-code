@@ -1,0 +1,66 @@
+== 0. Hang so doc lai tu ma Agave v4.5.0
+SLOT_PARAMS_200MS.cost_tracker_limits                =   12.000.000 / 30.000.000 / 50.000.000   agave/runtime/src/slot_params.rs:175
+SLOT_PARAMS_200MS.max_entry_bytes_per_slot           =                             10.485.760   agave/runtime/src/slot_params.rs:178
+DEFAULT_NUM_WORKERS                                  =                                      4   agave/core/src/banking_stage.rs:88
+TARGET_NUM_TRANSACTIONS_PER_BATCH                    =                                     64   agave/core/src/banking_stage/consumer.rs:35
+ENTRY_OVERHEAD_BYTES                                 =                                     48   agave/core/src/banking_stage/consumer.rs:37
+target_scheduled_cus = MAX_BLOCK_UNITS / 4           =                             15.000.000   agave/core/src/banking_stage/transaction_scheduler/greedy_scheduler.rs:43
+DEFAULT_SCHEDULER_PACING_NON_FILL_TIME_MILLIS        =                                     50   agave/core/src/banking_stage/transaction_scheduler/scheduler_controller.rs:90
+DEFAULT_MS_PER_SLOT (solana-clock 4.0.0)             =                                    300   solana-clock-4.0.0/src/lib.rs:125
+Data::SIZE_OF_BODY (byte than cua shred du lieu)     =                                    963   agave/shred/wire-format/src/constants.rs:130
+DATA_SHREDS_PER_FEC_BLOCK                            =                                     32   agave/shred/wire-format/src/constants.rs:40
+TIME_TO_COMPLETE_BLOCK_BROADCAST (ms)                =                                      6   agave/core/src/block_creation_loop.rs:82
+BLOCK_PRODUCTION_BUFFER (ms)                         =                                     50   agave/core/src/block_creation_loop.rs:88
+NUM_CONSECUTIVE_LEADER_SLOTS                         =                                      4   agave/leader-schedule/src/lib.rs:20
+
+== 1. Thoi gian rai T
+slot 400 ms: T mac dinh = 300 - 50 = 250 ms; T hieu luc = 250 ms (giu nguyen)
+slot 300 ms: T mac dinh = 300 - 50 = 250 ms; T hieu luc = 250 ms (giu nguyen)
+slot 250 ms: T mac dinh = 300 - 50 = 250 ms; T hieu luc = 250 ms (giu nguyen)
+slot 200 ms: T mac dinh = 300 - 50 = 250 ms; T hieu luc = 150 ms (lon hon slot 200 ms -> dat lai = 200 - 50)
+
+== 2. Ngan sach lap lich B(t) voi L = 50.000.000 CU, T = 150 ms
+L / T (chia nguyen) = 333.333 CU moi mili giay; phan du bi bo: 50 CU
+ t (ms)  muc tieu (CU)  % gioi han khoi
+      0              0            0.00%
+      1        333.333            0.67%
+     10      3.333.330            6.67%
+     30      9.999.990           20.00%
+     75     24.999.975           50.00%
+    149     49.666.617           99.33%
+    150     50.000.000          100.00%
+    194     50.000.000          100.00%
+vi du co chi phi da cong vao khoi: t = 30 ms
+  block_cost =          0 -> ngan sach = 9.999.990 - 0 = 9.999.990 (bao hoa ve 0)
+  block_cost =  4.000.000 -> ngan sach = 9.999.990 - 4.000.000 = 5.999.990 (bao hoa ve 0)
+  block_cost =  9.999.990 -> ngan sach = 9.999.990 - 9.999.990 = 0 (bao hoa ve 0)
+  block_cost = 12.000.000 -> ngan sach = 9.999.990 - 12.000.000 = 0 (bao hoa ve 0)
+GreedyScheduler::schedule con tru tiep tong CU dang bay cua moi luong truoc khi lap lich
+
+== 3. Muc tieu CU dang bay va kich thuoc lo
+target_scheduled_cus = MAX_BLOCK_UNITS / 4 = 60.000.000 / 4 = 15.000.000 CU (= 30% gioi han khoi 50.000.000 cua mang chinh)
+   1 luong: muc tieu moi luong = 15.000.000 CU
+   2 luong: muc tieu moi luong = 7.500.000 CU
+   4 luong: muc tieu moi luong = 3.750.000 CU
+   8 luong: muc tieu moi luong = 1.875.000 CU
+  16 luong: muc tieu moi luong = 937.500 CU
+  64 luong: muc tieu moi luong = 234.375 CU
+get_data_shred_bytes_per_batch_typical() = 32 x 963 = 30.816 byte (agave/ledger/src/shred.rs:166-174)
+target_entry_bytes_per_batch = 30.816 x 15 / 100 = 4.622 byte; moi lo bat dau voi 48 byte (ENTRY_OVERHEAD_BYTES)
+  giao dich   200 byte: moi lo toi da 22 giao dich
+  giao dich   400 byte: moi lo toi da 11 giao dich
+  giao dich   800 byte: moi lo toi da 5 giao dich
+  giao dich  1232 byte: moi lo toi da 3 giao dich
+  giao dich  4096 byte: moi lo toi da 1 giao dich
+ngan sach byte entry cua mot slot 200 ms: 10.485.760 byte
+
+== 4. Thoi han cua bon slot trong cua so lanh dao, tinh tu block_timer
+timeout(i) = ms_moi_slot x (i + 1) - 6 - 50 (ms), i = chi so slot trong cua so
+slot 400 ms: slot 0: 344 ms, slot 1: 744 ms, slot 2: 1144 ms, slot 3: 1544 ms; khoang ghi cua slot 0: 344 ms, cua moi slot sau: 400 ms
+slot 200 ms: slot 0: 144 ms, slot 1: 344 ms, slot 2: 544 ms, slot 3: 744 ms; khoang ghi cua slot 0: 144 ms, cua moi slot sau: 200 ms
+slot 200 ms: thoi han slot 0 (144 ms) nho hon T = 150 ms, nen muc tieu cao nhat dat duoc trong slot dau la B(144) = 47.999.952 CU = 96.0% gioi han khoi,
+neu bank duoc tao dung luc block_timer bat dau; moi mili giay cho phat lai khoi cha lam giam con so nay
+  bank tao tre   0 ms sau block_timer: con 144 ms de ghi -> muc tieu toi da 47.999.952 CU
+  bank tao tre  20 ms sau block_timer: con 124 ms de ghi -> muc tieu toi da 41.333.292 CU
+  bank tao tre  50 ms sau block_timer: con  94 ms de ghi -> muc tieu toi da 31.333.302 CU
+  bank tao tre 100 ms sau block_timer: con  44 ms de ghi -> muc tieu toi da 14.666.652 CU

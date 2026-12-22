@@ -1,0 +1,80 @@
+# MO PHONG CUA SACH (Python), khong phai so do tren mang va khong chay ma Agave. Thoi gian la thoi gian mo phong.
+# Quy tac: Thuat toan 1-2 cua sach trang Alpenglow v1.1 theo cai dat Agave v4.5.0:
+#   agave:votor/src/event_handler.rs:277-589, 768-915, 954-1017; timer_manager/timers.rs:19-160;
+#   consensus_pool_service.rs:269-544; voting_service.rs:187-404; Pool: xem pool.py va parent_ready.py.
+# Vi du: A=30, B=25, C=20, D=15, E=10 (W = 100); goc va khoi cha p o slot 7; cua so slot 8-11;
+# ParentReady{8, p} tai T = 0 o moi nut; DELTA_TIMEOUT = 400 ms, delta_block = delta_first_fec_set = 200 ms.
+# Don gian hoa: thoi gian xu ly = 0; do tre mang giua hai nut la hang so; moi thong diep toi pool la mot lan lap
+# cua vong pool; phat hien dung yen dung 10.000 ms sau lan chot cuoi (ma that: cham nhat them 1 s).
+# Cot: thoi diem (ms) | nut | viec [nguyen nhan]
+
+## Vet 0: binh thuong. Lanh dao A dung, ca nam nut chay, do tre mang 50 ms.
+# Khoi thu i cua cua so xong o lanh dao tai 150, 350, 550, 750 ms (han 144, 344, 544, 744 + 6 ms).
+      0.0  A,B,C,D,E  ParentReady{8, p}: dat hen gio, delta_timeout = 400.0 ms; Timeout(8..11) tai 600, 800, 1000, 1200 ms
+    150.0  A          bo Notarize(b8)   [Block(b8)]
+    200.0  B,C,D,E    bo Notarize(b8)   [Block(b8)]
+    250.0  A,B,C,D,E  pool: chung chi Notarize(b8) (tu dung)
+    250.0  A,B,C,D,E  pool -> BlockNotarized(b8)
+    250.0  A,B,C,D,E  pool: chung chi FinalizeFast(b8) (tu dung)
+    250.0  A,B,C,D,E  pool -> Finalized(b8, nhanh)
+    250.0  A,B,C,D,E  bo Finalize(8)   [BlockNotarized(b8)]
+    250.0  A,B,C,D,E  dat goc = b8 (slot 8); ReplayStage ap goc: confirmed = finalized = slot 8   [check_rootable -> set_root]
+    300.0  A,B,C,D,E  pool: chung chi Finalize(8) (tu dung)
+    300.0  A,B,C,D,E  pool -> Finalized(b8, cham)
+    350.0  A          bo Notarize(b9)   [Block(b9)]
+    400.0  B,C,D,E    bo Notarize(b9)   [Block(b9)]
+    450.0  A,B,C,D,E  pool: chung chi Notarize(b9) (tu dung)
+    450.0  A,B,C,D,E  pool -> BlockNotarized(b9)
+    450.0  A,B,C,D,E  pool: chung chi FinalizeFast(b9) (tu dung)
+    450.0  A,B,C,D,E  pool -> Finalized(b9, nhanh)
+    450.0  A,B,C,D,E  bo Finalize(9)   [BlockNotarized(b9)]
+    450.0  A,B,C,D,E  dat goc = b9 (slot 9); ReplayStage ap goc: confirmed = finalized = slot 9   [check_rootable -> set_root]
+    500.0  A,B,C,D,E  pool: chung chi Finalize(9) (tu dung)
+    500.0  A,B,C,D,E  pool -> Finalized(b9, cham)
+    550.0  A          bo Notarize(b10)   [Block(b10)]
+    600.0  B,C,D,E    bo Notarize(b10)   [Block(b10)]
+    650.0  A,B,C,D,E  pool: chung chi Notarize(b10) (tu dung)
+    650.0  A,B,C,D,E  pool -> BlockNotarized(b10)
+    650.0  A,B,C,D,E  pool: chung chi FinalizeFast(b10) (tu dung)
+    650.0  A,B,C,D,E  pool -> Finalized(b10, nhanh)
+    650.0  A,B,C,D,E  bo Finalize(10)   [BlockNotarized(b10)]
+    650.0  A,B,C,D,E  dat goc = b10 (slot 10); ReplayStage ap goc: confirmed = finalized = slot 10   [check_rootable -> set_root]
+    700.0  A,B,C,D,E  pool: chung chi Finalize(10) (tu dung)
+    700.0  A,B,C,D,E  pool -> Finalized(b10, cham)
+    750.0  A          bo Notarize(b11)   [Block(b11)]
+    800.0  B,C,D,E    bo Notarize(b11)   [Block(b11)]
+    850.0  A,B,C,D,E  pool: chung chi Notarize(b11) (tu dung)
+    850.0  A,B,C,D,E  pool -> BlockNotarized(b11)
+    850.0  A,B,C,D,E  pool: chung chi FinalizeFast(b11) (tu dung)
+    850.0  A,B,C,D,E  pool -> Finalized(b11, nhanh)
+    850.0  A,B,C,D,E  bo Finalize(11)   [BlockNotarized(b11)]
+    850.0  A,B,C,D,E  ParentReady{12, b11}: dat hen gio, delta_timeout = 400.0 ms; Timeout(12..15) tai 1450, 1650, 1850, 2050 ms
+    850.0  B          ProduceWindow{12-15, cha = b11} -> kenh leader_window_info   [lanh dao cua cua so]
+    850.0  A,B,C,D,E  dat goc = b11 (slot 11); ReplayStage ap goc: confirmed = finalized = slot 11   [check_rootable -> set_root]
+    900.0  A,B,C,D,E  pool: chung chi Finalize(11) (tu dung)
+    900.0  A,B,C,D,E  pool -> Finalized(b11, cham)
+
+chung chi (loai, thoi diem dau tien xuat hien, nut dung dau tien, co phan luc dung):
+  FinalizeFast(b8)         t =    250.0 ms  nut D  co phan 90
+  Notarize(b8)             t =    250.0 ms  nut C  co phan 75
+  Finalize(8)              t =    300.0 ms  nut A  co phan 65
+  FinalizeFast(b9)         t =    450.0 ms  nut D  co phan 90
+  Notarize(b9)             t =    450.0 ms  nut C  co phan 75
+  Finalize(9)              t =    500.0 ms  nut A  co phan 65
+  FinalizeFast(b10)        t =    650.0 ms  nut D  co phan 90
+  Notarize(b10)            t =    650.0 ms  nut C  co phan 75
+  Finalize(10)             t =    700.0 ms  nut A  co phan 65
+  FinalizeFast(b11)        t =    850.0 ms  nut D  co phan 90
+  Notarize(b11)            t =    850.0 ms  nut C  co phan 75
+  Finalize(11)             t =    900.0 ms  nut A  co phan 65
+phieu da bo (loai: cac slot):
+  A: Notarize [8, 9, 10, 11]; Finalize [8, 9, 10, 11]
+  B: Notarize [8, 9, 10, 11]; Finalize [8, 9, 10, 11]
+  C: Notarize [8, 9, 10, 11]; Finalize [8, 9, 10, 11]
+  D: Notarize [8, 9, 10, 11]; Finalize [8, 9, 10, 11]
+  E: Notarize [8, 9, 10, 11]; Finalize [8, 9, 10, 11]
+goc cuoi cung: A: b11, B: b11, C: b11, D: b11, E: b11
+
+KET QUA: bon khoi deu co FinalizeFast (100 >= 80 khi du nam phieu; chung chi dung o nguong 80 dau tien);
+         FinalizeFast(b8) xuat hien tai 250 ms = 150 (khoi xong) + 50 (khoi toi) + 50 (phieu toi);
+         ParentReady{12, b11} va ProduceWindow cua B: [('850 ms', 'B', 12, 'b11')].

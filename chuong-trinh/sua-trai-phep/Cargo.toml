@@ -1,0 +1,18 @@
+# Chương trình thực hiện các thao tác sửa tài khoản cho trong dữ liệu lệnh (cộng lamport, sửa
+# dữ liệu, đổi chủ, đổi cỡ) để xem runtime từ chối thao tác nào. Không dùng thư viện nào (no_std).
+[package]
+name = "sua-trai-phep"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+
+[workspace]

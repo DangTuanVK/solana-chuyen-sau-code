@@ -1,0 +1,76 @@
+# Giai ma tai khoan token that tren mang chinh (SO DO qua RPC cong khai, chi doc; getAccountInfo base64).
+# Bo cuc theo token:pinocchio/interface/src/state/{mint,account}.rs va t22:interface/src/extension/mod.rs:152-188.
+# nguon: https://api.mainnet-beta.solana.com; slot 484665571; epoch 1121; lay luc 22/12/2026 16:29 UTC; doc lai tu ket-qua/giai_ma_token.json
+## mint USDC: EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+slot doc 484.665.573; chu so huu (chuong trinh) TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA; 564.602.980.175 lamport; du lieu 82 byte
+phan loai theo do dai va byte AccountType: Mint; phan goc 82 byte; vung TLV 0 byte
+  byte 0-3   the COption mint_authority = 01 00 00 00
+  byte 4-35  mint_authority = BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG
+  byte 36-43 supply = 8.352.901.844.862.961 (f1 87 4e 83 eb ac 1d 00)
+  byte 44    decimals = 6
+  byte 45    is_initialized = 1
+  byte 46-49 the COption freeze_authority = 01 00 00 00
+  byte 50-81 freeze_authority = 7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar
+## ATA cua USDC: 7dQmths1cyCQ4xaC5KcVfXz4BvVWtnHc3hcgnfnE1PBx
+slot doc 484.665.575; chu so huu (chuong trinh) TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA; 2.039.690 lamport; du lieu 165 byte
+phan loai theo do dai va byte AccountType: Account; phan goc 165 byte; vung TLV 0 byte
+  byte 0-31    mint = EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+  byte 32-63   owner (chu token) = H8sMJSCQxfKiFTCfDR3DUMLPwcRbM61LGFJ8N4dK3WjS
+  byte 64-71   amount = 1.256.399.285.029 (25 ab 3b 87 24 01 00 00)
+  byte 72-107  delegate = None (the 00 00 00 00)
+  byte 108     state = 1 (Initialized)
+  byte 109-112 is_native = False (the 00 00 00 00)
+  byte 113-120 native_amount = 0
+  byte 121-128 delegated_amount = 0
+  byte 129-164 close_authority = None (the 00 00 00 00)
+## mint PYUSD: 2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo
+slot doc 484.665.575; chu so huu (chuong trinh) TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb; 2.078.412.094 lamport; du lieu 866 byte
+phan loai theo do dai va byte AccountType: Mint; phan goc 82 byte; vung TLV 700 byte
+  byte 0-3   the COption mint_authority = 01 00 00 00
+  byte 4-35  mint_authority = DRXA1H9SjZPyPCEeuAWpfwk8GqVW6dZsKFAtdfpFwApX
+  byte 36-43 supply = 675.914.625.032.782 (4e a2 1f a3 bd 66 02 00)
+  byte 44    decimals = 6
+  byte 45    is_initialized = 1
+  byte 46-49 the COption freeze_authority = 01 00 00 00
+  byte 50-81 freeze_authority = 2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk
+  byte 82-164: toan 0 (dem toi 165); byte 165 = 1 (AccountType::Mint)
+  muc TLV (offset trong tai khoan | loai | ten | gan vao | do dai | kich thuoc theo ma):
+    166 | 3 | MintCloseAuthority | Mint | 32 | khop
+    202 | 12 | PermanentDelegate | Mint | 32 | khop
+    238 | 1 | TransferFeeConfig | Mint | 108 | khop
+      transfer_fee_config_authority 2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk; withdraw_withheld_authority 2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk; withheld_amount 0
+      older_transfer_fee: epoch 605, maximum_fee 0, transfer_fee_basis_points 0
+      newer_transfer_fee: epoch 605, maximum_fee 0, transfer_fee_basis_points 0
+    350 | 4 | ConfidentialTransferMint | Mint | 65 | khop
+    419 | 16 | ConfidentialTransferFeeConfig | Mint | 129 | khop
+    552 | 14 | TransferHook | Mint | 64 | khop
+      authority 2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk; program_id 11111111111111111111111111111111 (32 byte 0 = khong co)
+    620 | 18 | MetadataPointer | Mint | 64 | khop
+    688 | 19 | TokenMetadata | Mint | 174 | thay doi
+  tong: 165 + 1 + 700 = 866 byte da dung; tai khoan dai 866 byte
+## ATA cua PYUSD: FELzjYS4MXATQJNaKtKGJYizUyHkS9a7xmiJUfzaUj53
+slot doc 484.665.577; chu so huu (chuong trinh) TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb; 1.600.200 lamport; du lieu 187 byte
+phan loai theo do dai va byte AccountType: Account; phan goc 165 byte; vung TLV 21 byte
+  byte 0-31    mint = 2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo
+  byte 32-63   owner (chu token) = H8sMJSCQxfKiFTCfDR3DUMLPwcRbM61LGFJ8N4dK3WjS
+  byte 64-71   amount = 16.609.050.234 (7a fe f9 dd 03 00 00 00)
+  byte 72-107  delegate = None (the 00 00 00 00)
+  byte 108     state = 1 (Initialized)
+  byte 109-112 is_native = False (the 00 00 00 00)
+  byte 113-120 native_amount = 0
+  byte 121-128 delegated_amount = 0
+  byte 129-164 close_authority = None (the 00 00 00 00)
+  byte 165 = 2 (AccountType::Account)
+  muc TLV (offset trong tai khoan | loai | ten | gan vao | do dai | kich thuoc theo ma):
+    166 | 7 | ImmutableOwner | Account | 0 | khop
+    170 | 2 | TransferFeeAmount | Account | 8 | khop
+      withheld_amount = 0
+    182 | 15 | TransferHookAccount | Account | 1 | khop
+      transferring = 0
+  tong: 165 + 1 + 21 = 187 byte da dung; tai khoan dai 187 byte
+## Phuong thuc RPC tren diem cong khai (thu luc lay so lieu)
+getAccountInfo | nhan
+getTokenSupply | nhan
+getTokenAccountsByOwner | nhan (1 muc)
+getTokenLargestAccounts | tu choi: HTTP Error 429: Too Many Requests
+getProgramAccounts | tu choi: HTTP Error 403: Forbidden

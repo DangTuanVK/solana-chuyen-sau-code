@@ -1,0 +1,91 @@
+# Ví dụ Votor của chương 9, sách "Solana chuyên sâu": gọi thẳng mã Agave v4.5.0 (commit 889c59a6)
+# qua đường dẫn tới ../../../code-solana/agave. Cargo.lock chép từ workspace Agave. Xem README.md.
+#
+# Phần lớn Votor (ConsensusPool, EventHandler, TimerManager) là pub(crate) trong crate agave-votor.
+# Vì vậy src/lib.rs KHÔNG phụ thuộc crate agave-votor mà biên dịch thẳng các tệp nguồn
+# code-solana/agave/votor/src/*.rs (qua thuộc tính #[path], không chép, không sửa) vào crate này,
+# để module của sách nằm cùng crate và gọi được các hàm pub(crate). Danh sách phụ thuộc dưới đây
+# vì thế lặp lại [dependencies] của agave:votor/Cargo.toml.
+[package]
+name = "votor-thu"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+# Gói con kiem-thu-agave biên dịch cùng các tệp nguồn agave-votor ở chế độ kiểm thử để chạy các
+# kiểm thử có sẵn của Agave (xem kiem_thu_agave.sh).
+[workspace]
+members = [".", "kiem-thu-agave"]
+
+[lib]
+test = false
+doctest = false
+
+[features]
+default = ["agave-unstable-api", "dev-context-only-utils"]
+# Tên feature mà các tệp nguồn agave-votor kiểm bằng cfg(feature = ...).
+agave-unstable-api = []
+dev-context-only-utils = []
+stable-abi = []
+
+[dependencies]
+agave-bls-cert-verify = { path = "../../../code-solana/agave/bls-cert-verify", features = ["agave-unstable-api", "dev-context-only-utils"] }
+agave-bls-sigverify = { path = "../../../code-solana/agave/bls-sigverify", features = ["agave-unstable-api", "dev-context-only-utils"] }
+agave-logger = { path = "../../../code-solana/agave/logger", features = ["agave-unstable-api"] }
+agave-math-utils = { path = "../../../code-solana/agave/math-utils", features = ["agave-unstable-api"] }
+agave-votor-messages = { path = "../../../code-solana/agave/votor-messages", features = ["agave-unstable-api", "dev-context-only-utils"] }
+agave-votor-transport = { path = "../../../code-solana/agave/votor-transport", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-gossip = { path = "../../../code-solana/agave/gossip", features = ["agave-unstable-api"] }
+solana-leader-schedule = { path = "../../../code-solana/agave/leader-schedule", features = ["agave-unstable-api"] }
+solana-ledger = { path = "../../../code-solana/agave/ledger", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-measure = { path = "../../../code-solana/agave/measure", features = ["agave-unstable-api"] }
+solana-metrics = { path = "../../../code-solana/agave/metrics", features = ["agave-unstable-api"] }
+solana-net-utils = { path = "../../../code-solana/agave/net-utils", features = ["agave-unstable-api"] }
+solana-perf = { path = "../../../code-solana/agave/perf", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-rpc = { path = "../../../code-solana/agave/rpc", features = ["agave-unstable-api"] }
+solana-runtime = { path = "../../../code-solana/agave/runtime", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-streamer = { path = "../../../code-solana/agave/streamer", features = ["agave-unstable-api"] }
+solana-tls-utils = { path = "../../../code-solana/agave/tls-utils", features = ["agave-unstable-api"] }
+
+arc-swap = "1.9.3"
+bitvec = { version = "1.1.1", features = ["serde"] }
+bytes = "1.12.1"
+crossbeam-channel = "0.5.17"
+derive_more = { version = "2.1.1", features = ["full"] }
+itertools = "0.15.0"
+log = "0.4.34"
+parking_lot = "0.12"
+smallvec = { version = "1.16.4", default-features = false, features = ["union"] }
+solana-bls-signatures = { version = "4.0.2", features = ["serde", "solana-signer-derive"] }
+solana-clock = "4.0.0"
+solana-epoch-schedule = "3.4.0"
+solana-genesis-config = "5.0.1"
+solana-hash = "4.7.0"
+solana-keypair = "4.0.0"
+solana-pubkey = { version = "4.4.0", default-features = false }
+solana-sha256-hasher = "3.1.0"
+solana-signature = { version = "3.6.0", default-features = false }
+solana-signer = "4.0.0"
+solana-signer-store = "0.1.0"
+solana-time-utils = "3.0.0"
+solana-transaction = "6.0.0"
+solana-validator-exit = "3.0.0"
+tempfile = "3.27.0"
+thiserror = "2.0.21"
+tokio = { version = "1.53.3", features = ["sync", "rt"] }
+wincode = { version = "0.6.3", features = ["derive", "alloc"] }
+
+# Như shred-thu (chương 7) và dong-thuan-thu (chương 8): chỉ giữ bảng số dòng (đủ cho gdb).
+[profile.dev]
+debug = "line-tables-only"
+
+[lints.rust]
+unexpected_cfgs = { level = "allow" }
+
+# Như [patch.crates-io] của Agave, để Cargo.lock trùng phiên bản với workspace Agave.
+[patch.crates-io]
+blstrs = { git = "https://github.com/anza-xyz/blstrs", rev = "a1faffa3420bdaf4102425c43f00cdd815d4f145" }
+crossbeam-epoch = { git = "https://github.com/anza-xyz/crossbeam", rev = "5ee1c6ec671d94db14ed9238eb99e59a84555aad" }
+librocksdb-sys = { git = "https://github.com/anza-xyz/rust-rocksdb", rev = "4dba80dfe9434e595a971f5b2985ff9ba4fb31e7" }
+rocksdb = { git = "https://github.com/anza-xyz/rust-rocksdb", rev = "4dba80dfe9434e595a971f5b2985ff9ba4fb31e7" }

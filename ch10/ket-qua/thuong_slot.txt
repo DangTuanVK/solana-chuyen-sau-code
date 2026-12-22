@@ -1,0 +1,48 @@
+# Thuong moi slot, thuong tai khoan stake, chia hoa hong: TINH TAY, kiem bang Python (so nguyen). Moi so la so MINH HOA.
+# quy tac: agave:runtime/src/block_component_processor/vote_reward.rs:484-507 (agave:runtime/src/block_component_processor/vote_reward.rs:504), agave:runtime/src/inflation_rewards/points.rs:282, agave:runtime/src/inflation_rewards/mod.rs:399-419
+# I = 50.376.959.280.913 lamport; W = 400.000.000.000.000.000 lamport (400 trieu SOL); n_E = 432.000 slot
+
+## 1. Mot trinh xac thuc giu 1% co phan
+reward = floor(I x sigma / (n_E x W)) = floor(50.376.959.280.913 x 4.000.000.000.000.000 / (432.000 x 400.000.000.000.000.000)) = 1.166.133 lamport moi slot
+nguoi bo phieu: floor(reward / 2) = 583.066; lanh dao: reward - floor(reward / 2) = 583.067
+bo phieu du ca epoch: 583.066 x 432.000 = 251.884.512.000 lamport = 251.88 SOL (phan nguoi bo phieu)
+gia tri chinh xac I x 1% / 2 = 251.88480 SOL; mat do lam tron: 284.404 lamport
+
+## 2. Vi du A-E (30, 25, 20, 15, 10 phan tram cua W): moi slot
+ tk   sigma (SOL)      reward  nguoi bo phieu  phan lanh dao
+  A   120,000,000  34.983.999      17.491.999     17.492.000
+  B   100,000,000  29.153.332      14.576.666     14.576.666
+  C    80,000,000  23.322.666      11.661.333     11.661.333
+  D    60,000,000  17.491.999       8.745.999      8.746.000
+  E    40,000,000  11.661.333       5.830.666      5.830.667
+mot khoi co chung chi thuong day du: nguoi bo phieu nhan tong 58.306.663, lanh dao nhan tong 58.306.666; tong 116.613.329; I / n_E = 116,613,331.669
+ca epoch neu moi khoi day du: 50.376.958.128.000 lamport; khong duoc duc do lam tron: 1.152.913 lamport
+neu D vang mat trong mot slot: phan cua D (8.745.999) va phan lanh dao ung voi D (8.746.000) khong duoc ghi; khoi do chi ghi 99.121.330 lamport
+
+## 3. Bai toan 2: thu nhap mot epoch cua trinh xac thuc E (10% co phan), bo phieu du, lam lanh dao dung ti le
+phan bo phieu: 5.830.666 x 432.000 = 2.518.847.712.000 lamport = 2,518.848 SOL
+phan lanh dao: E dan 43.200 slot (10%), moi khoi nhan 58.306.666 = 2.518.847.971.200 lamport = 2,518.848 SOL
+earned cua tai khoan vote E (ghi vao epoch_credits): 5.037.695.683.200 lamport = 5,037.696 SOL; I x 10% = 5,037.696 SOL
+  hoa hong 750 bps (ap len tong earned, xap xi vi ma chia theo tung tai khoan stake): trinh xac thuc 377.827 SOL, nguoi uy quyen 4,659.869 SOL; tru VAT 0.8 SOL con 377.027 SOL
+  hoa hong 10000 bps (ap len tong earned, xap xi vi ma chia theo tung tai khoan stake): trinh xac thuc 5,037.696 SOL, nguoi uy quyen 0.000 SOL; tru VAT 0.8 SOL con 5,036.896 SOL
+muc co phan hoa von trong mang minh hoa: sigma = VAT x W / (c x I)
+  c = 10000 bps: 6,352 SOL (0.00159% cua W)
+  c = 750 bps: 84,695 SOL (0.02117% cua W)
+epoch thu nho 16 slot voi lich 'CCCC BBBB BBBB CCCC' (lich_16_slot.txt, epoch 1): E khong dan slot nao, chi nhan phan bo phieu;
+  ngan sach 16 slot = floor(I x 16 / n_E) = 1.865.813.306; E nhan 16 x 5.830.666 = 93.290.656; C nhan 16 x 11.661.333 + 8 x 58.306.666 = 653.034.656
+
+## 4. Thuong cua mot tai khoan stake uy quyen cho E va phep chia hoa hong
+stake = 1000 SOL, total = sigma_E = 40,000,000 SOL: thuong = floor(earned x stake / total) = floor(5.037.695.683.200 x 1.000.000.000.000 / 40.000.000.000.000.000) = 125.942.392 lamport
+hoa hong 750 bps: staker = floor(125.942.392 x 9250 / 10000) = 116.496.712; voter = 9.445.680; tong 125.942.392
+loi suat mot epoch cua nguoi uy quyen: 0.011650%; x 365,2422 epoch = 4.255% moi nam (chua lai kep)
+vi du lam tron: thuong 1.000.003 lamport, 750 bps: ban giu lamport (voter, staker) = (75.001; 925.002), tong 1.000.003; ban TowerBFT = (75.000; 925.002), tong 1.000.002, mat 1 lamport
+  0 bps: (0, 1000003)
+  10000 bps: (1000003, 0)
+
+## 5. epoch_credits qua epoch chuyen doi (increment_credits), so minh hoa
+  TowerBFT: epoch chuyen doi, 500 credit truoc slot G (them qua chuong trinh vote, khong qua ham nay): (1062, 2000000, 1990000), (1063, 2010000, 2000000), (1064, 2010500, 2010000)
+  phieu Alpenglow dau tien cua epoch chuyen doi: (1063, 2010000, 2000000), (1064, 2010500, 2010000), MOC, (1064, 2593566, 2010500)
+  slot ke: (1063, 2010000, 2000000), (1064, 2010500, 2010000), MOC, (1064, 3176632, 2010500)
+  epoch Alpenglow thuan dau tien: (1064, 2010500, 2010000), MOC, (1064, 3176632, 2010500), (1065, 3759698, 3176632)
+  phan lanh dao: (1064, 2010500, 2010000), MOC, (1064, 3176632, 2010500), (1065, 6675033, 3176632)
+  muc (1064, ., .) dau la credit TowerBFT, muc sau MOC la lamport; tong cuoi cua muc lamport bat dau tu tong cuoi cua muc TowerBFT

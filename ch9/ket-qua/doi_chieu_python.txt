@@ -1,0 +1,58 @@
+Doi chieu ket qua Python (mo phong cua sach) voi ma Agave v4.5.0. Thu muc: ket-qua/ cua chuong 9.
+
+== kich_ban_1.txt: phat lai tung buoc tren nam ConsensusPool that (bo loc bls-sigverify that, chu ky BLS that)
+ Kich ban 1a: A, B, C, D notarize b, phieu den lan luot
+ Kich ban 1a': bon phieu notarize den pool cua E trong mot lo (mot VoteAggregate)
+ Kich ban 1b: chi A, B, C notarize b; sau do A, B, C bo Finalize(8)
+  15 gia tri trung, 0 khac, 0 buoc khong phat lai
+
+== kich_ban_2.txt: phat lai tung buoc tren nam ConsensusPool that (bo loc bls-sigverify that, chu ky BLS that)
+ Kich ban 2: E ngung chay; D het gio truoc khi nhan khoi nen bo Skip(8); A, B, C notarize b
+ Kich ban 2': nhu tren nhung phieu cua C den truoc phieu du phong cua D
+  17 gia tri trung, 0 khac, 0 buoc khong phat lai
+
+== kich_ban_3.txt: phat lai tung buoc tren nam ConsensusPool that (bo loc bls-sigverify that, chu ky BLS that)
+ Kich ban 3: lanh dao gui hai khoi b va b' o slot 8; A, B notarize b; C notarize b'; D, E skip
+ Kich ban 3': cung cac phieu, phieu du phong den theo thu tu khac (D, E, C va C, B, A)
+  21 gia tri trung, 0 khac, 0 buoc khong phat lai
+
+== dong bitmap (base2 rank [...], base3 chinh [...], du phong [...]) trong moi tep .txt: so voi solana-signer-store
+  ma_bitmap.txt: 8 dong
+  8 gia tri trung, 0 khac
+
+== parent_ready.txt, muc 2: ParentReadyTracker that qua ConsensusPool
+  6 ca trung, 0 khac, 0 ca khong phat lai
+
+== timers.csv
+  201 dong trung, 0 dong khac (cong thuc 1,05^w cua timers.rs, DELTA_TIMEOUT that; he so w = 20 da kiem bang phep do tren TimerManager that)
+
+== vet_hai_khoi.txt: phieu cuoi cung cua tung nut so voi nam EventHandler that (kich ban 3)
+  A: Notarize [8]; Skip [9, 10, 11]; SkipFallback [8]
+  B: Notarize [8]; Skip [9, 10, 11]; SkipFallback [8]
+  C: Notarize [8]; NotarizeFallback [8]; Skip [9, 10, 11]; SkipFallback [8]
+  D: NotarizeFallback [8]; Skip [8, 9, 10, 11]
+  E: NotarizeFallback [8]; Skip [8, 9, 10, 11]
+  5 nut trung, 0 nut khac
+
+== vet_lanh_dao_hong.txt: phieu cuoi cung so voi EventHandler that (E ngung, A-D nhan TimeoutCrashedLeader(8))
+  A: Skip [8, 9, 10, 11]
+  B: Skip [8, 9, 10, 11]
+  C: Skip [8, 9, 10, 11]
+  D: Skip [8, 9, 10, 11]
+  E: khong bo phieu nao (ngung chay)
+  5 nut trung, 0 nut khac
+
+== kich_thuoc_day.txt: gia tri do bang kieu du lieu that (xem phieu_chung_chi.txt) co mat trong tep hay khong
+  13 dong trung, 0 dong khac (kich thuoc tuan tu hoa wincode cua kieu du lieu that)
+  phieu theo slot = 204 byte: co trong tep
+  phieu theo khoi = 236 byte: co trong tep
+  bitmap base2 2.000 nut = 253 byte: co trong tep
+  bitmap base3 2.000 nut = 403 byte: co trong tep
+  chung chi lon nhat = 647 byte: co trong tep
+
+== pool_bai_tap.txt: bang phieu mau thuan so voi bo loc that cua bls-sigverify (VotePool::try_add_vote)
+  65 o trung, 0 o khac
+
+tep cua phan Python khong doi chieu o day (khong co kich ban tuong ung chay bang ma that, hoac la so lieu RPC): bai_toan_2.txt, hang_so.txt, mau_rpc.json, mau_rpc.txt, timers.txt, vet_binh_thuong.txt, vet_chia_doi.txt, vet_d_cham.txt
+tong: 361 gia tri trung, 0 khac, 0 muc khong phat lai
+tep chua co: (khong)

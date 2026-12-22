@@ -1,0 +1,140 @@
+##### Kich ban ranh_gioi_epoch (tham so vet_kinh_te)
+== diem dung 4, lan 1: VoteAccounts::clone_and_filter_for_vat (vote_account.rs:218)
+#0  clone_and_filter_for_vat  [agave/vote/src/vote_account.rs:218]
+#1  kinh_te_thu::stakes::Stakes::clone_and_filter_for_vat  [agave/runtime/src/stakes.rs:256]
+#2  kinh_te_thu::bank::Bank::get_top_epoch_stakes  [agave/runtime/src/bank.rs:6801]
+#3  new_from_genesis  [agave/runtime/src/bank.rs:1360]
+#4  kinh_te_thu::bank::Bank::new_with_paths_for_tests  [agave/runtime/src/bank.rs:7161]
+#5  kinh_te_thu::sach::Cum::bank_goc  [src/sach/mod.rs:318]
+#6  chay  [examples/ch10/ranh_gioi_epoch.rs:110]
+#7  ch10::main  [examples/ch10/main.rs:32]
+== diem dung 13, lan 1: Bank::distribute_transaction_fee_details (fee_distribution.rs:91)
+#0  distribute_transaction_fee_details  [agave/runtime/src/bank/fee_distribution.rs:91]
+#1  freeze  [agave/runtime/src/bank.rs:3309]
+#2  _new_from_parent  [agave/runtime/src/bank.rs:1430]
+#3  kinh_te_thu::bank::Bank::new_from_parent  [agave/runtime/src/bank.rs:1383]
+#4  kinh_te_thu::sach::bank_con  [src/sach/mod.rs:340]
+#5  chay  [examples/ch10/ranh_gioi_epoch.rs:122]
+#6  ch10::main  [examples/ch10/main.rs:32]
+== diem dung 1, lan 1: Bank::process_new_epoch (bank.rs:1910)
+#0  kinh_te_thu::bank::Bank::process_new_epoch  [agave/runtime/src/bank.rs:1910]
+#1  prepare_for_block_execution  [agave/runtime/src/bank.rs:2082]
+#2  _new_from_parent  [agave/runtime/src/bank.rs:1576]
+#3  kinh_te_thu::bank::Bank::new_from_parent  [agave/runtime/src/bank.rs:1383]
+#4  kinh_te_thu::sach::bank_con  [src/sach/mod.rs:340]
+#5  chay  [examples/ch10/ranh_gioi_epoch.rs:122]
+#6  ch10::main  [examples/ch10/main.rs:32]
+== diem dung 2, lan 1: Bank::compute_new_epoch_caches_and_rewards (bank.rs:1844)
+#0  kinh_te_thu::bank::Bank::compute_new_epoch_caches_and_rewards  [agave/runtime/src/bank.rs:1844]
+#1  kinh_te_thu::bank::Bank::process_new_epoch  [agave/runtime/src/bank.rs:1929]
+#2  prepare_for_block_execution  [agave/runtime/src/bank.rs:2082]
+#3  _new_from_parent  [agave/runtime/src/bank.rs:1576]
+#4  kinh_te_thu::bank::Bank::new_from_parent  [agave/runtime/src/bank.rs:1383]
+#5  kinh_te_thu::sach::bank_con  [src/sach/mod.rs:340]
+#6  chay  [examples/ch10/ranh_gioi_epoch.rs:122]
+#7  ch10::main  [examples/ch10/main.rs:32]
+== diem dung 3, lan 1: Stakes::calculate_activated_stake (stakes.rs:443)
+#0  kinh_te_thu::stakes::Stakes::calculate_activated_stake  [agave/runtime/src/stakes.rs:443]
+#1  kinh_te_thu::bank::Bank::compute_new_epoch_caches_and_rewards  [agave/runtime/src/bank.rs:1855]
+#2  kinh_te_thu::bank::Bank::process_new_epoch  [agave/runtime/src/bank.rs:1929]
+#3  prepare_for_block_execution  [agave/runtime/src/bank.rs:2082]
+#4  _new_from_parent  [agave/runtime/src/bank.rs:1576]
+#5  kinh_te_thu::bank::Bank::new_from_parent  [agave/runtime/src/bank.rs:1383]
+#6  kinh_te_thu::sach::bank_con  [src/sach/mod.rs:340]
+#7  chay  [examples/ch10/ranh_gioi_epoch.rs:122]
+#8  ch10::main  [examples/ch10/main.rs:32]
+== diem dung 5, lan 1: Bank::calculate_rewards (calculation.rs:361)
+#0  calculate_rewards  [agave/runtime/src/bank/partitioned_epoch_rewards/calculation.rs:362]
+#1  kinh_te_thu::bank::Bank::compute_new_epoch_caches_and_rewards  [agave/runtime/src/bank.rs:1878]
+#2  kinh_te_thu::bank::Bank::process_new_epoch  [agave/runtime/src/bank.rs:1929]
+#3  prepare_for_block_execution  [agave/runtime/src/bank.rs:2082]
+#4  _new_from_parent  [agave/runtime/src/bank.rs:1576]
+#5  kinh_te_thu::bank::Bank::new_from_parent  [agave/runtime/src/bank.rs:1383]
+#6  kinh_te_thu::sach::bank_con  [src/sach/mod.rs:340]
+#7  chay  [examples/ch10/ranh_gioi_epoch.rs:122]
+#8  ch10::main  [examples/ch10/main.rs:32]
+== diem dung 6, lan 1: Bank::update_epoch_stakes (bank.rs:2751)
+#0  update_epoch_stakes  [agave/runtime/src/bank.rs:2751]
+#1  kinh_te_thu::bank::Bank::process_new_epoch  [agave/runtime/src/bank.rs:1946]
+#2  prepare_for_block_execution  [agave/runtime/src/bank.rs:2082]
+#3  _new_from_parent  [agave/runtime/src/bank.rs:1576]
+#4  kinh_te_thu::bank::Bank::new_from_parent  [agave/runtime/src/bank.rs:1383]
+#5  kinh_te_thu::sach::bank_con  [src/sach/mod.rs:340]
+#6  chay  [examples/ch10/ranh_gioi_epoch.rs:122]
+#7  ch10::main  [examples/ch10/main.rs:32]
+== diem dung 7, lan 1: Bank::maybe_burn_vat_from_staked_accounts (bank.rs:2798)
+#0  maybe_burn_vat_from_staked_accounts  [agave/runtime/src/bank.rs:2798]
+#1  update_epoch_stakes  [agave/runtime/src/bank.rs:2774]
+#2  kinh_te_thu::bank::Bank::process_new_epoch  [agave/runtime/src/bank.rs:1946]
+#3  prepare_for_block_execution  [agave/runtime/src/bank.rs:2082]
+#4  _new_from_parent  [agave/runtime/src/bank.rs:1576]
+#5  kinh_te_thu::bank::Bank::new_from_parent  [agave/runtime/src/bank.rs:1383]
+#6  kinh_te_thu::sach::bank_con  [src/sach/mod.rs:340]
+#7  chay  [examples/ch10/ranh_gioi_epoch.rs:122]
+#8  ch10::main  [examples/ch10/main.rs:32]
+== diem dung 8, lan 1: Bank::begin_partitioned_rewards (calculation.rs:281)
+#0  begin_partitioned_rewards  [agave/runtime/src/bank/partitioned_epoch_rewards/calculation.rs:282]
+#1  kinh_te_thu::bank::Bank::process_new_epoch  [agave/runtime/src/bank.rs:1954]
+#2  prepare_for_block_execution  [agave/runtime/src/bank.rs:2082]
+#3  _new_from_parent  [agave/runtime/src/bank.rs:1576]
+#4  kinh_te_thu::bank::Bank::new_from_parent  [agave/runtime/src/bank.rs:1383]
+#5  kinh_te_thu::sach::bank_con  [src/sach/mod.rs:340]
+#6  chay  [examples/ch10/ranh_gioi_epoch.rs:122]
+#7  ch10::main  [examples/ch10/main.rs:32]
+== diem dung 9, lan 1: Bank::calculate_epoch_inflation_rewards (bank.rs:3192)
+#0  calculate_epoch_inflation_rewards  [agave/runtime/src/bank.rs:3192]
+#1  kinh_te_thu::block_component_processor::vote_reward::epoch_inflation_account_state::EpochInflationState::new_from_bank  [agave/runtime/src/block_component_processor/vote_reward/epoch_inflation_account_state.rs:54]
+#2  kinh_te_thu::block_component_processor::vote_reward::epoch_inflation_account_state::EpochInflationAccountState::new_epoch_update_account  [agave/runtime/src/block_component_processor/vote_reward/epoch_inflation_account_state.rs:152]
+#3  kinh_te_thu::bank::Bank::process_new_epoch  [agave/runtime/src/bank.rs:1968]
+#4  prepare_for_block_execution  [agave/runtime/src/bank.rs:2082]
+#5  _new_from_parent  [agave/runtime/src/bank.rs:1576]
+#6  kinh_te_thu::bank::Bank::new_from_parent  [agave/runtime/src/bank.rs:1383]
+#7  kinh_te_thu::sach::bank_con  [src/sach/mod.rs:340]
+#8  chay  [examples/ch10/ranh_gioi_epoch.rs:122]
+#9  ch10::main  [examples/ch10/main.rs:32]
+== diem dung 10, lan 1: Bank::distribute_partitioned_epoch_rewards (distribution.rs:83)
+#0  distribute_partitioned_epoch_rewards  [agave/runtime/src/bank/partitioned_epoch_rewards/distribution.rs:83]
+#1  prepare_for_block_execution  [agave/runtime/src/bank.rs:2097]
+#2  _new_from_parent  [agave/runtime/src/bank.rs:1576]
+#3  kinh_te_thu::bank::Bank::new_from_parent  [agave/runtime/src/bank.rs:1383]
+#4  kinh_te_thu::sach::bank_con  [src/sach/mod.rs:340]
+#5  chay  [examples/ch10/ranh_gioi_epoch.rs:122]
+#6  ch10::main  [examples/ch10/main.rs:32]
+== diem dung 11, lan 1: calc_vote_rewards_update_vote_states (vote_reward.rs:434)
+#0  kinh_te_thu::block_component_processor::vote_reward::calc_vote_rewards_update_vote_states  [agave/runtime/src/block_component_processor/vote_reward.rs:434]
+#1  kinh_te_thu::block_component_processor::BlockComponentProcessor::update_bank_with_footer_fields  [agave/runtime/src/block_component_processor.rs:791]
+#2  kinh_te_thu::sach::thuong::tra_thuong_slot  [src/sach/thuong.rs:88]
+#3  chay  [examples/ch10/ranh_gioi_epoch.rs:157]
+#4  ch10::main  [examples/ch10/main.rs:32]
+== diem dung 12, lan 1: calculate_reward (vote_reward.rs:498)
+#0  calculate_reward  [agave/runtime/src/block_component_processor/vote_reward.rs:498]
+#1  calculate_reward  [agave/runtime/src/block_component_processor/vote_reward.rs:246]
+#2  kinh_te_thu::block_component_processor::vote_reward::RewardState::update_account  [agave/runtime/src/block_component_processor/vote_reward.rs:268]
+#3  kinh_te_thu::block_component_processor::vote_reward::update_accounts  [agave/runtime/src/block_component_processor/vote_reward.rs:385]
+#4  kinh_te_thu::block_component_processor::vote_reward::calc_vote_rewards_update_vote_states  [agave/runtime/src/block_component_processor/vote_reward.rs:454]
+#5  kinh_te_thu::block_component_processor::BlockComponentProcessor::update_bank_with_footer_fields  [agave/runtime/src/block_component_processor.rs:791]
+#6  kinh_te_thu::sach::thuong::tra_thuong_slot  [src/sach/thuong.rs:88]
+#7  chay  [examples/ch10/ranh_gioi_epoch.rs:157]
+#8  ch10::main  [examples/ch10/main.rs:32]
+== diem dung 14, lan 1: stake_weighted_slot_leaders (leader-schedule/src/lib.rs:50)
+#0  stake_weighted_slot_leaders  [agave/leader-schedule/src/lib.rs:50]
+#1  solana_leader_schedule::vote_keyed::LeaderSchedule::new  [agave/leader-schedule/src/vote_keyed.rs:48]
+#2  kinh_te_thu::leader_schedule_utils::leader_schedule_from_vote_accounts  [agave/runtime/src/leader_schedule_utils.rs:28]
+#3  kinh_te_thu::leader_schedule_utils::leader_schedule  [agave/runtime/src/leader_schedule_utils.rs:13]
+#4  chay  [examples/ch10/ranh_gioi_epoch.rs:189]
+#5  ch10::main  [examples/ch10/main.rs:32]
+== so lan dung:
+  diem dung 1 (Bank::process_new_epoch): 4 lan
+  diem dung 2 (Bank::compute_new_epoch_caches_and_rewards): 4 lan
+  diem dung 3 (Stakes::calculate_activated_stake): 4 lan
+  diem dung 4 (VoteAccounts::clone_and_filter_for_vat): 5 lan
+  diem dung 5 (Bank::calculate_rewards): 4 lan
+  diem dung 6 (Bank::update_epoch_stakes): 11 lan
+  diem dung 7 (Bank::maybe_burn_vat_from_staked_accounts): 4 lan
+  diem dung 8 (Bank::begin_partitioned_rewards): 4 lan
+  diem dung 9 (Bank::calculate_epoch_inflation_rewards): 5 lan
+  diem dung 10 (Bank::distribute_partitioned_epoch_rewards): 11 lan
+  diem dung 11 (calc_vote_rewards_update_vote_states): 4 lan
+  diem dung 12 (calculate_reward): 17 lan
+  diem dung 13 (Bank::distribute_transaction_fee_details): 11 lan
+  diem dung 14 (stake_weighted_slot_leaders): 2 lan

@@ -1,0 +1,37 @@
+# Mo hinh ghep cap do choi (KHONG an toan): e(x, y) = g^(x*y) mod p
+p = 23, q = 11, g = 2, g1 = 1
+g^0..g^11 mod 23 = [1, 2, 4, 8, 16, 9, 18, 13, 3, 6, 12, 1] | bac cua g: 11
+song tuyen tinh: e(3 + 4, 5) = 4 = e(3, 5) * e(4, 5) mod 23 = 4 ; e(2 * 3, 5) = 3 = e(3, 5)^2 = 3
+
+== 1. Bon trinh xac thuc, ky cung mot thong diep
+thong diep m = b'notar slot 7' ; H(m) = 4
+thu hang 0: sk = 3, pk = 3, sigma = sk * H(m) = 3 * 4 mod 11 = 1; e(pk, H) = 2^1 = 2, e(g1, sigma) = 2^1 = 2, kiem: True
+thu hang 1: sk = 5, pk = 5, sigma = sk * H(m) = 5 * 4 mod 11 = 9; e(pk, H) = 2^9 = 6, e(g1, sigma) = 2^9 = 6, kiem: True
+thu hang 2: sk = 7, pk = 7, sigma = sk * H(m) = 7 * 4 mod 11 = 6; e(pk, H) = 2^6 = 18, e(g1, sigma) = 2^6 = 18, kiem: True
+thu hang 3: sk = 9, pk = 9, sigma = sk * H(m) = 9 * 4 mod 11 = 3; e(pk, H) = 2^3 = 8, e(g1, sigma) = 2^3 = 8, kiem: True
+
+== 2. Gop chu ky cua ba nguoi ky (thu hang 0, 1, 3)
+khoa gop  apk   = 3 + 5 + 9 mod 11 = 6
+chu ky gop sigma = 1 + 9 + 3 mod 11 = 2
+e(apk, H(m)) = 2^(6 * 4 mod 11) = 2^2 = 4
+e(g1, sigma) = 2^2 = 4
+kiem bang khoa gop: True
+tich ba ghep cap rieng le: 2 * 6 * 8 mod 23 = 4
+neu gop nham ca thu hang 2: apk = 2 -> kiem: False
+kich thuoc: 3 chu ky rieng = 3 phan tu, chu ky gop = 1 phan tu
+
+== 3. Tan cong khoa gia mao (rogue key) voi hai nguoi
+nguoi trung thuc: sk1 = 3, pk1 = 3
+ke tan cong chon sk_x = 2, cong bo pk2 = sk_x * g1 - pk1 = 2 - 3 mod 11 = 10
+khoa gop apk = pk1 + pk2 = 3 + 10 mod 11 = 2 (= sk_x * g1)
+thong diep m' = b'finalize slot 7', H(m') = 7; nguoi trung thuc KHONG ky
+chu ky gia sigma = sk_x * H(m') = 2 * 7 mod 11 = 3
+e(apk, H(m')) = 2^3 = 8 ; e(g1, sigma) = 2^3 = 8 ; kiem: True
+
+== 4. Bang chung so huu (PoP) chan khoa gia mao
+nguoi trung thuc: H_pop(pk1) = 5, pi1 = sk1 * H_pop(pk1) = 4, kiem PoP: True
+ke tan cong: H_pop(pk2) = 2; bang chung dung phai la (sk_x - sk1) * H_pop(pk2) = 9, can biet sk1
+thu dung sk_x: pi' = sk_x * H_pop(pk2) = 4; e(pk2, H_pop) = 2^9 = 6, e(g1, pi') = 2^4 = 16; kiem PoP: False
+thu dung lai pi1 = 4 cho pk2: kiem PoP: False
+so gia tri pi trong Z_11 qua duoc phep kiem cua pk2: 1 ([9]); doan mo trung voi xac suat 1/11
+the mien khac nhau: H(m) dung nhan b'ky:' ; H_pop dung nhan b'pop:' ; chu ky tren thong diep bang byte cua pk1 = 6 khac pi1 = 4 : True

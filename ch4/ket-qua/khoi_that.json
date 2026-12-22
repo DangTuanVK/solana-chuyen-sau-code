@@ -1,0 +1,930 @@
+{
+ "nguon": "# nguon: https://api.mainnet-beta.solana.com; slot 484536925; epoch 1121; lay luc 22/12/2026 08:45 UTC",
+ "lay_luc": "22/12/2026 08:46 UTC",
+ "slot_dau": 484536260,
+ "so_slot": 20,
+ "gioi_han_khoi": 50000000,
+ "gioi_han_tai_khoan": 20000000,
+ "khoi": [
+  {
+   "slot": 484536260,
+   "lanh_dao": "9dH6wfdJVgnDcbCUjT8rkmejAzTnGQaFarmLfvBYXANK",
+   "bo_qua": false,
+   "cha": 484536259,
+   "blockTime": 1797928712,
+   "so_gd": 240,
+   "so_loi": 82,
+   "cu_da_dung": 10281574,
+   "chi_phi": 11396681,
+   "tong_phi": 2783868,
+   "thuong_phi": 2153868,
+   "nguoi_nhan_thuong": "9dH6wfdJVgnDcbCUjT8rkmejAzTnGQaFarmLfvBYXANK",
+   "tk_nong": [
+    {
+     "tk": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+     "chi_phi": 1680287,
+     "cu": 1528893,
+     "so_gd": 33
+    },
+    {
+     "tk": "2Y7HATmn9aJBcxCskE5V2U2epmjvkZmB51zTJBbhj4cU",
+     "chi_phi": 1640735,
+     "cu": 1527493,
+     "so_gd": 14
+    },
+    {
+     "tk": "ATRsNGv2nDw7hSMfkUTBoVUDsFDwN7po7KbecyiGWNB4",
+     "chi_phi": 1640735,
+     "cu": 1527493,
+     "so_gd": 14
+    },
+    {
+     "tk": "FJnaiidSLXFweWkgbinxEHRykVHsnkzDcYbNDR3RF5LN",
+     "chi_phi": 1595113,
+     "cu": 1474509,
+     "so_gd": 26
+    },
+    {
+     "tk": "C9jjhzojE16zJ296tEPinA35rB1okyMVspE7FnR4idMf",
+     "chi_phi": 1555561,
+     "cu": 1473109,
+     "so_gd": 7
+    }
+   ]
+  },
+  {
+   "slot": 484536261,
+   "lanh_dao": "9dH6wfdJVgnDcbCUjT8rkmejAzTnGQaFarmLfvBYXANK",
+   "bo_qua": false,
+   "cha": 484536260,
+   "blockTime": 1797928712,
+   "so_gd": 275,
+   "so_loi": 69,
+   "cu_da_dung": 13184343,
+   "chi_phi": 14668707,
+   "tong_phi": 9297728,
+   "thuong_phi": 8540228,
+   "nguoi_nhan_thuong": "9dH6wfdJVgnDcbCUjT8rkmejAzTnGQaFarmLfvBYXANK",
+   "tk_nong": [
+    {
+     "tk": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+     "chi_phi": 1863652,
+     "cu": 1723980,
+     "so_gd": 22
+    },
+    {
+     "tk": "2Y7HATmn9aJBcxCskE5V2U2epmjvkZmB51zTJBbhj4cU",
+     "chi_phi": 1844860,
+     "cu": 1723260,
+     "so_gd": 13
+    },
+    {
+     "tk": "ATRsNGv2nDw7hSMfkUTBoVUDsFDwN7po7KbecyiGWNB4",
+     "chi_phi": 1844860,
+     "cu": 1723260,
+     "so_gd": 13
+    },
+    {
+     "tk": "2nHGAaEw3D5dd4hVueaUNoygkQFmoeKqRQWnSPqSMFUC",
+     "chi_phi": 1651090,
+     "cu": 1628829,
+     "so_gd": 6
+    },
+    {
+     "tk": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+     "chi_phi": 1643050,
+     "cu": 1197507,
+     "so_gd": 38
+    }
+   ]
+  },
+  {
+   "slot": 484536262,
+   "lanh_dao": "9dH6wfdJVgnDcbCUjT8rkmejAzTnGQaFarmLfvBYXANK",
+   "bo_qua": false,
+   "cha": 484536261,
+   "blockTime": 1797928713,
+   "so_gd": 266,
+   "so_loi": 54,
+   "cu_da_dung": 8546720,
+   "chi_phi": 9833260,
+   "tong_phi": 3524219,
+   "thuong_phi": 2684219,
+   "nguoi_nhan_thuong": "9dH6wfdJVgnDcbCUjT8rkmejAzTnGQaFarmLfvBYXANK",
+   "tk_nong": [
+    {
+     "tk": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+     "chi_phi": 986837,
+     "cu": 913839,
+     "so_gd": 13
+    },
+    {
+     "tk": "2Y7HATmn9aJBcxCskE5V2U2epmjvkZmB51zTJBbhj4cU",
+     "chi_phi": 974786,
+     "cu": 911324,
+     "so_gd": 8
+    },
+    {
+     "tk": "ATRsNGv2nDw7hSMfkUTBoVUDsFDwN7po7KbecyiGWNB4",
+     "chi_phi": 974786,
+     "cu": 911324,
+     "so_gd": 8
+    },
+    {
+     "tk": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+     "chi_phi": 869599,
+     "cu": 456541,
+     "so_gd": 35
+    },
+    {
+     "tk": "2U32rSzzrQS3eVmGHsnbw5kcqKF3wQXpHGd3hMq5YJok",
+     "chi_phi": 847561,
+     "cu": 836007,
+     "so_gd": 2
+    }
+   ]
+  },
+  {
+   "slot": 484536263,
+   "lanh_dao": "9dH6wfdJVgnDcbCUjT8rkmejAzTnGQaFarmLfvBYXANK",
+   "bo_qua": false,
+   "cha": 484536262,
+   "blockTime": 1797928713,
+   "so_gd": 276,
+   "so_loi": 71,
+   "cu_da_dung": 10928650,
+   "chi_phi": 12428292,
+   "tong_phi": 3474758,
+   "thuong_phi": 2457258,
+   "nguoi_nhan_thuong": "9dH6wfdJVgnDcbCUjT8rkmejAzTnGQaFarmLfvBYXANK",
+   "tk_nong": [
+    {
+     "tk": "EgEYXef2FCoEYLHJJW74dMbom1atLXo6KwPuA6mSATYA",
+     "chi_phi": 2151253,
+     "cu": 1974672,
+     "so_gd": 20
+    },
+    {
+     "tk": "GGNVmMGvBu2fa7nPKrn4BUEWufUSerQJgv9Fr63LXnp9",
+     "chi_phi": 2151253,
+     "cu": 1974672,
+     "so_gd": 20
+    },
+    {
+     "tk": "H7j5NPopj3tQvDg4N8CxwtYciTn3e8AEV6wSVrxpyDUc",
+     "chi_phi": 2151253,
+     "cu": 1974672,
+     "so_gd": 20
+    },
+    {
+     "tk": "HTvjzsfX3yU6BUodCjZ5vZkUrAxMDTrBs3CJaq43ashR",
+     "chi_phi": 2151253,
+     "cu": 1974672,
+     "so_gd": 20
+    },
+    {
+     "tk": "HbYjRzx7teCxqW3unpXBEcNHhfVZvW2vW9MQ99TkizWt",
+     "chi_phi": 2151253,
+     "cu": 1974672,
+     "so_gd": 20
+    }
+   ]
+  },
+  {
+   "slot": 484536264,
+   "lanh_dao": "BtsmiEEvnSuUnKxqXj2PZRYpPJAc7C34mGz8gtJ1DAaH",
+   "bo_qua": false,
+   "cha": 484536263,
+   "blockTime": 1797928713,
+   "so_gd": 243,
+   "so_loi": 68,
+   "cu_da_dung": 9910735,
+   "chi_phi": 11252477,
+   "tong_phi": 4152685,
+   "thuong_phi": 3515185,
+   "nguoi_nhan_thuong": "BtsmiEEvnSuUnKxqXj2PZRYpPJAc7C34mGz8gtJ1DAaH",
+   "tk_nong": [
+    {
+     "tk": "4tjbbf12miEKCE7Er5zkaXzbG1VkPL1cuzY3FK4AgMBT",
+     "chi_phi": 1617602,
+     "cu": 1494335,
+     "so_gd": 14
+    },
+    {
+     "tk": "AUPy1s4MZoH29di5fdHdq4ZnHRfzVDuq5Px7g7PvPgSK",
+     "chi_phi": 1617602,
+     "cu": 1494335,
+     "so_gd": 14
+    },
+    {
+     "tk": "BfdXW4vZbRbuzvS4Utjs9YNJEntwPvw5nkjTjMr7Pexa",
+     "chi_phi": 1617602,
+     "cu": 1494335,
+     "so_gd": 14
+    },
+    {
+     "tk": "GUFHzq2kxLpcx35vVBzR5a6owJ5Qqo5U8FXVA4JJKqV7",
+     "chi_phi": 1617602,
+     "cu": 1494335,
+     "so_gd": 14
+    },
+    {
+     "tk": "HcCbiQqc55uHtP2MJu7BYdVPi9s4j45R4zXcwRmJgCXX",
+     "chi_phi": 1617602,
+     "cu": 1494335,
+     "so_gd": 14
+    }
+   ]
+  },
+  {
+   "slot": 484536265,
+   "lanh_dao": "BtsmiEEvnSuUnKxqXj2PZRYpPJAc7C34mGz8gtJ1DAaH",
+   "bo_qua": false,
+   "cha": 484536264,
+   "blockTime": 1797928713,
+   "so_gd": 201,
+   "so_loi": 36,
+   "cu_da_dung": 7691139,
+   "chi_phi": 8822300,
+   "tong_phi": 2835297,
+   "thuong_phi": 2287797,
+   "nguoi_nhan_thuong": "BtsmiEEvnSuUnKxqXj2PZRYpPJAc7C34mGz8gtJ1DAaH",
+   "tk_nong": [
+    {
+     "tk": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+     "chi_phi": 1291850,
+     "cu": 811914,
+     "so_gd": 40
+    },
+    {
+     "tk": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+     "chi_phi": 918371,
+     "cu": 857313,
+     "so_gd": 11
+    },
+    {
+     "tk": "2Y7HATmn9aJBcxCskE5V2U2epmjvkZmB51zTJBbhj4cU",
+     "chi_phi": 907832,
+     "cu": 856814,
+     "so_gd": 6
+    },
+    {
+     "tk": "ATRsNGv2nDw7hSMfkUTBoVUDsFDwN7po7KbecyiGWNB4",
+     "chi_phi": 907832,
+     "cu": 856814,
+     "so_gd": 6
+    },
+    {
+     "tk": "2oSf7GS9sVGUYZEh8paGUtrFZY6iGy5XboYMZvLAz138",
+     "chi_phi": 617496,
+     "cu": 294391,
+     "so_gd": 18
+    }
+   ]
+  },
+  {
+   "slot": 484536266,
+   "lanh_dao": "BtsmiEEvnSuUnKxqXj2PZRYpPJAc7C34mGz8gtJ1DAaH",
+   "bo_qua": false,
+   "cha": 484536265,
+   "blockTime": 1797928713,
+   "so_gd": 190,
+   "so_loi": 47,
+   "cu_da_dung": 7680176,
+   "chi_phi": 8754750,
+   "tong_phi": 1829169,
+   "thuong_phi": 1336669,
+   "nguoi_nhan_thuong": "BtsmiEEvnSuUnKxqXj2PZRYpPJAc7C34mGz8gtJ1DAaH",
+   "tk_nong": [
+    {
+     "tk": "2nHGAaEw3D5dd4hVueaUNoygkQFmoeKqRQWnSPqSMFUC",
+     "chi_phi": 1222044,
+     "cu": 1212244,
+     "so_gd": 3
+    },
+    {
+     "tk": "CHA5V5cmWKfa99EFJpwtqrih56CSj3yVXNksg2mmrQQ3",
+     "chi_phi": 1222044,
+     "cu": 1212244,
+     "so_gd": 3
+    },
+    {
+     "tk": "DDT5mv3VNxC5Y43b7mChh49xojXkakkWXso8PaSrprK4",
+     "chi_phi": 1222044,
+     "cu": 1212244,
+     "so_gd": 3
+    },
+    {
+     "tk": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+     "chi_phi": 1131102,
+     "cu": 679239,
+     "so_gd": 39
+    },
+    {
+     "tk": "8zAedfn9RscqMT4ipZAXSSigk7HnVQvZjv8vWacKZvWs",
+     "chi_phi": 832975,
+     "cu": 577276,
+     "so_gd": 18
+    }
+   ]
+  },
+  {
+   "slot": 484536267,
+   "lanh_dao": "BtsmiEEvnSuUnKxqXj2PZRYpPJAc7C34mGz8gtJ1DAaH",
+   "bo_qua": false,
+   "cha": 484536266,
+   "blockTime": 1797928714,
+   "so_gd": 263,
+   "so_loi": 52,
+   "cu_da_dung": 11310788,
+   "chi_phi": 12775308,
+   "tong_phi": 4035968,
+   "thuong_phi": 2965968,
+   "nguoi_nhan_thuong": "BtsmiEEvnSuUnKxqXj2PZRYpPJAc7C34mGz8gtJ1DAaH",
+   "tk_nong": [
+    {
+     "tk": "2nHGAaEw3D5dd4hVueaUNoygkQFmoeKqRQWnSPqSMFUC",
+     "chi_phi": 1965518,
+     "cu": 1944735,
+     "so_gd": 5
+    },
+    {
+     "tk": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+     "chi_phi": 1253963,
+     "cu": 754661,
+     "so_gd": 42
+    },
+    {
+     "tk": "7qAqQ6VD8Ti2HTSoaUzpZ2XTVdj7GrHPtRG1Nq6NdM59",
+     "chi_phi": 1177247,
+     "cu": 1166544,
+     "so_gd": 3
+    },
+    {
+     "tk": "FfVWtidfYnnSmn8busTvySZEbS9zNUqKjotBnsor7jC7",
+     "chi_phi": 1177247,
+     "cu": 1166544,
+     "so_gd": 3
+    },
+    {
+     "tk": "2U32rSzzrQS3eVmGHsnbw5kcqKF3wQXpHGd3hMq5YJok",
+     "chi_phi": 788271,
+     "cu": 778191,
+     "so_gd": 2
+    }
+   ]
+  },
+  {
+   "slot": 484536268,
+   "lanh_dao": "DRpbCBMxVnDK7maPM5tGv6MvB3v1sRMC86PZ8okm21hy",
+   "bo_qua": false,
+   "cha": 484536267,
+   "blockTime": 1797928714,
+   "so_gd": 232,
+   "so_loi": 59,
+   "cu_da_dung": 11446880,
+   "chi_phi": 12585064,
+   "tong_phi": 3124912,
+   "thuong_phi": 2504912,
+   "nguoi_nhan_thuong": "DRpbCBMxVnDK7maPM5tGv6MvB3v1sRMC86PZ8okm21hy",
+   "tk_nong": [
+    {
+     "tk": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+     "chi_phi": 911346,
+     "cu": 607529,
+     "so_gd": 30
+    },
+    {
+     "tk": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+     "chi_phi": 901055,
+     "cu": 839129,
+     "so_gd": 10
+    },
+    {
+     "tk": "2Y7HATmn9aJBcxCskE5V2U2epmjvkZmB51zTJBbhj4cU",
+     "chi_phi": 892694,
+     "cu": 838800,
+     "so_gd": 6
+    },
+    {
+     "tk": "ATRsNGv2nDw7hSMfkUTBoVUDsFDwN7po7KbecyiGWNB4",
+     "chi_phi": 892694,
+     "cu": 838800,
+     "so_gd": 6
+    },
+    {
+     "tk": "13ec7XdrjF3h3YcqBTFDSReRcUFwbCnJaAQspM4j6DDJ",
+     "chi_phi": 796119,
+     "cu": 751371,
+     "so_gd": 6
+    }
+   ]
+  },
+  {
+   "slot": 484536269,
+   "lanh_dao": "DRpbCBMxVnDK7maPM5tGv6MvB3v1sRMC86PZ8okm21hy",
+   "bo_qua": false,
+   "cha": 484536268,
+   "blockTime": 1797928714,
+   "so_gd": 221,
+   "so_loi": 49,
+   "cu_da_dung": 9269937,
+   "chi_phi": 10451935,
+   "tong_phi": 2848722,
+   "thuong_phi": 2286222,
+   "nguoi_nhan_thuong": "DRpbCBMxVnDK7maPM5tGv6MvB3v1sRMC86PZ8okm21hy",
+   "tk_nong": [
+    {
+     "tk": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+     "chi_phi": 1434070,
+     "cu": 972587,
+     "so_gd": 39
+    },
+    {
+     "tk": "4Y66HtUEqbbbpZdENGtFdVhUMS3tnagffn3M4do59Nfy",
+     "chi_phi": 1253531,
+     "cu": 1183431,
+     "so_gd": 6
+    },
+    {
+     "tk": "5JP5zgYCb9W37QQLgAHRHuinFLrKt87akDY1CgZoTPzr",
+     "chi_phi": 1253531,
+     "cu": 1183431,
+     "so_gd": 6
+    },
+    {
+     "tk": "ALXWtv2P4GqH1B7Lq731joag52yRBRqmHV4naiXPTYWL",
+     "chi_phi": 1253531,
+     "cu": 1183431,
+     "so_gd": 6
+    },
+    {
+     "tk": "BZZKgXxhxVkzx3NN8RfBPwU7ZmnQbDtp3ezcsXbiALL6",
+     "chi_phi": 1253531,
+     "cu": 1183431,
+     "so_gd": 6
+    }
+   ]
+  },
+  {
+   "slot": 484536270,
+   "lanh_dao": "DRpbCBMxVnDK7maPM5tGv6MvB3v1sRMC86PZ8okm21hy",
+   "bo_qua": false,
+   "cha": 484536269,
+   "blockTime": 1797928714,
+   "so_gd": 265,
+   "so_loi": 53,
+   "cu_da_dung": 7828065,
+   "chi_phi": 9105121,
+   "tong_phi": 2975487,
+   "thuong_phi": 2260487,
+   "nguoi_nhan_thuong": "DRpbCBMxVnDK7maPM5tGv6MvB3v1sRMC86PZ8okm21hy",
+   "tk_nong": [
+    {
+     "tk": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+     "chi_phi": 1163816,
+     "cu": 710390,
+     "so_gd": 39
+    },
+    {
+     "tk": "EPUHjseXG3izk3MVUJ1PcyWT9xeBhtAnq8gUpq3j8Uni",
+     "chi_phi": 1088303,
+     "cu": 1004920,
+     "so_gd": 8
+    },
+    {
+     "tk": "5DMkwX1edkbAywTecSjP2nyPjzmi8dCKvWfQXybVLvCw",
+     "chi_phi": 828636,
+     "cu": 783721,
+     "so_gd": 5
+    },
+    {
+     "tk": "FCgtbMQPyLVNnvd7mpxc3SCE8Ne8qEL9xkU2gwf7xceA",
+     "chi_phi": 828636,
+     "cu": 783721,
+     "so_gd": 5
+    },
+    {
+     "tk": "H6mmDwnQHBq68tqEhBConeRBBDUobqHrQbDUcBVNTW9M",
+     "chi_phi": 828636,
+     "cu": 783721,
+     "so_gd": 5
+    }
+   ]
+  },
+  {
+   "slot": 484536271,
+   "lanh_dao": "DRpbCBMxVnDK7maPM5tGv6MvB3v1sRMC86PZ8okm21hy",
+   "bo_qua": false,
+   "cha": 484536270,
+   "blockTime": 1797928714,
+   "so_gd": 260,
+   "so_loi": 37,
+   "cu_da_dung": 12425759,
+   "chi_phi": 13876615,
+   "tong_phi": 4008366,
+   "thuong_phi": 3025866,
+   "nguoi_nhan_thuong": "DRpbCBMxVnDK7maPM5tGv6MvB3v1sRMC86PZ8okm21hy",
+   "tk_nong": [
+    {
+     "tk": "2nHGAaEw3D5dd4hVueaUNoygkQFmoeKqRQWnSPqSMFUC",
+     "chi_phi": 1285233,
+     "cu": 1267406,
+     "so_gd": 5
+    },
+    {
+     "tk": "DkcfmHmwPem2VvnBVVrAmqzfeuPZJKfB76VuAdbqAAcD",
+     "chi_phi": 1285233,
+     "cu": 1267406,
+     "so_gd": 5
+    },
+    {
+     "tk": "HXGz2tZKsSsNuGLJSqz4gX2LDbEveoxwjBH762SpUg3P",
+     "chi_phi": 1223262,
+     "cu": 1212256,
+     "so_gd": 3
+    },
+    {
+     "tk": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+     "chi_phi": 1161430,
+     "cu": 715910,
+     "so_gd": 37
+    },
+    {
+     "tk": "2oSf7GS9sVGUYZEh8paGUtrFZY6iGy5XboYMZvLAz138",
+     "chi_phi": 881861,
+     "cu": 561135,
+     "so_gd": 18
+    }
+   ]
+  },
+  {
+   "slot": 484536272,
+   "lanh_dao": "DcTPJqPNrTLv3te1c9ctA9H194x6DsaPA4ChuSEv7KPZ",
+   "bo_qua": false,
+   "cha": 484536271,
+   "blockTime": 1797928715,
+   "so_gd": 201,
+   "so_loi": 29,
+   "cu_da_dung": 7210099,
+   "chi_phi": 8349989,
+   "tong_phi": 1876874,
+   "thuong_phi": 1179374,
+   "nguoi_nhan_thuong": "DcTPJqPNrTLv3te1c9ctA9H194x6DsaPA4ChuSEv7KPZ",
+   "tk_nong": [
+    {
+     "tk": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+     "chi_phi": 1183497,
+     "cu": 750200,
+     "so_gd": 33
+    },
+    {
+     "tk": "C2aFPdENg4A2HQsmrd5rTw5TaYBX5Ku887cWjbFKtZpw",
+     "chi_phi": 927087,
+     "cu": 873553,
+     "so_gd": 7
+    },
+    {
+     "tk": "2oSf7GS9sVGUYZEh8paGUtrFZY6iGy5XboYMZvLAz138",
+     "chi_phi": 828009,
+     "cu": 492155,
+     "so_gd": 19
+    },
+    {
+     "tk": "A6KuQniHM7btDtyGLgXkWpcHwP6L1CptdiqYyXa56vPv",
+     "chi_phi": 828009,
+     "cu": 492155,
+     "so_gd": 19
+    },
+    {
+     "tk": "HZ79PWBu9oqrb2UcHTAZUUSAyu7Agii2667zvRMxj4Vv",
+     "chi_phi": 828009,
+     "cu": 492155,
+     "so_gd": 19
+    }
+   ]
+  },
+  {
+   "slot": 484536273,
+   "lanh_dao": "DcTPJqPNrTLv3te1c9ctA9H194x6DsaPA4ChuSEv7KPZ",
+   "bo_qua": false,
+   "cha": 484536272,
+   "blockTime": 1797928715,
+   "so_gd": 194,
+   "so_loi": 38,
+   "cu_da_dung": 7379848,
+   "chi_phi": 8426376,
+   "tong_phi": 4872846,
+   "thuong_phi": 4340346,
+   "nguoi_nhan_thuong": "DcTPJqPNrTLv3te1c9ctA9H194x6DsaPA4ChuSEv7KPZ",
+   "tk_nong": [
+    {
+     "tk": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+     "chi_phi": 1026486,
+     "cu": 646798,
+     "so_gd": 30
+    },
+    {
+     "tk": "HjQjngTDqoHE6aaGhUqfz9aQ7WZcBRjy5xB8PScLSr8i",
+     "chi_phi": 994116,
+     "cu": 928172,
+     "so_gd": 9
+    },
+    {
+     "tk": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+     "chi_phi": 655760,
+     "cu": 602489,
+     "so_gd": 10
+    },
+    {
+     "tk": "2Y7HATmn9aJBcxCskE5V2U2epmjvkZmB51zTJBbhj4cU",
+     "chi_phi": 647354,
+     "cu": 602115,
+     "so_gd": 6
+    },
+    {
+     "tk": "ATRsNGv2nDw7hSMfkUTBoVUDsFDwN7po7KbecyiGWNB4",
+     "chi_phi": 647354,
+     "cu": 602115,
+     "so_gd": 6
+    }
+   ]
+  },
+  {
+   "slot": 484536274,
+   "lanh_dao": "DcTPJqPNrTLv3te1c9ctA9H194x6DsaPA4ChuSEv7KPZ",
+   "bo_qua": false,
+   "cha": 484536273,
+   "blockTime": 1797928715,
+   "so_gd": 243,
+   "so_loi": 47,
+   "cu_da_dung": 11885672,
+   "chi_phi": 13149256,
+   "tong_phi": 8370370,
+   "thuong_phi": 7692870,
+   "nguoi_nhan_thuong": "DcTPJqPNrTLv3te1c9ctA9H194x6DsaPA4ChuSEv7KPZ",
+   "tk_nong": [
+    {
+     "tk": "2nHGAaEw3D5dd4hVueaUNoygkQFmoeKqRQWnSPqSMFUC",
+     "chi_phi": 1976161,
+     "cu": 1953891,
+     "so_gd": 6
+    },
+    {
+     "tk": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+     "chi_phi": 1516104,
+     "cu": 1074133,
+     "so_gd": 38
+    },
+    {
+     "tk": "HBZtx2DHMe99Mb8uvXVebQvziZny9AMBbK9iMAkZJ5dv",
+     "chi_phi": 1285382,
+     "cu": 1267858,
+     "so_gd": 5
+    },
+    {
+     "tk": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+     "chi_phi": 1249467,
+     "cu": 1165504,
+     "so_gd": 17
+    },
+    {
+     "tk": "2Y7HATmn9aJBcxCskE5V2U2epmjvkZmB51zTJBbhj4cU",
+     "chi_phi": 1236858,
+     "cu": 1164943,
+     "so_gd": 11
+    }
+   ]
+  },
+  {
+   "slot": 484536275,
+   "lanh_dao": "DcTPJqPNrTLv3te1c9ctA9H194x6DsaPA4ChuSEv7KPZ",
+   "bo_qua": false,
+   "cha": 484536274,
+   "blockTime": 1797928715,
+   "so_gd": 246,
+   "so_loi": 53,
+   "cu_da_dung": 9285911,
+   "chi_phi": 10739998,
+   "tong_phi": 28861681,
+   "thuong_phi": 27919181,
+   "nguoi_nhan_thuong": "DcTPJqPNrTLv3te1c9ctA9H194x6DsaPA4ChuSEv7KPZ",
+   "tk_nong": [
+    {
+     "tk": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+     "chi_phi": 1368406,
+     "cu": 827152,
+     "so_gd": 49
+    },
+    {
+     "tk": "2nHGAaEw3D5dd4hVueaUNoygkQFmoeKqRQWnSPqSMFUC",
+     "chi_phi": 1181503,
+     "cu": 1170497,
+     "so_gd": 3
+    },
+    {
+     "tk": "67rrR3cCLRjX2fwbu85iWX2GPqMo4WbitbS2pvvtDtst",
+     "chi_phi": 1181503,
+     "cu": 1170497,
+     "so_gd": 3
+    },
+    {
+     "tk": "ADe8ZhhfhWMsS3jmhvi7UiC8RH3f5KnK9DMk5oH8vU74",
+     "chi_phi": 1181503,
+     "cu": 1170497,
+     "so_gd": 3
+    },
+    {
+     "tk": "7uVLUmQRSZUJdbspcq6coXB1TCvXhMF6MkyoVEkBCuUe",
+     "chi_phi": 1035020,
+     "cu": 769866,
+     "so_gd": 23
+    }
+   ]
+  },
+  {
+   "slot": 484536276,
+   "lanh_dao": "JUPiTERkf97eKN222JwY7bkpWuJnwqKtT44fsbJfhkr",
+   "bo_qua": false,
+   "cha": 484536275,
+   "blockTime": 1797928716,
+   "so_gd": 186,
+   "so_loi": 22,
+   "cu_da_dung": 9151802,
+   "chi_phi": 10174123,
+   "tong_phi": 4489323,
+   "thuong_phi": 3984323,
+   "nguoi_nhan_thuong": "CatzoSMUkTRidT5DwBxAC2pEtnwMBTpkCepHkFgZDiqb",
+   "tk_nong": [
+    {
+     "tk": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+     "chi_phi": 1551059,
+     "cu": 1206196,
+     "so_gd": 28
+    },
+    {
+     "tk": "4AomrnRQeBE7g5JzV2o6W6WsBDG8Zy8stmNzEGXFjQCZ",
+     "chi_phi": 789132,
+     "cu": 602740,
+     "so_gd": 13
+    },
+    {
+     "tk": "GsgssZUoXwgsQnExhr6sWY7fyYCrMoBrswo5u8L9PhTZ",
+     "chi_phi": 789132,
+     "cu": 602740,
+     "so_gd": 13
+    },
+    {
+     "tk": "HQx5KBF3NsaRVamUEMk6LYoD3gxwRHTkK5RRp84MMnYU",
+     "chi_phi": 789132,
+     "cu": 602740,
+     "so_gd": 13
+    },
+    {
+     "tk": "3F72P7DKhYUZtTtz7WcgTcqcTe8trr2z8TBRw2mVXtnr",
+     "chi_phi": 763089,
+     "cu": 722800,
+     "so_gd": 4
+    }
+   ]
+  },
+  {
+   "slot": 484536277,
+   "lanh_dao": "JUPiTERkf97eKN222JwY7bkpWuJnwqKtT44fsbJfhkr",
+   "bo_qua": false,
+   "cha": 484536276,
+   "blockTime": 1797928716,
+   "so_gd": 150,
+   "so_loi": 24,
+   "cu_da_dung": 6719155,
+   "chi_phi": 7615290,
+   "tong_phi": 1272225,
+   "thuong_phi": 864725,
+   "nguoi_nhan_thuong": "CatzoSMUkTRidT5DwBxAC2pEtnwMBTpkCepHkFgZDiqb",
+   "tk_nong": [
+    {
+     "tk": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+     "chi_phi": 1128737,
+     "cu": 781382,
+     "so_gd": 27
+    },
+    {
+     "tk": "4GnF71Zveruz5vE3neV8nQsE9az9NF3V3m746N4MMkLC",
+     "chi_phi": 815362,
+     "cu": 538481,
+     "so_gd": 17
+    },
+    {
+     "tk": "8zAedfn9RscqMT4ipZAXSSigk7HnVQvZjv8vWacKZvWs",
+     "chi_phi": 815362,
+     "cu": 538481,
+     "so_gd": 17
+    },
+    {
+     "tk": "9pZ2Hjiu86E5BXEAa68dAKZvn15EcQPZsrP7NgctkamP",
+     "chi_phi": 815362,
+     "cu": 538481,
+     "so_gd": 17
+    },
+    {
+     "tk": "CbgfiYntXB7JTMuyUdF9J7YEpoYKJvqhVeSSG38jbNYh",
+     "chi_phi": 669537,
+     "cu": 627183,
+     "so_gd": 6
+    }
+   ]
+  },
+  {
+   "slot": 484536278,
+   "lanh_dao": "JUPiTERkf97eKN222JwY7bkpWuJnwqKtT44fsbJfhkr",
+   "bo_qua": false,
+   "cha": 484536277,
+   "blockTime": 1797928716,
+   "so_gd": 231,
+   "so_loi": 37,
+   "cu_da_dung": 7644183,
+   "chi_phi": 8795082,
+   "tong_phi": 2250051,
+   "thuong_phi": 1550051,
+   "nguoi_nhan_thuong": "CatzoSMUkTRidT5DwBxAC2pEtnwMBTpkCepHkFgZDiqb",
+   "tk_nong": [
+    {
+     "tk": "2RXkqRsB4bnvwdMjRJxuJS1mXtnz5rEExaqLcY2vwH16",
+     "chi_phi": 1001688,
+     "cu": 969003,
+     "so_gd": 3
+    },
+    {
+     "tk": "9AzDyB3MdGvKyZEqKUZ48SKJ2zj3Ebrz559cKcZutMqC",
+     "chi_phi": 1001688,
+     "cu": 969003,
+     "so_gd": 3
+    },
+    {
+     "tk": "BcGVLcuWWmfAWDh3ECqgxFrRwSRvZbHUcraK951q9omt",
+     "chi_phi": 1001688,
+     "cu": 969003,
+     "so_gd": 3
+    },
+    {
+     "tk": "6rVkF4HSgy1jrnC3HogfRgPHrq4CtLg5f11URpsC4i9D",
+     "chi_phi": 902662,
+     "cu": 868910,
+     "so_gd": 3
+    },
+    {
+     "tk": "2i6tFAH2ty3jRPs4DNrAUAK8nbdjc6Uv4et2y2dec9XX",
+     "chi_phi": 853306,
+     "cu": 826709,
+     "so_gd": 2
+    }
+   ]
+  },
+  {
+   "slot": 484536279,
+   "lanh_dao": "JUPiTERkf97eKN222JwY7bkpWuJnwqKtT44fsbJfhkr",
+   "bo_qua": false,
+   "cha": 484536278,
+   "blockTime": 1797928716,
+   "so_gd": 252,
+   "so_loi": 37,
+   "cu_da_dung": 6567785,
+   "chi_phi": 7825159,
+   "tong_phi": 3569640,
+   "thuong_phi": 2639640,
+   "nguoi_nhan_thuong": "CatzoSMUkTRidT5DwBxAC2pEtnwMBTpkCepHkFgZDiqb",
+   "tk_nong": [
+    {
+     "tk": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+     "chi_phi": 1360915,
+     "cu": 951611,
+     "so_gd": 31
+    },
+    {
+     "tk": "2oSf7GS9sVGUYZEh8paGUtrFZY6iGy5XboYMZvLAz138",
+     "chi_phi": 775331,
+     "cu": 467675,
+     "so_gd": 18
+    },
+    {
+     "tk": "A6KuQniHM7btDtyGLgXkWpcHwP6L1CptdiqYyXa56vPv",
+     "chi_phi": 775331,
+     "cu": 467675,
+     "so_gd": 18
+    },
+    {
+     "tk": "HZ79PWBu9oqrb2UcHTAZUUSAyu7Agii2667zvRMxj4Vv",
+     "chi_phi": 775331,
+     "cu": 467675,
+     "so_gd": 18
+    },
+    {
+     "tk": "4GnF71Zveruz5vE3neV8nQsE9az9NF3V3m746N4MMkLC",
+     "chi_phi": 725959,
+     "cu": 413644,
+     "so_gd": 19
+    }
+   ]
+  }
+ ]
+}

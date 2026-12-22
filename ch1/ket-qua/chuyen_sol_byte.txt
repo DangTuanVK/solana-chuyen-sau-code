@@ -1,0 +1,8 @@
+nguoi gui A: AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9
+nguoi nhan B: 9hSR6S7WPtxmTojgo6GG3k4yDPecgJY292j7xrsUGWBu
+so chu ky: 1 - chu ky dau (ma giao dich): 5H34qdCk56sK3Hc94GciFpQcW3ujKLGPminRW3TVmyV9T3nWUrjuueBZtYWbNmCwchd9f7yTLnnXbsmA2yYaqc8U
+tieu de thong diep (so chu ky bat buoc, chi doc co ky, chi doc khong ky): 1 0 1
+tai khoan: ['AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9', '9hSR6S7WPtxmTojgo6GG3k4yDPecgJY292j7xrsUGWBu', '11111111111111111111111111111111']
+so lenh: 1 - du lieu lenh: 020000008096980000000000
+kich thuoc giao dich: 215 byte (gioi han mot goi tin: 1232 byte)
+kiem chu ky: True

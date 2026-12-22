@@ -1,0 +1,41 @@
+== kich thuoc (byte)
+khoa bi mat: 32
+khoa cong khai (G1): nen 48, khong nen 96
+chu ky (G2): nen 96, khong nen 192
+bang chung so huu PoP (G2): nen 96, khong nen 192
+== the tach mien (DST)
+chu ky: BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_
+PoP:    BLS_POP_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_
+== dan xuat khoa: Ed25519 ky "bls-key-derive-alpenglow", chu ky la dau vao cua blst_keygen
+[0] ed25519=7v54NWdBtkjuAFJrLGsS2SXnuk8nKam81mZJeeYxVFi9 bls=b39eab03d1ffcfd4f2ee5788b29242d24f2c64880de98bc603559533235950882b0c7c9dfdc432d8ce2d831615ea65c0
+[1] ed25519=mBKqcnGotbsSb5vNrdyhzZ5EhqZdids9QYiTRckvi7v bls=a25b902dd87d7d168c64151dda5d2d8d3384f0007388ca5b6e5e55a6db7b4f246e41d4712c7497f0fa65be3a5b81784c
+[2] ed25519=AoVsGaj8MSJ6xwKxfFxo9iZWH3enC8RRTXKH2fx2F8os bls=99c4946b8eb499b3b4e6583bb6ba25337ced1c8232c3b12bb5cd3b690c0c3cb112ca3f3da15adae0743b0ef67e3c02a4
+[3] ed25519=oapfTk8FG2np1vSoGANkbijWiQApHZMFAytSdCoass9 bls=91c76aa69dbc9d0253ffb456db98c6dc1d1b18b52ae2f500fc5d6f3e2eedd7927233b7c28e94049f98d2358550ce1d65
+dan xuat lai khoa [0] cho cung ket qua: true
+== day byte duoc ky cua phieu (shred_version = 123)
+Notarize (slot 42, block_id = 32 byte 0xab): 43 byte = 012a00000000000000abababababababababababababababababababababababababababababababab7b00
+Skip (slot 42):     11 byte = 032a000000000000007b00
+Finalize (slot 42): 11 byte = 022a000000000000007b00
+noi tay the 1 | slot | block_id | shred_version khop Notarize: true
+== bon nguoi ky cung phieu Notarize
+[0] chu ky rieng: hop le; 941dc8ed45c02ef8a952e2a7a096b016...
+[1] chu ky rieng: hop le; 8c04b0dfe2fa7ddfb2d7531acd7785ec...
+[2] chu ky rieng: hop le; a7071cd95ae05e0bd21e577e05394b6b...
+[3] chu ky rieng: hop le; 83aeab851ba2411eae2bb83c24cea990...
+chu ky gop (nen, 96 byte): 954750cbcdfb13e5b4d46ead36ecfe60446f0c245cf7dbc8252f8e1c4fcb1ae337f7b083e6c30559950d2ddbf6d84ede021d9d983d90defed4df4be3de00954c196e96407a2d51d75b20bd4f1ddd92a9f53a39a1d84221725cef7ce7db867dfc
+khoa gop (nen, 48 byte): 854b7465fe8e8d102e69103aaa09a083d0d7db032daf169aae81ceaf0d983c398e9944dc91da0334c0aac650d5f57d6c
+kiem chu ky gop bang khoa gop: hop le
+kiem chu ky gop voi phieu Skip: bi loai (VerificationFailed)
+== kiem bang verify_base2 voi bitmap (bit i = nguoi thu hang i)
+du bon nguoi: bitmap 1111 ma hoa = 0004000f, gop chu ky cua [0, 1, 2, 3]: hop le
+bo nguoi thu hai: bitmap 1011 ma hoa = 0004000d, gop chu ky cua [0, 2, 3]: hop le
+bitmap 1011 nhung gop ca bon chu ky: bitmap 1011 ma hoa = 0004000d, gop chu ky cua [0, 1, 2, 3]: bi loai (VerifySig(VerificationFailed))
+bitmap 1111 nhung thieu chu ky [1]: bitmap 1111 ma hoa = 0004000f, gop chu ky cua [0, 2, 3]: bi loai (VerifySig(VerificationFailed))
+== bang chung so huu (PoP)
+thong diep PoP: 41 byte = "ALPENGLOW" | khoa tai khoan bo phieu 2RJD1KnDRGEkvuFfAGrJ7PD28LRE9LRDjZznDywagzmr; thu vien noi them 48 byte khoa BLS nen
+PoP cua khoa [0] (96 byte): 8b5d4ad1e06faf9e52d2245c92cc577c746dc1437d89b3d503c7985e1a8ae3adc88f5999506526a74f63f272e80acc97101ef3edd06391dad9616fa0d7e91c56ca8e36479c12264309d3145e1c689d15af43c597fc766a3d5d9035db2415b81c
+PoP [0] voi khoa [0]: hop le
+PoP [1] voi khoa [0]: bi loai (VerificationFailed)
+PoP [0] voi khoa [1]: bi loai (VerificationFailed)
+PoP [0] voi tai khoan bo phieu khac: bi loai (VerificationFailed)
+chu ky thuong tren thong diep PoP | khoa BLS, dem lam PoP: bi loai (VerificationFailed)

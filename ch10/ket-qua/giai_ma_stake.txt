@@ -1,0 +1,63 @@
+# Giai ma tai khoan that cua mang chinh bang struct.unpack. SO DO (du lieu RPC da luu), khong phai mo phong.
+# du lieu: ket-qua/thuong_epoch_rpc.json (nguon: https://api.mainnet-beta.solana.com; slot 484637926; epoch 1121 (slot thu 365.926 trong 432.000); lay tu 22/12/2026 14:49:41 UTC den 22/12/2026 14:51:21 UTC)
+# bo cuc: stake:interface/src/state.rs:200, :497, :570, :1033; sdk:vote-interface/src/state/vote_state_v4.rs:35-76
+
+## 1. Tai khoan stake 7LXo4axuoAAiiskvAMxcakCNuDLDpTE6UdKSZcjcbwPb (slot doc 484.638.008): 200 byte, 6.023.555.084.665 lamport
+truong                                 offset  byte  gia tri
+the (bien the cua StakeStateV2)             0     4  2 (Stake)
+meta.rent_exempt_reserve                    4     8  2.282.880
+meta.authorized.staker                     12    32  BdZBQGZ3icyTGyhmQnzTpnWmQjDmHbGpmenWN6QPNipE
+meta.authorized.withdrawer                 44    32  BdZBQGZ3icyTGyhmQnzTpnWmQjDmHbGpmenWN6QPNipE
+meta.lockup.unix_timestamp                 76     8  0
+meta.lockup.epoch                          84     8  0
+meta.lockup.custodian                      92    32  BdZBQGZ3icyTGyhmQnzTpnWmQjDmHbGpmenWN6QPNipE
+stake.delegation.voter_pubkey             124    32  CcaHc2L43ZWjwCHART3oZoJvHLAe9hzT2DJNUpBzoTN1
+stake.delegation.stake                    156     8  6.017.989.161.130
+stake.delegation.activation_epoch         164     8  942
+stake.delegation.deactivation_epoch       172     8  u64::MAX
+stake.delegation._reserved                180     8  000000000000d03f
+stake.credits_observed                    188     8  136.879.017.651.084
+stake_flags.bits                          196     1  0
+(khong dung)                              197     3  000000
+tong kich thuoc dung: 4 + 120 + 72 + 1 = 197 byte, 3 byte cuoi khong dung
+meta.rent_exempt_reserve = 2.282.880 (hang PSEUDO_RENT_EXEMPT_RESERVE = 2.282.880: trung); tien giu cho thuc theo sysvar Rent hien nay = 844.600
+so du - delegation.stake = 5.565.923.535 lamport (tien giu cho va phan chua uy quyen)
+
+## 2. Tai khoan vote CcaHc2L43ZWjwCHART3oZoJvHLAe9hzT2DJNUpBzoTN1: 3762 byte (VoteStateV4::size_of = 3762), du lieu co nghia 1871 byte, phan con lai la byte 0: True
+truong                                 offset  byte  gia tri
+phien_ban                                   0     4  3
+node_pubkey                                 4    32  AgasPtDaFpC1b9Zuj2xG5CzppnnySEE6F59Yk9KszXzZ
+authorized_withdrawer                      36    32  6QxoV5Mb5myFE4y3jbd14cFzeCUmJxdCtjf3rLx6g1XM
+inflation_rewards_collector                68    32  CcaHc2L43ZWjwCHART3oZoJvHLAe9hzT2DJNUpBzoTN1
+block_revenue_collector                   100    32  AgasPtDaFpC1b9Zuj2xG5CzppnnySEE6F59Yk9KszXzZ
+inflation_rewards_commission_bps          132     2  700
+block_revenue_commission_bps              134     2  10.000
+pending_delegator_rewards                 136     8  0
+bls_pubkey_compressed (the Option)        144     1  1
+bls_pubkey_compressed                     145    48  88d32f09e9c09fadb3456ecd... (48 byte)
+votes (do dai)                            193     8  1
+votes                                     201    13  1 muc
+root_slot (the Option)                    214     1  1
+root_slot                                 215     8  484.638.030
+authorized_voters (do dai)                223     8  2
+authorized_voters                         231    80  2 muc
+epoch_credits (do dai)                    311     8  64
+epoch_credits                             319  1536  64 muc
+last_timestamp.slot                      1855     8  484.638.030
+last_timestamp.timestamp                 1863     8  1.797.950.753
+epoch_credits (5 muc cuoi; don vi la lamport ke tu epoch chuyen doi): (epoch, tong cuoi, tong dau)
+    (1117, 129.488.147.464.242, 127.035.684.010.195)  hieu = 2.452.463.454.047
+    (1118, 131.921.747.961.912, 129.488.147.464.242)  hieu = 2.433.600.497.670
+    (1119, 134.402.111.791.282, 131.921.747.961.912)  hieu = 2.480.363.829.370
+    (1120, 136.879.017.651.084, 134.402.111.791.282)  hieu = 2.476.905.859.802
+    (1121, 138.949.969.330.246, 136.879.017.651.084)  hieu = 2.070.951.679.162
+so muc epoch_credits: 64 (toi da 64); vi tri moc chuyen doi AG_MIGRATION_EPOCH_CREDIT: [5]
+   muc truoc moc (credit TowerBFT): (1064, 2742742950, 2742663894); muc sau moc (lamport): (1064, 2418875477235, 2742742950)
+votes: [{'latency': 0, 'slot': 484638030, 'confirmation_count': 1}] (duoi Alpenglow chi con mot phan tu, agave:runtime/src/block_component_processor/vote_reward.rs:138-141)
+
+## 3. Sysvar StakeHistory: 16.392 byte, 512 muc (toi da 512); ba muc moi nhat (epoch, effective, activating, deactivating), don vi lamport:
+    1120: 413.470.280.590.644.700  1.368.980.291.916.194  1.250.672.943.776.780   (activating/effective = 0.3311%, deactivating/effective = 0.3025%)
+    1119: 413.654.654.985.791.485  735.286.270.657.438  964.431.504.393.466   (activating/effective = 0.1778%, deactivating/effective = 0.2331%)
+    1118: 413.001.818.281.952.069  1.433.728.778.684.175  825.643.908.395.696   (activating/effective = 0.3471%, deactivating/effective = 0.1999%)
+
+## 4. Sysvar EpochRewards (81 byte du lieu): distribution_starting_block_height = 462.273.463, num_partitions = 517, parent_blockhash = 5LbnoN42XT3UpwYVoXsrXmT3nmd6sKvvj6EE9XAjNrXk, total_points = 0, total_rewards = 61.356.967.890.212, distributed_rewards = 61.312.328.266.938, active = 0

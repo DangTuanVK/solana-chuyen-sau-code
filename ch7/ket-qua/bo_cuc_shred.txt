@@ -1,0 +1,81 @@
+# Bo cuc shred (Agave v4.5.0; kich thuoc doc tu agave:shred/wire-format/src/constants.rs)
+
+SHRED DU LIEU (variant 0x96): 1.203 byte
+  chu ky cua lanh dao              byte     0..   64  (   64 byte)
+  header (chung + rieng)           byte    64..   88  (   24 byte)
+  than (body)                      byte    88.. 1051  (  963 byte)
+  chained merkle root              byte  1051.. 1083  (   32 byte)
+  merkle proof                     byte  1083.. 1203  (  120 byte)
+  => la Merkle (merkle_leaf)       byte    64.. 1083  (1.019 byte)
+  => manh ma xoa (erasure_shard)   byte    64.. 1051  (  987 byte)
+
+SHRED MA (variant 0x66): 1.228 byte
+  chu ky cua lanh dao              byte     0..   64  (   64 byte)
+  header (chung + rieng)           byte    64..   89  (   25 byte)
+  than (body)                      byte    89.. 1076  (  987 byte)
+  chained merkle root              byte  1076.. 1108  (   32 byte)
+  merkle proof                     byte  1108.. 1228  (  120 byte)
+  => la Merkle (merkle_leaf)       byte    64.. 1108  (1.044 byte)
+  => manh ma xoa (erasure_shard)   byte    89.. 1076  (  987 byte)
+
+phep cong: 64 + 19 + 5 + 963 + 32 + 120 = 1.203 (du lieu)
+phep cong: 64 + 19 + 6 + 987 + 32 + 120 = 1.228 (ma)
+shred ma = PACKET_DATA_SIZE - nonce = 1.232 - 4 = 1.228
+shred du lieu = shred ma - header ma + chu ky = 1.228 - 89 + 64 = 1.203   (constants.rs:84-85)
+manh ma xoa: du lieu = (header khong ke chu ky) 24 + than 963 = 987; ma = than 987 = 987
+la Merkle: du lieu bam 1019 byte (64..1083), ma bam 1044 byte (64..1108); ca hai cong them tien to 26 byte
+truong size cua shred du lieu: tu 88 (shred dem, khong co du lieu) toi 1051 (shred day)
+
+# Bien the ky lai (resigned, 0xb6 va 0x76): con trong bo cuc, lanh dao khong con tao
+  du_lieu  than 899 byte; chu ky retransmitter o byte 1139..1203
+  ma       than 923 byte; chu ky retransmitter o byte 1164..1228
+
+# Than cua shred du lieu theo so muc proof (proof_size); mang chinh chi nhan 6
+  proof_size  0: than 1083 byte
+  proof_size  1: than 1063 byte
+  proof_size  2: than 1043 byte
+  proof_size  3: than 1023 byte
+  proof_size  4: than 1003 byte
+  proof_size  5: than  983 byte
+  proof_size  6: than  963 byte   <- hop le
+  proof_size  7: than  943 byte
+  proof_size  8: than  923 byte
+  proof_size  9: than  903 byte
+  proof_size 10: than  883 byte
+  proof_size 11: than  863 byte
+  proof_size 12: than  843 byte
+  proof_size 13: than  823 byte
+  proof_size 14: than  803 byte
+  proof_size 15: than  783 byte
+  ghi chu: 995 = than khi proof_size = 6 va KHONG co chained root (1.203 - 88 - 120), con so cua SIMD-0317
+
+# Nhom FEC va tran cua slot (slot 200 ms)
+du lieu moi nhom = 32 x 963 = 30.816 byte
+byte tren day moi nhom = 32 x 1.203 + 32 x 1.228 = 77.792 byte; ti le so voi du lieu = 2.5244
+so nhom toi da = 16.384 / 32 = 512; du lieu toi da = 512 x 30.816 = 15.777.792 byte
+ngan sach byte entry moi slot = 10.485.760 byte = 0.6646 cua du lieu toi da; can it nhat 341 nhom neu cat lien mot mach
+byte tren day toi da moi slot = 512 x 77.792 = 39.829.504 byte = 1593.2 Mbit/s trong 200 ms
+
+# Bai toan 1: khoi co D = 1.000.000 byte entry
+(a) neu ca D byte la MOT BlockComponent: so nhom = max(1, ceil(1.000.000 / 30.816)) = 33
+    shred du lieu = 33 x 32 = 1.056; shred ma = 1.056; tong = 2.112
+    dem = 33 x 30.816 - 1.000.000 = 16.928 byte (1.66% dung luong)
+    nhom cuoi chua 13.888 byte: 14 shred day, 1 shred 406 byte (size = 494), 17 shred dem (size = 88)
+    byte tren day = 33 x 77.792 = 2.567.136; ti le so voi D = 2.567
+    so voi tran: 1.056 / 16.384 shred du lieu = 6.4%
+(b) khoi Alpenglow them it nhat 3 nhom: block header, block footer, alpentick (moi thanh phan mot lan goi,
+    moi lan goi it nhat mot nhom): tong it nhat 36 nhom = 2.304 shred;
+    so nhom that con phu thuoc cach BroadcastStage gom entry thanh tung lo (recv_slot_components,
+    broadcast_utils.rs:104-228: dung gom sau 50 ms, khi lo dat max(2 nhom, boi nhom ke cua entry dau),
+    hoac khi phan dem con lai duoi 5% mot nhom); moi lo la mot BlockComponent va dem rieng nhom cuoi,
+    nen con so (a) la can duoi.
+
+# Bai tap 1: giai ma byte variant
+  0x96 = 10010110: shred du_lieu ky_lai=False proof_size=6  than 963 byte
+  0x66 = 01100110: shred ma      ky_lai=False proof_size=6  than 987 byte
+  0xb6 = 10110110: shred du_lieu ky_lai=True  proof_size=6  than 899 byte
+  0xa5 = 10100101: InvalidShredVariant (trung ShredType (shred legacy))
+  0x76 = 01110110: shred ma      ky_lai=True  proof_size=6  than 923 byte
+  0x95 = 10010101: shred du_lieu ky_lai=False proof_size=5  than 983 byte   -> proof_size != 6: bi loai khi enforce_correct_proof_size co hieu luc
+  0x5a = 01011010: InvalidShredVariant (trung ShredType (shred legacy))
+  0x86 = 10000110: InvalidShredVariant (4 bit cao khong thuoc {6,7,9,b})

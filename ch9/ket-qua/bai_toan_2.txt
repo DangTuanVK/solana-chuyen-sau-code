@@ -1,0 +1,50 @@
+# MO PHONG CUA SACH (Python), khong phai so do tren mang va khong chay ma Agave. Thoi gian la thoi gian mo phong.
+# Quy tac: Thuat toan 1-2 cua sach trang Alpenglow v1.1 theo cai dat Agave v4.5.0:
+#   agave:votor/src/event_handler.rs:277-589, 768-915, 954-1017; timer_manager/timers.rs:19-160;
+#   consensus_pool_service.rs:269-544; voting_service.rs:187-404; Pool: xem pool.py va parent_ready.py.
+# Vi du: A=30, B=25, C=20, D=15, E=10 (W = 100); goc va khoi cha p o slot 7; cua so slot 8-11;
+# ParentReady{8, p} tai T = 0 o moi nut; DELTA_TIMEOUT = 400 ms, delta_block = delta_first_fec_set = 200 ms.
+# Don gian hoa: thoi gian xu ly = 0; do tre mang giua hai nut la hang so; moi thong diep toi pool la mot lan lap
+# cua vong pool; phat hien dung yen dung 10.000 ms sau lan chot cuoi (ma that: cham nhat them 1 s).
+# Cot: thoi diem (ms) | nut | viec [nguyen nhan]
+
+## Bai toan 2: lanh dao gui shred dau cua slot dau cua so (toi cac nut sau 50 ms) nhung khong hoan thanh
+# khoi nao, lap lai o moi cua so. Nam nut deu chay. Do tre mang 50 ms. Lan chot cuoi: p (slot 7), T = 0.
+cua so  slot dau  ParentReady (ms)  standstill_slot    w  delta_timeout (ms)   Skip (ms)   chung chi Skip (ms)
+     1         8               0.0                -    -             400.000       600.0                650.0
+     2        12             650.0                -    -             400.000      1250.0               1300.0
+     3        16            1300.0                -    -             400.000      1900.0               1950.0
+     4        20            1950.0                -    -             400.000      2550.0               2600.0
+     5        24            2600.0                -    -             400.000      3200.0               3250.0
+     6        28            3250.0                -    -             400.000      3850.0               3900.0
+     7        32            3900.0                -    -             400.000      4500.0               4550.0
+     8        36            4550.0                -    -             400.000      5150.0               5200.0
+     9        40            5200.0                -    -             400.000      5800.0               5850.0
+    10        44            5850.0                -    -             400.000      6450.0               6500.0
+    11        48            6500.0                -    -             400.000      7100.0               7150.0
+    12        52            7150.0                -    -             400.000      7750.0               7800.0
+    13        56            7800.0                -    -             400.000      8400.0               8450.0
+    14        60            8450.0                -    -             400.000      9050.0               9100.0
+    15        64            9100.0                -    -             400.000      9700.0               9750.0
+    16        68            9750.0                -    -             400.000     10350.0              10400.0
+    17        72           10400.0                7   16             873.150     11473.1              11523.1
+    18        76           11523.1                7   17             916.807     12640.0              12690.0
+    19        80           12690.0                7   18             962.648     13852.6              13902.6
+    20        84           13902.6                7   19            1010.780     15113.4              15163.4
+    21        88           15163.4                7   20            1061.319     16424.7              16474.7
+    22        92           16474.7                7   21            1114.385     17789.1              17839.1
+    23        96           17839.1                7   22            1170.104     19209.2              19259.2
+    24       100           19259.2                7   23            1228.610         nan                  nan
+
+TimeoutCrashedLeader bi chan boi shred dau: 115 lan (moi nut, moi cua so mot lan); Skip do Timeout(slot dau).
+dong nhat ky quanh luc phat hien dung yen:
+  10000.0  A,B,C,D,E  pool: 10 s khong co chot moi -> Standstill(7); xep 60 chung chi vao hang doi phat lai
+  10000.0  A,B,C,D,E  VotingService: phat lai 20 thong diep tu hang doi dung yen
+  10000.0  A,B,C,D,E  Standstill(7): standstill_slot = 7; xep 60 phieu da bo (slot > 7) vao hang doi phat lai
+
+LOI GIAI: (a) cua so 1: moi nut bo Skip(8..11) tai 600 ms (Timeout(8) = T + 400 + 200); voi do tre 50 ms,
+          chung chi Skip va ParentReady{12, p} som nhat tai 650 ms.
+          (b) truoc khi phat hien dung yen (10.000 ms) moi cua so dai 650 ms; cua so dau tien dat hen gio sau
+          moc do la cua so 17 (slot 72, ParentReady tai 10400.0 ms): w = (72 - 7) div 4 = 16, delta_timeout = 400 x 1,05^16 = 873.150 ms.
+          (c) cua so 21 (slot 88): w = (88 - 7) div 4 = 20, delta_timeout = 400 x 1,05^20 = 1061.319 ms; Timeout cua bon slot sau ParentReady 1261.3, 1461.3, 1661.3, 1861.3 ms;
+          ParentReady cua cua so 21 tai 15163.4 ms.

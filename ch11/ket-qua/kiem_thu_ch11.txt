@@ -1,0 +1,15 @@
+test t01_lthash_kich_thuoc_va_vecto ... ok
+test t02_lthash_nhom_va_dan_thu_nho ... ok
+test t03_bam_tai_khoan_theo_dau_vao ... ok
+test t04_bam_tai_khoan_zero_lamport_va_rent_epoch ... ok
+test t05_kich_thuoc_ban_ghi_va_chi_muc ... ok
+test t06_tep_appendvec_ba_ban_ghi ... ok
+test t07_ba_tang_doc_theo_nhanh ... ok
+test t08_flush_co_don ... ok
+test t09_flush_khong_don_va_clean ... ok
+test t10_thu_nho_chon_tep ... ok
+test t11_nguong_ancient ... ok
+test t12_bam_bank_theo_cong_thuc ... ok
+test t13_tep_bank_va_bam_ban_chup ... ok
+test t14_phep_kiem_khoi_dong_bat_tep_bi_sua ... ok
+tong: 14/14 kiem thu dat

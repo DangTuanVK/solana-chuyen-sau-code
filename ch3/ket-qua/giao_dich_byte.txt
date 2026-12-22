@@ -1,0 +1,138 @@
+# solders 0.29.0, blake3 1.0.12; khong dung mang
+nguoi gui A : AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9 = 8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c
+nguoi nhan B: 9hSR6S7WPtxmTojgo6GG3k4yDPecgJY292j7xrsUGWBu = 8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394
+blockhash   : US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx = 0707070707070707070707070707070707070707070707070707070707070707
+lenh System::Transfer: du lieu 020000008096980000000000 = bien the 2 (u32 LE) + 10000000 lamport (u64 LE)
+
+== 1. Bang offset cua ba dinh dang
+-- legacy: 215 byte
+offset  dai  truong                                        gia tri (hex)
+     0    1  so chu ky (compact-u16)                       01
+     1   64  chu ky 0                                      d5e58177d21f7d6b..90c9440d
+    65    1  header: so chu ky bat buoc                    01
+    66    1  header: so khoa ky chi doc                    00
+    67    1  header: so khoa khong ky chi doc              01
+    68    1  so khoa (compact-u16)                         03
+    69   32  khoa 0 (A)                                    8a88e3dd7409f195..b40f6f5c
+   101   32  khoa 1 (B)                                    8139770ea87d175f..8fc9b394
+   133   32  khoa 2 (System Program)                       0000000000000000..00000000
+   165   32  recent_blockhash                              0707070707070707..07070707
+   197    1  so lenh (compact-u16)                         01
+   198    1  lenh 0: chi so chuong trinh                   02
+   199    1  lenh 0: so tai khoan (compact-u16)            02
+   200    2  lenh 0: chi so tai khoan                      0001
+   202    1  lenh 0: do dai du lieu (compact-u16)          0c
+   203   12  lenh 0: du lieu                               020000008096980000000000
+
+-- V0 (khong dung bang tra dia chi): 217 byte
+offset  dai  truong                                        gia tri (hex)
+     0    1  so chu ky (compact-u16)                       01
+     1   64  chu ky 0                                      4d9920e09b40242d..9ba20905
+    65    1  tien to phien ban (0x80 | 0)                  80
+    66    1  header: so chu ky bat buoc                    01
+    67    1  header: so khoa ky chi doc                    00
+    68    1  header: so khoa khong ky chi doc              01
+    69    1  so khoa (compact-u16)                         03
+    70   32  khoa 0 (A)                                    8a88e3dd7409f195..b40f6f5c
+   102   32  khoa 1 (B)                                    8139770ea87d175f..8fc9b394
+   134   32  khoa 2 (System Program)                       0000000000000000..00000000
+   166   32  recent_blockhash                              0707070707070707..07070707
+   198    1  so lenh (compact-u16)                         01
+   199    1  lenh 0: chi so chuong trinh                   02
+   200    1  lenh 0: so tai khoan (compact-u16)            02
+   201    2  lenh 0: chi so tai khoan                      0001
+   203    1  lenh 0: do dai du lieu (compact-u16)          0c
+   204   12  lenh 0: du lieu                               020000008096980000000000
+   216    1  so bang tra dia chi (compact-u16)             00
+
+-- V1 (phi uu tien 2000 lamport, gioi han CU 1000): 232 byte
+offset  dai  truong                                        gia tri (hex)
+     0    1  byte phien ban (0x80 | 1)                     81
+     1    1  header: so chu ky bat buoc                    01
+     2    1  header: so khoa ky chi doc                    00
+     3    1  header: so khoa khong ky chi doc              01
+     4    4  mat na cau hinh (u32 LE)                      07000000
+     8   32  lifetime_specifier (blockhash)                0707070707070707..07070707
+    40    1  so lenh (u8)                                  01
+    41    1  so dia chi (u8)                               03
+    42   32  dia chi 0 (A)                                 8a88e3dd7409f195..b40f6f5c
+    74   32  dia chi 1 (B)                                 8139770ea87d175f..8fc9b394
+   106   32  dia chi 2 (System Program)                    0000000000000000..00000000
+   138    8  cau hinh: phi uu tien, lamport (u64 LE)       d007000000000000
+   146    4  cau hinh: gioi han CU (u32 LE)                e8030000
+   150    1  tieu de lenh 0: chi so chuong trinh           02
+   151    1  tieu de lenh 0: so tai khoan (u8)             02
+   152    2  tieu de lenh 0: do dai du lieu (u16 LE)       0c00
+   154    2  than lenh 0: chi so tai khoan                 0001
+   156   12  than lenh 0: du lieu                          020000008096980000000000
+   168   64  chu ky 0                                      50536b207fb06e97..9b11b509
+
+== 2. Doi chieu voi solders
+legacy tu dung 215 byte, solders 215 byte, trung tung byte: True   [Transaction([A], Message([ix], A), blockhash)]
+V0     tu dung 217 byte, solders 217 byte, trung tung byte: True   [VersionedTransaction(MessageV0.try_compile(A, [ix], [], blockhash), [A])]
+V1     tu dung 232 byte, solders 232 byte, trung tung byte: True   [VersionedTransaction(MessageV1.try_compile(A, [ix], blockhash, config), [A])]
+message tu dung trung voi bytes(Message) va to_bytes_versioned(MessageV0 / MessageV1): True
+luu y: bytes(MessageV1) cua solders dai 167 byte, khong co byte phien ban 0x81; to_bytes_versioned(MessageV1) dai 168 byte, co 0x81
+solders doc lai giao dich V1 tu dung: phien ban 1 - chu ky hop le: [True]
+solders doc lai giao dich V0 tu dung: phien ban 0
+
+== 3. Day byte duoc ky, chu ky va ma bam message
+Chu ky Ed25519 tinh tren toan bo message; voi V0 va V1, message gom ca byte phien ban.
+-- legacy: message 150 byte
+   message  : 010001038a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b3940000000000000000000000000000000000000000000000000000000000000000070707070707070707070707070707070707070707070707070707070707070701020200010c020000008096980000000000
+   chu ky   : d5e58177d21f7d6bf1c8753702e6e8aee243236b66bcc254e552371bbb8f5b02064656b0346c662a419251b8b88469182b47aceb980328b576f5749f90c9440d
+   chu ky (base58, ma giao dich): 5H34qdCk56sK3Hc94GciFpQcW3ujKLGPminRW3TVmyV9T3nWUrjuueBZtYWbNmCwchd9f7yTLnnXbsmA2yYaqc8U
+   kiem chu ky tren message bang khoa A: True
+   bam message = BLAKE3('solana-tx-message-v1' || message): ebb8d28b598e1c292101855a65e18178bf6954899caf997ea849e1c92bea7ded = GsAGUmevaQSpTwcu249hzWEBVAkcMvisBtKqbd4LfHp8
+   trung voi .hash() cua solders: True;  20 byte dau (khoa trong status cache): ebb8d28b598e1c292101855a65e18178bf695489
+-- V0: message 152 byte
+   message  : 80010001038a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b3940000000000000000000000000000000000000000000000000000000000000000070707070707070707070707070707070707070707070707070707070707070701020200010c02000000809698000000000000
+   chu ky   : 4d9920e09b40242da27cc124abea00f39427129ddefa00248e3350cd24469f25d20488613001a624a8c7a3bc3df5351b85386259ed2398374d35f8499ba20905
+   chu ky (base58, ma giao dich): 2Yz2j8C56mci5AgABT2fe9ezVkihHtjXsAvfBHkomvvtGXNABJRxiaozGUuLrQpeARgmj4HgmvuPpSXHwK6joipk
+   kiem chu ky tren message bang khoa A: True
+   bam message = BLAKE3('solana-tx-message-v1' || message): fbd00846a672e5ba89b9e7c18ca2db660b4228e13c223d13e1493e820d1b0c41 = HwyKPLJTQy8xegsa5nZrZ5Z5DV7nKrV7cqhAPan8zrWL
+   trung voi .hash() cua solders: True;  20 byte dau (khoa trong status cache): fbd00846a672e5ba89b9e7c18ca2db660b4228e1
+-- V1: message 168 byte
+   message  : 8101000107000000070707070707070707070707070707070707070707070707070707070707070701038a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b3940000000000000000000000000000000000000000000000000000000000000000d007000000000000e803000002020c000001020000008096980000000000
+   chu ky   : 50536b207fb06e971a99a4f7d7654463c9b9db926b8b0f82f89d193fc648cef38c29f7f3973ec5fb83af3389343080517093aaf1c061fadc799ca45b9b11b509
+   chu ky (base58, ma giao dich): 2c9VEQfuzG3MsS3zyigbUX8kAQJiJx5ahq6CcD1ZvLVN4oAM2ehAcqTKEhJ7dGpYDe5SyCEcB3EW7yBxaAL5NXfE
+   kiem chu ky tren message bang khoa A: True
+   bam message = BLAKE3('solana-tx-message-v1' || message): 5f7e4ab7882e7044d51eafa5d80df3cd20a5ca6916aaf3b206e157b0d4b00048 = 7RmRcrWobNpBM7k8DpYPw13DLF7xnwHanxhqsT65NfHh
+   trung voi .hash() cua solders: True;  20 byte dau (khoa trong status cache): 5f7e4ab7882e7044d51eafa5d80df3cd20a5ca69
+chu ky tren 167 byte V1 thieu 0x81 co trung chu ky cua giao dich khong: False
+
+== 4. Quyen cua tung khoa suy tu header (1, 0, 1) va 3 khoa
+  khoa 0 A               vung: ky+ghi        ky=1 ghi theo header=1 duoc goi lam chuong trinh=0 ghi sau ha cap=1
+  khoa 1 B               vung: khong ky+ghi  ky=0 ghi theo header=1 duoc goi lam chuong trinh=0 ghi sau ha cap=1
+  khoa 2 System Program  vung: khong ky+doc  ky=0 ghi theo header=0 duoc goi lam chuong trinh=1 ghi sau ha cap=0
+   System Program con la khoa danh rieng: ngay ca khi nam o vung ghi cung bi ha xuong chi doc.
+
+== 5. Phan biet phien ban bang byte dau
+legacy byte dau giao dich 0x01: bit cao tat -> la so chu ky (1); byte dau message 0x01: bit cao tat -> legacy, byte nay la so chu ky bat buoc cua header
+V0     byte dau giao dich 0x01: bit cao tat -> la so chu ky (1); byte dau message 0x80: bit cao bat -> phien ban 0 (V0)
+V1     byte dau giao dich 0x81: bit cao bat -> phien ban 1 (V1, chu ky o cuoi)
+
+== 6. Kich thuoc cac bien the
+ 215 byte  legacy, chi lenh chuyen
+ 217 byte  V0, chi lenh chuyen
+ 220 byte  V1, mat na 0 (khong cau hinh)
+ 232 byte  V1, phi uu tien + gioi han CU (mat na 0x07)
+ 240 byte  V1, du bon truong cau hinh (mat na 0x1f)
+ 267 byte  legacy + SetComputeUnitLimit + SetComputeUnitPrice
+ 269 byte  V0 + SetComputeUnitLimit + SetComputeUnitPrice
+cac bien the tren deu trung tung byte voi solders (tru ban V0 co ComputeBudget, chi dem kich thuoc)
+du lieu SetComputeUnitLimit(1000): 02e8030000;  SetComputeUnitPrice(2000000): 0380841e0000000000
+phi uu tien legacy/V0 = ceil(2000000 x 1000 / 10^6) = 2000 lamport; V1 ghi thang 2000 lamport
+
+== 7. Dem lai kich thuoc theo nhom truong
+legacy = 65 + 3 + 97 + 32 + 18 = 215 byte
+         (chu ky (ke ca tien to do dai neu co): 65; header: 3; so khoa + cac khoa: 97; blockhash: 32; so lenh + lenh: 18)
+V0     = 65 + 1 + 3 + 97 + 32 + 18 + 1 = 217 byte
+         (chu ky (ke ca tien to do dai neu co): 65; byte phien ban: 1; header: 3; so khoa + cac khoa: 97; blockhash: 32; so lenh + lenh: 18; so bang tra: 1)
+V1     = 64 + 1 + 3 + 16 + 97 + 32 + 19 = 232 byte
+         (chu ky (ke ca tien to do dai neu co): 64; byte phien ban: 1; header: 3; mat na va gia tri cau hinh: 16; so khoa + cac khoa: 97; blockhash: 32; so lenh + lenh: 19)
+
+== 8. Giao dich day du dang hex (bai tap giai ma bang tay)
+legacy: 01d5e58177d21f7d6bf1c8753702e6e8aee243236b66bcc254e552371bbb8f5b02064656b0346c662a419251b8b88469182b47aceb980328b576f5749f90c9440d010001038a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b3940000000000000000000000000000000000000000000000000000000000000000070707070707070707070707070707070707070707070707070707070707070701020200010c020000008096980000000000
+V0: 014d9920e09b40242da27cc124abea00f39427129ddefa00248e3350cd24469f25d20488613001a624a8c7a3bc3df5351b85386259ed2398374d35f8499ba2090580010001038a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b3940000000000000000000000000000000000000000000000000000000000000000070707070707070707070707070707070707070707070707070707070707070701020200010c02000000809698000000000000
+V1: 8101000107000000070707070707070707070707070707070707070707070707070707070707070701038a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b3940000000000000000000000000000000000000000000000000000000000000000d007000000000000e803000002020c00000102000000809698000000000050536b207fb06e971a99a4f7d7654463c9b9db926b8b0f82f89d193fc648cef38c29f7f3973ec5fb83af3389343080517093aaf1c061fadc799ca45b9b11b509

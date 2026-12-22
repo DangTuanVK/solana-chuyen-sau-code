@@ -1,0 +1,56 @@
+# nguon: https://api.mainnet-beta.solana.com; slot 484555814; epoch 1121; lay luc 22/12/2026 09:53 UTC
+khoang slot 484553376..484553395 (20 slot, bat dau o slot chia het cho 4); 20 slot co khoi, 0 slot bi bo qua
+blockTime cua khoi dau va khoi cuoi: 22/12/2026 09:40:23 UTC .. 22/12/2026 09:40:27 UTC; epoch luc lay 1121
+
+== 1. Tung slot
+      slot    gd phieu   loi  % loi  phi (lamport)   phi gd loi   CU da dung   CU gd loi  0 CU
+ 484553376   302     0    87  28,8%      3.735.245      600.246    9.877.364   1.304.983     0
+ 484553377   258     0    74  28,7%      8.159.966      636.589    8.282.060   1.380.660     0
+ 484553378   283     0    80  28,3%      9.239.082    1.986.243   11.504.678   3.358.715     0
+ 484553379   368     0   138  37,5%      9.159.793    2.368.263   17.629.594   9.452.815     0
+ 484553380   599     0   139  23,2%     13.912.190    1.381.564   21.963.390   3.399.561     0
+ 484553381   364     0   124  34,1%      4.491.519      991.172   11.581.299   2.980.176     0
+ 484553382   359     0   125  34,8%      5.993.870    1.584.896   12.010.186   2.334.440     0
+ 484553383   310     0   110  35,5%      4.468.207    2.098.054    7.991.771   1.282.013     0
+ 484553384   343     0   116  33,8%      6.437.845    1.656.302   10.850.098   1.671.836     0
+ 484553385   732     0   349  47,7%     10.592.481    4.992.010   33.699.737  20.998.354     0
+ 484553386   357     0   127  35,6%      5.640.517    1.450.484   15.482.133   6.572.446     0
+ 484553387   362     0   101  27,9%      4.319.714      864.844   13.695.785   2.103.844     0
+ 484553388   298     0   125  41,9%      8.847.869      981.716    9.272.150   2.295.015     0
+ 484553389   294     0   134  45,6%      3.377.904    1.855.995    8.160.017   1.809.433     0
+ 484553390   253     0   126  49,8%      3.637.002    1.775.219    6.757.194   1.319.105     0
+ 484553391   321     0   129  40,2%      4.542.170      780.291    8.638.435   1.668.377     0
+ 484553392   403     0    95  23,6%      6.448.961    1.397.472   15.551.904   1.873.432     0
+ 484553393   475     0   211  44,4%      5.640.950    2.370.982   24.743.796  13.811.976     0
+ 484553394   375     0   121  32,3%      3.848.573      821.765   13.040.168   3.806.474     0
+ 484553395   337     0    79  23,4%      3.688.818      512.010   10.582.204   1.691.573     0
+
+== 2. Tong hop
+so khoi: 20; so giao dich: 7.393 (trong do 0 giao dich co lenh cua Vote Program)
+giao dich co err: 2.590 = 35,0% so giao dich
+tong phi cua moi giao dich: 126.182.676 lamport; cua giao dich co err: 31.106.117 lamport = 24,7% tong phi (0,031106 SOL)
+phi trung binh mot giao dich co err: 12.010 lamport; mot giao dich thanh cong: 19.795 lamport
+CU da dung: tong 271.313.963; cua giao dich co err 85.115.228 = 31,4%
+trung vi CU da dung: giao dich co err 1.502; giao dich thanh cong 3.227
+
+== 3. Phan bo loi cap giao dich
+InstructionError                           2590  100,0%
+
+== 4. Muoi ma loi nhieu nhat (InstructionError tach theo loai; Custom tach theo ma)
+ma loi                                                        so gd % gd loi  phi (lamport)
+InstructionError/Custom(6001 = 0x1771)                          493    19,0%      4.871.287
+InstructionError/Custom(11 = 0xb)                               230     8,9%      1.858.067
+InstructionError/Custom(6004 = 0x1774)                          220     8,5%      2.141.555
+InstructionError/Custom(3 = 0x3)                                178     6,9%      1.249.748
+InstructionError/Custom(101 = 0x65)                             129     5,0%        645.129
+InstructionError/Custom(1448083472 = 0x56500010)                125     4,8%        848.162
+InstructionError/Custom(7010 = 0x1b62)                          114     4,4%      4.323.070
+InstructionError/Custom(314 = 0x13a)                            112     4,3%        700.190
+InstructionError/Custom(7 = 0x7)                                 84     3,2%        621.074
+InstructionError/Custom(2 = 0x2)                                 75     2,9%        383.330
+(tong so ma loi khac nhau: 76)
+
+== 5. Giao dich co err va computeUnitsConsumed = 0 (ung vien ket cuc chi-thu-phi)
+so giao dich: 0 = 0,0% so giao dich co err; phi da tra: 0 lamport
+trong do loi nap tai khoan (chac chan chi-thu-phi): 0; phi da tra: 0 lamport
+ma loi                                                          nhat ky  so gd

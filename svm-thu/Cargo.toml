@@ -1,0 +1,62 @@
+# Thực nghiệm của sách "Solana chuyên sâu": gọi thẳng crate solana-svm của Agave v4.5.0
+# (commit 889c59a6) qua đường dẫn tới ../../code-solana/agave. Xem README.md.
+[package]
+name = "svm-thu"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[dependencies]
+agave-feature-set = { path = "../../code-solana/agave/feature-set", features = ["agave-unstable-api"] }
+agave-reserved-account-keys = { path = "../../code-solana/agave/reserved-account-keys", features = ["agave-unstable-api"] }
+agave-transaction-view = "10.1.0"
+agave-precompiles = { path = "../../code-solana/agave/precompiles", features = ["agave-unstable-api"] }
+solana-bpf-loader-program = { path = "../../code-solana/agave/programs/bpf_loader", features = ["agave-unstable-api"] }
+solana-compute-budget = { path = "../../code-solana/agave/compute-budget", features = ["agave-unstable-api"] }
+agave-scheduling-utils = { path = "../../code-solana/agave/scheduling-utils", features = ["agave-unstable-api"] }
+solana-cost-model = { path = "../../code-solana/agave/cost-model", features = ["agave-unstable-api"] }
+solana-compute-budget-program = { path = "../../code-solana/agave/programs/compute-budget", features = ["agave-unstable-api"] }
+solana-fee = { path = "../../code-solana/agave/fee", features = ["agave-unstable-api"] }
+solana-program-runtime = { path = "../../code-solana/agave/program-runtime", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-runtime-transaction = { path = "../../code-solana/agave/runtime-transaction", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-svm = { path = "../../code-solana/agave/svm", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-svm-callback = { path = "../../code-solana/agave/svm-callback", features = ["agave-unstable-api"] }
+solana-svm-feature-set = { path = "../../code-solana/agave/svm-feature-set", features = ["agave-unstable-api"] }
+solana-syscalls = { path = "../../code-solana/agave/syscalls", features = ["agave-unstable-api"] }
+solana-system-program = { path = "../../code-solana/agave/programs/system", features = ["agave-unstable-api"] }
+solana-transaction-context = { path = "../../code-solana/agave/transaction-context", features = ["agave-unstable-api"] }
+
+solana-address-lookup-table-interface = { version = "4.0.0", features = ["bytemuck", "wincode"] }
+solana-account = { version = "5.1.1", features = ["wincode"] }
+solana-clock = { version = "4.0.0", features = ["wincode"] }
+solana-compute-budget-interface = "3.1.0"
+solana-ed25519-program = "3.0.0"
+solana-epoch-schedule = { version = "3.4.0", features = ["wincode"] }
+solana-fee-structure = "4.1.0"
+solana-hash = "4.7.0"
+solana-instruction = "4.0.0"
+solana-instruction-error = "3.1.0"
+solana-keypair = "4.0.0"
+libsecp256k1 = "0.7.2"
+openssl = "0.10.81"
+solana-loader-v3-interface = { version = "9.0.0", features = ["wincode"] }
+solana-message = "6.0.0"
+solana-nonce = { version = "3.4.0", features = ["wincode"] }
+solana-precompile-error = "3.0.0"
+solana-pubkey = "4.4.0"
+solana-rent = { version = "4.5.0", features = ["wincode"] }
+solana-sbpf = { version = "=0.27.0", features = ["jit"] }
+solana-sdk-ids = "3.1.0"
+solana-secp256k1-program = "3.1.1"
+solana-secp256r1-program = { version = "3.0.0", features = ["openssl-vendored"] }
+solana-signature = { version = "3.6.0", features = ["verify"] }
+solana-signer = "4.0.0"
+solana-slot-hashes = { version = "4.0.0", features = ["sysvar", "wincode"] }
+solana-svm-transaction = "8.0.0"
+solana-system-interface = { version = "3.3.0", features = ["alloc", "serde", "wincode"] }
+solana-sysvar = { version = "5.0.0", features = ["wincode"] }
+solana-sysvar-id = "3.1.0"
+solana-transaction = { version = "6.0.0", features = ["wincode"] }
+solana-transaction-error = "4.1.0"
+wincode = "0.6.3"

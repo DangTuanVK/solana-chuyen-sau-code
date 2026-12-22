@@ -1,0 +1,60 @@
+lamports_per_byte=2575 toi_thieu(80 byte)=535600 toi_thieu(0 byte)=329600
+[a tao 80 byte, 535599] loai=thuc-thi trang_thai=Err(InsufficientFundsForRent { account_index: 1 })
+  don_vi_tinh_toan=150 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du: F truoc=1000000000 sau=999990000 | N truoc=khong co sau=0 kich_thuoc=0 chu=- con_trong_kho=false
+[b tao 535599 + Transfer 1] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=300 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du: F truoc=1000000000 sau=999454400 | N truoc=khong co sau=535600 kich_thuoc=80 chu=YMN9Qj5jPNp7j14VPcML1B6xGgcPWVZUGLFU3Mnyfaf con_trong_kho=true
+[c tao 80 byte, 535600] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du: F truoc=1000000000 sau=999454400 | N truoc=khong co sau=535600 kich_thuoc=80 chu=YMN9Qj5jPNp7j14VPcML1B6xGgcPWVZUGLFU3Mnyfaf con_trong_kho=true
+[d tao 80 byte, 0 lamport] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du: F truoc=1000000000 sau=999990000 | N truoc=khong co sau=0 kich_thuoc=0 chu=- con_trong_kho=false
+[e tao 0 lamport + Transfer] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=300 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du: F truoc=1000000000 sau=999454400 | N truoc=khong co sau=535600 kich_thuoc=80 chu=YMN9Qj5jPNp7j14VPcML1B6xGgcPWVZUGLFU3Mnyfaf con_trong_kho=true
+[f Transfer 1 + tao] loai=thuc-thi trang_thai=Err(InstructionError(1, Custom(0)))
+  don_vi_tinh_toan=300 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Create Account: account Address { address: 8SFqwqnq4whPhs8icwHA2hQg3hUoN1qrCLK1SBx3WKwe, base: None } already in use
+  | Program 11111111111111111111111111111111 failed: custom program error: 0x0
+  so_du: F truoc=1000000000 sau=999990000 | N truoc=khong co sau=0 kich_thuoc=0 chu=- con_trong_kho=false
+[g Transfer 1 + tao (prefund)] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=300 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du: F truoc=1000000000 sau=999454400 | N truoc=khong co sau=535600 kich_thuoc=80 chu=YMN9Qj5jPNp7j14VPcML1B6xGgcPWVZUGLFU3Mnyfaf con_trong_kho=true
+[h tao 0 byte, 329599] loai=thuc-thi trang_thai=Err(InsufficientFundsForRent { account_index: 1 })
+  don_vi_tinh_toan=150 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du: F truoc=1000000000 sau=999990000 | N truoc=khong co sau=0 kich_thuoc=0 chu=- con_trong_kho=false
+== bang tong hop (moi giao dich co 2 chu ky, phi 10000)
+truong hop                   | ket cuc  |     N sau |  byte |      F sau | loi
+a tao 80 byte, 535599        | tu choi  |         0 |     0 |  999990000 | InsufficientFundsForRent { account_index: 1 }
+b tao 535599 + Transfer 1    | duoc     |    535600 |    80 |  999454400 | -
+c tao 80 byte, 535600        | duoc     |    535600 |    80 |  999454400 | -
+d tao 80 byte, 0 lamport     | duoc     |         0 |     0 |  999990000 | -
+e tao 0 lamport + Transfer   | duoc     |    535600 |    80 |  999454400 | -
+f Transfer 1 + tao           | tu choi  |         0 |     0 |  999990000 | InstructionError(1, Custom(0))
+g Transfer 1 + tao (prefund) | duoc     |    535600 |    80 |  999454400 | -
+h tao 0 byte, 329599         | tu choi  |         0 |     0 |  999990000 | InsufficientFundsForRent { account_index: 1 }

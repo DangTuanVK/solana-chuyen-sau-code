@@ -1,0 +1,37 @@
+== diem dung 1, lan 1: load_and_execute_sanitized_transactions (transaction_processor.rs:477)
+#0  solana_svm::transaction_processor::TransactionBatchProcessor::load_and_execute_sanitized_transactions  [agave/svm/src/transaction_processor.rs:477]
+#1  svm_thu::MoiTruong::thuc_thi_byte  [src/lib.rs:623]
+#2  svm_thu::MoiTruong::thuc_thi_phien_ban  [src/lib.rs:578]
+#3  svm_thu::MoiTruong::thuc_thi  [src/lib.rs:573]
+#4  lo_cung_tai_khoan::main  [examples/lo_cung_tai_khoan.rs:89]
+   so_giao_dich_trong_lo=2
+== diem dung 2, lan 1: dau than vong lap tren giao dich (transaction_processor.rs:526)
+   chi_so_giao_dich (processing_results.len) = 0
+== diem dung 3, lan 1: validate_fee_payer (account_loader.rs:406)
+#0  solana_svm::account_loader::validate_fee_payer  [src/account_loader.rs:406]
+#1  solana_svm::transaction_processor::TransactionBatchProcessor::validate_transaction_fee_payer  [agave/svm/src/transaction_processor.rs:863]
+#2  solana_svm::transaction_processor::TransactionBatchProcessor::validate_transaction_nonce_and_fee_payer  [agave/svm/src/transaction_processor.rs:798]
+#3  solana_svm::transaction_processor::TransactionBatchProcessor::load_and_execute_sanitized_transactions  [agave/svm/src/transaction_processor.rs:527]
+   fee=5000 so_du_nguoi_tra_phi_vua_nap=1000000000
+== diem dung 4, lan 1: ghi vao bo dem cua lo sau giao dich thanh cong (transaction_processor.rs:648)
+#0  solana_svm::transaction_processor::TransactionBatchProcessor::load_and_execute_sanitized_transactions  [agave/svm/src/transaction_processor.rs:648]
+#1  svm_thu::MoiTruong::thuc_thi_byte  [src/lib.rs:623]
+== diem dung 2, lan 2: dau than vong lap tren giao dich (transaction_processor.rs:526)
+   chi_so_giao_dich (processing_results.len) = 1
+== diem dung 3, lan 2: validate_fee_payer (account_loader.rs:406)
+#0  solana_svm::account_loader::validate_fee_payer  [src/account_loader.rs:406]
+#1  solana_svm::transaction_processor::TransactionBatchProcessor::validate_transaction_fee_payer  [agave/svm/src/transaction_processor.rs:863]
+#2  solana_svm::transaction_processor::TransactionBatchProcessor::validate_transaction_nonce_and_fee_payer  [agave/svm/src/transaction_processor.rs:798]
+#3  solana_svm::transaction_processor::TransactionBatchProcessor::load_and_execute_sanitized_transactions  [agave/svm/src/transaction_processor.rs:527]
+   fee=5000 so_du_nguoi_tra_phi_vua_nap=989995000
+== diem dung 4, lan 2: ghi vao bo dem cua lo sau giao dich thanh cong (transaction_processor.rs:648)
+#0  solana_svm::transaction_processor::TransactionBatchProcessor::load_and_execute_sanitized_transactions  [agave/svm/src/transaction_processor.rs:648]
+#1  svm_thu::MoiTruong::thuc_thi_byte  [src/lib.rs:623]
+ghi chu: src/lib.rs va examples/... tinh tu code/svm-thu; src/account_loader.rs tinh tu agave/svm.
+         Phia tren load_and_execute_sanitized_transactions la ma cua vi du, khong phai Consumer cua
+         banking stage. Giua hai lan dung cua diem dung 1 khong co lan nao khac: ca lo la mot loi goi.
+== so lan dung trong lo dau tien (2 giao dich):
+  diem dung 1: 1 lan
+  diem dung 2: 2 lan
+  diem dung 3: 2 lan
+  diem dung 4: 2 lan

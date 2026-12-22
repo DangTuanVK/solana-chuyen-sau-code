@@ -1,0 +1,72 @@
+# MO PHONG CUA SACH (Python), khong phai so do tren mang va khong chay ma Agave. Thoi gian la thoi gian mo phong.
+# Quy tac: Thuat toan 1-2 cua sach trang Alpenglow v1.1 theo cai dat Agave v4.5.0:
+#   agave:votor/src/event_handler.rs:277-589, 768-915, 954-1017; timer_manager/timers.rs:19-160;
+#   consensus_pool_service.rs:269-544; voting_service.rs:187-404; Pool: xem pool.py va parent_ready.py.
+# Vi du: A=30, B=25, C=20, D=15, E=10 (W = 100); goc va khoi cha p o slot 7; cua so slot 8-11;
+# ParentReady{8, p} tai T = 0 o moi nut; DELTA_TIMEOUT = 400 ms, delta_block = delta_first_fec_set = 200 ms.
+# Don gian hoa: thoi gian xu ly = 0; do tre mang giua hai nut la hang so; moi thong diep toi pool la mot lan lap
+# cua vong pool; phat hien dung yen dung 10.000 ms sau lan chot cuoi (ma that: cham nhat them 1 s).
+# Cot: thoi diem (ms) | nut | viec [nguyen nhan]
+
+## Vet 2: lanh dao gui hai khoi (kich ban 3). E la lanh dao cua cua so 8-11, co phan 10 < 20.
+# E gui khoi b cho A va B, khoi b' cho C, khong gui gi cho D; cac nut phat lai xong tai 200 ms.
+# Phan bo phieu cua E chay dung Votor (E khong nhan khoi nao qua Turbine nen het gio va skip).
+# E khong san xuat slot 9-11. Do tre mang 50 ms. Lanh dao cua cua so 12-15 la A.
+      0.0  A,B,C,D,E  ParentReady{8, p}: dat hen gio, delta_timeout = 400.0 ms; Timeout(8..11) tai 600, 800, 1000, 1200 ms
+    200.0  A,B        bo Notarize(b)   [Block(b)]
+    200.0  C          bo Notarize(b')   [Block(b')]
+    250.0  C          pool -> SafeToNotar(b)   [notar = 55, skip = 0: 55 >= 40]
+    250.0  C          bo Skip(9)   [SafeToNotar(b) -> try_skip_window]
+    250.0  C          bo Skip(10)   [SafeToNotar(b) -> try_skip_window]
+    250.0  C          bo Skip(11)   [SafeToNotar(b) -> try_skip_window]
+    250.0  C          bo NotarizeFallback(b)   [SafeToNotar(b)]
+    250.0  C          pool: chung chi NotarizeFallback(b) (tu dung)
+    300.0  A,B,D,E    pool: chung chi NotarizeFallback(b) (tu dung)
+    350.0  C          sua chua: da co khoi b trong blockstore
+    400.0  D,E        sua chua: da co khoi b trong blockstore
+    600.0  D,E        bo Skip(8)   [TimeoutCrashedLeader(8)]
+    600.0  D,E        bo Skip(9)   [TimeoutCrashedLeader(8)]
+    600.0  D,E        bo Skip(10)   [TimeoutCrashedLeader(8)]
+    600.0  D,E        bo Skip(11)   [TimeoutCrashedLeader(8)]
+    600.0  D          pool -> SafeToNotar(b)   [notar = 55, skip = 15: 55 >= 40]
+    600.0  E          pool -> SafeToNotar(b)   [notar = 55, skip = 10: 55 >= 40]
+    600.0  D,E        bo NotarizeFallback(b)   [SafeToNotar(b)]
+    650.0  A,B,C      pool -> SafeToSkip(8)   [25 + 75 - 55 = 45 >= 40]
+    650.0  A,B        bo Skip(9)   [SafeToSkip(8) -> try_skip_window]
+    650.0  A,B        bo Skip(10)   [SafeToSkip(8) -> try_skip_window]
+    650.0  A,B        bo Skip(11)   [SafeToSkip(8) -> try_skip_window]
+    650.0  A,B,C      bo SkipFallback(8)   [SafeToSkip(8)]
+    650.0  A,B        pool: chung chi Skip(9) (tu dung)
+    650.0  A,B        pool: chung chi Skip(10) (tu dung)
+    650.0  A,B        pool: chung chi Skip(11) (tu dung)
+    650.0  A,B        ParentReady{12, b}: dat hen gio, delta_timeout = 400.0 ms; Timeout(12..15) tai 1250, 1450, 1650, 1850 ms
+    650.0  A          ProduceWindow{12-15, cha = b} -> kenh leader_window_info   [lanh dao cua cua so]
+    700.0  C,D,E      pool: chung chi Skip(9) (tu dung)
+    700.0  C,D,E      pool: chung chi Skip(10) (tu dung)
+    700.0  C,D,E      pool: chung chi Skip(11) (tu dung)
+    700.0  A,B,C,D,E  pool: chung chi Skip(8) (tu dung)
+    700.0  C,D,E      ParentReady{12, b}: dat hen gio, delta_timeout = 400.0 ms; Timeout(12..15) tai 1300, 1500, 1700, 1900 ms
+    700.0  A,B,C,D,E  ParentReady{12, p}: them ung vien cha; hen gio cua slot 12 da dat, khong dat lai
+
+chung chi (loai, thoi diem dau tien xuat hien, nut dung dau tien, co phan luc dung):
+  NotarizeFallback(b)      t =    250.0 ms  nut C  co phan 75
+  Skip(10)                 t =    650.0 ms  nut A  co phan 75
+  Skip(11)                 t =    650.0 ms  nut A  co phan 75
+  Skip(9)                  t =    650.0 ms  nut A  co phan 75
+  Skip(8)                  t =    700.0 ms  nut B  co phan 80
+phieu da bo (loai: cac slot):
+  A: Notarize [8]; Skip [9, 10, 11]; SkipFallback [8]
+  B: Notarize [8]; Skip [9, 10, 11]; SkipFallback [8]
+  C: Notarize [8]; Skip [9, 10, 11]; NotarizeFallback [8]; SkipFallback [8]
+  D: Skip [8, 9, 10, 11]; NotarizeFallback [8]
+  E: Skip [8, 9, 10, 11]; NotarizeFallback [8]
+goc cuoi cung: A: p, B: p, C: p, D: p, E: p
+
+KET QUA: khong co chung chi Notarize, FinalizeFast, Finalize; co NotarizeFallback(b) va Skip(8..11);
+         moi pool cuoi cung co hai ung vien cha cho slot 12: b (slot 8) va p (slot 7);
+         block_production_parent(12) tinh sau khi du chung chi tra ve p.
+         Trong vet nay su kien ParentReady dau tien cua slot 12 tai A la ParentReady{12, b} (t = 650 ms):
+         luc do pool cua A chua co chung chi Skip(8), nen ProduceWindow cua A dung cha b; ParentReady{12, p} den sau
+         khong tao ProduceWindow thu hai (consensus_pool_service.rs:407). Khoi cha lanh dao chon phu thuoc thu tu
+         chung chi den pool cua lanh dao.
+Kiem cheo: tap phieu cua slot 8 trong vet trung voi 11 phieu cua kich ban 3 trong pool.py  DAT

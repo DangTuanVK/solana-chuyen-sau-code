@@ -1,0 +1,108 @@
+# MO PHONG CUA SACH (Python), khong phai so do tren mang va khong chay ma Agave. Thoi gian la thoi gian mo phong.
+# Quy tac: Thuat toan 1-2 cua sach trang Alpenglow v1.1 theo cai dat Agave v4.5.0:
+#   agave:votor/src/event_handler.rs:277-589, 768-915, 954-1017; timer_manager/timers.rs:19-160;
+#   consensus_pool_service.rs:269-544; voting_service.rs:187-404; Pool: xem pool.py va parent_ready.py.
+# Vi du: A=30, B=25, C=20, D=15, E=10 (W = 100); goc va khoi cha p o slot 7; cua so slot 8-11;
+# ParentReady{8, p} tai T = 0 o moi nut; DELTA_TIMEOUT = 400 ms, delta_block = delta_first_fec_set = 200 ms.
+# Don gian hoa: thoi gian xu ly = 0; do tre mang giua hai nut la hang so; moi thong diep toi pool la mot lan lap
+# cua vong pool; phat hien dung yen dung 10.000 ms sau lan chot cuoi (ma that: cham nhat them 1 s).
+# Cot: thoi diem (ms) | nut | viec [nguyen nhan]
+
+## Vet 4: mang chia doi 55/45. Nhom {A, B} (55) va nhom {C, D, E} (45) khong lien lac duoc voi nhau
+# tu T = 0 toi 12.300 ms. Lanh dao A dung, chi B nhan duoc khoi. Do tre mang trong moi nhom 50 ms.
+# Sau 12.300 ms mang noi lai; sua chua khoi mat 100 ms. Lanh dao cua cua so 12-15 la B (vet dung truoc
+# khi B san xuat: khong mo phong cua so 12).
+
+### Giai doan 1: 0 - 12.300 ms (mang chia doi)
+      0.0  A,B,C,D,E  ParentReady{8, p}: dat hen gio, delta_timeout = 400.0 ms; Timeout(8..11) tai 600, 800, 1000, 1200 ms
+    150.0  A          bo Notarize(b8)   [Block(b8)]
+    200.0  B          bo Notarize(b8)   [Block(b8)]
+    350.0  A          bo Notarize(b9)   [Block(b9)]
+    400.0  B          bo Notarize(b9)   [Block(b9)]
+    550.0  A          bo Notarize(b10)   [Block(b10)]
+    600.0  B          bo Notarize(b10)   [Block(b10)]
+    600.0  C,D,E      bo Skip(8)   [TimeoutCrashedLeader(8)]
+    600.0  C,D,E      bo Skip(9)   [TimeoutCrashedLeader(8)]
+    600.0  C,D,E      bo Skip(10)   [TimeoutCrashedLeader(8)]
+    600.0  C,D,E      bo Skip(11)   [TimeoutCrashedLeader(8)]
+    750.0  A          bo Notarize(b11)   [Block(b11)]
+    800.0  B          bo Notarize(b11)   [Block(b11)]
+  10000.0  A,B,C,D,E  pool: 10 s khong co chot moi -> Standstill(7); xep 0 chung chi vao hang doi phat lai
+  10000.0  A,B,C,D,E  Standstill(7): standstill_slot = 7; xep 4 phieu da bo (slot > 7) vao hang doi phat lai
+  11000.0  A,B,C,D,E  VotingService: phat lai 4 thong diep tu hang doi dung yen
+  12000.0  A,B,C,D,E  VotingService: phat lai 4 thong diep tu hang doi dung yen
+    -> den 12.300 ms: khong chung chi nao (notar = 55 < 60 o nhom AB; skip = 45 < 60 o nhom CDE).
+
+### Giai doan 2: mang noi lai tai 12.300 ms
+  13000.0  A,B,C,D,E  VotingService: phat lai 4 thong diep tu hang doi dung yen
+  13050.0  C,D,E      pool -> SafeToNotar(b8)   [notar = 30, skip = 45: 30 >= 20 va 75 >= 60]
+  13050.0  A,B        pool -> SafeToSkip(8)   [45 + 55 - 55 = 45 >= 40]
+  13050.0  A,B        pool -> SafeToSkip(9)   [45 + 55 - 55 = 45 >= 40]
+  13050.0  A,B        pool -> SafeToSkip(10)   [45 + 55 - 55 = 45 >= 40]
+  13050.0  A,B        pool -> SafeToSkip(11)   [45 + 55 - 55 = 45 >= 40]
+  13050.0  C,D,E      bo NotarizeFallback(b8)   [SafeToNotar(b8)]
+  13050.0  A,B        bo SkipFallback(8)   [SafeToSkip(8)]
+  13050.0  A,B        bo SkipFallback(9)   [SafeToSkip(9)]
+  13050.0  A,B        bo SkipFallback(10)   [SafeToSkip(10)]
+  13050.0  A,B        bo SkipFallback(11)   [SafeToSkip(11)]
+  13050.0  C,D,E      pool: chung chi NotarizeFallback(b8) (tu dung)
+  13050.0  A,B        pool: chung chi Skip(8) (tu dung)
+  13050.0  A,B        pool: chung chi Skip(9) (tu dung)
+  13050.0  A,B        pool: chung chi Skip(10) (tu dung)
+  13050.0  A,B        pool: chung chi Skip(11) (tu dung)
+  13050.0  A,B        ParentReady{12, p}: dat hen gio, delta_timeout = 420.0 ms, w = (12 - 7) div 4 = 1; Timeout(12..15) tai 13670, 13870, 14070, 14270 ms
+  13050.0  B          ProduceWindow{12-15, cha = p} -> kenh leader_window_info   [lanh dao cua cua so]
+  13100.0  A,B        pool: chung chi NotarizeFallback(b8) (tu dung)
+  13100.0  C,D,E      pool: chung chi Skip(8) (tu dung)
+  13100.0  C,D,E      pool: chung chi Skip(9) (tu dung)
+  13100.0  C,D,E      pool: chung chi Skip(10) (tu dung)
+  13100.0  C,D,E      pool: chung chi Skip(11) (tu dung)
+  13100.0  A,B        ParentReady{12, b8}: them ung vien cha; hen gio cua slot 12 da dat, khong dat lai
+  13100.0  C,D,E      ParentReady{12, b8}: dat hen gio, delta_timeout = 420.0 ms, w = (12 - 7) div 4 = 1; Timeout(12..15) tai 13720, 13920, 14120, 14320 ms
+  13100.0  C,D,E      ParentReady{12, p}: them ung vien cha; hen gio cua slot 12 da dat, khong dat lai
+  13150.0  C,D,E      sua chua: da co khoi b9 trong blockstore
+  13150.0  C,D,E      pool -> SafeToNotar(b9)   [notar = 55, skip = 45: 55 >= 40]
+  13150.0  C,D,E      sua chua: da co khoi b10 trong blockstore
+  13150.0  C,D,E      sua chua: da co khoi b11 trong blockstore
+  13150.0  C,D,E      sua chua: da co khoi b8 trong blockstore
+  13150.0  C,D,E      bo NotarizeFallback(b9)   [SafeToNotar(b9)]
+  13150.0  C,D,E      pool: chung chi NotarizeFallback(b9) (tu dung)
+  13150.0  C,D,E      pool -> SafeToNotar(b10)   [notar = 55, skip = 45: 55 >= 40]
+  13150.0  C,D,E      ParentReady{12, b9}: them ung vien cha; hen gio cua slot 12 da dat, khong dat lai
+  13150.0  C,D,E      bo NotarizeFallback(b10)   [SafeToNotar(b10)]
+  13150.0  C,D,E      pool: chung chi NotarizeFallback(b10) (tu dung)
+  13150.0  C,D,E      pool -> SafeToNotar(b11)   [notar = 55, skip = 45: 55 >= 40]
+  13150.0  C,D,E      ParentReady{12, b10}: them ung vien cha; hen gio cua slot 12 da dat, khong dat lai
+  13150.0  C,D,E      bo NotarizeFallback(b11)   [SafeToNotar(b11)]
+  13150.0  C,D,E      pool: chung chi NotarizeFallback(b11) (tu dung)
+  13150.0  C,D,E      ParentReady{12, b11}: them ung vien cha; hen gio cua slot 12 da dat, khong dat lai
+  13200.0  A,B        pool: chung chi NotarizeFallback(b9) (tu dung)
+  13200.0  A,B        pool: chung chi NotarizeFallback(b10) (tu dung)
+  13200.0  A,B        pool: chung chi NotarizeFallback(b11) (tu dung)
+  13200.0  A,B        ParentReady{12, b9}: them ung vien cha; hen gio cua slot 12 da dat, khong dat lai
+  13200.0  A,B        ParentReady{12, b10}: them ung vien cha; hen gio cua slot 12 da dat, khong dat lai
+  13200.0  A,B        ParentReady{12, b11}: them ung vien cha; hen gio cua slot 12 da dat, khong dat lai
+
+chung chi (loai, thoi diem dau tien xuat hien, nut dung dau tien, co phan luc dung):
+  NotarizeFallback(b8)     t =  13050.0 ms  nut C  co phan 75
+  Skip(10)                 t =  13050.0 ms  nut A  co phan 75
+  Skip(11)                 t =  13050.0 ms  nut A  co phan 75
+  Skip(8)                  t =  13050.0 ms  nut A  co phan 75
+  Skip(9)                  t =  13050.0 ms  nut A  co phan 75
+  NotarizeFallback(b10)    t =  13150.0 ms  nut C  co phan 75
+  NotarizeFallback(b11)    t =  13150.0 ms  nut C  co phan 75
+  NotarizeFallback(b9)     t =  13150.0 ms  nut C  co phan 75
+phieu da bo (loai: cac slot):
+  A: Notarize [8, 9, 10, 11]; SkipFallback [8, 9, 10, 11]
+  B: Notarize [8, 9, 10, 11]; SkipFallback [8, 9, 10, 11]
+  C: Skip [8, 9, 10, 11]; NotarizeFallback [8, 9, 10, 11]
+  D: Skip [8, 9, 10, 11]; NotarizeFallback [8, 9, 10, 11]
+  E: Skip [8, 9, 10, 11]; NotarizeFallback [8, 9, 10, 11]
+goc cuoi cung: A: p, B: p, C: p, D: p, E: p
+
+KET QUA: trong luc chia doi khong nhom nao dat 60 nen khong co chung chi va khong nut nao bo phieu sai;
+         sau 10.000 ms moi nut vao trang thai dung yen (standstill_slot = 7) va phat lai phieu moi giay;
+         khi mang noi lai, lan phat lai ke tiep (13.000 ms) dua phieu sang nhom kia: CDE nhan SafeToNotar,
+         AB nhan SafeToSkip; moi slot 8-11 co ca chung chi Skip va NotarizeFallback, khong khoi nao duoc chot;
+         cua so 12 bat dau voi delta_timeout = 420.0 ms (w = 1). Tap ung vien cha cua slot 12 tai A: ['b10', 'b11', 'b8', 'b9', 'p'];
+         ProduceWindow: [('13050 ms', 'B', 12, 'p')]; so phieu trung bi bo loc: {'A': 60, 'B': 60, 'C': 120, 'D': 120, 'E': 120}.

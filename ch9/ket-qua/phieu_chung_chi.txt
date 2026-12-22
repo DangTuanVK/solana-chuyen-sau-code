@@ -1,0 +1,108 @@
+== 1. Cum cua chuong va bang rank (BLSPubkeyToRankMap cua Bank goc, epoch 0)
+so muc: 5; tong co phan W = 100000000000 lamport
+rank 0: nut A co phan 30000000000 (30 %), khoa BLS (nen, 8 byte dau) b88a54ace75d2cf7
+rank 1: nut B co phan 25000000000 (25 %), khoa BLS (nen, 8 byte dau) adf69f663e7c1062
+rank 2: nut C co phan 20000000000 (20 %), khoa BLS (nen, 8 byte dau) a5f98639a6c99ac3
+rank 3: nut D co phan 15000000000 (15 %), khoa BLS (nen, 8 byte dau) 86a87104b3a042ff
+rank 4: nut E co phan 10000000000 (10 %), khoa BLS (nen, 8 byte dau) a1f2ad54d650234a
+khoi b = slot 8, ma khoi 9de040368f0b3cc2233de791db501eb272e17961512405bbf3a185e7e0f083fd
+khoi b' = slot 8, ma khoi 5a8be1fe4ca29c1dac5e863ebd7f8f4370567306c080954b8632c8c2390b4345
+
+== 2. Sau loai phieu (enum Vote) va noi dung ky VotePayloadToSign
+cot: phieu | slot | co ma khoi | tinh thuong | the (tag) | so byte ky | byte ky voi shred_version = 0x0102
+Notarize(b)          | 8 | true  | true  | 1 | 43 | 0108000000000000009de040368f0b3cc2233de791db501eb272e17961512405bbf3a185e7e0f083fd0201
+Finalize(8)          | 8 | false | false | 2 | 11 | 0208000000000000000201
+Skip(8)              | 8 | false | true  | 3 | 11 | 0308000000000000000201
+NotarizeFallback(b)  | 8 | true  | false | 4 | 43 | 0408000000000000009de040368f0b3cc2233de791db501eb272e17961512405bbf3a185e7e0f083fd0201
+SkipFallback(8)      | 8 | false | false | 5 | 11 | 0508000000000000000201
+Genesis(b)           | 8 | true  | false | 6 | 43 | 0608000000000000009de040368f0b3cc2233de791db501eb272e17961512405bbf3a185e7e0f083fd0201
+bo cuc: the 1 byte + slot 8 byte LE [+ ma khoi 32 byte] + shred_version 2 byte LE = 11 hoac 43 byte
+size_of::<Vote>() = 48 byte; size_of::<VotePayloadToSign>() = 48 byte (trong bo nho)
+
+== 3. Nguong cua sau loai chung chi (CertificateType::threshold)
+Notarize(b)          | Fraction { numerator: 60, denominator: 100 } | 0.6
+NotarizeFallback(b)  | Fraction { numerator: 60, denominator: 100 } | 0.6
+Skip(8)              | Fraction { numerator: 60, denominator: 100 } | 0.6
+Finalize(8)          | Fraction { numerator: 60, denominator: 100 } | 0.6
+FinalizeFast(b)      | Fraction { numerator: 80, denominator: 100 } | 0.8
+Genesis(b)           | Fraction { numerator: 82, denominator: 100 } | 0.82
+GENESIS_VOTE_THRESHOLD = Fraction { numerator: 82, denominator: 100 }
+so sanh tren Fraction (nhan cheo, khong dung so thuc), W = 100:
+  59/100 >= 60 % : false
+  60/100 >= 60 % : true
+  79/100 >= 80 % : false
+  80/100 >= 80 % : true
+  81/100 >= 82 % : false
+  82/100 >= 82 % : true
+  2/3 >= 60 % : true; 2/3 >= 80 % : false
+
+== 4. Thong diep phieu tren day (VersionedWireConsensusMessage, wincode), shred_version = 0
+cot: phieu | so byte | 2 byte dau (phien ban, the) | 2 byte cuoi (shred_version)
+Notarize(b)          | 236 | 0101 | 0000
+Finalize(8)          | 204 | 0102 | 0000
+Skip(8)              | 204 | 0103 | 0000
+NotarizeFallback(b)  | 236 | 0104 | 0000
+SkipFallback(8)      | 204 | 0105 | 0000
+Genesis(b)           | 236 | 0106 | 0000
+chu ky BLS tren day: 192 byte (G2 khong nen); phieu theo slot = 1 + 1 + 8 + 192 + 2; phieu theo khoi them 32 byte ma khoi
+
+== 5. Bitmap cua solana-signer-store 0.1.0
+base2, rank 0,1,2 (do dai 3 bit): 00030007 (4 byte) = phien ban 00 | so bit 0300 (u16 LE) | bit 07
+base2, rank 0..4: 0005001f (4 byte)
+base2, rank 0 va 4: 00050011 (4 byte)
+base3, chinh 0,1; du phong 2,3,4 (5 nut): 010500ee (4 byte); chu so tam phan 1,1,2,2,2 -> 1 + 3 + 18 + 54 + 162 = 238
+base3, chinh 3,4; du phong 0,1,2: 01050086 (4 byte)
+giai ma 010500ee -> (3, [0, 1], [2, 3, 4])
+encode_base3 voi cung mot rank o ca hai vecto: Err(InvalidBitCombination)
+decode voi max_len = 2 cho bitmap 3 bit: Err(CorruptDataPayload)
+n =     5: base2     4 byte (3 + ceil(n/8)); base3     4 byte (3 + ceil(n/5))
+n =   100: base2    16 byte (3 + ceil(n/8)); base3    23 byte (3 + ceil(n/5))
+n =  1000: base2   128 byte (3 + ceil(n/8)); base3   203 byte (3 + ceil(n/5))
+n =  2000: base2   253 byte (3 + ceil(n/8)); base3   403 byte (3 + ceil(n/5))
+n = 65535: base2  8195 byte (3 + ceil(n/8)); base3 13110 byte (3 + ceil(n/5))
+
+== 6. Chung chi tren day voi 2.000 nut (chu ky gia toan 0; kich thuoc khong phu thuoc chu ky)
+cot: chung chi | bitmap | so byte tren day
+Notarize(b)          | base2 253 byte | 497
+NotarizeFallback(b)  | base2 253 byte | 497
+NotarizeFallback(b)  | base3 403 byte | 647
+Skip(8)              | base2 253 byte | 465
+Skip(8)              | base3 403 byte | 615
+Finalize(8)          | base2 253 byte | 465
+FinalizeFast(b)      | base2 253 byte | 497
+Genesis(b)           | base2 253 byte | 497
+chung chi lon nhat voi 2.000 nut: 647 byte (dan y so voi moc 1.280 byte)
+chung chi theo khoi = 1 + 1 + 8 + 32 + 192 + 8 (do dai Vec, u64 LE) + bitmap + 2
+
+== 7. Chung chi Notarize(b) do rank 0, 1, 2 ky (AggregateAccumulator, khoa BLS that)
+them phieu cua A (rank 0, chu ky 15953585c0628fb6..): co phan cong don 30000000000 = 30 %; dung duoc Notarize: false; FinalizeFast: false
+them phieu cua B (rank 1, chu ky 166e87cfda90f010..): co phan cong don 55000000000 = 55 %; dung duoc Notarize: false; FinalizeFast: false
+them phieu cua C (rank 2, chu ky 01c953045e187fb7..): co phan cong don 75000000000 = 75 %; dung duoc Notarize: true; FinalizeFast: false
+chung chi: Notarize(b) [base2: A,B,C] bitmap=00030007
+chu ky gop (192 byte): 16aec828e16c235193a4a96546f0263e641aa1c5aeefc19dbcb9a368bea189c6a68de4e233729e22b147bf890554e1820ef67176abcfd06d537f3015d1f1aff7394decfd730d0d99905bc295209c2a2bde43ed27561233a03677994bfb70e92914074d7cd1fe49a5f28bac382ea5141dfaea69b0957a4c7bf0697d1becac39d8b23964e495c5d82c33ad0e993fc8ce7c1364aff953df2a0226105f99b1e9b22dfadf2b38433b2e4c709d0151448e5429dcfbac1185222ef4bb70ec641329ceec
+tren day: 248 byte: 010908000000000000009de040368f0b3cc2233de791db501eb272e17961512405bbf3a185e7e0f083fd16aec828e16c235193a4a96546f0263e641aa1c5aeefc19dbcb9a368bea189c6a68de4e233729e22b147bf890554e1820ef67176abcfd06d537f3015d1f1aff7394decfd730d0d99905bc295209c2a2bde43ed27561233a03677994bfb70e92914074d7cd1fe49a5f28bac382ea5141dfaea69b0957a4c7bf0697d1becac39d8b23964e495c5d82c33ad0e993fc8ce7c1364aff953df2a0226105f99b1e9b22dfadf2b38433b2e4c709d0151448e5429dcfbac1185222ef4bb70ec641329ceec0400000000000000000300070000
+  phien ban 01 | the 9 (NotarCert) | slot 0800000000000000 | ma khoi 32 byte | chu ky 192 byte | do dai bitmap 0400000000000000 | bitmap 00030007 | shred_version 0000
+phieu Notarize va chung chi Notarize, FinalizeFast ky cung noi dung: 0108000000000000009de040368f0b3cc2233de791db501eb272e17961512405bbf3a185e7e0f083fd0000
+
+== 8. Kiem bang agave_bls_cert_verify::verify_certificate
+Notarize(b) [A,B,C] (75 % >= 60 %): Ok
+cung chu ky va bitmap, khai la FinalizeFast(b) (75 % < 80 %): Err(NotEnoughStake { aggregate_stake: 75000000000, 0.75 < 0.8 })
+FinalizeFast(b) [A,B,C,D] (90 %): bitmap 0004000f -> Ok
+FinalizeFast(b) [A,B,D,E] (dung 80 %): bitmap 0005001b -> Ok
+Notarize(b) [A,C,E] (dung 60 %): bitmap 00050015 -> Ok
+Notarize(b) [A,B] (55 %): bitmap 00020003 -> Err(NotEnoughStake { aggregate_stake: 55000000000, 0.55 < 0.6 })
+sua bitmap thanh 0004000f (them D, chu ky cu): Err(VerifySig(VerificationFailed))
+sua bitmap thanh 00030003 (bo C, chu ky cu): Err(VerifySig(VerificationFailed))
+sua bitmap thanh 00030005 (bo B: 50 %): Err(VerifySig(VerificationFailed))
+dao mot bit o byte cuoi cua chu ky: Err(VerifySig(PointConversion))
+bitmap 6 bit (rank 5 khong ton tai): Err(Decode(CorruptDataPayload))
+bitmap base3 cho chung chi Notarize: Err(WrongEncoding)
+kiem voi shred_version khac (1): Err(VerifySig(VerificationFailed))
+cung chu ky, khai la Notarize(b'): Err(VerifySig(VerificationFailed))
+
+== 9. Chung chi base3 (hai noi dung ky)
+NotarizeFallback(b), chinh A,B ky Notarize(b); du phong C,D,E ky NotarizeFallback(b): bitmap 010500ee -> Ok
+  tren day: 248 byte
+Skip(8), chinh D,E ky Skip; du phong A,B,C ky SkipFallback: bitmap 01050086 -> Ok
+Finalize(8) [A,B,C]: bitmap 00030007 -> Ok
+Skip(8) chi co phieu du phong A,B,C (75 %): bitmap 0103001a -> Ok

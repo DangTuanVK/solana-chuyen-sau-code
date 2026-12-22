@@ -1,0 +1,117 @@
+# doi_chieu: gia tri tinh bang ma Agave v4.5.0 so voi ket qua cua phan Python
+## lthash.txt
+  [khop] LtHash("hello") 4 phan tu dau: "hello": 4 phan tu dau = [8fea, 3d16, 86b3, 9282]
+  [khop] checksum("hello") hex: 4f9c1ab89ccd5ed0b6eb21936f99e598cf854b6db6c6773d0b51294618576455
+  [khop] checksum("hello") Base58: 6MmGXJNfa8JKF5XhtHuKEhnLmr38vcyqBCwEXCCFnRVN
+  [khop] LtHash("world!") 4 phan tu dau: "world!": 4 phan tu dau = [56dc, 1d98, 5420, 810d]
+  [khop] checksum("world!") hex: ab35b90ab3313097572b8d0d2b987901900778bc73f8d6dce5d2af86d7e712f5
+  [khop] checksum("world!") Base58: CXLEHXcpmgXvtrwc4y5VG2iy1hKKCxETFroN4aatZGB6
+  [khop] checksum(identity) Base58: DoL6fvKuTpTQCyUh83NxQw2ewKzWYtq9gsTKp1eQiGC2
+## dan_thu_nho.txt
+  [khop] mix_in a + b: a + b     = [4, 2, 4464, 8]
+  [khop] mix_out (a + b) - b: (a + b) - b = [65530, 3, 40000, 7]
+  [khop] (Lambda - a) + c: (Lambda - a) + c = [110, 64999, 42345, 0]
+  [khop] 8 byte dau cua a + b: 0400020070110800
+## bam_tai_khoan.txt
+  [khop] lt_hash_account(A slot 10): h: 4 phan tu dau = [e1e3, d338, 80b9, 9730]
+  [khop] checksum lt_hash_account(A slot 10): checksum cua h = 37oeiExJfAFgdqeHoQaVzKZdM9tXXkoxcZp3SCanRCcJ
+  [khop] SHA-256 dau vao bam (A slot 10): fa44ec04fa7bd959f4ec9fc8cc9f14187ab4d732ffebc9e1710ee0af52e22cde
+  [khop] lt_hash_account(B slot 10): h: 4 phan tu dau = [0cd5, 7b26, 03e0, e08d]
+  [khop] checksum lt_hash_account(B slot 10): checksum cua h = Ghok23BAJT9pGu15BRvX2Ej8ySFJhoFVa54joBuZ1SpL
+  [khop] SHA-256 dau vao bam (B slot 10): 5ff86ba6cbbc047f7894b9b4f3f5f62e098dec10eeb9b1ab1979e05aa85e850e
+  [khop] lt_hash_account(C slot 10): h: 4 phan tu dau = [aac6, bb0a, 8a2a, f8c6]
+  [khop] checksum lt_hash_account(C slot 10): checksum cua h = CWLDhN8Ppfx6rAhomeFfcn4Uo1cUkGeFww48YZVwyAtY
+  [khop] SHA-256 dau vao bam (C slot 10): d3174188869d206ad5214579f43950af80e9fa15323dcc76590f655422bf6f4a
+  [khop] lt_hash_account(A slot 11): h: 4 phan tu dau = [e4c2, 2704, 73f9, ffc3]
+  [khop] checksum lt_hash_account(A slot 11): checksum cua h = Ei3FCzt4UuEoRsfjPXfygaatLGoKAmg8omvjRstw45R9
+  [khop] SHA-256 dau vao bam (A slot 11): 3d2f3d4fef6a4b472c2bf83a16046ece4e25b5ebcd367c63e0a5674803667984
+  [khop] lt_hash_account(B slot 11): h: 4 phan tu dau = [c65d, 08c2, 56f4, ad24]
+  [khop] checksum lt_hash_account(B slot 11): checksum cua h = 5mHY3g1zvfWRU2F5uYLFsySh84PBvUcHrk9uXy4N1cnt
+  [khop] SHA-256 dau vao bam (B slot 11): e6800c1ca0cfdc2394d31d1c1d3ad916ea867b24f80d565a501bc846a75da702
+  [khop] lt_hash_account(A slot 12): h: 4 phan tu dau = [082c, 9650, d202, 5569]
+  [khop] checksum lt_hash_account(A slot 12): checksum cua h = Dserdk3nArAXP7DTKoKpnNDwsyzYaEYn9i1TNongZcr9
+  [khop] SHA-256 dau vao bam (A slot 12): 2bd4e9e5b132061330d82978a72148965707709858bf2d116f0a058597e94e1f
+  [khop] lt_hash_account(B slot 12'): h: 4 phan tu dau = [0d20, f24e, 11a5, e087]
+  [khop] checksum lt_hash_account(B slot 12'): checksum cua h = 6rmo7g1Y8e8ws8Y6z1fyqK6X4WZbaBuMfMPCn31BxXzs
+  [khop] SHA-256 dau vao bam (B slot 12'): 9dfc6e9e4cedbb6ec8c377717eb0d1d7c2534b000eef5b6199bd2ee2b0287e76
+  [khop] Lambda_10 4 phan tu dau: Lambda_10: 4 phan tu dau = [997e, 0968, 0ec3, 7083]
+  [khop] Lambda_10 checksum Base58: LCRk5MZLJTXZotJeFWgwCWt1mhWHU9nQmVA9PYYa4nY
+  [khop] Lambda_11 4 phan tu dau: Lambda_11: 4 phan tu dau = [55e5, ead0, 5517, a5ad]
+  [khop] Lambda_11 checksum Base58: 23nPMGgRKNdGMtuMcvUcMYtWDyar9dkxcYAvVbV4VjuD
+  [khop] Lambda_12 4 phan tu dau: Lambda_12: 4 phan tu dau = [ce89, 9f12, 28f6, 028d]
+  [khop] Lambda_12 checksum Base58: 2euFMndaBpoKsUhbZo8ZhfMAbmBoC8XBST9ZbzNJ7mxN
+  [khop] Lambda_12' 4 phan tu dau: Lambda_12': 4 phan tu dau = [9ca8, d45c, 0fc8, d910]
+  [khop] Lambda_12' checksum Base58: 7wZcFZaDV4zXeqfi5CGmHnzPvWLDrbJj2MPPhygGuN2g
+  [khop] SHA-256 cua 2.048 byte Lambda_10: SHA-256 cua 2048 byte Lambda_10 = e761e86a93a5c266db9b99ffedb940b347b1596e1a2214b5c8640a08ef5c6832
+  [khop] Lambda_10 checksum hex: checksum = 04eaf499893a70ffd89b31087ef8aceec6abdd794527d7c53746bcd3e621dab5
+  [khop] SHA-256 cua 2.048 byte Lambda_11: SHA-256 cua 2048 byte Lambda_11 = 00fa1d6e99eb0fde918ae8e9c6905eaf609568e592a5101410396aab34b34db0
+  [khop] Lambda_11 checksum hex: checksum = 0f922a78ea7efa5b8089643fb0fe74e27b26bd9ab13f099436836f9d44d6724c
+  [khop] SHA-256 cua 2.048 byte Lambda_12: SHA-256 cua 2048 byte Lambda_12 = 589a68f60d04a2d863ebec5b28769431564983a7c3be8d37fb5d1b24f3e541ea
+  [khop] Lambda_12 checksum hex: checksum = 189140dc84b4fefc80d3555d39c8930f047b3903202f6d903543184e0afa591b
+  [khop] bam bank slot 10, buoc 1: buoc 1: SHA-256(72 byte) = 355e92ed37ee0a93b628d683a7561f3076a5761fc0d20e2272c76e070e320d04
+  [khop] bam bank slot 10, buoc 2: [2080 byte] = 2d22d63bea42c0908ead215250b7b0a8bd140f27ff2843c5c66d2b328ea92903
+  [khop] bam bank slot 10, Base58: bam bank Base58 = 43CA4kaCJ3AanFw1Es26YtWv4Mfihss7NgokYgTnYjJS
+  [khop] bam bank slot 11, buoc 1: buoc 1: SHA-256(72 byte) = d27dfc0f692669997ce6bf324fa0a411914118d1603390978445cbce3013fc27
+  [khop] bam bank slot 11, buoc 2: [2080 byte] = 1e65fae544962a849c979e12bcdf0b0aa531b669ef9bdd8a21a8d42216ff2bd2
+  [khop] bam bank slot 11, Base58: bam bank Base58 = 33fRWgP5iFdKD5gx6Cvpk1tH2di9WS6EvyBTZDWyHrSd
+  [khop] bam bank slot 12, buoc 1: buoc 1: SHA-256(72 byte) = 6523cf7941d8de9b9afad7b43b5ea46ac8f63623329b2b2c04f8e60d54825f52
+  [khop] bam bank slot 12, buoc 2: [2080 byte] = 646b3bab4e8001efb1411ecd46cef8e982ee870612a19a1c427c1b77feca2613
+  [khop] bam bank slot 12, Base58: bam bank Base58 = 7kzcDpLLcgnSE7y33bVfEEKEH3yFjVA9Udjcrgq52B5U
+  [khop] ten tep ban chup day du (build_full_snapshot_archive_path): snapshot-12-2euFMndaBpoKsUhbZo8ZhfMAbmBoC8XBST9ZbzNJ7mxN.tar.zst
+## ban_ghi.txt
+  [khop] calculate_stored_size(0): 0 byte du lieu -> 136 + 0 = 136 -> 136 byte (0 byte dem
+  [khop] calculate_stored_size(165): 165 byte du lieu -> 136 + 165 = 301 -> 304 byte (3 byte dem
+  [khop] calculate_stored_size(82): 82 byte du lieu -> 136 + 82 = 218 -> 224 byte (6 byte dem
+  [khop] calculate_stored_size(200): 200 byte du lieu -> 136 + 200 = 336 -> 336 byte (0 byte dem
+  [khop] calculate_stored_size(1000): 1000 byte du lieu -> 136 + 1000 = 1136 -> 1.136 byte (0 byte dem
+  [khop] calculate_stored_size(10485760): 10485760 byte du lieu -> 136 + 10485760 = 10485896 -> 10.485.896 byte (0 byte dem
+  [khop] SHA-256 cua tep AppendVec that chua A, B, C: SHA-256 cua tep = 30249f5931ca49293b7c7c8914e38baa24ead03179dbbfdb570132060134828b
+  [khop] offset cua A trong tep that: A: offset tep 0, offset logic 0 (= 0 / 8), kich thuoc luu 136
+  [khop] offset cua B trong tep that: B: offset tep 136, offset logic 17 (= 136 / 8), kich thuoc luu 304
+  [khop] offset cua C trong tep that: C: offset tep 440, offset logic 55 (= 440 / 8), kich thuoc luu 224
+  [khop] len() cua tep: = 664 byte
+  [khop] MAX_OFFSET: offset logic toi da = 2^31 - 1 = 2.147.483.647; x 8 = offset tep 17.179.869.176
+  [khop] MAXIMUM_APPEND_VEC_FILE_SIZE: 17.179.869.184 byte = 16 GiB
+  [khop] offset logic lon nhat cua tep 1 GiB: offset logic 134.217.711
+## hang_so.txt
+  [khop] STORE_META_OVERHEAD: STORE_META_OVERHEAD = 136 
+  [khop] MAXIMUM_APPEND_VEC_FILE_SIZE: MAXIMUM_APPEND_VEC_FILE_SIZE = 17.179.869.184 
+  [khop] MAX_OFFSET: MAX_OFFSET = 2.147.483.647 
+  [khop] size_of AccountInfo: size_of::<AccountInfo> = 8 
+  [khop] size_of AccountMapEntry (do tren muc that): size_of::<AccountMapEntry<AccountInfo>> = 48 
+  [khop] BINS_DEFAULT: BINS_DEFAULT = 8.192 
+  [khop] DEFAULT_ACCOUNTS_SHRINK_RATIO: DEFAULT_ACCOUNTS_SHRINK_RATIO = 0.8 
+  [khop] LtHash::NUM_ELEMENTS: = 1.024 
+## thu_nho.txt
+  [khop] day ti le (debug! cua select_candidates_by_total_usage): day ti le S / T: 0.5500 -> 0.7857 -> 0.9706
+  [khop] tep duoc thu nho va tep hoan: chon: ['tep 1', 'tep 2']; hoan: []
+  [khop] byte thu hoi va byte con lai (don vi 136 byte): = 130; byte con tren dia sau thu nho = 10 + 60 + 100 = 170
+  [khop] nguong ancient, max_root 480893299, do lech Some(100000) (cong thuc chep tu ma): oldest_non_ancient = 480.561.300
+  [khop] nguong ancient, max_root 480893299, do lech None (cong thuc chep tu ma): oldest_non_ancient = 480.461.300
+  [khop] nguong ancient, max_root 100000, do lech Some(100000) (cong thuc chep tu ma): oldest_non_ancient = 0
+## mo_phong_kho.txt
+  [khop] tep sau flush slot 10: tep 10.0: luu 664 byte, song 3 ban ghi / 664 byte
+  [khop] load A nhin tu nhanh 12: A nhin tu nhanh 12: 3000000000 lamport, 0 byte (slot 12)
+  [khop] load A nhin tu nhanh 12': A nhin tu nhanh 12': 4000000000 lamport, 0 byte (slot 11)
+  [khop] load B nhin tu nhanh 12': B nhin tu nhanh 12': 2039280 lamport, 165 byte, byte dau ee (slot 12)
+  [khop] load C nhin tu nhanh 12': C nhin tu nhanh 12': 1461600 lamport, 82 byte, byte dau 00 (slot 10)
+  [khop] load B nhin tu nhanh 12: B nhin tu nhanh 12: 2039280 lamport, 165 byte, byte dau ff (slot 11)
+  [khop] load C nhin tu nhanh 12 (None): C nhin tu nhanh 12: khong co
+  [khop] tep sau flush co don: tep 11.1: luu 304 byte, song 1 ban ghi / 304 byte
+  [khop] tep sau flush co don: tep 12.2: luu 272 byte, song 2 ban ghi / 272 byte
+  [khop] slot list sau flush co don: slot list A: [ ... (12, tep 2, offset logic 
+  [khop] slot list sau flush co don: slot list B: [ ... (11, tep 1, offset logic 
+  [khop] slot list sau flush co don: slot list C: khong co muc chi muc
+  [khop] alive_bytes_after_shrink tep 12, chua co ban chup day du: alive_bytes_after_shrink cua tep 12 = 136 khi chua co ban chup day du
+  [khop] ung vien thu nho sau flush co don: ung vien thu nho: [12]; uncleaned_pubkeys: rong
+  [khop] alive_bytes_after_shrink tep 12, latest_full_snapshot_slot = 10: tep 12: song 272 byte, alive_bytes_after_shrink = 272
+  [khop] tep sau flush khong don: tep 10.0: luu 664 byte, song 3 ban ghi / 664 byte
+  [khop] tep sau flush khong don: tep 11.1: luu 440 byte, song 2 ban ghi / 440 byte
+  [khop] tep sau flush khong don: tep 12.2: luu 272 byte, song 2 ban ghi / 272 byte
+  [khop] slot list sau flush khong don: slot list A: [ ... (10, tep 0, offset logic  ... (11, tep 1, offset logic  ... (12, tep 2, offset logic 
+  [khop] slot list sau flush khong don: slot list B: [ ... (10, tep 0, offset logic  ... (11, tep 1, offset logic 
+  [khop] slot list sau flush khong don: slot list C: [ ... (10, tep 0, offset logic  ... (12, tep 2, offset logic 
+  [khop] tong byte luu sau flush khong don: tong byte luu = 1376 
+## Tong ket
+khop: 106/106 gia tri
+tep Python thieu: []

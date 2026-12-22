@@ -1,0 +1,43 @@
+# Lich lam phat: TINH TAY, kiem bang Python (f64 nhu ma). So o muc 3 la so MINH HOA, khong phai so cua mang chinh.
+# quy tac: sdk:inflation/src/lib.rs:34, sdk:inflation/src/lib.rs:35, sdk:inflation/src/lib.rs:36, sdk:inflation/src/lib.rs:86 (phan quy = 0), agave:runtime/src/bank.rs:3210-3213, agave:runtime/src/slot_params.rs:173
+
+## 1. rate(t) = max(0,08 x 0,85^t, 0,015)
+  t =     0: 8.0000%
+  t =     1: 6.8000%
+  t =     2: 5.7800%
+  t =     3: 4.9130%
+  t =     4: 4.1760%
+  t =     5: 3.5496%
+  t =   5.9: 3.0666%
+  t =     6: 3.0172%
+  t =     8: 2.1799%
+  t =    10: 1.5750%
+  t =  10.3: 1.5000%
+  t =    11: 1.5000%
+  t =    15: 1.5000%
+  cham 1,5% tai t = ln(0,015/0,08) / ln(0,85) = 10.3002 nam
+  Inflation::default con phan quy 0.05 trong 7.0 nam; Inflation::full dat phan quy = 0, nen validator(t) = total(t)
+
+## 2. Do dai epoch tinh theo nam
+  slot 400 ms: slots_per_year = 78892314.984; d = 432000 / slots_per_year = 0.00547582 nam = 2.00 ngay; slots_per_year x 400 ms = 365.242199 ngay
+  slot 350 ms: slots_per_year = 90162645.696; d = 432000 / slots_per_year = 0.00479134 nam = 1.75 ngay; slots_per_year x 350 ms = 365.242199 ngay
+  slot 300 ms: slots_per_year = 105189753.312; d = 432000 / slots_per_year = 0.00410686 nam = 1.50 ngay; slots_per_year x 300 ms = 365.242199 ngay
+  slot 250 ms: slots_per_year = 126227703.974; d = 432000 / slots_per_year = 0.00342239 nam = 1.25 ngay; slots_per_year x 250 ms = 365.242199 ngay
+  slot 200 ms: slots_per_year = 157784629.968; d = 432000 / slots_per_year = 0.00273791 nam = 1.00 ngay; slots_per_year x 200 ms = 365.242199 ngay
+  d (200 ms) = 0.0027379092633269355; 1 / d = 365.242199 epoch moi nam; d x 365,25 = 1.000021 ngay
+  he qua SIMD-0525: slots_per_year gap doi so voi 400 ms, nen ngan sach moi epoch giam mot nua, lam phat theo nam khong doi
+
+## 3. Ngan sach epoch I = floor(rate x cung x d): vi du MINH HOA (cung 600 trieu SOL, t = 5,9)
+  rate(5,9) = 0.03066631897782409 = 3.0666%
+  I = floor(0.03066631897782409 x 600000000000000000 x 0.0027379092633269355) = 50.376.959.280.913 lamport = 50,376.959 SOL
+  mot nam: I / d = 18,399,791 SOL = 3.0666% cung
+  neu lam tron rate ve 3,0666% truoc khi nhan (cach cua ban khao sat luot dau): I = 50.376.435.281.510 lamport
+  cong thuc lai kep cua SIMD-0326 ((1 + rate)^d - 1) x cung = 49.622.010.535.133 lamport; nho hon cach tuyen tinh cua ma 754.948.745.780 lamport (1.499%)
+
+## 4. Bai tap 2: taper 0,30 cua SIMD-0550 (cong chua bat)
+  (a) ap dung tu t = 0 (cong thuc cua nhanh f64 sau khi doi truong taper): 0,08 x 0,70^t cham 1,5% tai t = ln(0,015/0,08) / ln(0,70) = 4.6933 nam (so voi 10.3002 nam o taper 0,15)
+  (b) neo tai luc kich hoat (nhanh so nguyen, bank.rs:3167-3178), gia dinh kich hoat o t0 = 5.083: rate(t0) = 3.5021%; cham 1,5% tai t0 + ln(0,015/rate(t0)) / ln(0,70) = 7.4602 nam
+      tuc som hon 2.840 nam so voi lich hien nay
+  (c) theo cach (a), ngay luc kich hoat o t0 ti le nhay tu 3.5021% xuong 1.5000%
+
+da ghi ket-qua/lam_phat.csv: 151 dong, t = 0..15 buoc 0,1; cot rate, rate_taper30 (cach a), rate_taper30_neo (cach b), don vi %

@@ -1,0 +1,50 @@
+# MO PHONG CUA SACH (Python), khong phai so do tren mang va khong chay ma Agave.
+# Quy tac chep tu: agave:votor/src/consensus_pool.rs:296-338 (thu tu: cong phieu -> thu dung chung chi ->
+# SafeToNotar/SafeToSkip -> chen chung chi), consensus_pool/vote_pool.rs:41-145 (thu tu thu chung chi),
+# consensus_pool/slot_stake_counters.rs:116-160 (Dinh nghia 16), bls-sigverify/src/vote_pool.rs:44-153.
+# Vi du: A=30, B=25, C=20, D=15, E=10 (rank 0-4), W = 100; khoi cha p o slot 7; b, b' o slot 8.
+# Moi phieu den moi pool cung luc va theo dung thu tu ghi; khong co do tre mang (vet co do tre: votor_nut.py).
+
+## Kich ban 2: E ngung chay; D het gio truoc khi nhan khoi nen bo Skip(8); A, B, C notarize b
+ 1. D bo Skip(8)   [Timeout(8) tai D]
+ 2. A bo Notarize(b)
+ 3. B bo Notarize(b)
+      pool D: SafeToNotar(b)   (notar(b) = 55, skip = 15: (i) 55 >= 40)
+ 4. D bo NotarizeFallback(b)   [D xu ly SafeToNotar(b)]
+      CHUNG CHI NotarizeFallback(b): co phan 70 >= 60, nguoi ky AB + du phong D, base3, bitmap [01 04 00 3a]   (pool ABCD)
+      su kien: BlockNotarFallback(b)
+ 5. C bo Notarize(b)
+      CHUNG CHI Notarize(b): co phan 75 >= 60, nguoi ky ABC, base2, bitmap [00 03 00 07]   (pool ABCD)
+      su kien: BlockNotarized(b)
+ 6. A bo Finalize(8)   [try_final]
+ 7. B bo Finalize(8)   [try_final]
+ 8. C bo Finalize(8)   [try_final]
+      CHUNG CHI Finalize(8): co phan 75 >= 60, nguoi ky ABC, base2, bitmap [00 03 00 07]   (pool ABCD)
+      su kien: Finalized(b, cham)
+chung chi theo thu tu dung:
+  NotarizeFallback(b): co phan 70 >= 60, nguoi ky AB + du phong D, base3, bitmap [01 04 00 3a]
+  Notarize(b): co phan 75 >= 60, nguoi ky ABC, base2, bitmap [00 03 00 07]
+  Finalize(8): co phan 75 >= 60, nguoi ky ABC, base2, bitmap [00 03 00 07]
+slot chot cao nhat: 8 (cham)
+bo dem vong mot cua slot 8: notar(b) = 75; skip(8) = 15
+
+A, B, C khong nhan SafeToSkip: skip + tong notar - notar lon nhat = 15 + 75 - 75 = 15 < 40.
+D da bo Skip(8) va NotarizeFallback(b) nen bad_window(8) dung: D khong bo Finalize(8).
+KET QUA: D nhan SafeToNotar(b) ngay khi notar(b) = 55 >= 40 (sau phieu cua B, truoc phieu cua C); khoi b duoc
+         chot cham nho A, B, C (Notarize 75, Finalize 75). Chung chi NotarizeFallback(b) (70) xuat hien truoc
+         Notarize(b) vi phieu du phong cua D den truoc phieu cua C.
+
+## Kich ban 2': nhu tren nhung phieu cua C den truoc phieu du phong cua D
+ 1. D bo Skip(8)
+ 2. A bo Notarize(b)
+ 3. B bo Notarize(b)
+      pool D: SafeToNotar(b)   (notar(b) = 55, skip = 15: (i) 55 >= 40)
+ 4. C bo Notarize(b)
+      CHUNG CHI Notarize(b): co phan 75 >= 60, nguoi ky ABC, base2, bitmap [00 03 00 07]   (pool ABCD)
+      su kien: BlockNotarized(b)
+ 5. D bo NotarizeFallback(b)
+chung chi theo thu tu dung:
+  Notarize(b): co phan 75 >= 60, nguoi ky ABC, base2, bitmap [00 03 00 07]
+slot chot cao nhat: khong co
+bo dem vong mot cua slot 8: notar(b) = 75; skip(8) = 15
+KET QUA: khi Notarize(b) da co, phieu NotarizeFallback(b) khong sinh chung chi moi (vote_pool.rs:79-87).

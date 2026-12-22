@@ -1,0 +1,40 @@
+# MO PHONG CUA SACH (Python), khong phai so do tren mang va khong chay ma Agave. Thoi gian la thoi gian mo phong.
+# Quy tac: Thuat toan 1-2 cua sach trang Alpenglow v1.1 theo cai dat Agave v4.5.0:
+#   agave:votor/src/event_handler.rs:277-589, 768-915, 954-1017; timer_manager/timers.rs:19-160;
+#   consensus_pool_service.rs:269-544; voting_service.rs:187-404; Pool: xem pool.py va parent_ready.py.
+# Vi du: A=30, B=25, C=20, D=15, E=10 (W = 100); goc va khoi cha p o slot 7; cua so slot 8-11;
+# ParentReady{8, p} tai T = 0 o moi nut; DELTA_TIMEOUT = 400 ms, delta_block = delta_first_fec_set = 200 ms.
+# Don gian hoa: thoi gian xu ly = 0; do tre mang giua hai nut la hang so; moi thong diep toi pool la mot lan lap
+# cua vong pool; phat hien dung yen dung 10.000 ms sau lan chot cuoi (ma that: cham nhat them 1 s).
+# Cot: thoi diem (ms) | nut | viec [nguyen nhan]
+
+## Vet 1: lanh dao hong. E la lanh dao cua cua so 8-11 va da ngung chay; A, B, C, D chay (90).
+# Do tre mang 50 ms. Lanh dao cua cua so 12-15 la A.
+      0.0  A,B,C,D    ParentReady{8, p}: dat hen gio, delta_timeout = 400.0 ms; Timeout(8..11) tai 600, 800, 1000, 1200 ms
+    600.0  A,B,C,D    bo Skip(8)   [TimeoutCrashedLeader(8)]
+    600.0  A,B,C,D    bo Skip(9)   [TimeoutCrashedLeader(8)]
+    600.0  A,B,C,D    bo Skip(10)   [TimeoutCrashedLeader(8)]
+    600.0  A,B,C,D    bo Skip(11)   [TimeoutCrashedLeader(8)]
+    650.0  A,B,C,D    pool: chung chi Skip(8) (tu dung)
+    650.0  A,B,C,D    pool: chung chi Skip(9) (tu dung)
+    650.0  A,B,C,D    pool: chung chi Skip(10) (tu dung)
+    650.0  A,B,C,D    pool: chung chi Skip(11) (tu dung)
+    650.0  A,B,C,D    ParentReady{12, p}: dat hen gio, delta_timeout = 400.0 ms; Timeout(12..15) tai 1250, 1450, 1650, 1850 ms
+    650.0  A          ProduceWindow{12-15, cha = p} -> kenh leader_window_info   [lanh dao cua cua so]
+
+chung chi (loai, thoi diem dau tien xuat hien, nut dung dau tien, co phan luc dung):
+  Skip(10)                 t =    650.0 ms  nut C  co phan 75
+  Skip(11)                 t =    650.0 ms  nut C  co phan 75
+  Skip(8)                  t =    650.0 ms  nut C  co phan 75
+  Skip(9)                  t =    650.0 ms  nut C  co phan 75
+phieu da bo (loai: cac slot):
+  A: Skip [8, 9, 10, 11]
+  B: Skip [8, 9, 10, 11]
+  C: Skip [8, 9, 10, 11]
+  D: Skip [8, 9, 10, 11]
+  E: khong bo phieu nao (ngung chay)
+goc cuoi cung: A: p, B: p, C: p, D: p
+
+KET QUA: khong co shred nao nen TimeoutCrashedLeader(8) tai 600 ms (= 400 + 200) khien A, B, C, D bo
+         Skip(8..11) cung luc; chung chi Skip(8..11) tai 650 ms (phieu cua minh 30 + hai phieu den dau tien
+         >= 60); ParentReady{12, p} tai 650 ms; A (lanh dao cua so 12) nhan ProduceWindow voi cha p.

@@ -1,0 +1,86 @@
+# Chuoi PoH thu nho (Python mo phong cua sach; chep Poh::hash/record/tick cua Agave v4.5.0)
+hashes_per_tick = 4, ticks_per_slot = 2; LOW_POWER_MODE = u64::MAX (agave:entry/src/poh.rs:9)
+hat giong h0 = SHA-256("solana chuyen sau ch8") = caa1630b91357ae29e2e0c0b94d881d277c6d4397b3cf6f6ff9882b19bf0777a
+mixin m1    = SHA-256("giao dich 1")           = d5ae5e56825e0cdbfe65503f9b0405d89781870e27c771b9e986a7ad958bcc1d
+mixin m2    = SHA-256("giao dich 2")           = c3b9c2853f38657e92af31d289be5670eb92e4a3758d9b4095d8f62df4d2aa5a
+
+## 1. Mot slot co mot lan ghi (ghi m1 sau 1 bam)
+tung gia tri bam (h_i la gia tri sau phep bam thu i cua slot):
+  h1 = H(h0)               = c1d8cf8ab421f2b5c91570744aac21ea00644514c18382adbf8c491851714b70
+  h2 = H(h1 || m1)         = 531cc11524b81aaef33705658c516b55b5f3ac26b9a68ad935d9c68240f97b2d
+  h3 = H(h2)               = 8b13ad1cd15ef19f504c78ee990bd84560aee81a267ad0a506c3d936d3d5a3e7
+  h4 = H(h3)  [tick]       = 5d3425fe759b53a6cb0009868c81447ffe70699cbee85cbf4690dfc91630acf9
+  h5 = H(h4)               = bc984787b122e432a2d01340821a099fcd77ae4196b343eba680876f4fe10ff8
+  h6 = H(h5)               = 0b0c03bc3b8d3c4fda248924524cb996f63c9940afc15b3f27c407c5e00e61ac
+  h7 = H(h6)               = cfc03961bf6164fe3b94fff4de83ec9408902ce312aab4c5ea3647bc45f4b7ca
+  h8 = H(h7)  [tick]       = 5172d5bc6fda808874adc7dedfe9edc8aa84217519e4ab8dd5b1045e21104f91
+  sau 1 bam: record(gd1) -> entry num_hashes = 2
+  #  num_hashes  loai   hash
+  1           2  gd1    531cc11524b81aaef33705658c516b55b5f3ac26b9a68ad935d9c68240f97b2d
+  2           2  tick   5d3425fe759b53a6cb0009868c81447ffe70699cbee85cbf4690dfc91630acf9
+  3           4  tick   5172d5bc6fda808874adc7dedfe9edc8aa84217519e4ab8dd5b1045e21104f91
+tong num_hashes = 8 = hashes_per_tick x ticks_per_slot; blockhash cua slot = hash cua tick cuoi = 5172d5bc6fda8088..
+
+## 2. Thu tuc Kiem tren chuoi vua sinh
+kiem bam tung entry (next_hash_with_signatures): [True, True, True]
+kiem so bam moi tick (verify_tick_hash_count, hashes_per_tick = 4): True, bo dem con lai 0
+
+## 3. Sua mot byte
+a) lat bit thap cua byte dau trong hash cua entry 1:
+   ket qua tung entry: [False, False, True] -> entry 1 sai (bam tinh lai khac hash ghi trong entry), entry 2 sai (bat dau tu hash da sua), entry 3 dung (chi phu thuoc hash cua entry 2)
+b) lat bit thap cua byte dau trong mixin cua entry 1 (tuc sua chu ky giao dich):
+   ket qua tung entry: [False, True, True] -> chi entry 1 sai
+c) doi num_hashes cua entry 2 tu 2 thanh 1:
+   kiem bam: [True, False, True]; kiem so bam moi tick: False (bo dem tai tick dau = 3, khac 4)
+d) bo entry 2 (tick giua slot):
+   kiem bam: [True, False] -> entry 3 sai vi bam bat dau khong con la hash cua entry 2
+
+## 4. record tra None: con mot bam truoc tick
+sau khi tao: remaining = 4
+hash(100): thuc hien 3 bam (toi da remaining - 1), remaining = 1, tra True
+record(m1) -> None
+tick() -> entry (num_hashes = 4, hash = 5cdd6450d48b1ba0..), remaining = 4
+record(m1) -> entry (num_hashes = 1, hash = 72f88905a06f6d04..), remaining = 3
+so lan ghi toi da giua hai tick = hashes_per_tick - 1 = 3: 4 lan record lien tiep -> [True, True, True, False]
+
+## 5. Bai tap 1: mot slot co hai lan ghi
+a) ghi m1 sau 1 bam, ghi m2 ngay sau do:
+   sau 1 bam: record(gd1) -> entry num_hashes = 2
+   sau 2 bam: record(gd2) -> entry num_hashes = 1
+  #  num_hashes  loai   hash
+  1           2  gd1    531cc11524b81aaef33705658c516b55b5f3ac26b9a68ad935d9c68240f97b2d
+  2           1  gd2    f0ca76f93b0a1d492bd14ca2f80d85077b5b3fc6e2e8a59c23b3ec9540676b53
+  3           1  tick   934d716ced0f24e46e07ecc1cb8358c26db8519a30c0029cc2f598c9d2b8bb47
+  4           4  tick   54e0d90c180bd1e0d44682a9bf5eefed470d494f9668b37a7b8d24788b870103
+   sau entry 2: remaining_hashes_until_tick = 1, moi lan record tiep theo tra None cho toi khi tick
+b) ghi m1 sau 2 bam, ghi m2 ngay sau do (m2 gap truong hop None):
+   sau 2 bam: record(gd1) -> entry num_hashes = 3
+   sau 3 bam: record(gd2) tra None (remaining_hashes_until_tick = 1), phai tick truoc
+   sau 4 bam: record(gd2) -> entry num_hashes = 1
+  #  num_hashes  loai   hash
+  1           3  gd1    89e34acf9e0b8954c7b5cd05f1c032ae692c766925cab2e4701a1a046ca8a6b8
+  2           1  tick   8e78c858b8a911c85998a6b0e7f5e3f0760f14a4c3903a934c5e65244a76914e
+  3           1  gd2    81e98cfadf9e50948c3e3a2733df6538f2f24f50fbc0eac5a4e3347e43c68da6
+  4           3  tick   403580638fce6c48161612340e26786e815dc967ffd14d3211e853328b04a4a5
+   tong num_hashes = 8; kiem bam va kiem so bam moi tick deu dat
+
+## 6. Che do alpentick (sau chuyen doi)
+PohRecorder::enable_alpenglow goi poh.reset(current_hash, None): hashes_per_tick = u64::MAX, moi lan tick() sinh ngay mot tick
+bam bat dau = blockhash cua slot o muc 1 = 5172d5bc6fda808874adc7dedfe9edc8aa84217519e4ab8dd5b1045e21104f91
+  #  num_hashes  loai   hash
+  1           1  gd1    958cdde61594209e343b7e924e384ad9414da38edca8f837522449d59341cbf1
+  2           1  gd2    5fd225588fad88a72c6446b1bdb98da23aa7b40d4c0427b8e74a3fb44c3755c7
+  3           1  tick   aca07f6033239cfcc7117044764764119d4795787d23e339fe9e7fa2b1584211
+ba phep bam: H(b || m1), H(. || m2), H(.) ; khong co bam dem; tong num_hashes = 3
+kiem bam tung entry: [True, True, True]; kiem tick kieu Alpenglow: hop le
+khoi TowerBFT o muc 1 dua vao phep kiem Alpenglow: TooManyTicks
+khoi Alpenglow co them mot bam dem (entry dau num_hashes = 2): InvalidTickHashCount
+khoi Alpenglow khong co giao dich: mot entry (1, H(b)) = dabef331db9b7b9acd11ebc492bcdae82f8d78af5d6955565a8920a73c944bca
+
+## 7. hash_signatures: mixin that cua Agave la goc Merkle cua cac chu ky
+chu ky gia 64 byte: ck_i = SHA-256("chu ky i") || SHA-256("chu ky i, nua sau")
+la_i = H(0x00 || ck_i); nut = H(0x01 || trai || phai); mot la: goc = la
+  mot chu ky  : goc = c3881e70ea086fbcedd49316ae4aef578d7717a39d1ba1b8eb58e7ca9f1ed072
+  hai chu ky  : goc = 80c231dc33f4bf82e87b4f1d484173834ba4e938b06a392523df2535eaf50bde
+  ba chu ky (ck1, ck2, ck1): la le cuoi tang ghep voi chinh no: goc = 66b7951dd76719588a1e36c49b7c7ae88dc4a9d463b03d7e8def377792ec35cc
+  khong chu ky: Hash::default() (32 byte 0)

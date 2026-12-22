@@ -1,0 +1,124 @@
+##### Kich ban 1, nhanh chot cham (tham so vet_votor)
+== diem dung 5, lan 1: ConsensusPool::add_pool_msg (votor/src/consensus_pool.rs:260)
+#0  add_pool_msg  [agave/votor/src/consensus_pool.rs:260]
+#1  votor_thu::nut::Pool::nap  [src/nut.rs:121]
+#2  phieu_ngoai  [src/nut.rs:133]
+#3  votor_thu::mang::Mang::chung_chi_notarize_p  [src/mang.rs:98]
+#4  votor_thu::mang::Mang::mo_dau  [src/mang.rs:79]
+#5  votor_thu::kich_ban::mo_dau  [src/kich_ban.rs:59]
+#6  kich_ban_1  [src/kich_ban.rs:66]
+#7  ch9::main  [examples/ch9/main.rs:29]
+== diem dung 6, lan 1: VotePool::try_produce_cert (votor/src/consensus_pool/vote_pool.rs:48)
+#0  votor_thu::agave::consensus_pool::vote_pool::VotePool::try_produce_cert  [agave/votor/src/consensus_pool/vote_pool.rs:48]
+#1  votor_thu::agave::consensus_pool::vote_pool::VotePool::add_pool_vote  [agave/votor/src/consensus_pool/vote_pool.rs:168]
+#2  add_pool_vote  [agave/votor/src/consensus_pool/vote_pool.rs:237]
+#3  votor_thu::agave::consensus_pool::ConsensusPool::update_vote_pool  [agave/votor/src/consensus_pool.rs:127]
+#4  add_pool_vote  [agave/votor/src/consensus_pool.rs:315]
+#5  add_pool_msg  [agave/votor/src/consensus_pool.rs:266]
+#6  votor_thu::nut::Pool::nap  [src/nut.rs:121]
+#7  phieu_ngoai  [src/nut.rs:133]
+#8  votor_thu::mang::Mang::chung_chi_notarize_p  [src/mang.rs:98]
+#9  votor_thu::mang::Mang::mo_dau  [src/mang.rs:79]
+#10 votor_thu::kich_ban::mo_dau  [src/kich_ban.rs:59]
+#11 kich_ban_1  [src/kich_ban.rs:66]
+#12 ch9::main  [examples/ch9/main.rs:29]
+== diem dung 7, lan 1: ConsensusPool::insert_certificate (consensus_pool.rs:147)
+#0  insert_certificate  [agave/votor/src/consensus_pool.rs:147]
+#1  votor_thu::agave::consensus_pool::ConsensusPool::add_pool_vote::{closure#1}  [agave/votor/src/consensus_pool.rs:331]
+#3  add_pool_vote  [agave/votor/src/consensus_pool.rs:329]
+#4  add_pool_msg  [agave/votor/src/consensus_pool.rs:266]
+#5  votor_thu::nut::Pool::nap  [src/nut.rs:121]
+#6  phieu_ngoai  [src/nut.rs:133]
+#7  votor_thu::mang::Mang::chung_chi_notarize_p  [src/mang.rs:98]
+#8  votor_thu::mang::Mang::mo_dau  [src/mang.rs:79]
+#9  votor_thu::kich_ban::mo_dau  [src/kich_ban.rs:59]
+#10 kich_ban_1  [src/kich_ban.rs:66]
+#11 ch9::main  [examples/ch9/main.rs:29]
+== diem dung 2, lan 1: EventHandler::try_final (event_handler.rs:862)
+#0  try_final  [agave/votor/src/event_handler.rs:862]
+#1  handle_event  [agave/votor/src/event_handler.rs:357]
+#2  event_loop  [agave/votor/src/event_handler.rs:191]
+#3  {closure#0}  [agave/votor/src/event_handler.rs:108]
+== diem dung 1, lan 1: EventHandler::try_notar (votor/src/event_handler.rs:776)
+#0  try_notar  [agave/votor/src/event_handler.rs:776]
+#1  handle_event  [agave/votor/src/event_handler.rs:307]
+#2  event_loop  [agave/votor/src/event_handler.rs:191]
+#3  {closure#0}  [agave/votor/src/event_handler.rs:108]
+== diem dung 3, lan 1: insert_vote_and_create_bls_message (votor/src/voting_utils.rs:293)
+#0  votor_thu::agave::voting_utils::insert_vote_and_create_bls_message  [agave/votor/src/voting_utils.rs:293]
+#1  try_notar  [agave/votor/src/event_handler.rs:802]
+#2  handle_event  [agave/votor/src/event_handler.rs:307]
+#3  event_loop  [agave/votor/src/event_handler.rs:191]
+#4  {closure#0}  [agave/votor/src/event_handler.rs:108]
+== diem dung 4, lan 1: generate_vote_tx, dong ky BLS (voting_utils.rs:228)
+#0  generate_vote_tx  [agave/votor/src/voting_utils.rs:228]
+#1  create_vote_message  [agave/votor/src/voting_utils.rs:246]
+#2  create_and_send_own_vote_message  [agave/votor/src/voting_utils.rs:318]
+#3  votor_thu::agave::voting_utils::insert_vote_and_create_bls_message  [agave/votor/src/voting_utils.rs:296]
+#4  try_notar  [agave/votor/src/event_handler.rs:802]
+#5  handle_event  [agave/votor/src/event_handler.rs:307]
+#6  event_loop  [agave/votor/src/event_handler.rs:191]
+#7  {closure#0}  [agave/votor/src/event_handler.rs:108]
+== diem dung 8, lan 1: root_utils::set_root (votor/src/root_utils.rs:49)
+#0  set_root  [agave/votor/src/root_utils.rs:49]
+#1  check_rootable_blocks_and_bank_hash_mismatches  [agave/votor/src/event_handler.rs:1005]
+#2  handle_event  [agave/votor/src/event_handler.rs:490]
+#3  event_loop  [agave/votor/src/event_handler.rs:191]
+#4  {closure#0}  [agave/votor/src/event_handler.rs:108]
+== so lan dung:
+  diem dung 1 (EventHandler::try_notar): 3 lan
+  diem dung 2 (EventHandler::try_final): 13 lan
+  diem dung 3 (insert_vote_and_create_bls_message): 6 lan
+  diem dung 4 (generate_vote_tx, dong ky BLS): 6 lan
+  diem dung 5 (ConsensusPool::add_pool_msg): 100 lan
+  diem dung 6 (VotePool::try_produce_cert): 35 lan
+  diem dung 7 (ConsensusPool::insert_certificate): 17 lan
+  diem dung 8 (root_utils::set_root): 3 lan
+ghi chu: phan mo dau (Pool phu dung chung chi cua p, nam nut nhan chung chi Notarize(p)) cung di qua cac diem dung:
+         try_notar 3 = 3 su kien Block (A, B, C); try_final 13 = 3 (goi tu try_notar) + 5 (BlockNotarized(p)) + 5 (BlockNotarized(b));
+         6 phieu (3 Notarize, 3 Finalize) -> 6 lan insert_vote_and_create_bls_message va 6 lan ky BLS;
+         try_produce_cert 35 = 5 (Pool phu) + 6 phieu x 5 Pool; insert_certificate 17 = 2 (Pool phu: Notarize(p), FinalizeFast(p))
+         + 5 (Notarize(p)) + 5 (Notarize(b)) + 5 (Finalize(8)); add_pool_msg 100 = 5 + 25 (chung chi cua p: 5 lan nhan dau, 20 lan phat lai)
+         + 30 (phieu) + 20 + 20 (moi Pool tu dung chung chi va phat cho 4 nut con lai); set_root 3 = A, B, C (nut da bo phieu cho slot 8).
+
+##### Phan 2: kiem thu co san event_handler::tests::test_received_block_event_and_parent_ready_event (agave/votor/src/event_handler.rs:1655)
+== diem dung 1, lan 1: EventHandler::try_notar (votor/src/event_handler.rs:776)
+#0  try_notar  [agave/votor/src/event_handler.rs:776]
+#1  handle_event  [agave/votor/src/event_handler.rs:307]
+#2  send_block_event  [agave/votor/src/event_handler.rs:1332]
+#3  kiem_thu_agave::agave::event_handler::tests::EventHandlerTestContext::create_block_and_send_block_event  [agave/votor/src/event_handler.rs:1486]
+#4  test_received_block_event_and_parent_ready_event  [agave/votor/src/event_handler.rs:1672]
+#5  kiem_thu_agave::agave::event_handler::tests::test_received_block_event_and_parent_ready_event::{closure#0}  [agave/votor/src/event_handler.rs:1655]
+== diem dung 3, lan 1: insert_vote_and_create_bls_message (votor/src/voting_utils.rs:293)
+#0  kiem_thu_agave::agave::voting_utils::insert_vote_and_create_bls_message  [agave/votor/src/voting_utils.rs:293]
+#1  try_notar  [agave/votor/src/event_handler.rs:802]
+#2  handle_event  [agave/votor/src/event_handler.rs:307]
+#3  send_block_event  [agave/votor/src/event_handler.rs:1332]
+#4  kiem_thu_agave::agave::event_handler::tests::EventHandlerTestContext::create_block_and_send_block_event  [agave/votor/src/event_handler.rs:1486]
+#5  test_received_block_event_and_parent_ready_event  [agave/votor/src/event_handler.rs:1672]
+#6  kiem_thu_agave::agave::event_handler::tests::test_received_block_event_and_parent_ready_event::{closure#0}  [agave/votor/src/event_handler.rs:1655]
+== diem dung 4, lan 1: generate_vote_tx, dong ky BLS (voting_utils.rs:228)
+#0  generate_vote_tx  [agave/votor/src/voting_utils.rs:228]
+#1  create_vote_message  [agave/votor/src/voting_utils.rs:246]
+#2  create_and_send_own_vote_message  [agave/votor/src/voting_utils.rs:318]
+#3  kiem_thu_agave::agave::voting_utils::insert_vote_and_create_bls_message  [agave/votor/src/voting_utils.rs:296]
+#4  try_notar  [agave/votor/src/event_handler.rs:802]
+#5  handle_event  [agave/votor/src/event_handler.rs:307]
+#6  send_block_event  [agave/votor/src/event_handler.rs:1332]
+#7  kiem_thu_agave::agave::event_handler::tests::EventHandlerTestContext::create_block_and_send_block_event  [agave/votor/src/event_handler.rs:1486]
+#8  test_received_block_event_and_parent_ready_event  [agave/votor/src/event_handler.rs:1672]
+#9  kiem_thu_agave::agave::event_handler::tests::test_received_block_event_and_parent_ready_event::{closure#0}  [agave/votor/src/event_handler.rs:1655]
+== diem dung 2, lan 1: EventHandler::try_final (event_handler.rs:862)
+#0  try_final  [agave/votor/src/event_handler.rs:862]
+#1  try_notar  [agave/votor/src/event_handler.rs:816]
+#2  handle_event  [agave/votor/src/event_handler.rs:307]
+#3  send_block_event  [agave/votor/src/event_handler.rs:1332]
+#4  kiem_thu_agave::agave::event_handler::tests::EventHandlerTestContext::create_block_and_send_block_event  [agave/votor/src/event_handler.rs:1486]
+#5  test_received_block_event_and_parent_ready_event  [agave/votor/src/event_handler.rs:1672]
+#6  kiem_thu_agave::agave::event_handler::tests::test_received_block_event_and_parent_ready_event::{closure#0}  [agave/votor/src/event_handler.rs:1655]
+== so lan dung:
+  diem dung 1 (EventHandler::try_notar): 7 lan
+  diem dung 2 (EventHandler::try_final): 3 lan
+  diem dung 3 (insert_vote_and_create_bls_message): 3 lan
+  diem dung 4 (generate_vote_tx, dong ky BLS): 3 lan
+ghi chu: trong kiem thu, handle_event duoc goi thang tu luong kiem thu (khong qua event_loop).

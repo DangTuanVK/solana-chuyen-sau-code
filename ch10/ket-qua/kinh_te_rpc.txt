@@ -1,0 +1,65 @@
+# SO DO tu RPC cong khai cua mang chinh (chi doc), khong phai mo phong. Mot diem RPC, mot thoi diem.
+# nguon: https://api.mainnet-beta.solana.com; slot 484636002; epoch 1121 (slot thu 364.002 trong 432.000); lay tu 22/12/2026 14:42:42 UTC den 22/12/2026 14:43:24 UTC
+# phien ban nut RPC: 4.5.1; quy tac lam phat: agave:runtime/src/bank.rs:3037-3122, :3187-3214; sdk:inflation/src/lib.rs:81-107
+
+## 1. Lam phat
+  getInflationGovernor: {'foundation': 0.0, 'foundationTerm': 0.0, 'initial': 0.08, 'taper': 0.15, 'terminal': 0.015}
+  getInflationRate: {'epoch': 1121, 'foundation': 0.0, 'total': 0.03502123278118598, 'validator': 0.03502123278118598}
+  moc bat dau lam phat (tinh tu ma va slot kich hoat cong full_inflation 64.800.004): slot 64.368.000 (slot dau epoch 149)
+    doan slot 400 ms: [64.368.000; 440.640.000) = 376.272.000 slot = 4.769438 nam
+    doan slot 350 ms: [440.640.000; 442.368.000) = 1.728.000 slot = 0.019165 nam
+    doan slot 300 ms: [442.368.000; 447.984.000) = 5.616.000 slot = 0.053389 nam
+    doan slot 250 ms: [447.984.000; 454.896.000) = 6.912.000 slot = 0.054758 nam
+    doan slot 200 ms: [454.896.000; 484.272.000) = 29.376.000 slot = 0.186178 nam
+  t (nam ke tu moc, tinh theo so slot) o dau epoch 1121 = 5.082928547366628
+  ti le tinh lai = 0,08 x 0,85^t = 0.03502123278118598; RPC tra 0.03502123278118598: TRUNG tung bit
+  t khi ti le cham 1,5%: ln(0,015/0,08)/ln(0,85) = 10.3002 nam; con 5.217 nam tinh theo slot (~ 1906 epoch 200 ms)
+
+## 2. Cung va ngan sach epoch
+  getSupply (slot 484.636.035): total 639.676.766.147.916.193 lamport (= 639,676,766 SOL); circulating 595,967,924 SOL; nonCirculating 43,708,842 SOL
+  I cua epoch 1121 ghi tren chuoi (vote_reward_account.current): 61.335.464.906.331 lamport (= 61,335.465 SOL)
+  I tinh lai tu cung HIEN TAI: floor(0.03502123278118598 x 639676766147916193 x 0.0027379092633269355) = 61.335.379.628.415 lamport; lech -85.277.916 lamport (-1.39 phan trieu)
+  cung suy nguoc tu I: 639,677,655.525 SOL; cung hien tai - cung suy nguoc = -889.377 SOL (ma dung cung cuoi epoch truoc cong thuong sap duc; tu dau epoch den nay cung giam do VAT va phi bi dot)
+  I / cung = 0.009589% moi epoch; x 365.2422 epoch moi nam = 3.5021% moi nam
+  I cua epoch 1120: 61.356.967.890.212 lamport; I giam 21.502.983.881 lamport sau mot epoch
+
+## 3. Tai khoan vote va co phan
+  getVoteAccounts: 640 current, 48 delinquent; activatedStake (co phan hieu dung cua epoch 1121): current 413,479,936 SOL, delinquent 152,301 SOL
+  tai khoan PDA co phan cua epoch 1120: 648 tai khoan vote qua loc VAT, tong W = 413,312,322 SOL = 64.61% cung
+    so tai khoan vote lon nhat nam qua 1/3 co phan: 18
+    so tai khoan vote lon nhat nam qua 20% co phan: 8
+    so tai khoan vote lon nhat nam qua 40% co phan: 25
+    so tai khoan vote lon nhat nam qua 60% co phan: 58
+    so tai khoan vote lon nhat nam qua 80% co phan: 130
+    lon nhat 4.039%; trung vi 161,797 SOL; nho nhat khac 0 1.000 SOL
+  hoa hong lam phat (bps) cua cac tai khoan vote trong PDA: 0: 206 tk, 30.1% co phan; 1-500: 313 tk, 25.1% co phan; 501-1000: 56 tk, 20.7% co phan; 1001-9999: 7 tk, 0.3% co phan; 10000: 66 tk, 23.8% co phan
+  hoa hong trung binh theo co phan: 2676.2 bps
+
+## 4. Ti le slot lanh dao so voi ti le co phan, 10 nut lon nhat, epoch 1121
+  co phan: epoch 1120 (PDA), cong theo identity; so slot: getLeaderSchedule loc theo identity
+  identity     co phan %    slot   slot %   ky vong lech/sigma
+  AgasPtDaFp       4.039   17016    3.939     17448      -1.67
+  HEL1USMZKA       3.942   16736    3.874     17031      -1.15
+  DRpbCBMxVn       2.681   12128    2.807     11581       2.57
+  7jtWrBuj9k       2.522   10836    2.508     10897      -0.29
+  E1r4Psq84t       2.416   10520    2.435     10439       0.40
+  E8fRwe9kbk       2.229    9604    2.223      9631      -0.14
+  JUPiTERkf9       2.167    9544    2.209      9361       0.96
+  EvnRmnMrd6       1.951    8560    1.981      8430       0.71
+  Awes4Tr6TX       1.678    7000    1.620      7249      -1.47
+  5pPRHniefF       1.586    6872    1.591      6850       0.13
+  moi so slot chia het cho 4: True; do lech chuan cua so slot = 4 x sqrt(108000 p (1 - p))
+
+## 5. San xuat khoi trong epoch 1121 (getBlockProduction, slot 484.272.000..484.636.189)
+  623 identity co slot lanh dao; 364.190 slot lanh dao, 364.071 khoi; slot khong co khoi: 119 (0.033%)
+
+## 6. Bai toan 2, phan mang chinh: muc co phan hoa von voi VAT (I = 61,335.465 SOL, W = 413,312,322 SOL, VAT = 0.8 SOL)
+  thu nhap ky vong cua mot tai khoan vote co co phan sigma, bo phieu du va lam lanh dao dung ti le (moi chung chi thuong day du):
+     earned ~ I x sigma / W moi epoch (mot nua tu phieu, mot nua tu phan lanh dao); trinh xac thuc giu c x earned (hoa hong c)
+     hoa von khi c x I x sigma / W = VAT  =>  sigma = VAT x W / (c x I)
+     c = 10000 bps: sigma hoa von =        5,391 SOL (0.00130% co phan)
+     c =  1000 bps: sigma hoa von =       53,908 SOL (0.01304% co phan)
+     c =   700 bps: sigma hoa von =       77,012 SOL (0.01863% co phan)
+     c =   500 bps: sigma hoa von =      107,817 SOL (0.02609% co phan)
+  so tai khoan vote trong PDA co I x sigma / W < VAT (khong hoa von ngay ca khi giu toan bo thuong): 26/648
+  VAT cua 648 tai khoan moi epoch: 518.4 SOL = 0.845% ngan sach I

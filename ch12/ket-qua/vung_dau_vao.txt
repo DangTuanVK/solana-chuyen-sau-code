@@ -1,0 +1,71 @@
+# Vung dau vao (ABI v1) va duong nhanh cua p-token: TINH TAY kiem bang Python (khong goi mang, khong chay may ao).
+# nguon: agave:program-runtime/src/serialization.rs:510-631; sdk:program-entrypoint/src/lib.rs:397-501;
+#        token:pinocchio/program/src/entrypoint.rs:41-98, 116-211; SIMD-0449, SIMD-0321.
+## 1. Cong thuc: tai khoan ke tiep = lam tron 8 (hien tai + 88 + du lieu + 10.240) + 8
+ACCOUNT1_HEADER_OFFSET | tinh 0x0008 = 8 | ma 0x0008 [token:pinocchio/program/src/entrypoint.rs:41] | khop | sau 8 byte so tai khoan
+ACCOUNT1_DATA_LEN | tinh 0x0058 = 88 | ma 0x0058 [token:pinocchio/program/src/entrypoint.rs:45] | khop | phan dau thu nhat + 80
+ACCOUNT2_HEADER_OFFSET | tinh 0x2910 = 10.512 | ma 0x2910 [token:pinocchio/program/src/entrypoint.rs:48] | khop | 8 + 88 + 165 + 10.240 = 10.501 -> 10.504 -> + 8
+ACCOUNT2_DATA_LEN | tinh 0x2960 = 10.592 | ma 0x2960 [token:pinocchio/program/src/entrypoint.rs:53] | khop
+IX3_ACCOUNT3_HEADER_OFFSET | tinh 0x5218 = 21.016 | ma 0x5218 [token:pinocchio/program/src/entrypoint.rs:86] | khop | Transfer: hai tai khoan 165 byte dung truoc
+IX3_ACCOUNT3_DATA_LEN | tinh 0x5268 = 21.096 | ma 0x5268 [token:pinocchio/program/src/entrypoint.rs:92] | khop
+IX3_INSTRUCTION_DATA_LEN_OFFSET | tinh 0x7a78 = 31.352 | ma 0x7a78 [token:pinocchio/program/src/entrypoint.rs:98] | khop | Transfer: tai khoan thu ba khong co du lieu
+IX12_ACCOUNT3_HEADER_OFFSET | tinh 0x51c8 = 20.936 | ma 0x51c8 [token:pinocchio/program/src/entrypoint.rs:58] | khop | TransferChecked: sau 165 va 82 byte
+IX12_ACCOUNT3_DATA_LEN | tinh 0x5218 = 21.016 | ma 0x5218 [token:pinocchio/program/src/entrypoint.rs:62] | khop
+IX12_ACCOUNT4_HEADER_OFFSET | tinh 0x7ad0 = 31.440 | ma 0x7ad0 [token:pinocchio/program/src/entrypoint.rs:65] | khop
+IX12_ACCOUNT4_DATA_LEN | tinh 0x7b20 = 31.520 | ma 0x7b20 [token:pinocchio/program/src/entrypoint.rs:71] | khop
+IX12_EXPECTED_INSTRUCTION_DATA_LEN_OFFSET | tinh 0xa330 = 41.776 | ma 0xa330 [token:pinocchio/program/src/entrypoint.rs:77] | khop | TransferChecked: tai khoan thu tu khong co du lieu
+ca 12 hang so cua entrypoint.rs:41-98 khop cong thuc. Chu y: IX12_ACCOUNT3_DATA_LEN va IX3_ACCOUNT3_HEADER_OFFSET cung bang 0x5218 (trung so, khac nghia).
+tung buoc cho ACCOUNT2_HEADER_OFFSET: 8 + 88 = 96 (dau du lieu); 96 + 165 = 261; 261 + 10.240 = 10.501; lam tron len boi 8 = 10504; + 8 (rent_epoch) = 10512 = 0x2910
+tung buoc cho IX12_ACCOUNT3_HEADER_OFFSET: 10.512 + 88 + 82 + 10.240 = 20.922; lam tron = 20928; + 8 = 20936 = 0x51c8
+## 2. Dung vung dau vao cua vi du (D chuyen 30 tu A sang B) va thu dieu kien duong nhanh
+Transfer [A, B, D], du lieu 03 + u64(30):
+  vung dau vao 31.432 byte; phan dau tai khoan o 0x8, 0x2910, 0x5218; do dai du lieu lenh o 0x7a78; du lieu lenh o 0x7a80 (r2 = 0x400007a80); program_id o 0x7a89; mang con tro (SIMD-0449) o 0x7ab0
+  -> duong nhanh Transfer: do dai du lieu lenh doc tai 0x7a78; du lieu trao cho ham xu ly: 1e 00 00 00 00 00 00 00
+TransferChecked [A, mint X, B, D], du lieu 0c + u64(30) + 06:
+  vung dau vao 41.864 byte; phan dau tai khoan o 0x8, 0x2910, 0x51c8, 0x7ad0; do dai du lieu lenh o 0xa330; du lieu lenh o 0xa338 (r2 = 0x40000a338); program_id o 0xa342; mang con tro (SIMD-0449) o 0xa368
+  -> duong nhanh TransferChecked: do dai du lieu lenh doc tai 0xa330; du lieu trao cho ham xu ly: 1e 00 00 00 00 00 00 00 06
+Transfer [A, B, multisig 355 byte] (thieu khoa ky: chi de xem offset):
+  vung dau vao 31.792 byte; phan dau tai khoan o 0x8, 0x2910, 0x5218; do dai du lieu lenh o 0x7be0; du lieu lenh o 0x7be8 (r2 = 0x400007be8); program_id o 0x7bf1; mang con tro (SIMD-0449) o 0x7c18
+  -> duong nhanh Transfer: do dai du lieu lenh doc tai 0x7be0; du lieu trao cho ham xu ly: 1e 00 00 00 00 00 00 00
+Transfer tu chuyen [A, A, D]: tai khoan thu hai la ban trung:
+  vung dau vao 20.936 byte; phan dau tai khoan o 0x8, 0x8, 0x2918; do dai du lieu lenh o 0x5178; du lieu lenh o 0x5180 (r2 = 0x400005180); program_id o 0x5189; mang con tro (SIMD-0449) o 0x51b0
+  -> duong thuong: do dai du lieu hoac byte danh dau cua mot tai khoan khong khop
+Transfer [A, B, multisig, K1] (4 tai khoan):
+  vung dau vao 42.136 byte; phan dau tai khoan o 0x8, 0x2910, 0x5218, 0x7be0; do dai du lieu lenh o 0xa440; du lieu lenh o 0xa448 (r2 = 0x40000a448); program_id o 0xa451; mang con tro (SIMD-0449) o 0xa478
+  -> duong thuong: do dai du lieu hoac byte danh dau cua mot tai khoan khong khop
+Transfer [A, B dai 187 byte, D] (dich khong phai 165 byte):
+  vung dau vao 31.456 byte; phan dau tai khoan o 0x8, 0x2910, 0x5230; do dai du lieu lenh o 0x7a90; du lieu lenh o 0x7a98 (r2 = 0x400007a98); program_id o 0x7aa1; mang con tro (SIMD-0449) o 0x7ac8
+  -> duong thuong: do dai du lieu hoac byte danh dau cua mot tai khoan khong khop
+Approve [A, D, nguoi ban] (so lenh 4):
+  vung dau vao 31.264 byte; phan dau tai khoan o 0x8, 0x2910, 0x5170; do dai du lieu lenh o 0x79d0; du lieu lenh o 0x79d8 (r2 = 0x4000079d8); program_id o 0x79e1; mang con tro (SIMD-0449) o 0x7a08
+  -> duong thuong: do dai du lieu hoac byte danh dau cua mot tai khoan khong khop
+Transfer [A, B, D] voi du lieu chi 5 byte:
+  vung dau vao 31.424 byte; phan dau tai khoan o 0x8, 0x2910, 0x5218; do dai du lieu lenh o 0x7a78; du lieu lenh o 0x7a80 (r2 = 0x400007a80); program_id o 0x7a85; mang con tro (SIMD-0449) o 0x7aa8
+  -> duong thuong: 3 tai khoan dung dang nhung du lieu lenh ngan hon 9 byte hoac byte dau khac 3
+## 3. Vai byte cua vung dau vao Transfer [A, B, D] (offset: gia tri)
+  0x0000: 03 00 00 00 00 00 00 00   so tai khoan = 3
+  0x0008: ff 00 01 00   tai khoan 1: 0xff (khong trung), is_signer 0, is_writable 1, executable 0
+  0x0058: a5 00 00 00 00 00 00 00   do dai du lieu tai khoan 1 = 165 (ACCOUNT1_DATA_LEN)
+  0x00a0: 64 00 00 00 00 00 00 00   amount cua A = 100 (du lieu bat dau o 0x60)
+  0x2908: ff ff ff ff ff ff ff ff   rent_epoch cua tai khoan 1 = u64::MAX
+  0x2910: ff 00 01 00   tai khoan 2 (B)
+  0x2960: a5 00 00 00 00 00 00 00   do dai du lieu tai khoan 2 = 165
+  0x5218: ff 01 00 00   tai khoan 3 (D): is_signer 1
+  0x5268: 00 00 00 00 00 00 00 00   do dai du lieu tai khoan 3 = 0
+  0x7a78: 09 00 00 00 00 00 00 00   do dai du lieu lenh = 9
+  0x7a80: 03 1e 00 00 00 00 00 00 00   du lieu lenh: 03 + u64(30)
+  0x7a89: 06 dd f6 e1   4 byte dau cua program_id (Tokenkeg...)
+  0x7ab0: 08 00 00 00 04 00 00 00   con tro tai khoan 1 = 0x400000008
+  0x7ab8: 10 29 00 00 04 00 00 00   con tro tai khoan 2 = 0x400002910
+  0x7ac0: 18 52 00 00 04 00 00 00   con tro tai khoan 3 = 0x400005218
+  program_id ket thuc o 0x7aa9; dem 7 byte toi boi 8; mang con tro o 0x7ab0; tong 31.432 byte
+## 4. Bai toan co loi giai 1: TransferChecked voi cac tai khoan dai 165, 82, 165 byte
+  phan dau tai khoan: thu 1 o 0x8 (8), thu 2 o 0x2910 (10.512), thu 3 o 0x51c8 (20.936), thu 4 o 0x7ad0 (31.440); do dai du lieu lenh o 0xa330 (41.776) khi tai khoan thu tu khong co du lieu
+  neu tai khoan thu tu la multisig 355 byte: 0xa330 + lam tron 8 (355) = 0xa330 + 360 = 0xa498
+## 5. Kich thuoc vung dau vao theo so tai khoan token 165 byte (moi tai khoan chiem 88 + 165 + 10.240 + 3 + 8 = 10.504 byte)
+  1 tai khoan: du lieu lenh bat dau o offset 10.520
+  3 tai khoan: du lieu lenh bat dau o offset 31.528
+  4 tai khoan: du lieu lenh bat dau o offset 42.032
+  6 tai khoan: du lieu lenh bat dau o offset 63.040
+  16 tai khoan: du lieu lenh bat dau o offset 168.080
+  64 tai khoan: du lieu lenh bat dau o offset 672.272

@@ -1,0 +1,18 @@
+# Chương trình "token giả" của chương 12: nhận mọi lệnh và trả 0 mà không làm gì. Dùng để minh
+# họa lỗi "CPI tới chương trình tùy ý" của bản lỗi bo_cpi của ky-quy. Không dùng thư viện nào.
+[package]
+name = "token-gia"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+
+[workspace]

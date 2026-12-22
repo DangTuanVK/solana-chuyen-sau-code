@@ -1,0 +1,17 @@
+# Máy trạng thái chuyển đổi TowerBFT -> Alpenglow (MigrationStatus) ở cấu hình sản xuất: không bật
+# dev-context-only-utils của agave-votor-messages, nên MIGRATION_SLOT_OFFSET = 5000.
+[package]
+name = "chuyen-doi"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[dependencies]
+agave-feature-set = { path = "../../../../code-solana/agave/feature-set", features = ["agave-unstable-api"] }
+agave-votor-messages = { path = "../../../../code-solana/agave/votor-messages", features = ["agave-unstable-api"] }
+solana-leader-schedule = { path = "../../../../code-solana/agave/leader-schedule", features = ["agave-unstable-api"] }
+solana-bls-signatures = "4.0.2"
+solana-epoch-schedule = "3.4.0"
+solana-hash = "4.7.0"
+solana-sha256-hasher = "3.1.0"

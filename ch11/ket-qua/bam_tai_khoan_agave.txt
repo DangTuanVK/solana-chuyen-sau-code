@@ -1,0 +1,37 @@
+# bam_tai_khoan: AccountsDb::lt_hash_account cua Agave v4.5.0
+## 1. Ba tai khoan A, B, C (slot 10)
+A: pubkey = Bswb3UyeD1pUTaGiE6WvqwFpJZsQSEY1xhJePCDTHdvp (hex a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1)
+   lamports = 5000000000, owner = 11111111111111111111111111111111, data_len = 0, executable = false, rent_epoch = 18446744073709551615
+   dau vao bam: 73 byte = 8 + 0 + 1 + 32 + 32; 16 byte dau = 00f2052a010000000000000000000000
+   lt_hash_account == LtHash::with(BLAKE3(dau vao)): true
+   l(A): 4 phan tu dau = [e1e3, d338, 80b9, 9730]; checksum = 37oeiExJfAFgdqeHoQaVzKZdM9tXXkoxcZp3SCanRCcJ (hex 1f759b32e9d34226213c70ab28e4e4865d3b46df58ad54da8be341ff059e3cfb)
+   32 byte dau cua l(A) = e3e138d3b9803097d86e69a09947a893321cad7f4126443cdb88b9c22791564f
+B: pubkey = D2ZcUbtpG5sKq7XLeB4YnpNnTGSptKCxTddoNeydzJQq (hex b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2)
+   lamports = 2039280, owner = TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA, data_len = 165, executable = false, rent_epoch = 18446744073709551615
+   dau vao bam: 238 byte = 8 + 165 + 1 + 32 + 32; 16 byte dau = f01d1f00000000000001020304050607
+   lt_hash_account == LtHash::with(BLAKE3(dau vao)): true
+   l(B): 4 phan tu dau = [0cd5, 7b26, 03e0, e08d]; checksum = Ghok23BAJT9pGu15BRvX2Ej8ySFJhoFVa54joBuZ1SpL (hex e953632304b5dde5230b816868ccf87b3f43e92837f04699bc36cee7c4898b3d)
+   32 byte dau cua l(B) = d50c267be0038de098825d2a5eba66d566471e9378cab9191ac29ed5fc776b1e
+C: pubkey = EBBduiozK9vBCemy4FcAjhVkby2FLPstxZxxN7jpgxtr (hex c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3)
+   lamports = 1461600, owner = TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA, data_len = 82, executable = false, rent_epoch = 18446744073709551615
+   dau vao bam: 155 byte = 8 + 82 + 1 + 32 + 32; 16 byte dau = 604d16000000000000070e151c232a31
+   lt_hash_account == LtHash::with(BLAKE3(dau vao)): true
+   l(C): 4 phan tu dau = [aac6, bb0a, 8a2a, f8c6]; checksum = CWLDhN8Ppfx6rAhomeFfcn4Uo1cUkGeFww48YZVwyAtY (hex aaf4216a3e8364a5d41978373b25d66bf28159a8b660154998d39aa0c40b2411)
+   32 byte dau cua l(C) = c6aa0abb2a8ac6f8999aa8f530d7de46ffa3db2265a65d75d6af59c7b5078f9e
+L = l(A)+l(B)+l(C): 4 phan tu dau = [997e, 0968, 0ec3, 7083]; checksum = LCRk5MZLJTXZotJeFWgwCWt1mhWHU9nQmVA9PYYa4nY (hex 04eaf499893a70ffd89b31087ef8aceec6abdd794527d7c53746bcd3e621dab5)
+## 2. Tai khoan 0 lamport
+C da dong (lamports = 0, du lieu rong): bang identity: true
+B voi lamports = 0 nhung con 165 byte du lieu: bang identity: true
+ZERO_LAMPORT_ACCOUNT_LT_HASH == LtHash::identity(): true
+## 3. Truong nao vao bam (so voi l(B) goc)
+doi rent_epoch u64::MAX -> 0:        bam doi = false
+doi lamports +1:                     bam doi = true
+doi byte du lieu dau thanh 0xFF:     bam doi = true
+   l(B voi byte dau 0xFF): 4 phan tu dau = [c65d, 08c2, 56f4, ad24]; checksum = 5mHY3g1zvfWRU2F5uYLFsySh84PBvUcHrk9uXy4N1cnt (hex 46c6fff30b6f436163b15d43126e9509812e22ee6915c207d1cb0cc0a652da81)
+doi executable false -> true:        bam doi = true
+doi owner Token -> System:           bam doi = true
+doi pubkey B -> A (cung noi dung):   bam doi = true
+them 1 byte 0 vao cuoi du lieu:      bam doi = true
+## 4. Cap nhat cong don: A 5.000.000.000 -> 4.000.000.000 lamport
+L - l(A cu) + l(A moi): 4 phan tu dau = [9c5d, 5d34, 0203, d916]; checksum = 5T4WZvwu7peoNMmUqUbHx8HEmVZoawJtibaU1jVQYLPY (hex 421bd138c3b2b3164fb7b37d709e91036bc872fb057fa107b0409800ef32af0f)
+bang bam lai tu dau ba tai khoan: true

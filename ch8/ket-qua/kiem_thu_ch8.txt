@@ -1,0 +1,14 @@
+test alpentick_va_verify_ticks ... ok
+test credit_theo_do_tre_1_den_20 ... ok
+test entry_that_va_kiem ... ok
+test hang_so ... ok
+test khoi_genesis_tu_super_oc ... ok
+test nguong_bo_phieu_hai_phan_ba ... ok
+test nguong_doi_nhanh_38 ... ok
+test poh_chuoi_thu_nho ... ok
+test poh_record_tra_none ... ok
+test poh_sua_mot_byte ... ok
+test thap_32_phieu_va_khoa ... ok
+test thap_phieu_1_2_3_4_9 ... ok
+test vi_tu_chuyen_doi_cau_hinh_kiem_thu ... ok
+tong: 13/13 kiem thu dat

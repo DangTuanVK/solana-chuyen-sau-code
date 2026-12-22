@@ -1,0 +1,67 @@
+# nguon: https://api.mainnet-beta.solana.com; slot 484536925; epoch 1121; lay luc 22/12/2026 08:45 UTC
+khoang slot 484536260..484536279 (20 slot, bat dau o slot chia het cho 4); 20 slot co khoi, 0 slot bi bo qua
+gioi han (agave/runtime/src/slot_params.rs:94-119, 171-181): khoi 50.000.000 don vi chi phi; moi tai khoan ghi 20.000.000
+
+== 1. Tung slot
+      slot s%4 lanh dao       gd  loi  CU da dung     chi phi  % khoi tk ghi nhieu nhat   gd  chi phi tk   % tk
+ 484536260   0 9dH6w..XANK   240   82  10.281.574  11.396.681   22.8% 8FnX3..FzLo   33   1.680.287   8.4%
+ 484536261   1 9dH6w..XANK   275   69  13.184.343  14.668.707   29.3% 8FnX3..FzLo   22   1.863.652   9.3%
+ 484536262   2 9dH6w..XANK   266   54   8.546.720   9.833.260   19.7% 8FnX3..FzLo   13     986.837   4.9%
+ 484536263   3 9dH6w..XANK   276   71  10.928.650  12.428.292   24.9% EgEYX..ATYA   20   2.151.253  10.8%
+ 484536264   0 Btsmi..DAaH   243   68   9.910.735  11.252.477   22.5% 4tjbb..gMBT   14   1.617.602   8.1%
+ 484536265   1 Btsmi..DAaH   201   36   7.691.139   8.822.300   17.6% 5YxQF..vxeD   40   1.291.850   6.5%
+ 484536266   2 Btsmi..DAaH   190   47   7.680.176   8.754.750   17.5% 2nHGA..MFUC    3   1.222.044   6.1%
+ 484536267   3 Btsmi..DAaH   263   52  11.310.788  12.775.308   25.6% 2nHGA..MFUC    5   1.965.518   9.8%
+ 484536268   0 DRpbC..21hy   232   59  11.446.880  12.585.064   25.2% 5YxQF..vxeD   30     911.346   4.6%
+ 484536269   1 DRpbC..21hy   221   49   9.269.937  10.451.935   20.9% 5YxQF..vxeD   39   1.434.070   7.2%
+ 484536270   2 DRpbC..21hy   265   53   7.828.065   9.105.121   18.2% 5YxQF..vxeD   39   1.163.816   5.8%
+ 484536271   3 DRpbC..21hy   260   37  12.425.759  13.876.615   27.8% 2nHGA..MFUC    5   1.285.233   6.4%
+ 484536272   0 DcTPJ..7KPZ   201   29   7.210.099   8.349.989   16.7% 5YxQF..vxeD   33   1.183.497   5.9%
+ 484536273   1 DcTPJ..7KPZ   194   38   7.379.848   8.426.376   16.9% 5YxQF..vxeD   30   1.026.486   5.1%
+ 484536274   2 DcTPJ..7KPZ   243   47  11.885.672  13.149.256   26.3% 2nHGA..MFUC    6   1.976.161   9.9%
+ 484536275   3 DcTPJ..7KPZ   246   53   9.285.911  10.739.998   21.5% 5YxQF..vxeD   49   1.368.406   6.8%
+ 484536276   0 JUPiT..fhkr   186   22   9.151.802  10.174.123   20.3% 5YxQF..vxeD   28   1.551.059   7.8%
+ 484536277   1 JUPiT..fhkr   150   24   6.719.155   7.615.290   15.2% 5YxQF..vxeD   27   1.128.737   5.6%
+ 484536278   2 JUPiT..fhkr   231   37   7.644.183   8.795.082   17.6% 2RXkq..wH16    3   1.001.688   5.0%
+ 484536279   3 JUPiT..fhkr   252   37   6.567.785   7.825.159   15.7% 5YxQF..vxeD   31   1.360.915   6.8%
+
+== 2. Tong hop
+so khoi 20; giao dich moi khoi: nho nhat 150, trung vi 242, lon nhat 276; tong 4635 giao dich, 964 giao dich loi van nam trong khoi
+chi phi moi khoi (tong costUnits): nho nhat 7.615.290, trung vi 10.313.029, lon nhat 14.668.707 = 29.3% gioi han khoi
+CU da dung moi khoi (tong computeUnitsConsumed): nho nhat 6.567.785, trung vi 9.210.869, lon nhat 13.184.343
+ti le CU da dung / chi phi tren ca khoang: 88.3%
+tai khoan ghi co chi phi lon nhat trong mot khoi: EgEYXef2FCoEYLHJJW74dMbom1atLXo6KwPuA6mSATYA voi 2.151.253 = 10.8% gioi han moi tai khoan (20 giao dich)
+blockTime (giay nguyen) tu 1797928712 den 1797928716: 4 giay cho 19 slot
+phien ban giao dich: 0: 1140, 1: 2526, legacy: 969
+kiem cong thuc chi phi: 4635 giao dich co costUnits; 4635 giao dich co (costUnits - chu ky - khoa ghi - du lieu - CU da dung) la boi khong am cua 8; 0 giao dich lech
+so trang nap suy ra (32 KiB moi trang): 1 trang: 10.8%, 2 trang: 1.1%, 3 trang: 0.2%, 4 trang: 3.2%, 5 trang: 4.1%, 6 trang: 1.0%; lon nhat 917 trang
+
+== 3. Cua so lanh dao (moi cua so 4 slot lien tiep, bat dau o slot chia het cho 4)
+slot 484536260..484536263: lanh dao 9dH6wfdJVgnDcbCUjT8rkmejAzTnGQaFarmLfvBYXANK; 4/4 slot co khoi; mot lanh dao cho ca cua so; nguoi nhan thuong Fee trung lanh dao
+slot 484536264..484536267: lanh dao BtsmiEEvnSuUnKxqXj2PZRYpPJAc7C34mGz8gtJ1DAaH; 4/4 slot co khoi; mot lanh dao cho ca cua so; nguoi nhan thuong Fee trung lanh dao
+slot 484536268..484536271: lanh dao DRpbCBMxVnDK7maPM5tGv6MvB3v1sRMC86PZ8okm21hy; 4/4 slot co khoi; mot lanh dao cho ca cua so; nguoi nhan thuong Fee trung lanh dao
+slot 484536272..484536275: lanh dao DcTPJqPNrTLv3te1c9ctA9H194x6DsaPA4ChuSEv7KPZ; 4/4 slot co khoi; mot lanh dao cho ca cua so; nguoi nhan thuong Fee trung lanh dao
+slot 484536276..484536279: lanh dao JUPiTERkf97eKN222JwY7bkpWuJnwqKtT44fsbJfhkr; 4/4 slot co khoi; mot lanh dao cho ca cua so; nguoi nhan thuong Fee la CatzoSMUkTRidT5DwBxAC2pEtnwMBTpkCepHkFgZDiqb
+so lanh dao khac nhau trong khoang: 5
+
+== 4. 10 tai khoan ghi co tong chi phi lon nhat tren ca khoang
+5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD    23.401.014  trung binh moi khoi  1.170.050 = 5.9% gioi han
+2nHGAaEw3D5dd4hVueaUNoygkQFmoeKqRQWnSPqSMFUC    14.437.598  trung binh moi khoi    721.879 = 3.6% gioi han
+8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo    13.860.280  trung binh moi khoi    693.014 = 3.5% gioi han
+2Y7HATmn9aJBcxCskE5V2U2epmjvkZmB51zTJBbhj4cU    13.645.543  trung binh moi khoi    682.277 = 3.4% gioi han
+ATRsNGv2nDw7hSMfkUTBoVUDsFDwN7po7KbecyiGWNB4    13.645.543  trung binh moi khoi    682.277 = 3.4% gioi han
+2oSf7GS9sVGUYZEh8paGUtrFZY6iGy5XboYMZvLAz138    13.433.652  trung binh moi khoi    671.682 = 3.4% gioi han
+A6KuQniHM7btDtyGLgXkWpcHwP6L1CptdiqYyXa56vPv    13.433.652  trung binh moi khoi    671.682 = 3.4% gioi han
+HZ79PWBu9oqrb2UcHTAZUUSAyu7Agii2667zvRMxj4Vv    13.368.113  trung binh moi khoi    668.405 = 3.3% gioi han
+8zAedfn9RscqMT4ipZAXSSigk7HnVQvZjv8vWacKZvWs    12.961.437  trung binh moi khoi    648.071 = 3.2% gioi han
+9pZ2Hjiu86E5BXEAa68dAKZvn15EcQPZsrP7NgctkamP    12.961.437  trung binh moi khoi    648.071 = 3.2% gioi han
+
+== 5. Truong ma getBlock tra ve
+khoi: blockHeight, blockTime, blockhash, parentSlot, previousBlockhash, rewards, transactions
+meta cua giao dich: computeUnitsConsumed, costUnits, err, fee, innerInstructions, loadedAddresses, logMessages, postBalances, postTokenBalances, preBalances, preTokenBalances, returnData, rewards, status
+khong co truong nao ve chan khoi (block footer), chung chi hay marker; rewards chi co loai: Fee
+vi du slot 484536260: tong meta.fee = 2.783.868 lamport; thuong Fee = 2.153.868 lamport; chenh lech 630.000 = 2.500 x 252 (du 0): nua phi co ban cua 252 chu ky bi dot
+
+== 6. getRecentPrioritizationFees (gia CU toi thieu de vao khoi, micro-lamport/CU, 150 slot gan nhat)
+toan mang: 150 slot (484537014..484537163); nho nhat 0, trung vi 0, phan vi 90 0, lon nhat 0; so slot co gia khac 0: 0
+tai khoan EgEYX..ATYA: 150 slot (484537024..484537173); nho nhat 0, trung vi 0, phan vi 90 2.221, lon nhat 2.000.000; so slot co gia khac 0: 24

@@ -1,0 +1,155 @@
+##### Phan 1: tong_n (n = 4), che do thong dich, tung buoc cua Interpreter::step
+== diem dung 1, lan 1: Interpreter::step, truoc khi kiem ngan sach (interpreter.rs:213)
+#0  solana_sbpf::interpreter::Interpreter::step  [solana-sbpf-0.27.0/src/interpreter.rs:213]
+#1  solana_sbpf::vm::run_interpreter  [solana-sbpf-0.27.0/src/vm.rs:586]
+#2  solana_sbpf::vm::EbpfVm::execute_program  [solana-sbpf-0.27.0/src/vm.rs:478]
+#3  svm_thu::may_ao::chay::{closure#0}  [src/may_ao.rs:251]
+#4  svm_thu::may_ao::voi_may_ao  [src/may_ao.rs:235]
+#5  svm_thu::may_ao::chay  [src/may_ao.rs:246]
+#6  tong_n::main  [examples/tong_n.rs:81]
+   buoc=1 pc=0 r0=0 r1=17179869184 da_tinh=0 ngan_sach=1000
+== diem dung 1, lan 2: Interpreter::step, truoc khi kiem ngan sach (interpreter.rs:213)
+   buoc=2 pc=1 r0=0 r1=17179869184 da_tinh=1 ngan_sach=1000
+== diem dung 1, lan 3: Interpreter::step, truoc khi kiem ngan sach (interpreter.rs:213)
+   buoc=3 pc=2 r0=0 r1=4 da_tinh=2 ngan_sach=1000
+== diem dung 1, lan 4: Interpreter::step, truoc khi kiem ngan sach (interpreter.rs:213)
+   buoc=4 pc=3 r0=4 r1=4 da_tinh=3 ngan_sach=1000
+== diem dung 1, lan 5: Interpreter::step, truoc khi kiem ngan sach (interpreter.rs:213)
+   buoc=5 pc=4 r0=4 r1=3 da_tinh=4 ngan_sach=1000
+== diem dung 1, lan 6: Interpreter::step, truoc khi kiem ngan sach (interpreter.rs:213)
+   buoc=6 pc=2 r0=4 r1=3 da_tinh=5 ngan_sach=1000
+== diem dung 1, lan 7: Interpreter::step, truoc khi kiem ngan sach (interpreter.rs:213)
+   buoc=7 pc=3 r0=7 r1=3 da_tinh=6 ngan_sach=1000
+== diem dung 1, lan 8: Interpreter::step, truoc khi kiem ngan sach (interpreter.rs:213)
+   buoc=8 pc=4 r0=7 r1=2 da_tinh=7 ngan_sach=1000
+== diem dung 1, lan 9: Interpreter::step, truoc khi kiem ngan sach (interpreter.rs:213)
+   buoc=9 pc=2 r0=7 r1=2 da_tinh=8 ngan_sach=1000
+== diem dung 1, lan 10: Interpreter::step, truoc khi kiem ngan sach (interpreter.rs:213)
+   buoc=10 pc=3 r0=9 r1=2 da_tinh=9 ngan_sach=1000
+== diem dung 1, lan 11: Interpreter::step, truoc khi kiem ngan sach (interpreter.rs:213)
+   buoc=11 pc=4 r0=9 r1=1 da_tinh=10 ngan_sach=1000
+== diem dung 1, lan 12: Interpreter::step, truoc khi kiem ngan sach (interpreter.rs:213)
+   buoc=12 pc=2 r0=9 r1=1 da_tinh=11 ngan_sach=1000
+== diem dung 1, lan 13: Interpreter::step, truoc khi kiem ngan sach (interpreter.rs:213)
+   buoc=13 pc=3 r0=10 r1=1 da_tinh=12 ngan_sach=1000
+== diem dung 1, lan 14: Interpreter::step, truoc khi kiem ngan sach (interpreter.rs:213)
+   buoc=14 pc=4 r0=10 r1=0 da_tinh=13 ngan_sach=1000
+== diem dung 1, lan 15: Interpreter::step, truoc khi kiem ngan sach (interpreter.rs:213)
+   buoc=15 pc=5 r0=10 r1=0 da_tinh=14 ngan_sach=1000
+== so lan dung:
+  diem dung 1: 15 lan
+ghi chu: r1 truoc buoc 2 la MM_INPUT_START = 0x400000000 = 17179869184 (may_ao.rs dat nhu vm::execute cua Agave);
+         da_tinh la due_insn_count TRUOC khi buoc do tang bo dem; buoc 15 (exit) ket thuc voi da_tinh = 15.
+
+##### Phan 2: mov64 r1, 4 / stxdw [r10-8], r1 / ldxdw r0, [r10-8] / exit: MemoryMapping::map
+   [step] pc=0 r0=0 r10=0x200001000
+   [step] pc=1 r0=0 r10=0x200001000
+== diem dung 2, lan 1: MemoryMapping::map, vung da tim thay va qua kiem quyen ghi (memory_region.rs:828)
+#0  solana_sbpf::memory_region::MemoryMapping::map  [solana-sbpf-0.27.0/src/memory_region.rs:828]
+#1  solana_sbpf::memory_region::MemoryMapping::store_first_attempt  [solana-sbpf-0.27.0/src/memory_region.rs:926]
+#2  solana_sbpf::interpreter::Interpreter::step  [solana-sbpf-0.27.0/src/interpreter.rs:26]
+#3  solana_sbpf::vm::run_interpreter  [solana-sbpf-0.27.0/src/vm.rs:586]
+#4  solana_sbpf::vm::EbpfVm::execute_program  [solana-sbpf-0.27.0/src/vm.rs:478]
+#5  svm_thu::may_ao::chay::{closure#0}  [src/may_ao.rs:251]
+#6  svm_thu::may_ao::voi_may_ao  [src/may_ao.rs:235]
+#7  svm_thu::may_ao::chay  [src/may_ao.rs:246]
+#8  tong_n::main  [examples/tong_n.rs:81]
+   vm_addr=0x200000ff8 len=8
+   vung tim duoc: vm_addr=0x200000000 vm_gap_shift=63
+   offset trong vung = vm_addr - vung.vm_addr = 4088
+   access_type=Store
+   [step] pc=2 r0=0 r10=0x200001000
+== diem dung 2, lan 2: MemoryMapping::map, vung da tim thay va qua kiem quyen ghi (memory_region.rs:828)
+   vm_addr=0x200000ff8 len=8
+   vung tim duoc: vm_addr=0x200000000 vm_gap_shift=63
+   offset trong vung = vm_addr - vung.vm_addr = 4088
+   access_type=Load
+   [step] pc=3 r0=4 r10=0x200001000
+== so lan dung:
+  diem dung 2: 2 lan
+ghi chu: vm_gap_shift = 63 nghia la vung lien tuc (khong co khoang trong giua cac frame);
+         0x200000ff8 = r10 - 8 voi r10 = 0x200001000; offset 4088 = 4096 - 8 trong vung ngan xep 262144 byte.
+
+##### Phan 3: toi_thieu tren svm-thu (duong that cua Agave, JIT)
+== diem dung 1, lan 1: JitCompiler::compile (jit.rs:353)
+#0  solana_sbpf::jit::JitCompiler::compile  [solana-sbpf-0.27.0/src/jit.rs:353]
+#1  solana_sbpf::elf::Executable::jit_compile  [solana-sbpf-0.27.0/src/jit.rs:65]
+#2  solana_program_runtime::program_cache_entry::ProgramCacheEntry::load  [src/program_cache_entry.rs:225]
+#3  solana_svm::program_loader::load_program_with_pubkey::{closure#2}  [agave/svm/src/program_loader.rs:149]
+#5  solana_svm::program_loader::load_program_with_pubkey  [agave/svm/src/program_loader.rs:148]
+#6  solana_svm::transaction_processor::{impl#3}::replenish_program_cache::{closure#0}  [agave/svm/src/transaction_processor.rs:999]
+#8  solana_svm::transaction_processor::TransactionBatchProcessor::replenish_program_cache  [agave/svm/src/transaction_processor.rs:997]
+#9  solana_svm::transaction_processor::TransactionBatchProcessor::load_and_execute_sanitized_transactions  [agave/svm/src/transaction_processor.rs:599]
+#10 svm_thu::MoiTruong::thuc_thi_byte  [src/lib.rs:623]
+#11 svm_thu::MoiTruong::thuc_thi_phien_ban  [src/lib.rs:578]
+#12 svm_thu::MoiTruong::thuc_thi  [src/lib.rs:573]
+#13 toi_thieu::main  [examples/toi_thieu.rs:27]
+== diem dung 2, lan 1: solana_program_runtime::vm::execute (program-runtime/src/vm.rs:192)
+#0  solana_program_runtime::vm::execute  [src/vm.rs:192]
+#1  solana_bpf_loader_program::process_instruction_inner  [src/lib.rs:174]
+#2  solana_bpf_loader_program::{impl#0}::rust  [src/lib.rs:112]
+#3  solana_sbpf::program::BuiltinFunctionDefinition::vm::{closure#0}  [solana-sbpf-0.27.0/src/program.rs:573]
+#4  solana_sbpf::vm::EncryptedHostAddressToEbpfVm::with_vm  [solana-sbpf-0.27.0/src/vm.rs:572]
+#5  solana_sbpf::program::BuiltinFunctionDefinition::vm  [solana-sbpf-0.27.0/src/program.rs:572]
+#6  solana_sbpf::vm::EbpfVm::invoke_function  [solana-sbpf-0.27.0/src/vm.rs:492]
+#7  solana_program_runtime::invoke_context::InvokeContext::process_executable_chain  [src/invoke_context.rs:698]
+#8  solana_program_runtime::invoke_context::InvokeContext::process_instruction  [src/invoke_context.rs:606]
+#9  solana_program_runtime::invoke_context::InvokeContext::process_message  [agave/program-runtime/src/invoke_context.rs:518]
+#10 solana_svm::transaction_processor::TransactionBatchProcessor::execute_loaded_transaction  [agave/svm/src/transaction_processor.rs:1190]
+#11 solana_svm::transaction_processor::TransactionBatchProcessor::load_and_execute_sanitized_transactions  [agave/svm/src/transaction_processor.rs:629]
+#12 svm_thu::MoiTruong::thuc_thi_byte  [src/lib.rs:623]
+#13 svm_thu::MoiTruong::thuc_thi_phien_ban  [src/lib.rs:578]
+#14 svm_thu::MoiTruong::thuc_thi  [src/lib.rs:573]
+#15 toi_thieu::main  [examples/toi_thieu.rs:27]
+== diem dung 3, lan 1: EbpfVm::execute_program (sbpf vm.rs:427)
+#0  solana_sbpf::vm::EbpfVm::execute_program  [solana-sbpf-0.27.0/src/vm.rs:427]
+#1  solana_program_runtime::vm::execute  [src/vm.rs:348]
+#2  solana_bpf_loader_program::process_instruction_inner  [src/lib.rs:174]
+#3  solana_bpf_loader_program::{impl#0}::rust  [src/lib.rs:112]
+#4  solana_sbpf::program::BuiltinFunctionDefinition::vm::{closure#0}  [solana-sbpf-0.27.0/src/program.rs:573]
+#5  solana_sbpf::vm::EncryptedHostAddressToEbpfVm::with_vm  [solana-sbpf-0.27.0/src/vm.rs:572]
+#6  solana_sbpf::program::BuiltinFunctionDefinition::vm  [solana-sbpf-0.27.0/src/program.rs:572]
+#7  solana_sbpf::vm::EbpfVm::invoke_function  [solana-sbpf-0.27.0/src/vm.rs:492]
+#8  solana_program_runtime::invoke_context::InvokeContext::process_executable_chain  [src/invoke_context.rs:698]
+#9  solana_program_runtime::invoke_context::InvokeContext::process_instruction  [src/invoke_context.rs:606]
+#10 solana_program_runtime::invoke_context::InvokeContext::process_message  [agave/program-runtime/src/invoke_context.rs:518]
+#11 solana_svm::transaction_processor::TransactionBatchProcessor::execute_loaded_transaction  [agave/svm/src/transaction_processor.rs:1190]
+#12 solana_svm::transaction_processor::TransactionBatchProcessor::load_and_execute_sanitized_transactions  [agave/svm/src/transaction_processor.rs:629]
+#13 svm_thu::MoiTruong::thuc_thi_byte  [src/lib.rs:623]
+#14 svm_thu::MoiTruong::thuc_thi_phien_ban  [src/lib.rs:578]
+#15 svm_thu::MoiTruong::thuc_thi  [src/lib.rs:573]
+#16 toi_thieu::main  [examples/toi_thieu.rs:27]
+== diem dung 4, lan 1: JitProgram::invoke, vao ma may cua toi_thieu (jit.rs:83)
+#0  solana_sbpf::program::JitProgram::invoke  [solana-sbpf-0.27.0/src/jit.rs:84]
+#1  solana_sbpf::vm::EbpfVm::execute_program  [solana-sbpf-0.27.0/src/vm.rs:442]
+#2  solana_program_runtime::vm::execute  [src/vm.rs:348]
+#3  solana_bpf_loader_program::process_instruction_inner  [src/lib.rs:174]
+#4  solana_bpf_loader_program::{impl#0}::rust  [src/lib.rs:112]
+#5  solana_sbpf::program::BuiltinFunctionDefinition::vm::{closure#0}  [solana-sbpf-0.27.0/src/program.rs:573]
+#6  solana_sbpf::vm::EncryptedHostAddressToEbpfVm::with_vm  [solana-sbpf-0.27.0/src/vm.rs:572]
+#7  solana_sbpf::program::BuiltinFunctionDefinition::vm  [solana-sbpf-0.27.0/src/program.rs:572]
+#8  solana_sbpf::vm::EbpfVm::invoke_function  [solana-sbpf-0.27.0/src/vm.rs:492]
+#9  solana_program_runtime::invoke_context::InvokeContext::process_executable_chain  [src/invoke_context.rs:698]
+#10 solana_program_runtime::invoke_context::InvokeContext::process_instruction  [src/invoke_context.rs:606]
+#11 solana_program_runtime::invoke_context::InvokeContext::process_message  [agave/program-runtime/src/invoke_context.rs:518]
+#12 solana_svm::transaction_processor::TransactionBatchProcessor::execute_loaded_transaction  [agave/svm/src/transaction_processor.rs:1190]
+#13 solana_svm::transaction_processor::TransactionBatchProcessor::load_and_execute_sanitized_transactions  [agave/svm/src/transaction_processor.rs:629]
+#14 svm_thu::MoiTruong::thuc_thi_byte  [src/lib.rs:623]
+#15 svm_thu::MoiTruong::thuc_thi_phien_ban  [src/lib.rs:578]
+#16 svm_thu::MoiTruong::thuc_thi  [src/lib.rs:573]
+#17 toi_thieu::main  [examples/toi_thieu.rs:27]
+== diem dung 2, lan 2: solana_program_runtime::vm::execute (program-runtime/src/vm.rs:192) (ngan xep nhu lan 1)
+== diem dung 3, lan 2: EbpfVm::execute_program (sbpf vm.rs:427) (ngan xep nhu lan 1)
+== diem dung 4, lan 2: JitProgram::invoke, vao ma may cua toi_thieu (jit.rs:83) (ngan xep nhu lan 1)
+== so lan dung:
+  diem dung 1: 1 lan
+  diem dung 2: 2 lan
+  diem dung 3: 2 lan
+  diem dung 4: 2 lan
+ghi chu: duong dan src/... tinh tu thu muc crate cua ham (agave/program-runtime, agave/programs/bpf_loader);
+         cac khung core::, alloc::, std:: da luoc (so khung giu nguyen cua gdb). solana_bpf_loader_program::{impl#0}
+         la diem vao Entrypoint do macro declare_process_instruction! sinh ra, duoc goi nhu mot ham dung san
+         qua EbpfVm::invoke_function; may ao cua chuong trinh toi_thieu duoc tao ben trong vm::execute.
+         Vi du toi_thieu gui hai giao dich toi cung mot chuong trinh. JitCompiler::compile chi chay mot lan,
+         trong ProgramCacheEntry::load khi chuong trinh duoc nap vao bo dem o giao dich dau (truoc khi thuc thi),
+         khong chay trong vm::execute; giao dich thu hai dung lai muc bo dem da bien dich.

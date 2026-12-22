@@ -1,0 +1,21 @@
+slot=484308550 epoch=1121 lamports_per_byte=2575 so_du_toi_thieu_tai_khoan_0_byte=329600
+[chuyen] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du: a=989995000 b=10000000
+[chuyen+ngan_sach] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=450 phi_chu_ky=5000 phi_uu_tien=2000 tai_khoan_nap=299 byte
+  | Program ComputeBudget111111111111111111111111111111 invoke [1]
+  | Program ComputeBudget111111111111111111111111111111 success
+  | Program ComputeBudget111111111111111111111111111111 invoke [1]
+  | Program ComputeBudget111111111111111111111111111111 success
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du: a=979988000 b=20000000
+[chuyen_qua_so_du] loai=thuc-thi trang_thai=Err(InstructionError(0, Custom(1)))
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Transfer: insufficient lamports 979983000, need 5000000000
+  | Program 11111111111111111111111111111111 failed: custom program error: 0x1
+  so_du: a=979983000 b=20000000

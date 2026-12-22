@@ -1,0 +1,85 @@
+# Loi giai bai toan va bon bai tap cua chuong 13. Moi phan ghi loai ket qua: mo hinh cua sach, tinh tay, hay so do qua RPC.
+
+== Bai toan: dia chi cong co 695.960 lamport, chu so huu System Program, du lieu rong
+   MO HINH cua sach chep ba nhanh cua compute_active_feature_set (agave:runtime/src/bank.rs:6521-6553) va
+   from_account (sdk:feature-gate-interface/src/state.rs:43)
+   so do: cong alpenglow_fast_leader_handover (FExvq8oXh3wk3n4vDzLQUFhYWzbyiyhrKSQDmNfucoBN) tai slot 484683504, 22/12/2026 17:34 UTC: chua-dang-ky; owner=11111111111111111111111111111111 len=0 lamports=695960
+   truong hop | from_account | slot cua bank | include_pending | ket qua
+   a. hien trang: System Program, 0 byte | None | 484683504 | False | inactive: khong bat
+   b. hien trang, tai bank dau tien cua epoch sau | None | 484704000 | True | inactive: khong bat
+   c. da cap 9 byte nhung chua gan chu so huu | None | 484704000 | True | inactive: khong bat
+   d. da gan chu so huu Feature nhung du lieu 0 byte | None | 484704000 | True | inactive: khong bat
+   e. tai khoan Feature 9 byte, byte dau 0; bank giua epoch | {'activated_at': None} | 484683504 | False | inactive: khong bat
+   f. tai khoan Feature 9 byte, byte dau 0; bank dau tien cua epoch sau | {'activated_at': None} | 484704000 | True | pending: bat o slot 484704000
+   g. sau khi bat: byte dau 1 + slot; nut nap tu ban chup | {'activated_at': 484704000} | 484705000 | False | active: bat o slot 484704000
+   h. nhu g nhung bank co slot nho hon slot kich hoat (phat lai khoi cu) | {'activated_at': 484704000} | 484703999 | False | inactive: khong bat
+   i. chua co tai khoan | (khong co tai khoan) | 484704000 | True | inactive: khong bat
+   loi giai: (a) from_account tra None vi chu so huu la System Program -> cong o tap inactive, giong truong hop chua co
+   tai khoan (i). De bat o ranh gioi epoch ke tiep can truong hop (f): tai khoan thuoc chuong trinh Feature, du 9 byte,
+   byte dau 0 (activated_at = None), ton tai truoc bank dau tien cua epoch 1122 (slot 484.704.000); khi do include_pending dung.
+   kiem so du: 695.960 = (128 + 9) x 5080 = 695960: True (gia 5.080 lamport/byte la nac cua epoch 1033-1109);
+   voi gia hien hanh 2575: (128 + 9) x 2575 = 352.775 lamport, nen 695.960 lamport van du mien tien ky gui cho tai khoan 9 byte.
+
+== Bai tap 1: cac cong chua bat thay doi hanh vi cua chuong 5 va chuong 6 (tinh tay tren cong_chua_bat.tsv)
+   Cong chua bat tren mang chinh, xep nhom. Trang thai la SO DO qua RPC: https://api.mainnet-beta.solana.com; slot 484683504; epoch 1121; lay luc 22/12/2026 17:34 UTC.
+   chuong 5: 3 cong
+     raise_cpi_nesting_limit_to_8 | chua-dang-ky | SIMD 0268 | do sau goi cheo 4 -> 8 | hang so: MAX_INSTRUCTION_STACK_DEPTH 5 -> 9
+     early_instruction_trace_overflow_detection | chua-dang-ky | SIMD 0582 | phat hien som tran vet lenh | hang so: -
+     invoke_signed_v2 | chua-dang-ky | SIMD 0670 | syscall goi cheo invoke_signed ban 2 | hang so: -
+   chuong 6: 14 cong
+     blake3_syscall_enabled | chua-dang-ky | SIMD - | syscall bam BLAKE3 | hang so: -
+     enable_big_mod_exp_syscall | chua-dang-ky | SIMD 0529 | syscall luy thua mo-dun so lon | hang so: -
+     remaining_compute_units_syscall_enabled | chua-dang-ky | SIMD - | syscall doc so CU con lai | hang so: -
+     disable_sbpf_v0_execution | khong-co-tai-khoan | SIMD 0161 | tat thuc thi chuong trinh SBPF v0 | hang so: -
+     reenable_sbpf_v0_execution | khong-co-tai-khoan | SIMD - | bat lai thuc thi SBPF v0 | hang so: -
+     pass_input_metadata_in_vm_r3_r5 | chua-dang-ky | SIMD 0683 | truyen sieu du lieu dau vao qua thanh ghi r3-r5 | hang so: -
+     secp256r1_syscall_enabled | chua-dang-ky | SIMD 0565 | syscall secp256r1 | hang so: -
+     single_program_runtime_environment | chua-dang-ky | SIMD 0688 | mot moi truong runtime duy nhat cho moi chuong trinh | hang so: -
+     enable_loader_v4 | khong-co-tai-khoan | SIMD 0167 | Loader v4 | hang so: -
+     enable_extend_program_checked | khong-co-tai-khoan | SIMD - | lenh ExtendProgramChecked cua Loader v3 | hang so: -
+     unbound_loader_v3_instruction_data | chua-dang-ky | SIMD 0648 | bo gioi han du lieu lenh cua Loader v3 | hang so: -
+     loader_v3_allow_prefunded_programdata | chua-dang-ky | SIMD 0684 | cho phep tai khoan ProgramData duoc nap tien truoc | hang so: -
+     core_bpf_hash_validation | chua-dang-ky | SIMD 0690 | kiem ma bam khi chuyen chuong trinh sang Core BPF | hang so: -
+     loader_v3_remove_extend_program | chua-dang-ky | SIMD 0685 | bo lenh ExtendProgram | hang so: -
+   hang so cua hai chuong se doi (da doc lai trong ma): 1
+     MAX_INSTRUCTION_STACK_DEPTH: 5 -> 9 (agave:program-runtime/src/execution_budget.rs:8, agave:program-runtime/src/execution_budget.rs:10): so tang goi cheo 4 -> 8
+   cac cong con lai cua hai chuong them hoac bo mot kha nang (syscall, lenh cua loader, phien ban SBPF), khong doi hang so
+   nao da neu trong hai chuong; cot hang_so cua tep .tsv chi dien cho gia tri da doc lai bang hang_so.py.
+
+== Bai tap 2: ty le relay loi lon nhat de ky vong so manh toi dich khong nho hon gamma (tinh tay)
+   (1 - f) x Gamma >= gamma  <=>  f <= 1 - gamma/Gamma = 1 - 32/64 = 1/2
+   kiem: (1 - 1/2) x 64 = 32 = gamma; voi f = 0,51: 31,36 < 32
+   luu y: tai f = 1/2 xac suat nhan du (gia thiet doc lap, minh hoa) chi la 0,5497; tai f = 0,4 la 0,9598
+
+== Bai tap 3: giai ma mot dau UpdateParentV1 41 byte (tinh tay; ham giai_ma_update_parent_v1 cua dau_khoi.py)
+   dau vao (41 byte, phan than cua dau khoi trong dau_khoi.txt muc 4): 0143f6dd1c00000000ca043a6d80a78999dc3bff75a5941939cb3d4289f2fd9d1ba735406d0129f56e
+   byte 0 = 1 (phien ban); byte 1-8 = 43 f6 dd 1c 00 00 00 00 -> slot 484308547 (u64 byte thap truoc); byte 9-40 = block id
+   ket qua: slot cha moi 484308547, block id ca043a6d80a78999dc3bff75a5941939cb3d4289f2fd9d1ba735406d0129f56e
+   kiem cheo: giai ma ca 54 byte (co phan dau 13 byte) cho cung slot va block id
+
+== Bai tap 4: ben nhan cham hon ben gui (MO HINH cua sach ve mot vong mcache; khong chay ma Firedancer/Agave)
+   quy tac: tin dung cr_avail = depth - (seq_gui - seq_nhan) (fd:src/disco/stem/fd_stem.c:459); ghi de manh seq - depth
+   (fd:src/tango/mcache/fd_mcache.h:283-292); phat hien bi vuot qua khoang trong so thu tu (fd:src/tango/fd_tango_base.h:36-41)
+   depth = 8, ben gui 3 manh/nhip, ben nhan 2 manh/nhip, 20 nhip (so lieu minh hoa)
+   kieu noi | da phat | da nhan | mat | so lan ben gui bi chan | con trong vong
+   RELIABLE (co kiem soat luong) | 46 | 40 | 0 | 14 | 6
+   UNRELIABLE (khong kiem soat luong) | 60 | 40 | 14 | 0 | 6
+   doc ket qua: link RELIABLE khong mat manh nhung ben gui bi giu lai o toc do cua ben nhan (ap luc nguoc lan nguoc dong);
+   link UNRELIABLE khong lam cham ben gui, ben nhan mat cac manh bi ghi de va biet minh mat bao nhieu manh.
+   Topo cua Firedancer v26.11.3 khai bao tung cap (tile doc, link) la RELIABLE hoac UNRELIABLE: xem ket-qua/topo_firedancer.txt
+   (vi du net -> shred, net -> quic, quic -> verify la UNRELIABLE; verify -> dedup, pack -> execle, motor -> shred la RELIABLE).
+   Agave: cac stage noi bang kenh crossbeam co dung luong (vd. bounded(1024) o agave:core/src/tvu.rs:845); khi kenh day,
+   moi stage tu chon cach xu ly trong ma cua minh: loai lo moi, loai lo cu nhat, hoac cho. Bang kenh cua chuong 4
+   (tab:ch4-kenh, nguon agave:core/src/tpu.rs:91) ghi tung truong hop. Khac biet: o Firedancer lua chon nay la mot
+   thuoc tinh khai bao cua cap (tile doc, link) trong topo, va ben nhan cua link UNRELIABLE dem duoc so manh da mat.
+
+== Kiem cheo
+   dung: dau khoi 54 byte = 13 + 41 (SIMD-0337 = Firedancer)
+   dung: the bien the Agave = Firedancer (0, 1, 2, 3)
+   dung: nhom FEC 32 shred du lieu: Agave = Firedancer = SIMD-0337 = gamma cua sach trang
+   dung: LtHash 1024 x 2 = 2048 byte (Firedancer; chuong 2 va 11 dung cung so cho Agave)
+   dung: ID cong CPI 8: Agave = Firedancer, khac tep SIMD-0268
+   dung: cong chuyen giao lanh dao nhanh: Firedancer ghi implemented 0
+   dung: ky vong Rotor 0,6 x 64 = 38,4
+   dung: PS-P Gamma = 4: 2 bin nguyen + 2 bin chia
+   8 phep kiem cheo deu dung

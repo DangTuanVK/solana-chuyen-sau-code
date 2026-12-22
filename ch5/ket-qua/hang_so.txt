@@ -1,0 +1,29 @@
+# Hang so chuong 5 doc lai tu ma nguon (Agave v4.5.0 va registry cua cargo)
+CO_SO_TAI_KHOAN            =           64   agave:svm/src/account_loader.rs:41
+CO_SO_BANG_TRA             =        8.248   agave:svm/src/account_loader.rs:53
+GIOI_HAN_NAP_MAC_DINH      =   67.108.864   agave:program-runtime/src/execution_budget.rs:41
+CO_PROGRAMDATA_METADATA    =           45   registry:solana-loader-v3-interface-9.0.0/src/state.rs:51
+CO_TAI_KHOAN_PROGRAM       =           36   registry:solana-loader-v3-interface-9.0.0/src/state.rs:56
+CO_TAI_KHOAN_TOI_DA        =   10.485.760   agave:transaction-context/src/lib.rs:19
+CU_TOI_DA                  =    1.400.000   agave:program-runtime/src/execution_budget.rs:26
+CU_LENH_THUONG             =      200.000   agave:program-runtime/src/execution_budget.rs:31
+CU_LENH_BUILTIN            =        3.000   agave:program-runtime/src/execution_budget.rs:34
+CU_GOI_CHEO                =          946   agave:program-runtime/src/execution_budget.rs:21
+BYTE_MOI_CU                =          250   agave:program-runtime/src/execution_budget.rs:239
+CU_DAN_XUAT_PDA            =        1.500   agave:program-runtime/src/execution_budget.rs:234
+CO_ACCOUNT_INFO            =           80   agave:program-runtime/src/cpi.rs:69
+CO_ACCOUNT_META            =           34   agave:program-runtime/src/cpi.rs:808
+SO_ACCOUNT_INFO_TOI_DA     =          255   agave:program-runtime/src/cpi.rs:185
+SO_BO_HAT_GIONG_TOI_DA     =           16   agave:program-runtime/src/cpi.rs:63
+DU_LIEU_LENH_TOI_DA        =       10.240   agave:transaction-context/src/lib.rs:18
+DO_SAU_NGAN_XEP            =            5   agave:program-runtime/src/execution_budget.rs:8
+VET_TOI_DA                 =           64   agave:transaction-context/src/lib.rs:26
+CU_SYSTEM                  =          150   agave:programs/system/src/system_processor.rs:317
+CU_COMPUTE_BUDGET          =          150   agave:programs/compute-budget/src/lib.rs:4
+CU_VOTE                    =        2.100   agave:programs/vote/src/vote_processor.rs:84
+CU_LOADER_V3               =        2.370   agave:programs/bpf_loader/src/lib.rs:39
+CU_LOADER_V2               =          570   agave:programs/bpf_loader/src/lib.rs:35
+CU_LOADER_V1               =        1.140   agave:programs/bpf_loader/src/lib.rs:37
+bang cap phat CU (agave:builtins-default-costs/src/lib.rs:94-120):
+  khong di tru: system_program, compute_budget, bpf_loader_upgradeable, bpf_loader_deprecated, bpf_loader, loader_v4, secp256k1_program, ed25519_program
+  di tru (kem cong): vote [bls_pubkey_management_in_vote_account]

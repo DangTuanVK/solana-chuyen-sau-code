@@ -1,0 +1,13 @@
+# Đo tốc độ băm SHA-256 của máy bằng Poh::hash; gói riêng để biên dịch --release mà không phải
+# dựng lại solana-core ở chế độ tối ưu.
+[package]
+name = "toc-do-bam"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[dependencies]
+solana-entry = { path = "../../../../code-solana/agave/entry", features = ["agave-unstable-api"] }
+solana-clock = "4.0.0"
+solana-sha256-hasher = "3.1.0"

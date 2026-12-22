@@ -1,0 +1,152 @@
+# mo phong cua sach theo ma Agave v4.5.0 (thread_aware_account_locks.rs, scheduler_common.rs:144-163); khong phai ma Agave chay
+
+== 1. Bang tap luong khoa duoc theo trang thai cua mot tai khoan (2 luong; luong dang giu khoa la luong 1)
+trang thai cua tai khoan X           xin doc    xin ghi   
+chua khoa                            {0, 1}     {0, 1}    
+chi khoa doc, mot luong (1)          {0, 1}     {1}       
+chi khoa doc, hai luong (0, 1)       {0, 1}     {}        
+khoa ghi boi luong 1                 {1}        {1}       
+khoa ghi va khoa doc boi luong 1     {1}        {1}       
+
+== 2. Vi du xuyen suot: 5 giao dich theo uu tien giam dan
+-- vi du chinh: 2 luong, moi giao dich 5000 CU
+T1 (ghi A): A ghi -> {0, 1} | giao = {0, 1}, cho phep = {0, 1} | luong 0: (0 CU, 0 gd), luong 1: (0 CU, 0 gd) -> luong 0
+    bang khoa: A [ghi: luong 0 x1]
+    CU dang gom: [5000, 0]
+T2 (ghi A, B): A ghi -> {0}; B ghi -> {0, 1} | giao = {0}, cho phep = {0, 1} | luong 0: (5000 CU, 1 gd) -> luong 0
+    bang khoa: A [ghi: luong 0 x2]  B [ghi: luong 0 x1]
+    CU dang gom: [10000, 0]
+T3 (ghi B, C): B ghi -> {0}; C ghi -> {0, 1} | giao = {0}, cho phep = {0, 1} | luong 0: (10000 CU, 2 gd) -> luong 0
+    bang khoa: A [ghi: luong 0 x2]  B [ghi: luong 0 x2]  C [ghi: luong 0 x1]
+    CU dang gom: [15000, 0]
+T4 (doc C): C doc -> {0} | giao = {0}, cho phep = {0, 1} | luong 0: (15000 CU, 3 gd) -> luong 0
+    bang khoa: A [ghi: luong 0 x2]  B [ghi: luong 0 x2]  C [ghi: luong 0 x1; doc: luong 0 x1]
+    CU dang gom: [20000, 0]
+T5 (ghi D): D ghi -> {0, 1} | giao = {0, 1}, cho phep = {0, 1} | luong 0: (20000 CU, 4 gd), luong 1: (0 CU, 0 gd) -> luong 1
+    bang khoa: A [ghi: luong 0 x2]  B [ghi: luong 0 x2]  C [ghi: luong 0 x1; doc: luong 0 x1]  D [ghi: luong 1 x1]
+    CU dang gom: [20000, 5000]
+ket qua: T1 -> luong 0, T2 -> luong 0, T3 -> luong 0, T4 -> luong 0, T5 -> luong 1
+
+mo khoa khi lo cua luong 0 (T1-T4) hoan tat (SchedulingCommon::complete_batch, scheduler_common.rs:306-322):
+    bang khoa: D [ghi: luong 1 x1]
+
+== 3. Bien the
+-- bien the 1: them nguoi tra phi rieng P1..P5 (khoa ghi) va dia chi chuong trinh chung (khoa doc): 2 luong, moi giao dich 5000 CU
+T1 (ghi P1, A doc ChuongTrinh): P1 ghi -> {0, 1}; A ghi -> {0, 1}; ChuongTrinh doc -> {0, 1} | giao = {0, 1}, cho phep = {0, 1} | luong 0: (0 CU, 0 gd), luong 1: (0 CU, 0 gd) -> luong 0
+    bang khoa: A [ghi: luong 0 x1]  ChuongTrinh [doc: luong 0 x1]  P1 [ghi: luong 0 x1]
+    CU dang gom: [5000, 0]
+T2 (ghi P2, A, B doc ChuongTrinh): P2 ghi -> {0, 1}; A ghi -> {0}; B ghi -> {0, 1}; ChuongTrinh doc -> {0, 1} | giao = {0}, cho phep = {0, 1} | luong 0: (5000 CU, 1 gd) -> luong 0
+    bang khoa: A [ghi: luong 0 x2]  B [ghi: luong 0 x1]  ChuongTrinh [doc: luong 0 x2]  P1 [ghi: luong 0 x1]  P2 [ghi: luong 0 x1]
+    CU dang gom: [10000, 0]
+T3 (ghi P3, B, C doc ChuongTrinh): P3 ghi -> {0, 1}; B ghi -> {0}; C ghi -> {0, 1}; ChuongTrinh doc -> {0, 1} | giao = {0}, cho phep = {0, 1} | luong 0: (10000 CU, 2 gd) -> luong 0
+    bang khoa: A [ghi: luong 0 x2]  B [ghi: luong 0 x2]  C [ghi: luong 0 x1]  ChuongTrinh [doc: luong 0 x3]  P1 [ghi: luong 0 x1]  P2 [ghi: luong 0 x1]  P3 [ghi: luong 0 x1]
+    CU dang gom: [15000, 0]
+T4 (ghi P4 doc C, ChuongTrinh): P4 ghi -> {0, 1}; C doc -> {0}; ChuongTrinh doc -> {0, 1} | giao = {0}, cho phep = {0, 1} | luong 0: (15000 CU, 3 gd) -> luong 0
+    bang khoa: A [ghi: luong 0 x2]  B [ghi: luong 0 x2]  C [ghi: luong 0 x1; doc: luong 0 x1]  ChuongTrinh [doc: luong 0 x4]  P1 [ghi: luong 0 x1]  P2 [ghi: luong 0 x1]  P3 [ghi: luong 0 x1]  P4 [ghi: luong 0 x1]
+    CU dang gom: [20000, 0]
+T5 (ghi P5, D doc ChuongTrinh): P5 ghi -> {0, 1}; D ghi -> {0, 1}; ChuongTrinh doc -> {0, 1} | giao = {0, 1}, cho phep = {0, 1} | luong 0: (20000 CU, 4 gd), luong 1: (0 CU, 0 gd) -> luong 1
+    bang khoa: A [ghi: luong 0 x2]  B [ghi: luong 0 x2]  C [ghi: luong 0 x1; doc: luong 0 x1]  ChuongTrinh [doc: luong 0 x4, luong 1 x1]  D [ghi: luong 1 x1]  P1 [ghi: luong 0 x1]  P2 [ghi: luong 0 x1]  P3 [ghi: luong 0 x1]  P4 [ghi: luong 0 x1]  P5 [ghi: luong 1 x1]
+    CU dang gom: [20000, 5000]
+ket qua: T1 -> luong 0, T2 -> luong 0, T3 -> luong 0, T4 -> luong 0, T5 -> luong 1
+
+-- bien the 2: T4 ghi D thay vi doc C: 2 luong, moi giao dich 5000 CU
+T1 (ghi A): A ghi -> {0, 1} | giao = {0, 1}, cho phep = {0, 1} | luong 0: (0 CU, 0 gd), luong 1: (0 CU, 0 gd) -> luong 0
+    bang khoa: A [ghi: luong 0 x1]
+    CU dang gom: [5000, 0]
+T2 (ghi A, B): A ghi -> {0}; B ghi -> {0, 1} | giao = {0}, cho phep = {0, 1} | luong 0: (5000 CU, 1 gd) -> luong 0
+    bang khoa: A [ghi: luong 0 x2]  B [ghi: luong 0 x1]
+    CU dang gom: [10000, 0]
+T3 (ghi B, C): B ghi -> {0}; C ghi -> {0, 1} | giao = {0}, cho phep = {0, 1} | luong 0: (10000 CU, 2 gd) -> luong 0
+    bang khoa: A [ghi: luong 0 x2]  B [ghi: luong 0 x2]  C [ghi: luong 0 x1]
+    CU dang gom: [15000, 0]
+T4 (ghi D): D ghi -> {0, 1} | giao = {0, 1}, cho phep = {0, 1} | luong 0: (15000 CU, 3 gd), luong 1: (0 CU, 0 gd) -> luong 1
+    bang khoa: A [ghi: luong 0 x2]  B [ghi: luong 0 x2]  C [ghi: luong 0 x1]  D [ghi: luong 1 x1]
+    CU dang gom: [15000, 5000]
+T5 (ghi D): D ghi -> {1} | giao = {1}, cho phep = {0, 1} | luong 1: (5000 CU, 1 gd) -> luong 1
+    bang khoa: A [ghi: luong 0 x2]  B [ghi: luong 0 x2]  C [ghi: luong 0 x1]  D [ghi: luong 1 x2]
+    CU dang gom: [15000, 10000]
+ket qua: T1 -> luong 0, T2 -> luong 0, T3 -> luong 0, T4 -> luong 1, T5 -> luong 1
+
+-- bien the 3: vi du chinh voi 4 luong: 4 luong, moi giao dich 5000 CU
+T1 (ghi A): A ghi -> {0, 1, 2, 3} | giao = {0, 1, 2, 3}, cho phep = {0, 1, 2, 3} | luong 0: (0 CU, 0 gd), luong 1: (0 CU, 0 gd), luong 2: (0 CU, 0 gd), luong 3: (0 CU, 0 gd) -> luong 0
+    bang khoa: A [ghi: luong 0 x1]
+    CU dang gom: [5000, 0, 0, 0]
+T2 (ghi A, B): A ghi -> {0}; B ghi -> {0, 1, 2, 3} | giao = {0}, cho phep = {0, 1, 2, 3} | luong 0: (5000 CU, 1 gd) -> luong 0
+    bang khoa: A [ghi: luong 0 x2]  B [ghi: luong 0 x1]
+    CU dang gom: [10000, 0, 0, 0]
+T3 (ghi B, C): B ghi -> {0}; C ghi -> {0, 1, 2, 3} | giao = {0}, cho phep = {0, 1, 2, 3} | luong 0: (10000 CU, 2 gd) -> luong 0
+    bang khoa: A [ghi: luong 0 x2]  B [ghi: luong 0 x2]  C [ghi: luong 0 x1]
+    CU dang gom: [15000, 0, 0, 0]
+T4 (doc C): C doc -> {0} | giao = {0}, cho phep = {0, 1, 2, 3} | luong 0: (15000 CU, 3 gd) -> luong 0
+    bang khoa: A [ghi: luong 0 x2]  B [ghi: luong 0 x2]  C [ghi: luong 0 x1; doc: luong 0 x1]
+    CU dang gom: [20000, 0, 0, 0]
+T5 (ghi D): D ghi -> {0, 1, 2, 3} | giao = {0, 1, 2, 3}, cho phep = {0, 1, 2, 3} | luong 0: (20000 CU, 4 gd), luong 1: (0 CU, 0 gd), luong 2: (0 CU, 0 gd), luong 3: (0 CU, 0 gd) -> luong 1
+    bang khoa: A [ghi: luong 0 x2]  B [ghi: luong 0 x2]  C [ghi: luong 0 x1; doc: luong 0 x1]  D [ghi: luong 1 x1]
+    CU dang gom: [20000, 5000, 0, 0]
+ket qua: T1 -> luong 0, T2 -> luong 0, T3 -> luong 0, T4 -> luong 0, T5 -> luong 1
+
+-- bien the 4: MultipleConflicts do hai khoa ghi nam o hai luong: 2 luong, moi giao dich 5000 CU
+U1 (ghi A): A ghi -> {0, 1} | giao = {0, 1}, cho phep = {0, 1} | luong 0: (0 CU, 0 gd), luong 1: (0 CU, 0 gd) -> luong 0
+    bang khoa: A [ghi: luong 0 x1]
+    CU dang gom: [5000, 0]
+U2 (ghi B): B ghi -> {0, 1} | giao = {0, 1}, cho phep = {0, 1} | luong 0: (5000 CU, 1 gd), luong 1: (0 CU, 0 gd) -> luong 1
+    bang khoa: A [ghi: luong 0 x1]  B [ghi: luong 1 x1]
+    CU dang gom: [5000, 5000]
+U3 (ghi A, B): A ghi -> {0}; B ghi -> {1} | giao = {} -> MultipleConflicts, giao dich o lai hang
+U4 (ghi C): C ghi -> {0, 1} | giao = {0, 1}, cho phep = {0, 1} | luong 0: (5000 CU, 1 gd), luong 1: (5000 CU, 1 gd) -> luong 0
+    bang khoa: A [ghi: luong 0 x1]  B [ghi: luong 1 x1]  C [ghi: luong 0 x1]
+    CU dang gom: [10000, 5000]
+ket qua: U1 -> luong 0, U2 -> luong 1, U3 -> MultipleConflicts, U4 -> luong 0
+bi ket, day lai vao hang cho vong sau: U3
+
+-- bien the 5: MultipleConflicts do khoa doc nam o hai luong: 2 luong, moi giao dich 5000 CU
+V1 (ghi A doc C): A ghi -> {0, 1}; C doc -> {0, 1} | giao = {0, 1}, cho phep = {0, 1} | luong 0: (0 CU, 0 gd), luong 1: (0 CU, 0 gd) -> luong 0
+    bang khoa: A [ghi: luong 0 x1]  C [doc: luong 0 x1]
+    CU dang gom: [5000, 0]
+V2 (ghi B doc C): B ghi -> {0, 1}; C doc -> {0, 1} | giao = {0, 1}, cho phep = {0, 1} | luong 0: (5000 CU, 1 gd), luong 1: (0 CU, 0 gd) -> luong 1
+    bang khoa: A [ghi: luong 0 x1]  B [ghi: luong 1 x1]  C [doc: luong 0 x1, luong 1 x1]
+    CU dang gom: [5000, 5000]
+V3 (ghi C): C ghi -> {} | giao = {} -> MultipleConflicts, giao dich o lai hang
+V4 (doc C): C doc -> {0, 1} | giao = {0, 1}, cho phep = {0, 1} | luong 0: (5000 CU, 1 gd), luong 1: (5000 CU, 1 gd) -> luong 0
+    bang khoa: A [ghi: luong 0 x1]  B [ghi: luong 1 x1]  C [doc: luong 0 x2, luong 1 x1]
+    CU dang gom: [10000, 5000]
+ket qua: V1 -> luong 0, V2 -> luong 1, V3 -> MultipleConflicts, V4 -> luong 0
+bi ket, day lai vao hang cho vong sau: V3
+
+-- bien the 6: ThreadNotAllowed khi luong 0 da dat muc tieu CU: 2 luong, moi giao dich 5000 CU, muc tieu 10000 CU moi luong
+T1 (ghi A): A ghi -> {0, 1} | giao = {0, 1}, cho phep = {0, 1} | luong 0: (0 CU, 0 gd), luong 1: (0 CU, 0 gd) -> luong 0
+    bang khoa: A [ghi: luong 0 x1]
+    CU dang gom: [5000, 0]
+T2 (ghi A, B): A ghi -> {0}; B ghi -> {0, 1} | giao = {0}, cho phep = {0, 1} | luong 0: (5000 CU, 1 gd) -> luong 0
+    bang khoa: A [ghi: luong 0 x2]  B [ghi: luong 0 x1]
+    CU dang gom: [10000, 0]
+    luong 0 dat muc tieu 10000 CU: loai khoi tap cho phep, con {1}
+T3 (ghi B, C): B ghi -> {0}; C ghi -> {0, 1} | giao = {0}, cho phep = {1} -> ThreadNotAllowed, giao dich o lai hang
+T4 (doc C): C doc -> {0, 1} | giao = {0, 1}, cho phep = {1} | luong 1: (0 CU, 0 gd) -> luong 1
+    bang khoa: A [ghi: luong 0 x2]  B [ghi: luong 0 x1]  C [doc: luong 1 x1]
+    CU dang gom: [10000, 5000]
+T5 (ghi D): D ghi -> {0, 1} | giao = {0, 1}, cho phep = {1} | luong 1: (5000 CU, 1 gd) -> luong 1
+    bang khoa: A [ghi: luong 0 x2]  B [ghi: luong 0 x1]  C [doc: luong 1 x1]  D [ghi: luong 1 x1]
+    CU dang gom: [10000, 10000]
+    luong 1 dat muc tieu 10000 CU: loai khoi tap cho phep, con {}
+ket qua: T1 -> luong 0, T2 -> luong 0, T3 -> ThreadNotAllowed, T4 -> luong 1, T5 -> luong 1
+bi ket, day lai vao hang cho vong sau: T3
+
+-- bien the 7: T1 va T5 doi cho (T5 uu tien cao nhat): 2 luong, moi giao dich 5000 CU
+T5 (ghi D): D ghi -> {0, 1} | giao = {0, 1}, cho phep = {0, 1} | luong 0: (0 CU, 0 gd), luong 1: (0 CU, 0 gd) -> luong 0
+    bang khoa: D [ghi: luong 0 x1]
+    CU dang gom: [5000, 0]
+T1 (ghi A): A ghi -> {0, 1} | giao = {0, 1}, cho phep = {0, 1} | luong 0: (5000 CU, 1 gd), luong 1: (0 CU, 0 gd) -> luong 1
+    bang khoa: A [ghi: luong 1 x1]  D [ghi: luong 0 x1]
+    CU dang gom: [5000, 5000]
+T2 (ghi A, B): A ghi -> {1}; B ghi -> {0, 1} | giao = {1}, cho phep = {0, 1} | luong 1: (5000 CU, 1 gd) -> luong 1
+    bang khoa: A [ghi: luong 1 x2]  B [ghi: luong 1 x1]  D [ghi: luong 0 x1]
+    CU dang gom: [5000, 10000]
+T3 (ghi B, C): B ghi -> {1}; C ghi -> {0, 1} | giao = {1}, cho phep = {0, 1} | luong 1: (10000 CU, 2 gd) -> luong 1
+    bang khoa: A [ghi: luong 1 x2]  B [ghi: luong 1 x2]  C [ghi: luong 1 x1]  D [ghi: luong 0 x1]
+    CU dang gom: [5000, 15000]
+T4 (doc C): C doc -> {1} | giao = {1}, cho phep = {0, 1} | luong 1: (15000 CU, 3 gd) -> luong 1
+    bang khoa: A [ghi: luong 1 x2]  B [ghi: luong 1 x2]  C [ghi: luong 1 x1; doc: luong 1 x1]  D [ghi: luong 0 x1]
+    CU dang gom: [5000, 20000]
+ket qua: T5 -> luong 0, T1 -> luong 1, T2 -> luong 1, T3 -> luong 1, T4 -> luong 1
+

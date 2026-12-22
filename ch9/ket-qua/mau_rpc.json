@@ -1,0 +1,787 @@
+{
+ "nguon": "https://api.mainnet-beta.solana.com",
+ "bat_dau": "22/12/2026 13:29:40 UTC",
+ "epoch_info": {
+  "absoluteSlot": 484615744,
+  "blockHeight": 462617091,
+  "epoch": 1121,
+  "slotIndex": 343744,
+  "slotsInEpoch": 432000,
+  "transactionCount": 572308822786
+ },
+ "phien_ban_rpc": {
+  "feature-set": 1114245175,
+  "solana-core": "4.5.1"
+ },
+ "commitment": {
+  "cach_goi": "gop",
+  "mau": [
+   {
+    "lan": 1,
+    "gio": "22/12/2026 13:29:42 UTC",
+    "thoi_gian_goi_ms": 270,
+    "processed": 484615753,
+    "confirmed": 484615753,
+    "finalized": 484615752
+   },
+   {
+    "lan": 2,
+    "gio": "22/12/2026 13:29:45 UTC",
+    "thoi_gian_goi_ms": 267,
+    "processed": 484615768,
+    "confirmed": 484615767,
+    "finalized": 484615767
+   },
+   {
+    "lan": 3,
+    "gio": "22/12/2026 13:29:49 UTC",
+    "thoi_gian_goi_ms": 304,
+    "processed": 484615783,
+    "confirmed": 484615782,
+    "finalized": 484615782
+   },
+   {
+    "lan": 4,
+    "gio": "22/12/2026 13:29:52 UTC",
+    "thoi_gian_goi_ms": 265,
+    "processed": 484615798,
+    "confirmed": 484615797,
+    "finalized": 484615797
+   },
+   {
+    "lan": 5,
+    "gio": "22/12/2026 13:29:55 UTC",
+    "thoi_gian_goi_ms": 256,
+    "processed": 484615814,
+    "confirmed": 484615813,
+    "finalized": 484615813
+   },
+   {
+    "lan": 6,
+    "gio": "22/12/2026 13:29:58 UTC",
+    "thoi_gian_goi_ms": 391,
+    "processed": 484615829,
+    "confirmed": 484615828,
+    "finalized": 484615828
+   },
+   {
+    "lan": 7,
+    "gio": "22/12/2026 13:30:02 UTC",
+    "thoi_gian_goi_ms": 398,
+    "processed": 484615846,
+    "confirmed": 484615845,
+    "finalized": 484615845
+   },
+   {
+    "lan": 8,
+    "gio": "22/12/2026 13:30:05 UTC",
+    "thoi_gian_goi_ms": 393,
+    "processed": 484615861,
+    "confirmed": 484615860,
+    "finalized": 484615860
+   },
+   {
+    "lan": 9,
+    "gio": "22/12/2026 13:30:08 UTC",
+    "thoi_gian_goi_ms": 238,
+    "processed": 484615876,
+    "confirmed": 484615875,
+    "finalized": 484615875
+   },
+   {
+    "lan": 10,
+    "gio": "22/12/2026 13:30:12 UTC",
+    "thoi_gian_goi_ms": 309,
+    "processed": 484615892,
+    "confirmed": 484615891,
+    "finalized": 484615891
+   },
+   {
+    "lan": 11,
+    "gio": "22/12/2026 13:30:15 UTC",
+    "thoi_gian_goi_ms": 248,
+    "processed": 484615908,
+    "confirmed": 484615907,
+    "finalized": 484615907
+   },
+   {
+    "lan": 12,
+    "gio": "22/12/2026 13:30:18 UTC",
+    "thoi_gian_goi_ms": 267,
+    "processed": 484615923,
+    "confirmed": 484615922,
+    "finalized": 484615922
+   },
+   {
+    "lan": 13,
+    "gio": "22/12/2026 13:30:22 UTC",
+    "thoi_gian_goi_ms": 241,
+    "processed": 484615937,
+    "confirmed": 484615936,
+    "finalized": 484615936
+   },
+   {
+    "lan": 14,
+    "gio": "22/12/2026 13:30:25 UTC",
+    "thoi_gian_goi_ms": 278,
+    "processed": 484615953,
+    "confirmed": 484615951,
+    "finalized": 484615951
+   },
+   {
+    "lan": 15,
+    "gio": "22/12/2026 13:30:28 UTC",
+    "thoi_gian_goi_ms": 360,
+    "processed": 484615967,
+    "confirmed": 484615965,
+    "finalized": 484615965
+   },
+   {
+    "lan": 16,
+    "gio": "22/12/2026 13:30:31 UTC",
+    "thoi_gian_goi_ms": 235,
+    "processed": 484615982,
+    "confirmed": 484615981,
+    "finalized": 484615981
+   },
+   {
+    "lan": 17,
+    "gio": "22/12/2026 13:30:35 UTC",
+    "thoi_gian_goi_ms": 248,
+    "processed": 484615998,
+    "confirmed": 484615997,
+    "finalized": 484615997
+   },
+   {
+    "lan": 18,
+    "gio": "22/12/2026 13:30:38 UTC",
+    "thoi_gian_goi_ms": 324,
+    "processed": 484616013,
+    "confirmed": 484616012,
+    "finalized": 484616012
+   },
+   {
+    "lan": 19,
+    "gio": "22/12/2026 13:30:41 UTC",
+    "thoi_gian_goi_ms": 255,
+    "processed": 484616028,
+    "confirmed": 484616027,
+    "finalized": 484616027
+   },
+   {
+    "lan": 20,
+    "gio": "22/12/2026 13:30:45 UTC",
+    "thoi_gian_goi_ms": 276,
+    "processed": 484616042,
+    "confirmed": 484616041,
+    "finalized": 484616041
+   }
+  ]
+ },
+ "san_xuat_khoi": {
+  "context_slot": 484616062,
+  "range": {
+   "firstSlot": 484272000,
+   "lastSlot": 484616062
+  },
+  "so_lanh_dao": 623,
+  "slot_lanh_dao": 344063,
+  "khoi": 343948,
+  "so_lanh_dao_khong_co_khoi": 1,
+  "so_lanh_dao_du_khoi": 609,
+  "thieu_nhieu_nhat": [
+   [
+    28,
+    1516
+   ],
+   [
+    28,
+    860
+   ],
+   [
+    12,
+    1036
+   ],
+   [
+    8,
+    932
+   ],
+   [
+    8,
+    232
+   ]
+  ]
+ },
+ "khoang_getBlocks": {
+  "tu": 484616030,
+  "den": 484616070,
+  "so_slot": 41,
+  "so_khoi": 41,
+  "slot_khong_co_khoi": []
+ },
+ "khoi": [
+  {
+   "slot": 484616068,
+   "parentSlot": 484616067,
+   "blockHeight": 462617415,
+   "blockTime": 1797945998,
+   "khoa_cap_cao": [
+    "blockHeight",
+    "blockTime",
+    "blockhash",
+    "parentSlot",
+    "previousBlockhash",
+    "rewards",
+    "transactions"
+   ],
+   "so_giao_dich": 427,
+   "so_giao_dich_goi_vote": 0,
+   "giao_dich_theo_phien_ban": {
+    "legacy": 85,
+    "1": 177,
+    "0": 165
+   },
+   "phan_thuong_theo_loai": {
+    "Fee": 1
+   },
+   "khoa_giao_dich": [
+    "meta",
+    "transaction",
+    "version"
+   ],
+   "khoa_meta": [
+    "computeUnitsConsumed",
+    "costUnits",
+    "err",
+    "fee",
+    "innerInstructions",
+    "loadedAddresses",
+    "logMessages",
+    "postBalances",
+    "postTokenBalances",
+    "preBalances",
+    "preTokenBalances",
+    "rewards",
+    "status"
+   ],
+   "kich_thuoc_json_byte": 2986217
+  },
+  {
+   "slot": 484616069,
+   "parentSlot": 484616068,
+   "blockHeight": 462617416,
+   "blockTime": 1797945998,
+   "khoa_cap_cao": [
+    "blockHeight",
+    "blockTime",
+    "blockhash",
+    "parentSlot",
+    "previousBlockhash",
+    "rewards",
+    "transactions"
+   ],
+   "so_giao_dich": 344,
+   "so_giao_dich_goi_vote": 0,
+   "giao_dich_theo_phien_ban": {
+    "1": 158,
+    "0": 134,
+    "legacy": 52
+   },
+   "phan_thuong_theo_loai": {
+    "Fee": 1
+   },
+   "khoa_giao_dich": [
+    "meta",
+    "transaction",
+    "version"
+   ],
+   "khoa_meta": [
+    "computeUnitsConsumed",
+    "costUnits",
+    "err",
+    "fee",
+    "innerInstructions",
+    "loadedAddresses",
+    "logMessages",
+    "postBalances",
+    "postTokenBalances",
+    "preBalances",
+    "preTokenBalances",
+    "returnData",
+    "rewards",
+    "status"
+   ],
+   "kich_thuoc_json_byte": 2390241
+  },
+  {
+   "slot": 484616070,
+   "parentSlot": 484616069,
+   "blockHeight": 462617417,
+   "blockTime": 1797945998,
+   "khoa_cap_cao": [
+    "blockHeight",
+    "blockTime",
+    "blockhash",
+    "parentSlot",
+    "previousBlockhash",
+    "rewards",
+    "transactions"
+   ],
+   "so_giao_dich": 332,
+   "so_giao_dich_goi_vote": 0,
+   "giao_dich_theo_phien_ban": {
+    "1": 144,
+    "0": 131,
+    "legacy": 57
+   },
+   "phan_thuong_theo_loai": {
+    "Fee": 1
+   },
+   "khoa_giao_dich": [
+    "meta",
+    "transaction",
+    "version"
+   ],
+   "khoa_meta": [
+    "computeUnitsConsumed",
+    "costUnits",
+    "err",
+    "fee",
+    "innerInstructions",
+    "loadedAddresses",
+    "logMessages",
+    "postBalances",
+    "postTokenBalances",
+    "preBalances",
+    "preTokenBalances",
+    "returnData",
+    "rewards",
+    "status"
+   ],
+   "kich_thuoc_json_byte": 2186825
+  }
+ ],
+ "mau_hieu_nang": [
+  {
+   "numNonVoteTransactions": 81056,
+   "numSlots": 278,
+   "numTransactions": 81056,
+   "samplePeriodSecs": 60,
+   "slot": 484616023
+  },
+  {
+   "numNonVoteTransactions": 83082,
+   "numSlots": 276,
+   "numTransactions": 83082,
+   "samplePeriodSecs": 60,
+   "slot": 484615745
+  },
+  {
+   "numNonVoteTransactions": 92596,
+   "numSlots": 280,
+   "numTransactions": 92596,
+   "samplePeriodSecs": 60,
+   "slot": 484615469
+  },
+  {
+   "numNonVoteTransactions": 94930,
+   "numSlots": 279,
+   "numTransactions": 94930,
+   "samplePeriodSecs": 60,
+   "slot": 484615189
+  },
+  {
+   "numNonVoteTransactions": 92687,
+   "numSlots": 279,
+   "numTransactions": 92687,
+   "samplePeriodSecs": 60,
+   "slot": 484614910
+  },
+  {
+   "numNonVoteTransactions": 87960,
+   "numSlots": 274,
+   "numTransactions": 87960,
+   "samplePeriodSecs": 60,
+   "slot": 484614631
+  },
+  {
+   "numNonVoteTransactions": 77644,
+   "numSlots": 279,
+   "numTransactions": 77644,
+   "samplePeriodSecs": 60,
+   "slot": 484614357
+  },
+  {
+   "numNonVoteTransactions": 83575,
+   "numSlots": 277,
+   "numTransactions": 83575,
+   "samplePeriodSecs": 60,
+   "slot": 484614078
+  },
+  {
+   "numNonVoteTransactions": 81828,
+   "numSlots": 279,
+   "numTransactions": 81828,
+   "samplePeriodSecs": 60,
+   "slot": 484613801
+  },
+  {
+   "numNonVoteTransactions": 73908,
+   "numSlots": 278,
+   "numTransactions": 73908,
+   "samplePeriodSecs": 60,
+   "slot": 484613522
+  },
+  {
+   "numNonVoteTransactions": 86493,
+   "numSlots": 281,
+   "numTransactions": 86493,
+   "samplePeriodSecs": 60,
+   "slot": 484613244
+  },
+  {
+   "numNonVoteTransactions": 84741,
+   "numSlots": 278,
+   "numTransactions": 84741,
+   "samplePeriodSecs": 60,
+   "slot": 484612963
+  },
+  {
+   "numNonVoteTransactions": 85499,
+   "numSlots": 274,
+   "numTransactions": 85499,
+   "samplePeriodSecs": 60,
+   "slot": 484612685
+  },
+  {
+   "numNonVoteTransactions": 80898,
+   "numSlots": 280,
+   "numTransactions": 80898,
+   "samplePeriodSecs": 60,
+   "slot": 484612411
+  },
+  {
+   "numNonVoteTransactions": 85660,
+   "numSlots": 273,
+   "numTransactions": 85660,
+   "samplePeriodSecs": 60,
+   "slot": 484612131
+  },
+  {
+   "numNonVoteTransactions": 89950,
+   "numSlots": 273,
+   "numTransactions": 89950,
+   "samplePeriodSecs": 60,
+   "slot": 484611858
+  },
+  {
+   "numNonVoteTransactions": 97471,
+   "numSlots": 280,
+   "numTransactions": 97471,
+   "samplePeriodSecs": 60,
+   "slot": 484611585
+  },
+  {
+   "numNonVoteTransactions": 70071,
+   "numSlots": 281,
+   "numTransactions": 70071,
+   "samplePeriodSecs": 60,
+   "slot": 484611305
+  },
+  {
+   "numNonVoteTransactions": 70724,
+   "numSlots": 277,
+   "numTransactions": 70724,
+   "samplePeriodSecs": 60,
+   "slot": 484611024
+  },
+  {
+   "numNonVoteTransactions": 91795,
+   "numSlots": 276,
+   "numTransactions": 91795,
+   "samplePeriodSecs": 60,
+   "slot": 484610747
+  },
+  {
+   "numNonVoteTransactions": 89686,
+   "numSlots": 278,
+   "numTransactions": 89686,
+   "samplePeriodSecs": 60,
+   "slot": 484610471
+  },
+  {
+   "numNonVoteTransactions": 114328,
+   "numSlots": 282,
+   "numTransactions": 114328,
+   "samplePeriodSecs": 60,
+   "slot": 484610193
+  },
+  {
+   "numNonVoteTransactions": 102246,
+   "numSlots": 280,
+   "numTransactions": 102246,
+   "samplePeriodSecs": 60,
+   "slot": 484609911
+  },
+  {
+   "numNonVoteTransactions": 108860,
+   "numSlots": 273,
+   "numTransactions": 108860,
+   "samplePeriodSecs": 60,
+   "slot": 484609631
+  },
+  {
+   "numNonVoteTransactions": 93856,
+   "numSlots": 272,
+   "numTransactions": 93856,
+   "samplePeriodSecs": 60,
+   "slot": 484609358
+  },
+  {
+   "numNonVoteTransactions": 96582,
+   "numSlots": 278,
+   "numTransactions": 96582,
+   "samplePeriodSecs": 60,
+   "slot": 484609086
+  },
+  {
+   "numNonVoteTransactions": 82039,
+   "numSlots": 268,
+   "numTransactions": 82039,
+   "samplePeriodSecs": 60,
+   "slot": 484608808
+  },
+  {
+   "numNonVoteTransactions": 81726,
+   "numSlots": 278,
+   "numTransactions": 81726,
+   "samplePeriodSecs": 60,
+   "slot": 484608540
+  },
+  {
+   "numNonVoteTransactions": 90031,
+   "numSlots": 278,
+   "numTransactions": 90031,
+   "samplePeriodSecs": 60,
+   "slot": 484608262
+  },
+  {
+   "numNonVoteTransactions": 81216,
+   "numSlots": 272,
+   "numTransactions": 81216,
+   "samplePeriodSecs": 60,
+   "slot": 484607984
+  },
+  {
+   "numNonVoteTransactions": 88368,
+   "numSlots": 279,
+   "numTransactions": 88368,
+   "samplePeriodSecs": 60,
+   "slot": 484607712
+  },
+  {
+   "numNonVoteTransactions": 95723,
+   "numSlots": 280,
+   "numTransactions": 95723,
+   "samplePeriodSecs": 60,
+   "slot": 484607433
+  },
+  {
+   "numNonVoteTransactions": 82985,
+   "numSlots": 276,
+   "numTransactions": 82985,
+   "samplePeriodSecs": 60,
+   "slot": 484607153
+  },
+  {
+   "numNonVoteTransactions": 90229,
+   "numSlots": 281,
+   "numTransactions": 90229,
+   "samplePeriodSecs": 60,
+   "slot": 484606877
+  },
+  {
+   "numNonVoteTransactions": 93351,
+   "numSlots": 279,
+   "numTransactions": 93351,
+   "samplePeriodSecs": 60,
+   "slot": 484606596
+  },
+  {
+   "numNonVoteTransactions": 104464,
+   "numSlots": 268,
+   "numTransactions": 104464,
+   "samplePeriodSecs": 60,
+   "slot": 484606317
+  },
+  {
+   "numNonVoteTransactions": 105717,
+   "numSlots": 277,
+   "numTransactions": 105717,
+   "samplePeriodSecs": 60,
+   "slot": 484606049
+  },
+  {
+   "numNonVoteTransactions": 82728,
+   "numSlots": 282,
+   "numTransactions": 82728,
+   "samplePeriodSecs": 60,
+   "slot": 484605772
+  },
+  {
+   "numNonVoteTransactions": 83417,
+   "numSlots": 272,
+   "numTransactions": 83417,
+   "samplePeriodSecs": 60,
+   "slot": 484605490
+  },
+  {
+   "numNonVoteTransactions": 90689,
+   "numSlots": 272,
+   "numTransactions": 90689,
+   "samplePeriodSecs": 60,
+   "slot": 484605218
+  },
+  {
+   "numNonVoteTransactions": 97889,
+   "numSlots": 273,
+   "numTransactions": 97889,
+   "samplePeriodSecs": 60,
+   "slot": 484604946
+  },
+  {
+   "numNonVoteTransactions": 86184,
+   "numSlots": 277,
+   "numTransactions": 86184,
+   "samplePeriodSecs": 60,
+   "slot": 484604673
+  },
+  {
+   "numNonVoteTransactions": 77726,
+   "numSlots": 278,
+   "numTransactions": 77726,
+   "samplePeriodSecs": 60,
+   "slot": 484604396
+  },
+  {
+   "numNonVoteTransactions": 83645,
+   "numSlots": 281,
+   "numTransactions": 83645,
+   "samplePeriodSecs": 60,
+   "slot": 484604118
+  },
+  {
+   "numNonVoteTransactions": 87580,
+   "numSlots": 277,
+   "numTransactions": 87580,
+   "samplePeriodSecs": 60,
+   "slot": 484603837
+  },
+  {
+   "numNonVoteTransactions": 92562,
+   "numSlots": 281,
+   "numTransactions": 92562,
+   "samplePeriodSecs": 60,
+   "slot": 484603560
+  },
+  {
+   "numNonVoteTransactions": 92933,
+   "numSlots": 274,
+   "numTransactions": 92933,
+   "samplePeriodSecs": 60,
+   "slot": 484603279
+  },
+  {
+   "numNonVoteTransactions": 97658,
+   "numSlots": 279,
+   "numTransactions": 97658,
+   "samplePeriodSecs": 60,
+   "slot": 484603005
+  },
+  {
+   "numNonVoteTransactions": 83800,
+   "numSlots": 278,
+   "numTransactions": 83800,
+   "samplePeriodSecs": 60,
+   "slot": 484602726
+  },
+  {
+   "numNonVoteTransactions": 89433,
+   "numSlots": 271,
+   "numTransactions": 89433,
+   "samplePeriodSecs": 60,
+   "slot": 484602448
+  },
+  {
+   "numNonVoteTransactions": 93645,
+   "numSlots": 275,
+   "numTransactions": 93645,
+   "samplePeriodSecs": 60,
+   "slot": 484602177
+  },
+  {
+   "numNonVoteTransactions": 115972,
+   "numSlots": 280,
+   "numTransactions": 115972,
+   "samplePeriodSecs": 60,
+   "slot": 484601902
+  },
+  {
+   "numNonVoteTransactions": 105210,
+   "numSlots": 280,
+   "numTransactions": 105210,
+   "samplePeriodSecs": 60,
+   "slot": 484601622
+  },
+  {
+   "numNonVoteTransactions": 105862,
+   "numSlots": 277,
+   "numTransactions": 105862,
+   "samplePeriodSecs": 60,
+   "slot": 484601342
+  },
+  {
+   "numNonVoteTransactions": 110605,
+   "numSlots": 273,
+   "numTransactions": 110605,
+   "samplePeriodSecs": 60,
+   "slot": 484601065
+  },
+  {
+   "numNonVoteTransactions": 104203,
+   "numSlots": 278,
+   "numTransactions": 104203,
+   "samplePeriodSecs": 60,
+   "slot": 484600792
+  },
+  {
+   "numNonVoteTransactions": 117408,
+   "numSlots": 271,
+   "numTransactions": 117408,
+   "samplePeriodSecs": 60,
+   "slot": 484600514
+  },
+  {
+   "numNonVoteTransactions": 104553,
+   "numSlots": 276,
+   "numTransactions": 104553,
+   "samplePeriodSecs": 60,
+   "slot": 484600243
+  },
+  {
+   "numNonVoteTransactions": 104839,
+   "numSlots": 278,
+   "numTransactions": 104839,
+   "samplePeriodSecs": 60,
+   "slot": 484599967
+  },
+  {
+   "numNonVoteTransactions": 82373,
+   "numSlots": 272,
+   "numTransactions": 82373,
+   "samplePeriodSecs": 60,
+   "slot": 484599689
+  }
+ ],
+ "ket_thuc": "22/12/2026 13:31:00 UTC"
+}

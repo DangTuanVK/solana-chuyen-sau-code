@@ -1,0 +1,18 @@
+# Chương trình mẫu của chương 13: gọi syscall sol_remaining_compute_units (cổng
+# remaining_compute_units_syscall_enabled) và trả số CU còn lại qua return data. Không dùng thư viện nào.
+[package]
+name = "cu-con-lai"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+
+[workspace]

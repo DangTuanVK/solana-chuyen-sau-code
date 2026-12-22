@@ -1,0 +1,5 @@
+# nguon: https://api.mainnet-beta.solana.com; slot 484500646; epoch 1121; lay luc 22/12/2026 06:34 UTC
+30 mau, 1800 giay, slot 484492391 den 484500440
+slot moi mau: nho nhat 271, lon nhat 283, trung binh 277.4
+thoi gian slot trung binh: 216.3 ms (danh nghia 200 ms, tuc 300 slot moi 60 giay)
+giao dich: 2.569.589 trong 1800 giay = 1428 moi giay; khong phai phieu: 2.569.587 = 1428 moi giay

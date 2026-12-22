@@ -1,0 +1,153 @@
+# May trang thai chuyen doi (Python mo phong cua sach; chep migration.rs cua Agave v4.5.0)
+MIGRATION_SLOT_OFFSET = 5.000 (agave:votor-messages/src/migration.rs:71); NUM_CONSECUTIVE_LEADER_SLOTS = 4 (agave:leader-schedule/src/lib.rs:20)
+cot: khoi AG = is_alpenglow_block (cung la should_send_votor_event, should_have_alpenglow_ticks, should_allow_block_markers,
+     should_use_double_merkle_block_id); chi phieu = should_bank_be_vote_only; bao goc = should_report_commitment_or_root;
+     goc khi KD = should_root_during_startup; EpochSlots = should_publish_epoch_slots (cung la
+     should_respond_to_ancestor_hashes_requests); FirstShred = should_send_first_shred
+
+## Kich ban minh hoa (so khong phai cua mang chinh): X = 1.000, khoi 5.999 bi bo trong
+slot kich hoat X = 1.000; migration_slot S = X + 5.000 = 6.000; G = 5.998; S - 1 - G = 1 slot bi bo trong giua G va S
+pha 1: PreFeatureActivation
+             slot     khoi AG   chi phieu     bao goc  goc khi KD  EpochSlots  FirstShred
+              999         sai         sai        dung        dung        dung         sai
+            1.000         sai         sai        dung        dung        dung         sai
+            5.997         sai         sai        dung        dung        dung         sai
+            5.998         sai         sai        dung        dung        dung         sai
+            5.999         sai         sai        dung        dung        dung         sai
+            6.000         sai         sai        dung        dung        dung         sai
+            6.001         sai         sai        dung        dung        dung         sai
+            6.004         sai         sai        dung        dung        dung         sai
+          432.000         sai         sai        dung        dung        dung         sai
+Bank goc co cong alpenglow -> record_feature_activation(1.000) -> pha 2: Migration (migration_slot = 6.000, genesis_block = None, genesis_cert = None)
+             slot     khoi AG   chi phieu     bao goc  goc khi KD  EpochSlots  FirstShred
+              999         sai         sai        dung        dung        dung         sai
+            1.000         sai         sai        dung        dung        dung         sai
+            5.997         sai         sai        dung        dung        dung         sai
+            5.998         sai         sai        dung        dung        dung         sai
+            5.999         sai         sai        dung        dung        dung         sai
+            6.000         sai        dung         sai         sai        dung         sai
+            6.001         sai        dung         sai         sai        dung         sai
+            6.004         sai        dung         sai         sai        dung         sai
+          432.000         sai        dung         sai         sai        dung         sai
+  qualifies_for_genesis_discovery: slot S = False, slot S + 1 = True (can slot > S)
+Bank 6.004 co cha super-OC -> set_genesis_block(G = 5.998): Migration (migration_slot = 6.000, genesis_block = 5998, genesis_cert = None); qualifies_for_genesis_discovery(S + 1) = False
+chung chi Genesis (>= 82%) -> set_genesis_certificate -> pha 3: ReadyToEnable (G = 5.998)
+             slot     khoi AG   chi phieu     bao goc  goc khi KD  EpochSlots  FirstShred
+              999         sai        dung         sai        dung        dung         sai
+            1.000         sai        dung         sai        dung        dung         sai
+            5.997         sai        dung         sai        dung        dung         sai
+            5.998         sai        dung         sai        dung        dung         sai
+            5.999         sai        dung         sai        dung        dung         sai
+            6.000         sai        dung         sai        dung        dung         sai
+            6.001         sai        dung         sai        dung        dung         sai
+            6.004         sai        dung         sai        dung        dung         sai
+          432.000         sai        dung         sai        dung        dung         sai
+ReplayStage::enable_alpenglow -> shutdown_poh = True; pha van la ReadyToEnable cho toi khi PohService dung
+PohService goi poh_service_is_shutting_down -> pha 4: AlpenglowEnabled (G = 5.998)
+             slot     khoi AG   chi phieu     bao goc  goc khi KD  EpochSlots  FirstShred
+              999         sai         sai         sai        dung        dung         sai
+            1.000         sai         sai         sai        dung        dung         sai
+            5.997         sai         sai         sai        dung        dung         sai
+            5.998         sai         sai         sai        dung        dung         sai
+            5.999        dung         sai         sai        dung         sai        dung
+            6.000        dung         sai         sai        dung         sai        dung
+            6.001        dung         sai         sai        dung         sai         sai
+            6.004        dung         sai         sai        dung         sai        dung
+          432.000        dung         sai         sai        dung         sai        dung
+Votor dat goc o epoch 1 -> alpenglow_rooted_new_epoch -> pha 5: FullAlpenglowEpoch (G = 5.998, full_alpenglow_epoch = 1)
+             slot     khoi AG   chi phieu     bao goc  goc khi KD  EpochSlots  FirstShred
+              999        dung         sai         sai        dung         sai         sai
+            1.000        dung         sai         sai        dung         sai        dung
+            5.997        dung         sai         sai        dung         sai         sai
+            5.998        dung         sai         sai        dung         sai         sai
+            5.999        dung         sai         sai        dung         sai         sai
+            6.000        dung         sai         sai        dung         sai        dung
+            6.001        dung         sai         sai        dung         sai         sai
+            6.004        dung         sai         sai        dung         sai        dung
+          432.000        dung         sai         sai        dung         sai        dung
+
+## Mang chinh: G doc tu tai khoan chung chi genesis (RPC, slot 484.593.010, 22/12/2026 12:07 UTC); khoi dau tien sau G trong so cai: slot 459.653.008; slot cua Bank phat hien super-OC la gia dinh (S + 2)
+slot kich hoat X = 459.648.000; migration_slot S = X + 5.000 = 459.653.000; G = 459.652.999; S - 1 - G = 0 slot bi bo trong giua G va S
+pha 1: PreFeatureActivation
+             slot     khoi AG   chi phieu     bao goc  goc khi KD  EpochSlots  FirstShred
+      459.647.999         sai         sai        dung        dung        dung         sai
+      459.648.000         sai         sai        dung        dung        dung         sai
+      459.652.998         sai         sai        dung        dung        dung         sai
+      459.652.999         sai         sai        dung        dung        dung         sai
+      459.653.000         sai         sai        dung        dung        dung         sai
+      459.653.001         sai         sai        dung        dung        dung         sai
+      459.653.008         sai         sai        dung        dung        dung         sai
+      459.653.009         sai         sai        dung        dung        dung         sai
+      459.653.012         sai         sai        dung        dung        dung         sai
+      460.080.000         sai         sai        dung        dung        dung         sai
+Bank goc co cong alpenglow -> record_feature_activation(459.648.000) -> pha 2: Migration (migration_slot = 459.653.000, genesis_block = None, genesis_cert = None)
+             slot     khoi AG   chi phieu     bao goc  goc khi KD  EpochSlots  FirstShred
+      459.647.999         sai         sai        dung        dung        dung         sai
+      459.648.000         sai         sai        dung        dung        dung         sai
+      459.652.998         sai         sai        dung        dung        dung         sai
+      459.652.999         sai         sai        dung        dung        dung         sai
+      459.653.000         sai        dung         sai         sai        dung         sai
+      459.653.001         sai        dung         sai         sai        dung         sai
+      459.653.008         sai        dung         sai         sai        dung         sai
+      459.653.009         sai        dung         sai         sai        dung         sai
+      459.653.012         sai        dung         sai         sai        dung         sai
+      460.080.000         sai        dung         sai         sai        dung         sai
+  qualifies_for_genesis_discovery: slot S = False, slot S + 1 = True (can slot > S)
+Bank 459.653.002 co cha super-OC -> set_genesis_block(G = 459.652.999): Migration (migration_slot = 459.653.000, genesis_block = 459652999, genesis_cert = None); qualifies_for_genesis_discovery(S + 1) = False
+chung chi Genesis (>= 82%) -> set_genesis_certificate -> pha 3: ReadyToEnable (G = 459.652.999)
+             slot     khoi AG   chi phieu     bao goc  goc khi KD  EpochSlots  FirstShred
+      459.647.999         sai        dung         sai        dung        dung         sai
+      459.648.000         sai        dung         sai        dung        dung         sai
+      459.652.998         sai        dung         sai        dung        dung         sai
+      459.652.999         sai        dung         sai        dung        dung         sai
+      459.653.000         sai        dung         sai        dung        dung         sai
+      459.653.001         sai        dung         sai        dung        dung         sai
+      459.653.008         sai        dung         sai        dung        dung         sai
+      459.653.009         sai        dung         sai        dung        dung         sai
+      459.653.012         sai        dung         sai        dung        dung         sai
+      460.080.000         sai        dung         sai        dung        dung         sai
+ReplayStage::enable_alpenglow -> shutdown_poh = True; pha van la ReadyToEnable cho toi khi PohService dung
+PohService goi poh_service_is_shutting_down -> pha 4: AlpenglowEnabled (G = 459.652.999)
+             slot     khoi AG   chi phieu     bao goc  goc khi KD  EpochSlots  FirstShred
+      459.647.999         sai         sai         sai        dung        dung         sai
+      459.648.000         sai         sai         sai        dung        dung         sai
+      459.652.998         sai         sai         sai        dung        dung         sai
+      459.652.999         sai         sai         sai        dung        dung         sai
+      459.653.000        dung         sai         sai        dung         sai        dung
+      459.653.001        dung         sai         sai        dung         sai         sai
+      459.653.008        dung         sai         sai        dung         sai        dung
+      459.653.009        dung         sai         sai        dung         sai         sai
+      459.653.012        dung         sai         sai        dung         sai        dung
+      460.080.000        dung         sai         sai        dung         sai        dung
+Votor dat goc o epoch 1065 -> alpenglow_rooted_new_epoch -> pha 5: FullAlpenglowEpoch (G = 459.652.999, full_alpenglow_epoch = 1065)
+             slot     khoi AG   chi phieu     bao goc  goc khi KD  EpochSlots  FirstShred
+      459.647.999        dung         sai         sai        dung         sai         sai
+      459.648.000        dung         sai         sai        dung         sai        dung
+      459.652.998        dung         sai         sai        dung         sai         sai
+      459.652.999        dung         sai         sai        dung         sai         sai
+      459.653.000        dung         sai         sai        dung         sai        dung
+      459.653.001        dung         sai         sai        dung         sai         sai
+      459.653.008        dung         sai         sai        dung         sai        dung
+      459.653.009        dung         sai         sai        dung         sai         sai
+      459.653.012        dung         sai         sai        dung         sai        dung
+      460.080.000        dung         sai         sai        dung         sai        dung
+
+## Bai tap 4: pha AlpenglowEnabled voi G = 100
+slot | FirstShred | Merkle kep lam block id | ly do
+ 100 | khong      | khong                   | slot = G: khong phai khoi Alpenglow
+ 101 |    co      |    co                   | slot = G + 1: slot dau sau khoi genesis
+ 102 | khong      |    co                   | khoi Alpenglow, 102 khong chia het cho 4
+ 104 |    co      |    co                   | khoi Alpenglow, 104 chia het cho 4
+
+## Khoi tao tu Bank goc khi khoi dong (MigrationStatus::initialize)
+X = 459.648.000; G = 459.652.999 (doc tu genesis_cert.json)
+  epoch goc 1063, chua co cong, chua co chung chi: PreFeatureActivation; shutdown_poh = False
+  epoch goc 1064, co cong, tai khoan chung chi rong: Migration (migration_slot = 459.653.000, genesis_block = None, genesis_cert = None); shutdown_poh = False
+  epoch goc 1064, co cong va chung chi, goc con o epoch chuyen doi: AlpenglowEnabled (G = 459.652.999); shutdown_poh = True
+  epoch goc 1065, co cong va chung chi, goc o epoch sau: FullAlpenglowEpoch (G = 459.652.999, full_alpenglow_epoch = 1065); shutdown_poh = True
+
+## Cac truong hop ma dung chuong trinh
+  chung chi cho khoi khac khoi da bo phieu Genesis: panic: da bo phieu Genesis cho khoi khac khoi trong chung chi
+  khoi genesis co slot 6.010 >= migration_slot 6.000: assert: khoi genesis phai co slot < migration_slot
+  chung chi toi truoc, khoi genesis tim thay sau (cung khoi): khong loi
+  poh_service_is_shutting_down khi con o pha Migration: unreachable: PohService dung truoc ReadyToEnable

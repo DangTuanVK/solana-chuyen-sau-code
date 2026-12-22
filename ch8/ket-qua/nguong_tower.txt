@@ -1,0 +1,82 @@
+# Nguong co phan tren vi du A-E (co phan 30, 25, 20, 15, 10; tong 100)
+nguong va kieu so sanh:
+  bo phieu o do sau 8 : co_phan/tong > 2/3 (f64 0.6666666666666666)   agave:runtime/src/commitment.rs:9; so sanh tai agave:core/src/consensus.rs:1368
+  doi nhanh           : co_phan/tong > 0.38 (f64)   agave:core/src/consensus.rs:162; so sanh tai agave:core/src/consensus.rs:1216
+  duplicate-confirmed : co_phan > floor(tong x 0.52)   agave:core/src/replay_stage.rs:138
+  xac nhan lac quan   : co_phan > floor(tong x 2/3)   agave:core/src/consensus/vote_stake_tracker.rs:31
+  chung chi 60%, 80%  : Fraction >= 60/100, 80/100   agave:votor-messages/src/certificate.rs:115, agave:votor-messages/src/certificate.rs:117
+  super-OC, Genesis   : Fraction >= 82/100   agave:votor-messages/src/migration.rs:87; so sanh tai agave:core/src/consensus.rs:551
+
+## 1. Moi tap con
+tap    co phan  >38%  >52%  >2/3  OC   >=60% >=80% >=82%
+ABCDE     100%  co    co    co    co    co    co    co  
+ABCD       90%  co    co    co    co    co    co    co  
+ABCE       85%  co    co    co    co    co    co    co  
+ABDE       80%  co    co    co    co    co    co    -   
+ABC        75%  co    co    co    co    co    -     -   
+ACDE       75%  co    co    co    co    co    -     -   
+ABD        70%  co    co    co    co    co    -     -   
+BCDE       70%  co    co    co    co    co    -     -   
+ABE        65%  co    co    -     -     co    -     -   
+ACD        65%  co    co    -     -     co    -     -   
+ACE        60%  co    co    -     -     co    -     -   
+BCD        60%  co    co    -     -     co    -     -   
+AB         55%  co    co    -     -     -     -     -   
+ADE        55%  co    co    -     -     -     -     -   
+BCE        55%  co    co    -     -     -     -     -   
+AC         50%  co    -     -     -     -     -     -   
+BDE        50%  co    -     -     -     -     -     -   
+AD         45%  co    -     -     -     -     -     -   
+BC         45%  co    -     -     -     -     -     -   
+CDE        45%  co    -     -     -     -     -     -   
+AE         40%  co    -     -     -     -     -     -   
+BD         40%  co    -     -     -     -     -     -   
+BE         35%  -     -     -     -     -     -     -   
+CD         35%  -     -     -     -     -     -     -   
+A          30%  -     -     -     -     -     -     -   
+CE         30%  -     -     -     -     -     -     -   
+B          25%  -     -     -     -     -     -     -   
+DE         25%  -     -     -     -     -     -     -   
+C          20%  -     -     -     -     -     -     -   
+D          15%  -     -     -     -     -     -     -   
+E          10%  -     -     -     -     -     -     -   
+
+## 2. So tap dat tung nguong va tap nho nhat
+>38%  : 22/31 tap; co phan nho nhat dat nguong = 40% (AE, BD)
+>52%  : 15/31 tap; co phan nho nhat dat nguong = 55% (AB, ADE, BCE)
+>2/3  :  8/31 tap; co phan nho nhat dat nguong = 70% (ABD, BCDE)
+OC    :  8/31 tap; co phan nho nhat dat nguong = 70% (ABD, BCDE)
+>=60% : 12/31 tap; co phan nho nhat dat nguong = 60% (ACE, BCD)
+>=80% :  4/31 tap; co phan nho nhat dat nguong = 80% (ABDE)
+>=82% :  3/31 tap; co phan nho nhat dat nguong = 85% (ABCE)
+
+## 3. Truong hop bien cua so sanh f64 va so sanh phan so
+co phan 2/3 dung (2 tren 3): 2.0/3.0 > 2f64/3f64 = False -> chua dat nguong bo phieu
+co phan 38 tren 100: 38.0/100.0 > 0.38 = False; 39 tren 100: True
+co phan 67 tren 100: > 2/3 = True; 66 tren 100: False; OC can co phan > floor(100 x 2/3) = 66
+co phan 82 tren 100: >= 82/100 = True; 81 tren 100: False
+co phan 60 tren 100: >= 60/100 = True; 80 tren 100: >= 80/100 = True (tap ABDE = 80% dat chot nhanh)
+voi tong 413632236000000000 lamport: nguong 82% = 339178433520000000 lamport (so nguyen, khong lam tron)
+
+## 4. Bai tap 3: cac tap >= 82% va giao nho nhat cua hai tap
+  ABCDE  100%
+  ABCD   90%
+  ABCE   85%
+  ABCDE giao ABCD = ABCD (90%)
+  ABCDE giao ABCE = ABCE (85%)
+  ABCD giao ABCE = ABC (75%)
+giao nho nhat: ABC = 75% >= 64%
+
+## 5. Bai toan 2: hai chung chi Genesis cho hai khoi khac nhau
+|X| >= 41/50, |Y| >= 41/50, |X hop Y| <= 1  =>  |X giao Y| >= 41/50 + 41/50 - 1 = 16/25 = 64% co phan ky hai lan
+gian doi duoi 20%: can 64% ky hai lan > 20% -> khong the co hai chung chi Genesis
+lui mot khoi super-OC: can > 19/50 co phan khoa tren nhanh khac (nguong doi nhanh); co phan chua bo phieu cho khoi <= 1 - 41/50 = 9/50
+  phan con thieu phai la co phan da bo phieu cho khoi va sau do bo phieu nguoc: 19/50 - 9/50 = 1/5 = MIGRATION_MALICIOUS_THRESHOLD (1/5)   agave:votor-messages/src/migration.rs:81
+tren vi du A-E: khoi super-OC nho tap ABCE (85%); co phan con lai D = 15%; doi nhanh can > 38% nen can them > 23% tu ABCE,
+  vi du A (30%) bo phieu nguoc; A + D = 45% > 38%. Voi tap ABCD (90%): con lai E = 10%, can them > 28%
+
+## 6. Mo hinh 20 + 20 tren vi du A-E
+  Byzantine E   (10%) < 20%: dung Gia dinh 1; phan dung con 90% (>= 80%: chot mot vong duoc khi moi nut dung deu bo phieu)
+  Byzantine D   (15%) < 20%: dung Gia dinh 1; phan dung con 85% (>= 80%: chot mot vong duoc khi moi nut dung deu bo phieu)
+  Byzantine D (15%) va C ngung chay (20%): con A + B + E = 65% >= 60% -> chot hai vong; 65% < 80% -> khong chot mot vong
+  Byzantine C (20%) khong thoa Gia dinh 1 (can nho hon 20% chat)

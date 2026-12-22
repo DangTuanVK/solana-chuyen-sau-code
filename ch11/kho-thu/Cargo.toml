@@ -1,0 +1,190 @@
+# Ví dụ lưu trữ của chương 11, sách "Solana chuyên sâu": gọi thẳng mã Agave v4.5.0 (commit 889c59a6)
+# qua đường dẫn tới ../../../code-solana/agave. Cargo.lock chép từ workspace Agave. Xem README.md.
+#
+# Crate này biên dịch thẳng HAI bộ nguồn của Agave vào chung một crate (liên kết tượng trưng trong
+# src/, không chép, không sửa; xem lien_ket.sh và src/lib.rs):
+#   - accounts-db/src/*  : để gọi hàm riêng của AccountsDb (select_candidates_by_total_usage,
+#                          alive_bytes_after_shrink, slot list của chỉ mục...);
+#   - runtime/src/*      : để gọi hàm pub(crate) của Bank (get_fields_to_serialize, trường
+#                          accounts_lt_hash, fields_from_streams...).
+# Bản runtime trong crate vẫn dùng crate solana-accounts-db thật (vì agave-snapshots và các crate
+# khác trao đổi kiểu của crate đó); bản accounts-db trong crate chỉ phục vụ các ví dụ kho.
+# Danh sách phụ thuộc lặp lại [dependencies] của agave:runtime/Cargo.toml và
+# agave:accounts-db/Cargo.toml (phiên bản lấy từ [workspace.dependencies] của Agave), thêm tar,
+# zstd, bs58 cho các ví dụ.
+[package]
+name = "kho-thu"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[workspace]
+
+[lib]
+test = false
+doctest = false
+
+[features]
+default = ["agave-unstable-api", "dev-context-only-utils"]
+# Tên feature mà các tệp nguồn solana-runtime kiểm bằng cfg(feature = ...).
+agave-unstable-api = []
+dev-context-only-utils = []
+stable-abi = []
+shuttle-test = []
+
+[dependencies]
+blake3 = "1.8.7"
+bs58 = { version = "0.5.1", default-features = false, features = ["alloc"] }
+bv = { version = "0.11.1", features = ["serde"] }
+hashbrown = { version = "0.17.1", default-features = false, features = ["allocator-api2", "inline-more"] }
+modular-bitfield = "0.13.1"
+num_cpus = "1.17.0"
+seqlock = "0.2.0"
+solana-bucket-map = { path = "../../../code-solana/agave/bucket_map", features = ["agave-unstable-api"] }
+solana-nohash-hasher = "0.2.1"
+tar = "0.4.46"
+zstd = "0.14.3"
+agave-bls-cert-verify = { path = "../../../code-solana/agave/bls-cert-verify", features = ["agave-unstable-api"] }
+agave-feature-set = { path = "../../../code-solana/agave/feature-set", features = ["agave-unstable-api"] }
+agave-fs = { path = "../../../code-solana/agave/fs", features = ["agave-unstable-api"] }
+agave-logger = { path = "../../../code-solana/agave/logger", features = ["agave-unstable-api"] }
+agave-math-utils = { path = "../../../code-solana/agave/math-utils", features = ["agave-unstable-api"] }
+agave-memory = { path = "../../../code-solana/agave/memory", features = ["agave-unstable-api"] }
+agave-precompiles = { path = "../../../code-solana/agave/precompiles", features = ["agave-unstable-api"] }
+agave-random = { path = "../../../code-solana/agave/random", features = ["agave-unstable-api"] }
+agave-reserved-account-keys = { path = "../../../code-solana/agave/reserved-account-keys", features = ["agave-unstable-api"] }
+agave-snapshots = { path = "../../../code-solana/agave/snapshots", features = ["agave-unstable-api"] }
+agave-transaction-view = "10.1.0"
+agave-votor-messages = { path = "../../../code-solana/agave/votor-messages", features = ["agave-unstable-api", "dev-context-only-utils"] }
+ahash = "0.8.12"
+arc-swap = "1.9.3"
+arrayref = "0.3.9"
+base64 = "0.23.1"
+bitvec = { version = "1.1.1", features = ["serde"] }
+bytemuck = "1.25.2"
+bytes = "1.12.1"
+crossbeam-channel = "0.5.17"
+crossbeam-queue = "0.3.14"
+crossbeam-utils = "0.8.23"
+dashmap = { version = "6.2.1", features = ["rayon", "raw-api"] }
+imbl = { version = "7.0.2", features = ["rayon"] }
+itertools = "0.15.0"
+libc = "0.2.191"
+log = "0.4.34"
+mockall = "0.15.0"
+num-derive = "0.5"
+num-traits = "0.2.19"
+qualifier_attr = { version = "0.2.2", default-features = false }
+rand = "0.9.4"
+rand_chacha = "0.9.0"
+rayon = "1.12.0"
+regex = "1.13.1"
+semver = "1.0.28"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+siphasher = "0.3.11"
+smallvec = { version = "1.16.4", default-features = false, features = ["union"] }
+solana-account = { version = "5.1.1", features = ["wincode"] }
+solana-account-decoder = { path = "../../../code-solana/agave/account-decoder", features = ["agave-unstable-api"] }
+solana-account-info = "3.1.1"
+solana-accounts-db = { path = "../../../code-solana/agave/accounts-db", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-address-lookup-table-interface = "4.0.0"
+solana-bls-signatures = { version = "4.0.2", features = ["serde", "wincode"] }
+solana-builtins = { path = "../../../code-solana/agave/builtins", features = ["agave-unstable-api"] }
+solana-client-traits = "6.0.0"
+solana-clock = "4.0.0"
+solana-cluster-type = "3.2.1"
+solana-commitment-config = "3.1.1"
+solana-compute-budget = { path = "../../../code-solana/agave/compute-budget", features = ["agave-unstable-api"] }
+solana-compute-budget-instruction = { path = "../../../code-solana/agave/compute-budget-instruction", features = ["agave-unstable-api"] }
+solana-compute-budget-interface = "3.1.0"
+solana-config-interface = { version = "2.0.1", features = ["wincode"] }
+solana-cost-model = { path = "../../../code-solana/agave/cost-model", features = ["agave-unstable-api"] }
+solana-cpi = "3.1.0"
+solana-ed25519-program = "3.0.0"
+solana-entry = { path = "../../../code-solana/agave/entry", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-epoch-info = "3.1.0"
+solana-epoch-rewards = "3.2.0"
+solana-epoch-rewards-hasher = "3.1.0"
+solana-epoch-schedule = { version = "3.4.0", features = ["wincode"] }
+solana-feature-gate-interface = { version = "5.0.0", features = ["wincode"] }
+solana-fee = { path = "../../../code-solana/agave/fee", features = ["agave-unstable-api"] }
+solana-fee-calculator = { version = "3.4.0", features = ["wincode"] }
+solana-fee-structure = { version = "4.1.0", features = ["serde"] }
+solana-genesis-config = { version = "5.0.1", features = ["wincode"] }
+solana-hard-forks = { version = "3.3.0", features = ["serde", "wincode"] }
+solana-hash = { version = "4.7.0", features = ["atomic", "wincode", "rand"] }
+solana-inflation = { version = "3.3.0", features = ["serde", "wincode"] }
+solana-instruction = { version = "4.0.0", features = ["wincode"] }
+solana-instruction-error = "3.1.0"
+solana-keypair = { version = "4.0.0", features = ["seed-derivable"] }
+solana-lattice-hash = { path = "../../../code-solana/agave/lattice-hash", features = ["agave-unstable-api"] }
+solana-leader-schedule = { path = "../../../code-solana/agave/leader-schedule", features = ["agave-unstable-api"] }
+solana-loader-v3-interface = { version = "9.0.0", features = ["wincode"] }
+solana-measure = { path = "../../../code-solana/agave/measure", features = ["agave-unstable-api"] }
+solana-message = "6.0.0"
+solana-metrics = { path = "../../../code-solana/agave/metrics", features = ["agave-unstable-api"] }
+solana-native-token = "3.0.0"
+solana-nonce = { version = "3.4.0", features = ["wincode"] }
+solana-nonce-account = { version = "5.0.0", default-features = false, features = ["wincode"] }
+solana-packet = "4.4.1"
+solana-perf = { path = "../../../code-solana/agave/perf", features = ["agave-unstable-api"] }
+solana-poh-config = "3.1.1"
+solana-precompile-error = "3.0.0"
+solana-program-binaries = { path = "../../../code-solana/agave/program-binaries", features = ["agave-unstable-api"] }
+solana-program-runtime = { path = "../../../code-solana/agave/program-runtime", features = ["agave-unstable-api", "metrics"] }
+solana-pubkey = { version = "4.4.0", default-features = false, features = ["rand", "wincode"] }
+solana-rent = { version = "4.5.0", features = ["wincode"] }
+solana-reward-info = "9.0.0"
+solana-runtime-transaction = { path = "../../../code-solana/agave/runtime-transaction", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-sdk-ids = "3.1.0"
+solana-secp256k1-program = "3.1.1"
+solana-seed-derivable = "3.0.0"
+solana-sha256-hasher = "3.1.0"
+solana-signature = { version = "3.6.0", default-features = false }
+solana-signer = "4.0.0"
+solana-signer-store = "0.1.0"
+solana-slot-hashes = { version = "4.0.0", features = ["wincode"] }
+solana-slot-history = { version = "3.2.0", features = ["wincode"] }
+solana-stake-history = { version = "2.1.0", features = ["wincode"] }
+solana-stake-interface = { version = "5.1.1", features = ["wincode"] }
+solana-svm = { path = "../../../code-solana/agave/svm", features = ["agave-unstable-api", "metrics", "dev-context-only-utils"] }
+solana-svm-callback = { path = "../../../code-solana/agave/svm-callback", features = ["agave-unstable-api"] }
+solana-svm-timings = { path = "../../../code-solana/agave/svm-timings", features = ["agave-unstable-api"] }
+solana-svm-transaction = "8.0.0"
+solana-syscalls = { path = "../../../code-solana/agave/syscalls", default-features = false, features = ["agave-unstable-api"] }
+solana-system-interface = { version = "3.3.0", features = ["alloc", "serde", "wincode"] }
+solana-system-transaction = "6.0.1"
+solana-sysvar = { version = "5.0.0", features = ["wincode"] }
+solana-sysvar-id = "3.1.0"
+solana-time-utils = "3.0.0"
+solana-transaction = { version = "6.0.0", features = ["verify", "wincode"] }
+solana-transaction-context = { path = "../../../code-solana/agave/transaction-context", features = ["agave-unstable-api", "serde"] }
+solana-transaction-error = "4.1.0"
+solana-transaction-status = { path = "../../../code-solana/agave/transaction-status", features = ["agave-unstable-api"] }
+solana-transaction-status-client-types = { path = "../../../code-solana/agave/transaction-status-client-types", features = ["agave-unstable-api"] }
+solana-unified-scheduler-logic = { path = "../../../code-solana/agave/unified-scheduler-logic", features = ["agave-unstable-api"] }
+solana-version = { path = "../../../code-solana/agave/version", features = ["agave-unstable-api"] }
+solana-vote = { path = "../../../code-solana/agave/vote", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-vote-interface = { version = "7.3.0", features = ["wincode"] }
+solana-vote-program = { path = "../../../code-solana/agave/programs/vote", default-features = false, features = ["agave-unstable-api"] }
+spl-generic-token = "2.0.0"
+static_assertions = "1.1.0"
+strum = { version = "0.28.0", features = ["derive"] }
+strum_macros = "0.28.0"
+tempfile = "3.27.0"
+thiserror = "2.0.21"
+wincode = { version = "0.6.3", features = ["derive", "smallvec"] }
+
+# Như các dự án của chương 7, 8, 9: chỉ giữ bảng số dòng (đủ cho gdb), dùng chung thư mục dựng.
+[profile.dev]
+debug = "line-tables-only"
+
+[lints.rust]
+unexpected_cfgs = { level = "allow" }
+
+# Như [patch.crates-io] của Agave, để Cargo.lock trùng phiên bản với workspace Agave.
+[patch.crates-io]
+blstrs = { git = "https://github.com/anza-xyz/blstrs", rev = "a1faffa3420bdaf4102425c43f00cdd815d4f145" }
+crossbeam-epoch = { git = "https://github.com/anza-xyz/crossbeam", rev = "5ee1c6ec671d94db14ed9238eb99e59a84555aad" }

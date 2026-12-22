@@ -1,0 +1,22 @@
+# nguon: https://api.mainnet-beta.solana.com; slot 484567561; epoch 1121; lay luc 22/12/2026 10:35 UTC
+# moc so sanh (phan-tich/cong-tinh-nang.txt): V3 duoc bat o slot 428.976.000; chan trien khai V0-V2 tu slot 479.952.000
+# e_flags = phien ban SBPF; 'slot trien khai' la truong slot trong 45 byte quan ly cua ProgramData (lan trien khai
+# hoac nang cap gan nhat); chuong trinh cua loader v2 khong co truong nay. Danh sach do tac gia chon, khong phai mau thong ke.
+# e_machine: 247 = EM_BPF, 263 = EM_SBPF (bo phan tich long nhan ca hai; bo phan tich chat cua V3 chi nhan 247).
+# kich thuoc du lieu cua ProgramData = 45 byte quan ly + phan danh cho ELF (co the lon hon ELF that neu tai khoan
+# duoc cap du).
+chuong trinh             loader SBPF  e_machine e_phnum slot trien khai epoch so voi moc    tham quyen        kich thuoc du lieu  dia chi
+SPL Token                v3     V0          263       4     419.472.000   971 truoc V3      da bo         108.645 (45 + 108.600)  TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA
+Token-2022               v3     V0          263       4     460.497.271  1065 sau khi co V3 con        1.382.061 (45 + 1.382.016)  TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb
+Associated Token         v2     V0          247       4               -     - -             -                  105.032 (chi ELF)  ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL
+Memo v2                  v2     V0          247       3               -     - -             -                   74.800 (chi ELF)  MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr
+Stake                    v3     V0          263       4     443.232.000  1026 sau khi co V3 da bo         212.101 (45 + 212.056)  Stake11111111111111111111111111111111111111
+Address Lookup Table     v3     V0          247       4     329.184.000   762 truoc V3      da bo         170.189 (45 + 170.144)  AddressLookupTab1e1111111111111111111111111
+Config                   v3     V0          247       4     325.296.000   753 truoc V3      da bo         157.229 (45 + 157.184)  Config1111111111111111111111111111111111111
+Feature Gate             v3     V0          247       4     324.864.000   752 truoc V3      da bo           73.029 (45 + 72.984)  Feature111111111111111111111111111111111111
+Jupiter v6               v3     V3          247       3     484.256.245  1120 sau SIMD-0500 con        2.189.837 (45 + 2.189.792)  JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4
+Orca Whirlpool           v3     V0          263       4     457.152.296  1058 sau khi co V3 con        10.485.760 (45 + 10.485.715)  whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc
+Raydium AMM v4           v3     V0          263       4     445.763.204  1031 sau khi co V3 con        1.406.429 (45 + 1.406.384)  675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8
+Metaplex Token Metadata  v3     V0          247       4     380.725.176   881 truoc V3      da bo         794.036 (45 + 793.991)  metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s
+# tong hop trong danh sach nay: V0: 11, V3: 1
+# epoch cua slot trien khai tinh bang slot // 432.000 (dung cho mang chinh sau giai doan khoi dong)

@@ -1,0 +1,181 @@
+== cau hinh (Config do create_program_runtime_environment dung voi tap cong mang chinh)
+  max_call_depth=64 stack_frame_size=4096 enable_stack_frame_gaps=false
+  instruction_meter_checkpoint_distance=10000 noop_instruction_rate=256 sanitize_user_provided_values=true
+  enabled_sbpf_versions=V0..=V3 aligned_memory_mapping=false optimize_rodata=false
+  reject_broken_elfs=false reject_unregistered_static_syscalls=false enable_symbol_and_section_labels=false
+  phien ban assemble dung = can tren = V3
+== tong_n, n = 4: ma hoa
+  phien_ban=V3 dia_chi_ma=0x100000000 do_dai=48 byte pc_vao=0
+  pc=0  b7 00 00 00 00 00 00 00  mov64 r0, 0
+  pc=1  b7 01 00 00 04 00 00 00  mov64 r1, 4
+  pc=2  0f 10 00 00 00 00 00 00  add64 r0, r1
+  pc=3  07 01 00 00 ff ff ff ff  add64 r1, -1
+  pc=4  55 01 fd ff 00 00 00 00  jne r1, 0, function_2
+  pc=5  95 00 00 00 00 00 00 00  exit
+  kiem tra tinh (RequisiteVerifier): Ok(())
+== tong_n, n = 4: chay voi ba muc ngan sach
+  n=4 ngan_sach=15 thong_dich: Ok(r0=10) cu=15 pc_dung=5
+  n=4 ngan_sach=15 jit: Ok(r0=10) cu=15 pc_dung=5
+  n=4 ngan_sach=14 thong_dich: Err(ExceededMaxInstructions) cu=14 pc_dung=5
+  n=4 ngan_sach=14 jit: Err(ExceededMaxInstructions) cu=14 pc_dung=5
+  n=4 ngan_sach=1000 thong_dich: Ok(r0=10) cu=15 pc_dung=5
+  n=4 ngan_sach=1000 jit: Ok(r0=10) cu=15 pc_dung=5
+== tong_n, n = 4: vet tung buoc cua trinh thong dich (trang thai TRUOC khi thuc hien lenh)
+  buoc= 1 pc=0 mov64 r0, 0      r0= 0 r1=17179869184 -> r0= 0 r1=17179869184 pc_sau=1
+  buoc= 2 pc=1 mov64 r1, 4      r0= 0 r1=17179869184 -> r0= 0 r1=4 pc_sau=2
+  buoc= 3 pc=2 add64 r0, r1     r0= 0 r1=4 -> r0= 4 r1=4 pc_sau=3
+  buoc= 4 pc=3 add64 r1, -1     r0= 4 r1=4 -> r0= 4 r1=3 pc_sau=4
+  buoc= 5 pc=4 jne r1, 0, -3    r0= 4 r1=3 -> r0= 4 r1=3 pc_sau=2
+  buoc= 6 pc=2 add64 r0, r1     r0= 4 r1=3 -> r0= 7 r1=3 pc_sau=3
+  buoc= 7 pc=3 add64 r1, -1     r0= 7 r1=3 -> r0= 7 r1=2 pc_sau=4
+  buoc= 8 pc=4 jne r1, 0, -3    r0= 7 r1=2 -> r0= 7 r1=2 pc_sau=2
+  buoc= 9 pc=2 add64 r0, r1     r0= 7 r1=2 -> r0= 9 r1=2 pc_sau=3
+  buoc=10 pc=3 add64 r1, -1     r0= 9 r1=2 -> r0= 9 r1=1 pc_sau=4
+  buoc=11 pc=4 jne r1, 0, -3    r0= 9 r1=1 -> r0= 9 r1=1 pc_sau=2
+  buoc=12 pc=2 add64 r0, r1     r0= 9 r1=1 -> r0=10 r1=1 pc_sau=3
+  buoc=13 pc=3 add64 r1, -1     r0=10 r1=1 -> r0=10 r1=0 pc_sau=4
+  buoc=14 pc=4 jne r1, 0, -3    r0=10 r1=0 -> r0=10 r1=0 pc_sau=5
+  buoc=15 pc=5 exit             r0=10 r1=0 -> r0=10 r1=0 pc_sau=5
+  so buoc = 15
+== tong_n voi n khac: r0 = n(n+1)/2, CU = 3n + 3
+  n=1: thong_dich r0=1 cu=6 | jit r0=1 cu=6 | 3n+3=6
+  n=4: thong_dich r0=10 cu=15 | jit r0=10 cu=15 | 3n+3=15
+  n=10: thong_dich r0=55 cu=33 | jit r0=55 cu=33 | 3n+3=33
+  n=100: thong_dich r0=5050 cu=303 | jit r0=5050 cu=303 | 3n+3=303
+== dong ho CU cua JIT: diem kiem va pc bao ve khi het ngan sach
+  thang_4_lenh_ghi, ngan sach 3: mov64 r2, 1 / stxb [r1+0], r2 / stxb [r1+1], r2 / stxb [r1+2], r2 / stxb [r1+3], r2 / mov64 r0, 0 / exit
+    thong_dich: Err(ExceededMaxInstructions) cu=3 pc_dung=3 vung dau vao sau khi chay = [1, 1, 0, 0, 0, 0, 0, 0]
+    jit: Err(ExceededMaxInstructions) cu=3 pc_dung=3 vung dau vao sau khi chay = [1, 1, 0, 0, 0, 0, 0, 0]
+  vong_ja_khong_bo_nho (bai toan 1 cua dan y), ngan sach 10: mov64 r0, 0 / add64 r0, 1 / add64 r0, 1 / ja -3
+    thong_dich: Err(ExceededMaxInstructions) cu=10 pc_dung=1 vung dau vao sau khi chay = [0, 0, 0, 0, 0, 0, 0, 0]
+    jit: Err(ExceededMaxInstructions) cu=10 pc_dung=1 vung dau vao sau khi chay = [0, 0, 0, 0, 0, 0, 0, 0]
+  vong_ja_co_ghi, ngan sach 10: mov64 r2, 0 / add64 r2, 1 / stxdw [r1+0], r2 / ja -3
+    thong_dich: Err(ExceededMaxInstructions) cu=10 pc_dung=1 vung dau vao sau khi chay = [3, 0, 0, 0, 0, 0, 0, 0]
+    jit: Err(ExceededMaxInstructions) cu=10 pc_dung=1 vung dau vao sau khi chay = [3, 0, 0, 0, 0, 0, 0, 0]
+  thang_roi_chia_0, ngan sach 3: mov64 r2, 0 / mov64 r0, 7 / add64 r0, 1 / add64 r0, 1 / div64 r0, r2 / exit
+    thong_dich: Err(ExceededMaxInstructions) cu=3 pc_dung=3 vung dau vao sau khi chay = [0, 0, 0, 0, 0, 0, 0, 0]
+    jit: Err(ExceededMaxInstructions) cu=3 pc_dung=3 vung dau vao sau khi chay = [0, 0, 0, 0, 0, 0, 0, 0]
+== bien the bi kiem tra tinh tu choi (SBPF v3)
+  nhay_ra_ngoai (jne r1, 0, +5): 48 byte | b7 00 00 00 00 00 00 00 | b7 01 00 00 04 00 00 00 | 0f 10 00 00 00 00 00 00 | 07 01 00 00 ff ff ff ff | 55 01 05 00 00 00 00 00 | 95 00 00 00 00 00 00 00
+    dich nguoc: mov64 r0, 0 / mov64 r1, 4 / add64 r0, r1 / add64 r1, -1 / jne r1, 0, [invalid] / exit
+    kiem tra tinh: Err(VerifierError(JumpOutOfCode(10, 4))) "Verifier error: jump out of code to #10 (insn #4)"
+  nhay_lui_ra_ngoai (jne r1, 0, -6): 48 byte | b7 00 00 00 00 00 00 00 | b7 01 00 00 04 00 00 00 | 0f 10 00 00 00 00 00 00 | 07 01 00 00 ff ff ff ff | 55 01 fa ff 00 00 00 00 | 95 00 00 00 00 00 00 00
+    dich nguoc: mov64 r0, 0 / mov64 r1, 4 / add64 r0, r1 / add64 r1, -1 / jne r1, 0, [invalid] / exit
+    kiem tra tinh: Err(VerifierError(JumpOutOfCode(18446744073709551615, 4))) "Verifier error: jump out of code to #18446744073709551615 (insn #4)"
+  chia_hang_0 (div64 r0, 0): 24 byte | b7 00 00 00 07 00 00 00 | 37 00 00 00 00 00 00 00 | 95 00 00 00 00 00 00 00
+    dich nguoc: mov64 r0, 7 / div64 r0, 0 / exit
+    kiem tra tinh: Err(VerifierError(DivisionByZero(1))) "Verifier error: division by 0 (insn #1)"
+  chia_hang_0 (div32 r0, 0): 24 byte | b7 00 00 00 07 00 00 00 | 34 00 00 00 00 00 00 00 | 95 00 00 00 00 00 00 00
+    dich nguoc: mov64 r0, 7 / div32 r0, 0 / exit
+    kiem tra tinh: Err(VerifierError(DivisionByZero(1))) "Verifier error: division by 0 (insn #1)"
+  chia_hang_0 (mod64 r0, 0): 24 byte | b7 00 00 00 07 00 00 00 | 97 00 00 00 00 00 00 00 | 95 00 00 00 00 00 00 00
+    dich nguoc: mov64 r0, 7 / mod64 r0, 0 / exit
+    kiem tra tinh: Err(VerifierError(DivisionByZero(1))) "Verifier error: division by 0 (insn #1)"
+  chia_hang_0 (mod32 r0, 0): 24 byte | b7 00 00 00 07 00 00 00 | 94 00 00 00 00 00 00 00 | 95 00 00 00 00 00 00 00
+    dich nguoc: mov64 r0, 7 / mod32 r0, 0 / exit
+    kiem tra tinh: Err(VerifierError(DivisionByZero(1))) "Verifier error: division by 0 (insn #1)"
+  (ten lenh cua lop PQR chi co nghia o V2; assemble van nhan o V3 va sinh opcode ma V3 hieu la lenh nhay 32 bit)
+  pqr_o_v3 (udiv64 r0, 0): 24 byte | b7 00 00 00 07 00 00 00 | 56 00 00 00 00 00 00 00 | 95 00 00 00 00 00 00 00
+    dich nguoc: mov64 r0, 7 / jne32 r0, 0, lbb_2 / exit
+    kiem tra tinh: Ok
+    thong_dich: Ok(r0=7) cu=3 pc_dung=2
+    jit: Ok(r0=7) cu=3 pc_dung=2
+  pqr_o_v3 (sdiv64 r0, 0): 24 byte | b7 00 00 00 07 00 00 00 | d6 00 00 00 00 00 00 00 | 95 00 00 00 00 00 00 00
+    dich nguoc: mov64 r0, 7 / jsle32 r0, 0, lbb_2 / exit
+    kiem tra tinh: Ok
+    thong_dich: Ok(r0=7) cu=3 pc_dung=2
+    jit: Ok(r0=7) cu=3 pc_dung=2
+  pqr_o_v3 (srem64 r0, 0): 24 byte | b7 00 00 00 07 00 00 00 | f6 00 00 00 00 00 00 00 | 95 00 00 00 00 00 00 00
+    dich nguoc: mov64 r0, 7 / unknown opcode=0xf6 / exit
+    kiem tra tinh: Err(VerifierError(UnknownOpCode(246, 1))) "Verifier error: unknown eBPF opcode 0xf6 (insn #1)"
+  dich_3 (lsh64 r0, 3): 24 byte | b7 00 00 00 07 00 00 00 | 67 00 00 00 03 00 00 00 | 95 00 00 00 00 00 00 00
+    dich nguoc: mov64 r0, 7 / lsh64 r0, 3 / exit
+    kiem tra tinh: Ok
+    thong_dich: Ok(r0=56) cu=3 pc_dung=2
+    jit: Ok(r0=56) cu=3 pc_dung=2
+  dich_63 (lsh64 r0, 63): 24 byte | b7 00 00 00 07 00 00 00 | 67 00 00 00 3f 00 00 00 | 95 00 00 00 00 00 00 00
+    dich nguoc: mov64 r0, 7 / lsh64 r0, 63 / exit
+    kiem tra tinh: Ok
+    thong_dich: Ok(r0=9223372036854775808) cu=3 pc_dung=2
+    jit: Ok(r0=9223372036854775808) cu=3 pc_dung=2
+  dich_64 (lsh64 r0, 64): 24 byte | b7 00 00 00 07 00 00 00 | 67 00 00 00 40 00 00 00 | 95 00 00 00 00 00 00 00
+    dich nguoc: mov64 r0, 7 / lsh64 r0, 64 / exit
+    kiem tra tinh: Err(VerifierError(ShiftWithOverflow(64, 64, 1))) "Verifier error: Shift with overflow of 64-bit value by 64 (insn #1)"
+  dich_32_bit_32 (lsh32 r0, 32): 24 byte | b7 00 00 00 07 00 00 00 | 64 00 00 00 20 00 00 00 | 95 00 00 00 00 00 00 00
+    dich nguoc: mov64 r0, 7 / lsh32 r0, 32 / exit
+    kiem tra tinh: Err(VerifierError(ShiftWithOverflow(32, 32, 1))) "Verifier error: Shift with overflow of 32-bit value by 32 (insn #1)"
+  ghi_r10 (mov64 r10, 1): 16 byte | b7 0a 00 00 01 00 00 00 | 95 00 00 00 00 00 00 00
+    dich nguoc: mov64 r10, 1 / exit
+    kiem tra tinh: Err(VerifierError(CannotWriteR10(0))) "Verifier error: cannot write into register r10 (insn #0)"
+  cong_r10 (add64 r10, 8): 24 byte | 47 00 00 00 00 00 00 00 | b7 00 00 00 00 00 00 00 | 95 00 00 00 00 00 00 00
+    dich nguoc: or64 r0, 0 / mov64 r0, 0 / exit
+    kiem tra tinh: Ok
+    thong_dich: Ok(r0=0) cu=3 pc_dung=2
+    jit: Ok(r0=0) cu=3 pc_dung=2
+  doc_r10 (mov64 r0, r10): 16 byte | bf a0 00 00 00 00 00 00 | 95 00 00 00 00 00 00 00
+    dich nguoc: mov64 r0, r10 / exit
+    kiem tra tinh: Ok
+    thong_dich: Ok(r0=8589938688) cu=2 pc_dung=1
+    jit: Ok(r0=8589938688) cu=2 pc_dung=1
+  thanh_ghi_11 (mov64 r11, 1): 16 byte | b7 0b 00 00 01 00 00 00 | 95 00 00 00 00 00 00 00
+    dich nguoc: mov64 r11, 1 / exit
+    kiem tra tinh: Err(VerifierError(InvalidDestinationRegister(0))) "Verifier error: invalid destination register (insn #0)"
+  lddw_hop_le: 24 byte | 18 00 00 00 88 77 66 55 | 00 00 00 00 44 33 22 11 | 95 00 00 00 00 00 00 00
+    dich nguoc: lddw r0, 0x1122334455667788 / exit
+    kiem tra tinh: Ok
+    thong_dich: Ok(r0=1234605616436508552) cu=2 pc_dung=2
+    jit: Ok(r0=1234605616436508552) cu=2 pc_dung=2
+  nhay_vao_o_thu_hai_cua_lddw: 32 byte | 05 00 01 00 00 00 00 00 | 18 00 00 00 88 77 66 55 | 00 00 00 00 44 33 22 11 | 95 00 00 00 00 00 00 00
+    dich nguoc: ja [invalid] / lddw r0, 0x1122334455667788 / exit
+    kiem tra tinh: Err(VerifierError(JumpToMiddleOfLDDW(2, 0))) "Verifier error: jump to middle of LD_DW at #2 (insn #0)"
+  khong_co_exit: 16 byte | b7 00 00 00 01 00 00 00 | b7 00 00 00 02 00 00 00
+    dich nguoc: mov64 r0, 1 / mov64 r0, 2
+    kiem tra tinh: Ok
+    thong_dich: Err(ExecutionOverrun) cu=3 pc_dung=2
+    jit: Err(ExecutionOverrun) cu=3 pc_dung=2
+  goi_ham_ngoai_chuong_trinh (call +100): 16 byte | 85 10 00 00 64 00 00 00 | 95 00 00 00 00 00 00 00
+    dich nguoc: call function_101 / exit
+    kiem tra tinh: Ok
+    thong_dich: Err(UnsupportedInstruction) cu=1 pc_dung=0
+    jit: Err(UnsupportedInstruction) cu=1 pc_dung=0
+== cung chuong trinh voi can tren V0
+  phien_ban=V0 dia_chi_ma=0x100000000 | b7 00 00 00 00 00 00 00 | b7 01 00 00 04 00 00 00 | 0f 10 00 00 00 00 00 00 | 07 01 00 00 ff ff ff ff | 55 01 fd ff 00 00 00 00 | 95 00 00 00 00 00 00 00
+  48 byte giong ban V3: true
+  kiem tra tinh: Ok(())
+  n=4 (V0) ngan_sach=15 thong_dich: Ok(r0=10) cu=15 pc_dung=5
+  n=4 (V0) ngan_sach=15 jit: Ok(r0=10) cu=15 pc_dung=5
+  n=4 (V0) ngan_sach=14 thong_dich: Err(ExceededMaxInstructions) cu=14 pc_dung=5
+  n=4 (V0) ngan_sach=14 jit: Err(ExceededMaxInstructions) cu=14 pc_dung=5
+  cac bien the khac nhau giua V0 va V3:
+  V0 chia_hang_0 (div64 r0, 0): 24 byte | b7 00 00 00 07 00 00 00 | 37 00 00 00 00 00 00 00 | 95 00 00 00 00 00 00 00
+    dich nguoc: mov64 r0, 7 / div64 r0, 0 / exit
+    kiem tra tinh: Err(VerifierError(DivisionByZero(1))) "Verifier error: division by 0 (insn #1)"
+  V0 udiv64 (lenh cua lop PQR): 24 byte | b7 00 00 00 07 00 00 00 | 56 00 00 00 02 00 00 00 | 95 00 00 00 00 00 00 00
+    dich nguoc: mov64 r0, 7 / unknown opcode=0x56 / exit
+    kiem tra tinh: Err(VerifierError(UnknownOpCode(86, 1))) "Verifier error: unknown eBPF opcode 0x56 (insn #1)"
+  V0 lddw: 24 byte | 18 00 00 00 88 77 66 55 | 00 00 00 00 44 33 22 11 | 95 00 00 00 00 00 00 00
+    dich nguoc: lddw r0, 0x1122334455667788 / exit
+    kiem tra tinh: Ok
+    thong_dich: Ok(r0=1234605616436508552) cu=2 pc_dung=2
+    jit: Ok(r0=1234605616436508552) cu=2 pc_dung=2
+  V0 nhay_vao_o_thu_hai_cua_lddw: 32 byte | 05 00 01 00 00 00 00 00 | 18 00 00 00 88 77 66 55 | 00 00 00 00 44 33 22 11 | 95 00 00 00 00 00 00 00
+    dich nguoc: ja [invalid] / lddw r0, 0x1122334455667788 / exit
+    kiem tra tinh: Err(VerifierError(JumpToMiddleOfLDDW(2, 0))) "Verifier error: jump to middle of LD_DW at #2 (insn #0)"
+  V0 jne32 (lop JMP32): 24 byte | b7 00 00 00 00 00 00 00 | 56 00 00 00 00 00 00 00 | 95 00 00 00 00 00 00 00
+    dich nguoc: mov64 r0, 0 / unknown opcode=0x56 / exit
+    kiem tra tinh: Err(VerifierError(UnknownOpCode(86, 1))) "Verifier error: unknown eBPF opcode 0x56 (insn #1)"
+  V3 jne32 (lop JMP32): 24 byte | b7 00 00 00 00 00 00 00 | 56 00 00 00 00 00 00 00 | 95 00 00 00 00 00 00 00
+    dich nguoc: mov64 r0, 0 / jne32 r0, 0, lbb_2 / exit
+    kiem tra tinh: Ok
+    thong_dich: Ok(r0=0) cu=3 pc_dung=2
+    jit: Ok(r0=0) cu=3 pc_dung=2
+  V0 cong_r10 (add64 r10, 8): 24 byte | 47 00 00 00 00 00 00 00 | b7 00 00 00 00 00 00 00 | 95 00 00 00 00 00 00 00
+    dich nguoc: or64 r0, 0 / mov64 r0, 0 / exit
+    kiem tra tinh: Ok
+    thong_dich: Ok(r0=0) cu=3 pc_dung=2
+    jit: Ok(r0=0) cu=3 pc_dung=2
+== tong_n (n = 4) trong ELF v3 dung tay, chay qua svm-thu
+  ELF 224 byte = 64 (header) + 2 x 56 (program header) + 0 (rodata) + 48 (ma)
+  gioi han CU cua giao dich = mac dinh 200000: Err(InstructionError(0, Custom(10))) cu=15 | Program <ct> consumed 15 of 200000 compute units | Program <ct> failed: custom program error: 0xa
+  gioi han CU cua giao dich = 165 (150 cho lenh ComputeBudget + 15): Err(InstructionError(1, Custom(10))) cu=165 | Program <ct> consumed 15 of 15 compute units | Program <ct> failed: custom program error: 0xa
+  gioi han CU cua giao dich = 164 (150 cho lenh ComputeBudget + 14): Err(InstructionError(1, ProgramFailedToComplete)) cu=164 | Program <ct> consumed 14 of 14 compute units | Program <ct> failed: exceeded CUs meter at BPF instruction

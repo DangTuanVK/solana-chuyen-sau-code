@@ -1,0 +1,39 @@
+# nguon: https://api.mainnet-beta.solana.com; slot 484593010; epoch 1121; lay luc 22/12/2026 12:07 UTC
+# Tai khoan luu chung chi genesis cua Alpenglow
+dia chi = find_program_address([b"carlgration"], A1pengvuM6JEcyNuTnMqepBKhwHE3N6PmUrdATGawhJS)   agave:votor-messages/src/migration.rs:95
+        = 42Ym56TQ7AKFThRv5nyoSABq5ZPgE2TLKo8BALZEtoU1 (bump 254)
+owner = 11111111111111111111111111111111; lamports = 3.166.800; du lieu 327 byte; doc o slot 484.593.018
+bo cuc: slot 8 + block_id 32 + chu ky BLS 192 + do dai bitmap 8 + bitmap 87 = 327 byte
+slot cua khoi genesis G = 459.652.999
+block_id cua G = 4q1ScaDS6x3diDLCSTrEt6GWVyJ5oHKVCPmMb1LBH9iL
+chu ky BLS gop (192 byte, hex): 03a2cb4811c3d49695efd27210e61ef9ef53fcf6a12cb5e3..698e2b97aa053151
+bitmap (87 byte, hex): 00a002ffaffef6eff9fcfbffebf57fdff776efed3bd77dfd7791df769fdf7efe..
+  phien ban 0 (Base2), 672 bit, 446 bit bat (so trinh xac thuc ky, tinh theo thu hang); thu hang khong ky dau tien: [12, 14, 16, 24, 27, 36, 41, 42, 48, 49, 58, 74, 76, 81, 83, 95, 101, 107, 112, 115]
+
+# Ba moc cua qua trinh chuyen doi
+slot kich hoat cong alpenglow X = 459.648.000 (epoch 1064; lay luc slot 484308550 epoch 1121)
+migration_slot S = X + 5.000 = 459.653.000
+khoi genesis G = 459.652.999: S - G = 1; G - X = 4.999; epoch cua G = 1064, slot thu 4.999 trong epoch
+khoi Alpenglow dau tien co slot > G; cua so lanh dao chua G: slot 459652996..459652999
+
+# getBlocks(459.652.991, 459.655.999): 2973 slot co khoi
+cac slot co khoi <= G: [459652991, 459652992, 459652993, 459652994, 459652995, 459652996, 459652997, 459652998, 459652999]
+cac slot co khoi dau tien > G: [459653008, 459653009, 459653010, 459653011, 459653012, 459653013, 459653014, 459653015, 459653016, 459653017, 459653018, 459653019]
+khoi Alpenglow dau tien trong so cai: slot 459.653.008 = G + 9; so slot khong co khoi giua G va khoi do: 8
+trong khoang 459.653.008..459.655.999: 2964 slot co khoi, 28 slot khong co khoi
+
+# getBlock quanh X, G va khoi Alpenglow dau tien (transactionDetails = accounts)
+         slot |     cha     | blockTime (UTC)          | giao dich | co chuong trinh Vote | ghi chu
+  459.647.999 | 459.647.998 | 21/10/2026 13:36:05 UTC  |      1267 |                  660 | 
+  459.648.000 | 459.647.999 | 21/10/2026 13:36:05 UTC  |       713 |                  501 | X
+  459.648.001 | 459.648.000 | 21/10/2026 13:36:05 UTC  |       914 |                  185 | 
+  459.652.997 | 459.652.996 | 21/10/2026 13:53:59 UTC  |       828 |                  540 | 
+  459.652.998 | 459.652.997 | 21/10/2026 13:53:59 UTC  |      1001 |                  646 | 
+  459.652.999 | 459.652.998 | 21/10/2026 13:54:00 UTC  |      1051 |                  649 | G
+  459.653.008 | 459.652.999 | 21/10/2026 13:54:03 UTC  |      1701 |                    0 | Alpenglow
+  459.653.009 | 459.653.008 | 21/10/2026 13:54:03 UTC  |       770 |                    0 | Alpenglow
+  459.653.010 | 459.653.009 | 21/10/2026 13:54:03 UTC  |       641 |                    0 | Alpenglow
+  459.653.011 | 459.653.010 | 21/10/2026 13:54:03 UTC  |       653 |                    0 | Alpenglow
+RPC con giu 10/10 khoi da hoi
+khoi cuoi cua TowerBFT lay duoc: slot 459.652.999 luc 21/10/2026 13:54:00 UTC; khoi Alpenglow dau tien lay duoc: slot 459.653.008 luc 21/10/2026 13:54:03 UTC; cach nhau 3 giay
+neu khong co chuyen doi, 9 slot 200 ms dai 1.8 giay

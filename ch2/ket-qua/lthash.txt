@@ -1,0 +1,62 @@
+# LtHash thuan Python (blake3 1.0.12); 1024 phan tu u16, mod 2^16
+
+== 1. Doi chieu voi kiem thu test_hello_world cua agave/lattice-hash/src/lt_hash.rs
+ham kiem thu o dong 266
+"hello": 4 phan tu dau = [8fea, 3d16, 86b3, 9282], phan tu cuoi = 9924
+   khop 1024 phan tu (mang o dong 267): True (1024 so)
+   checksum = 4f9c1ab89ccd5ed0b6eb21936f99e598cf854b6db6c6773d0b51294618576455
+   checksum base58 = 6MmGXJNfa8JKF5XhtHuKEhnLmr38vcyqBCwEXCCFnRVN
+   khop checksum (dong 363): True
+"world!": 4 phan tu dau = [56dc, 1d98, 5420, 810d], phan tu cuoi = 171f
+   khop 1024 phan tu (mang o dong 368): True (1024 so)
+   checksum = ab35b90ab3313097572b8d0d2b987901900778bc73f8d6dce5d2af86d7e712f5
+   checksum base58 = CXLEHXcpmgXvtrwc4y5VG2iy1hKKCxETFroN4aatZGB6
+   khop checksum (dong 464): True
+
+== 2. Vi du thu nho: 4 phan tu mod 2^16 (so tu dat de tinh tay)
+Lambda = [ffff, 0001, 8000, 1234]
+H(a)   = [0002, ffff, 8000, 0001]
+H(b)   = [0010, 0020, 0030, f000]
+Lambda + H(a)        = [0001, 0000, 0000, 1235] (0xffff + 0x0002 = 0x0001; 0x8000 + 0x8000 = 0x0000)
+Lambda + H(a) + H(b) = [0011, 0020, 0030, 0235]
+Lambda + H(b) + H(a) = [0011, 0020, 0030, 0235] | giao hoan: True
+(...) - H(a)         = [000f, 0021, 8030, 0234] | bang Lambda + H(b): True
+(...) - H(a) - H(b)  = [ffff, 0001, 8000, 1234] | tro ve Lambda: True
+0x0001 - 0x0002 mod 2^16 = 0xffff
+
+== 3. Tinh chat nhom tren ban du 1024 phan tu
+giao hoan  H(hello) + H(world!) = H(world!) + H(hello): True
+nghich dao (H(hello) + H(world!)) - H(world!) = H(hello): True
+don vi     H(hello) + 0 = H(hello): True
+checksum cua phan tu don vi = DoL6fvKuTpTQCyUh83NxQw2ewKzWYtq9gsTKp1eQiGC2
+
+== 4. Bam tai khoan (so lieu MINH HOA, khong phai du lieu mang)
+tai khoan A: pubkey 9iaUYdJWHRpWoBZmBjzfUBBFznGnf8vj5BjsukKye6yX, 1000000000 lamport, data 0 byte
+   dau vao bam 73 byte = lamports 00ca9a3b00000000 || data (rong) || executable 00 || owner || pubkey
+   LtHash 4 phan tu dau = [990f, 5439, ca1c, 3e44] 
+tai khoan B: pubkey CLxKQJeWC1Nw6yPR1AYGsQpaE34s5MeRBiNqiYZ3wKmk, 2039280 lamport, data 8 byte
+   dau vao bam 81 byte = lamports f01d1f0000000000 || data 0001020304050607 || executable 00 || owner || pubkey
+   LtHash 4 phan tu dau = [1a8f, 7279, aa24, 9289] 
+tai khoan C: pubkey CQzQn2J98fWv1KDDQaMBfhJsE2PGwiCRBHELdV5UEsMi, 0 lamport, data 0 byte
+   dau vao bam 73 byte = lamports 0000000000000000 || data (rong) || executable 00 || owner || pubkey
+   LtHash 4 phan tu dau = [0000, 0000, 0000, 0000] (phan tu don vi vi 0 lamport)
+Lambda (A, B, C) 4 phan tu dau = [b39e, c6b2, 7440, d0cd] ; checksum = DCfpMFLnyokQuKr7soyqkZtixuoSemdQd2MY2wcd8Jur
+tron theo thu tu C, B, A cho cung ket qua: True
+
+== 5. Cap nhat: A chuyen 250.000.000 lamport cho C
+H(A truoc) 4 phan tu dau = [990f, 5439, ca1c, 3e44]
+H(A sau)   4 phan tu dau = [89fa, 1c3b, a90e, 7d79]
+H(C truoc) 4 phan tu dau = [0000, 0000, 0000, 0000]
+H(C sau)   4 phan tu dau = [5505, cf16, e56a, 4d29]
+Lambda' = Lambda - H(A truoc) + H(A sau) - H(C truoc) + H(C sau), 4 phan tu dau = [f98e, 5dca, 389c, 5d2b]
+bang ket qua tinh lai tu dau tren ba tai khoan moi: True
+checksum Lambda' = 6eiSWHXGP9hkzKbdqNio5CmdeKWw4F4HnjqnuSY4upY9
+
+== 6. Bam cua Bank theo hash_internal_state (dau vao MINH HOA)
+bam cha        = 4FGKDfE51BpS8cbnKqUs2sVnQH3ufdjv8vrPJxwKVTCx
+so chu ky      = 3 -> 0300000000000000
+blockhash cuoi = AqnKMxfEzLB7w3MEYSrWLoRhGGxHeo2nzzCH4U7D7QPw
+buoc 1: SHA-256(bam cha || so chu ky || blockhash cuoi) [72 byte] = c081f32060d8e8f54757a1b42d02cf0f5163ec3f3c33d7c89a78b10aaeb4cd93
+buoc 2: SHA-256(buoc 1 || 2048 byte LtHash) [2080 byte] = 749a398a3533d343fb512e54acd44a75d2e6a36435e05c4d4d8cc1ef19369886
+bam Bank (base58) = 8rAh2WeqFSyXasxyU3fs5woNSxmeUu2kmMuX2iwZRRXT
+neu dung checksum 32 byte thay cho 2048 byte thi ra bam khac: True

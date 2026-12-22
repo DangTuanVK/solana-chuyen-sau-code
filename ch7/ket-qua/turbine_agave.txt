@@ -1,0 +1,75 @@
+== phan 1: 12 nut co phan bang nhau (nut 0 la lanh dao, bi loai khoi day), do rong 2
+-- shred du lieu 0 cua slot 1000: hat giong = SHA-256(slot || loai || index || khoa lanh dao) = b011e6761edf1354b6ccfca0ac6d76fd68f4e1d16f851a22fbcd293b9e02a979
+   day da xao tron (so hieu nut theo vi tri 0..10): [10, 3, 7, 5, 2, 6, 11, 9, 4, 1, 8]
+   vi tri  0 (nut 10): root_distance = 0, con o vi tri [1, 2] (nut [3, 7])
+   vi tri  1 (nut  3): root_distance = 1, con o vi tri [3, 5] (nut [5, 6])
+   vi tri  2 (nut  7): root_distance = 1, con o vi tri [4, 6] (nut [2, 11])
+   vi tri  3 (nut  5): root_distance = 2, con o vi tri [7, 9] (nut [9, 1])
+   vi tri  4 (nut  2): root_distance = 2, con o vi tri [8, 10] (nut [4, 8])
+   vi tri  5 (nut  6): root_distance = 2, con o vi tri [] (nut [])
+   vi tri  6 (nut 11): root_distance = 2, con o vi tri [] (nut [])
+   vi tri  7 (nut  9): root_distance = 3, con o vi tri [] (nut [])
+   vi tri  8 (nut  4): root_distance = 3, con o vi tri [] (nut [])
+   vi tri  9 (nut  1): root_distance = 3, con o vi tri [] (nut [])
+   vi tri 10 (nut  8): root_distance = 3, con o vi tri [] (nut [])
+   khop cay du kien 0->1,2; 1->3,5; 2->4,6; 3->7,9; 4->8,10: true
+-- shred du lieu 1 cua slot 1000: hat giong = SHA-256(slot || loai || index || khoa lanh dao) = aaafaeb2a0d8cabd438abe46895a8f6fce4df7332e21c091b600a32beca31226
+   day da xao tron (so hieu nut theo vi tri 0..10): [5, 11, 8, 2, 4, 3, 9, 1, 7, 10, 6]
+   vi tri  0 (nut  5): root_distance = 0, con o vi tri [1, 2] (nut [11, 8])
+   vi tri  1 (nut 11): root_distance = 1, con o vi tri [3, 5] (nut [2, 3])
+   vi tri  2 (nut  8): root_distance = 1, con o vi tri [4, 6] (nut [4, 9])
+   vi tri  3 (nut  2): root_distance = 2, con o vi tri [7, 9] (nut [1, 10])
+   vi tri  4 (nut  4): root_distance = 2, con o vi tri [8, 10] (nut [7, 6])
+   vi tri  5 (nut  3): root_distance = 2, con o vi tri [] (nut [])
+   vi tri  6 (nut  9): root_distance = 2, con o vi tri [] (nut [])
+   vi tri  7 (nut  1): root_distance = 3, con o vi tri [] (nut [])
+   vi tri  8 (nut  7): root_distance = 3, con o vi tri [] (nut [])
+   vi tri  9 (nut 10): root_distance = 3, con o vi tri [] (nut [])
+   vi tri 10 (nut  6): root_distance = 3, con o vi tri [] (nut [])
+   khop cay du kien 0->1,2; 1->3,5; 2->4,6; 3->7,9; 4->8,10: true
+-- shred ma 0 cua slot 1000: hat giong = SHA-256(slot || loai || index || khoa lanh dao) = b90919ff203d8ff7cb06d58ab0fd096da8b2ce02284f9e697c034eaa3cf00f61
+   day da xao tron (so hieu nut theo vi tri 0..10): [10, 6, 4, 2, 1, 7, 3, 5, 8, 11, 9]
+   vi tri  0 (nut 10): root_distance = 0, con o vi tri [1, 2] (nut [6, 4])
+   vi tri  1 (nut  6): root_distance = 1, con o vi tri [3, 5] (nut [2, 7])
+   vi tri  2 (nut  4): root_distance = 1, con o vi tri [4, 6] (nut [1, 3])
+   vi tri  3 (nut  2): root_distance = 2, con o vi tri [7, 9] (nut [5, 11])
+   vi tri  4 (nut  1): root_distance = 2, con o vi tri [8, 10] (nut [8, 9])
+   vi tri  5 (nut  7): root_distance = 2, con o vi tri [] (nut [])
+   vi tri  6 (nut  3): root_distance = 2, con o vi tri [] (nut [])
+   vi tri  7 (nut  5): root_distance = 3, con o vi tri [] (nut [])
+   vi tri  8 (nut  8): root_distance = 3, con o vi tri [] (nut [])
+   vi tri  9 (nut 11): root_distance = 3, con o vi tri [] (nut [])
+   vi tri 10 (nut  9): root_distance = 3, con o vi tri [] (nut [])
+   khop cay du kien 0->1,2; 1->3,5; 2->4,6; 3->7,9; 4->8,10: true
+   lanh dao goi get_retransmit_addrs: Err("Loopback from slot leader: <lanh dao>, shred: ShredId(1000, 0, Data)")
+
+== phan 2: cay con theo do rong (15 nut trong cay, vi tri -> cac vi tri con), tu get_retransmit_addrs
+do rong 1: 0->[1]; 1->[2]; 2->[3]; 3->[4]; 4->[5]; 5->[6]; 6->[7]; 7->[8]; 8->[9]; 9->[10]; 10->[11]; 11->[12]; 12->[13]; 13->[14]
+           root_distance theo vi tri 0..14: [0, 1, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+do rong 2: 0->[1, 2]; 1->[3, 5]; 2->[4, 6]; 3->[7, 9]; 4->[8, 10]; 5->[11, 13]; 6->[12, 14]
+           root_distance theo vi tri 0..14: [0, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3]
+do rong 3: 0->[1, 2, 3]; 1->[4, 7, 10]; 2->[5, 8, 11]; 3->[6, 9, 12]; 4->[13]; 5->[14]
+           root_distance theo vi tri 0..14: [0, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3]
+do rong 4: 0->[1, 2, 3, 4]; 1->[5, 9, 13]; 2->[6, 10, 14]; 3->[7, 11]; 4->[8, 12]
+           root_distance theo vi tri 0..14: [0, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+
+== phan 3: 4 nut co phan 50/30/15/5 (nut 1..4) va lanh dao (nut 0, co phan 100): tan suat lam goc qua 10.000 shred
+root_distance = 0 tu get_retransmit_addrs trung voi vi tri 0 cua day o moi shred: true
+ nut  co phan   vi tri 0      ti le   vi tri 1   vi tri 2   vi tri 3
+   1      50%       4969     49.69%       3330       1456        245
+   2      30%       2967     29.67%       3675       2677        681
+   3      15%       1553     15.53%       2187       4208       2052
+   4       5%        511      5.11%        808       1659       7022
+nut 5% lam goc trong nhom FEC dau cua slot (32 shred du lieu + 32 shred ma): 1 + 0 = 1 shred (ky vong 64 x 0,05 = 3,2)
+
+== phan 4: 40.202 nut co phan bang nhau (lanh dao + 1 + 200 + 40.000), do rong 200
+so nut trong day (khong ke lanh dao) = 40201
+vi tri     0: root_distance = 0, so con = 200, con dau = Some(1), con cuoi = Some(200), buoc = Some(1) (deu: true)
+vi tri     1: root_distance = 1, so con = 200, con dau = Some(201), con cuoi = Some(40001), buoc = Some(200) (deu: true)
+vi tri   137: root_distance = 1, so con = 200, con dau = Some(337), con cuoi = Some(40137), buoc = Some(200) (deu: true)
+vi tri   200: root_distance = 1, so con = 200, con dau = Some(400), con cuoi = Some(40200), buoc = Some(200) (deu: true)
+vi tri   201: root_distance = 2, so con =   0, con dau = None, con cuoi = None, buoc = None (deu: true)
+vi tri   337: root_distance = 2, so con =   0, con dau = None, con cuoi = None, buoc = None (deu: true)
+vi tri 40200: root_distance = 2, so con =   0, con dau = None, con cuoi = None, buoc = None (deu: true)
+vi tri 137: cha la vi tri 0 (137 <= 200 nen thuoc tang 1); con = 200 + 137, 400 + 137, ..., 40000 + 137.
+so nut theo root_distance trong cay day: 1 + 200 + 40000 = 40201

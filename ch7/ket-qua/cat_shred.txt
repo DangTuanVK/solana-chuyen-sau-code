@@ -1,0 +1,96 @@
+khoa lanh dao (hat giong 32 byte 0x07): GmaDrppBC7P5ARKV8g3djiwP89vz1jLK23V2GBjuAEGB
+slot = 1000, slot cha = 999, shred version = 0x1234, reference tick = 1
+chained merkle root khoi dau: 1111111111111111111111111111111111111111111111111111111111111111
+du lieu: byte i = (31 i + 7) mod 251
+
+== so nhom FEC va so shred theo kich thuoc du lieu D (is_last_in_slot = true)
+        D  nhom  du lieu     ma   byte day       dem  ti le dem  co cuoi    size   shred>0
+        0     1       32     32      77792     30816  100.0000%     0xc1      88         0
+        1     1       32     32      77792     30815   99.9968%     0xc1      88         1
+      963     1       32     32      77792     29853   96.8750%     0xc1      88         1
+      964     1       32     32      77792     29852   96.8718%     0xc1      88         2
+    30815     1       32     32      77792         1    0.0032%     0xc1    1050        32
+    30816     1       32     32      77792         0    0.0000%     0xc1    1051        32
+    30817     2       64     64     155584     30815   49.9984%     0xc1      88        33
+    61632     2       64     64     155584         0    0.0000%     0xc1    1051        64
+    61633     3       96     96     233376     30815   33.3323%     0xc1      88        65
+  1000000    33     1056   1056    2567136     16928    1.6646%     0xc1      88      1039
+cot: byte day = tong payload cua moi shred; dem = nhom x 30816 - D; co cuoi = byte flags cua shred du lieu cuoi;
+     size = truong size cua shred du lieu cuoi; shred>0 = so shred du lieu co than khac rong.
+     Shredder::deshred ghep lai dung D byte o moi hang (hang D = 0 tra 963 byte 0, xem shredder.rs:242-249).
+
+== D = 30.817 byte, is_last_in_slot = false roi true: co cua shred cuoi
+is_last_in_slot = false: flags shred 0 = 0x01, shred 31 = 0x01, shred 32 = 0x01, shred 62 = 0x01, shred 63 = 0x41; data_complete(63) = true, last_in_slot(63) = false
+is_last_in_slot = true: flags shred 0 = 0x01, shred 31 = 0x01, shred 32 = 0x01, shred 62 = 0x01, shred 63 = 0xc1; data_complete(63) = true, last_in_slot(63) = true
+flags = 6 bit thap la reference tick (1); 0x40 = DATA_COMPLETE_SHRED; 0xc0 = LAST_SHRED_IN_SLOT.
+
+== khoi 3 nhom: D = 3 x 30.816 = 92.448 byte, cat mot lan
+nhom 0: fec_set_index =  0, 64 shred (32 du lieu + 32 ma), chi so du lieu 0..31, chi so ma 0..31
+   goc Merkle r_0        = 185b5c1d6bc18aa7ef3623b343caa30d6ebb3d6cf9e0e120aa2d38de5ead8129
+   chained merkle root  = 1111111111111111111111111111111111111111111111111111111111111111  (bang goc nhom truoc: true)
+   chu ky               = 130298c47deea7b9913e8ff6db3d0430...
+   64 shred cung goc: true; cung chu ky: true; Shred::verify dung ca 64: true; chu ky la Ed25519 tren 32 byte goc: true
+nhom 1: fec_set_index = 32, 64 shred (32 du lieu + 32 ma), chi so du lieu 32..63, chi so ma 32..63
+   goc Merkle r_1        = 8e6aadd04cc1155286f005b06a89885695273cee3d2009c4c3f697c0ff921acf
+   chained merkle root  = 185b5c1d6bc18aa7ef3623b343caa30d6ebb3d6cf9e0e120aa2d38de5ead8129  (bang goc nhom truoc: true)
+   chu ky               = 2858fb7a9891f6885e8c3248cd6ef9b9...
+   64 shred cung goc: true; cung chu ky: true; Shred::verify dung ca 64: true; chu ky la Ed25519 tren 32 byte goc: true
+nhom 2: fec_set_index = 64, 64 shred (32 du lieu + 32 ma), chi so du lieu 64..95, chi so ma 64..95
+   goc Merkle r_2        = ddf984e65cab6ff8e9cf4fb63911b915911a4903bf410282479a1b115e6dfe12
+   chained merkle root  = 8e6aadd04cc1155286f005b06a89885695273cee3d2009c4c3f697c0ff921acf  (bang goc nhom truoc: true)
+   chu ky               = d9d734fe656ee5d793c52cd81f1fcb33...
+   64 shred cung goc: true; cung chu ky: true; Shred::verify dung ca 64: true; chu ky la Ed25519 tren 32 byte goc: true
+doi chained root khoi dau thanh 32 byte 0x22: goc nhom 0 = 94a5ce7583acbc3b...
+   than shred du lieu 0 giong nhau: true; manh ma dau (vung RS cua shred ma 0) giong nhau: true
+
+== cac truong cua shred du lieu 0 va shred ma 0 cua nhom 0 (so nguyen little-endian)
+-- shred du lieu, 1203 byte, byte variant = 0x96
+   signature              offset    0   64 byte  130298c47deea7b9...
+   shred_variant          offset   64    1 byte  96               = 150
+   slot                   offset   65    8 byte  e803000000000000 = 1000
+   index                  offset   73    4 byte  00000000         = 0
+   version                offset   77    2 byte  3412             = 4660
+   fec_set_index          offset   79    4 byte  00000000         = 0
+   parent_offset          offset   83    2 byte  0100             = 1
+   flags                  offset   85    1 byte  01               = 1
+   size                   offset   86    2 byte  1b04             = 1051
+   body (du lieu)         offset   88  963 byte  0726456483a2c1e0...
+   chained_merkle_root    offset 1051   32 byte  1111111111111111...
+   merkle_proof           offset 1083  120 byte  804ea2f31c4e7161...
+-- shred ma, 1228 byte, byte variant = 0x66
+   signature              offset    0   64 byte  130298c47deea7b9...
+   shred_variant          offset   64    1 byte  66               = 102
+   slot                   offset   65    8 byte  e803000000000000 = 1000
+   index                  offset   73    4 byte  00000000         = 0
+   version                offset   77    2 byte  3412             = 4660
+   fec_set_index          offset   79    4 byte  00000000         = 0
+   num_data_shreds        offset   83    2 byte  2000             = 32
+   num_coding_shreds      offset   85    2 byte  2000             = 32
+   position               offset   87    2 byte  0000             = 0
+   body (ma RS)           offset   89  987 byte  96e8030000000000...
+   chained_merkle_root    offset 1076   32 byte  1111111111111111...
+   merkle_proof           offset 1108  120 byte  51e09f4164cd921d...
+shred du lieu 31: index = 31, flags = 0x01, size = 1051
+shred ma 31 (phan tu 63 cua nhom): index = 31, position = 31
+
+== cay Merkle cua nhom 0 dung lai tu payload (tien to la va nut cua merkle_tree.rs:20-21)
+so la = 64, so nut = 127
+goc dung lai = 185b5c1d6bc18aa7ef3623b343caa30d6ebb3d6cf9e0e120aa2d38de5ead8129  (bang r_0: true)
+la  0 (du lieu): 20 byte dau cua la = 22ea3211b17bb1b25abe9fcb6fda97d23b548b0e, muc proof dau = 804ea2f31c4e7161e9e9a7b69c489245fd48a8d6, verify_merkle_proof = Ok(()); voi chi so 1 = Err(InvalidMerkleProof)
+la 31 (du lieu): 20 byte dau cua la = 92f7ef6c5eee7e6417a2ff29940772b8317969fd, muc proof dau = 66ae98eaec77cd810219b54b49d4c764022ae4ce, verify_merkle_proof = Ok(()); voi chi so 30 = Err(InvalidMerkleProof)
+la 32 (ma): 20 byte dau cua la = e4db9fda941833d7a4f1cf47142dd556bb67b232, muc proof dau = 51e09f4164cd921d4021165c8a36b95c9e0d0a94, verify_merkle_proof = Ok(()); voi chi so 33 = Err(InvalidMerkleProof)
+la 63 (ma): 20 byte dau cua la = ca5f3ac14b9c5904c9dd51bac7f865c6a38fdad1, muc proof dau = 5d9c6faf69be84687d2f3a3d07ef797167d4686f, verify_merkle_proof = Ok(()); voi chi so 62 = Err(InvalidMerkleProof)
+layout::get_merkle_root(payload shred 0) = 185b5c1d6bc18aa7ef3623b343caa30d6ebb3d6cf9e0e120aa2d38de5ead8129
+muc proof dau cua la 0 = 20 byte dau cua la 1: true
+
+== cat noi tiep hai lan (nhu BroadcastStage: moi component mot lan goi, chi so va chained root noi tiep)
+lan 1: D = 100, 64 shred, fec_set_index = 0, flags shred 31 = 0x41
+lan 2: D = 30817, 128 shred, fec_set_index = {32, 64}, chained root nhom dau = goc lan 1: true
+   flags shred du lieu 95 (cuoi) = 0xc1
+
+== bai toan 1: D = 1.000.000 byte entry
+ceil(1000000 / 30816) = 33 nhom; 2112 shred = 1056 du lieu + 1056 ma
+byte tren day = 1056 x 1203 + 1056 x 1228 = 2567136 (2.567 lan D)
+dem = 33 x 30816 - 1000000 = 16928 byte (1.665% suc chua)
+nhom cuoi: 14 shred day 963 byte, 1 shred 406 byte, 17 shred rong (size = 88)
+chi so shred du lieu lon nhat = 1055; tran 16.384 shred du lieu moi slot 200 ms ung voi 512 nhom = 15777792 byte

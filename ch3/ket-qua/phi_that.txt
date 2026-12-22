@@ -1,0 +1,50 @@
+# nguon: https://api.mainnet-beta.solana.com; slot 484522838; epoch 1121; lay luc 22/12/2026 07:54 UTC
+khoi o slot 484.522.320 (finalized), khoi cha o slot 484.522.319, blockTime 22/12/2026 07:48:19 UTC, blockhash DfcCAcVWhX8Dw7ouUQve5dH8kVFepFE4HqpfvnPZYkYr, 392 giao dich
+
+== 1. Thong ke theo phien ban (kich thuoc la so byte cua giao dich tren day)
+phien ban   so gd   ti le   loi  nho nhat  trung vi  lon nhat  > 1232  tong byte  co bang tra  co lenh CB
+legacy         97   24.7%    41       215       750      1089       0     62.487            0          88
+0             117   29.8%    29       378       729      1153       0     93.313           51         109
+1             178   45.4%    72       257      1779      3423     113    288.639            0          11
+ca khoi       392  100.0%   142       215       900      3423     113    444.439
+V1: so dia chi lon nhat 64; so chu ky lon nhat 2; co bit phi uu tien 128, bit gioi han CU 178, bit loaded size 178, bit heap 4 tren 178 giao dich
+
+== 2. Tinh lai phi cua moi giao dich trong khoi
+phi tinh lai trung meta.fee: 392/392 giao dich; lech: 0
+tong phi co ban 2.160.000; tong phi uu tien 2.692.065; tong 4.852.065; tong meta.fee 4.852.065
+phi uu tien chiem 55.5% tong phi cua khoi
+giao dich loi van tra phi: 142 giao dich, tong phi 1.524.339 lamport
+
+== 3. Chia phi cua khoi: dot 50% phi co ban, con lai ve nguoi nhan
+dot = 2.160.000 x 50 // 100 = 1.080.000; nguoi nhan = 2.692.065 + 1.080.000 = 3.772.065
+phan thuong loai Fee trong khoi: 3.772.065 lamport cho A9mvukTd77EbRoBX4ydSCFQHdu5bsRFkNXTTRstA8FAC; trung voi so tinh lai: True
+
+== 4. Hai giao dich mau
+-- giao dich thanh cong dau tien co SetComputeUnitLimit va SetComputeUnitPrice (gia > 0)
+   ma giao dich: 53VCYjZoTkjTxNq146aRFHFaFhcWv91aEDELbL5jvJqVr1YQp3zV43GwcF3E5gRvmCv5XC6A5CvNABrQSWMQTRgJ
+   phien ban legacy; 327 byte (message 262 byte); 1 chu ky; header (1, 0, 2); 4 khoa tinh; 0 bang tra; 3 lenh
+   lenh theo chuong trinh: ComputeBudget x2, chuong trinh khac x1
+   lenh ComputeBudget: SetComputeUnitLimit(2.000)
+   lenh ComputeBudget: SetComputeUnitPrice(2.000.000)
+   phi co ban = 5.000 x 1 = 5.000; phi uu tien = ceil(2.000.000 x 2.000 / 10^6) = 4.000
+   phi tinh lai = 9.000; meta.fee = 9.000; khop: True
+   computeUnitsConsumed = 1.551 tren gioi han 2.000 CU (77.5%); ket qua: thanh cong
+   phi uu tien neu dat gioi han dung bang CU da dung: 3.102 lamport
+-- giao dich V1 thanh cong dau tien co phi uu tien
+   ma giao dich: ECmLfC5ZjPbR1r8pXgKZ5tYA8uV5MqYzHQq4A4Jqb5emXF8Fz82mYUSXFPPiC8LAkHdMPdsVk429Exm8rufN6Zd
+   phien ban 1; 1622 byte (message 1494 byte); 2 chu ky; header (2, 0, 17); 34 khoa tinh; 0 bang tra; 7 lenh
+   lenh theo chuong trinh: chuong trinh khac x6, System x1
+   mat na cau hinh 0x0f: phi_uu_tien = 520.406, gioi_han_cu = 260.203, kich_thuoc_nap = 67.108.864
+   phi co ban = 5.000 x 2 = 10.000; phi uu tien (so tuyet doi) = 520.406
+   gia hieu dung = 520.406 x 10^6 // 260.203 = 2.000.000 micro-lamport/CU
+   phi tinh lai = 530.406; meta.fee = 530.406; khop: True
+   computeUnitsConsumed = 114.515 tren gioi han 260.203 CU (44.0%); ket qua: thanh cong
+   so giao dich V1 cua khoi van mang lenh ComputeBudget (khong duoc doc de cau hinh): 11
+
+== 5. Gioi han CU so voi CU da dung (giao dich thanh cong co gioi han > 0)
+250 giao dich: ti le CU da dung / gioi han: nho nhat 0.0%, trung vi 20.7%, lon nhat 100.0%
+tong CU da dung cua khoi 17.480.905; tong gioi han CU da khai 79.479.898
+
+== 6. getRecentPrioritizationFees (khong loc theo tai khoan)
+150 slot, tu 484.522.694 den 484.522.843; gia tri la gia thap nhat (micro-lamport/CU) cua giao dich da vao khoi o moi slot
+nho nhat 0; trung vi 0; lon nhat 0; so slot co gia 0: 150

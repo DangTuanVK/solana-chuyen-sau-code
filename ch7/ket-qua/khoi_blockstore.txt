@@ -1,0 +1,49 @@
+Blockstore::open thanh cong (RocksDB, thu muc tam); may khong co io_uring
+MigrationStatus::post_migration_status(): should_use_double_merkle_block_id(1000) = true; mac dinh (truoc chuyen doi) = false
+
+== khoi X: slot 1000, cha = slot 999, block id cha = 3333333333333333...
+so nhom FEC = 2, so shred = 128 (64 du lieu); byte du lieu moi nhom: {0: 54, 32: 488}
+co cua shred du lieu cuoi moi nhom: ["0x41", "0xc1"]
+32 byte dau cua than shred du lieu 0 (block header): 0000000000000000010001290001e70300000000000033333333333333333333
+phia lanh dao (MerkleTree::try_new_with_len tren cac goc nhom + la cha):
+   la 0: e5fb66d68bc16850c68daf60426370cbebd4fb85fbb9a35d48d54a83558aa871  (goc nhom FEC, dung nguyen)
+   la 1: 103def212c000475c3339eb6f59c5d85f730bf65c8b6edc25e20bbb9ec35c1fc  (goc nhom FEC, dung nguyen)
+   la 2: 03c0eaabcbc307f1270cb16925980dae2744a176e76caeecec9d0d44673bf719  = SHA-256(parent_slot || parent_block_id || fec_set_count)
+   so la = 3, goc Merkle kep = c657a2d845ca9c8e57cd7bd08fb57d73e53bce1d8d5e8c6875abfbee3105830c
+chen 122 shred (thieu shred du lieu 35..39 va shred ma 63), khong co ngu canh khoi phuc:
+   SlotMeta: consumed = 35, received = 64, last_index = Some(63), parent_slot = Some(999), is_full = false; so dai hoan chinh tra ve = 1
+   get_block_id (sau chuyen doi) = None
+chen shred ma 63 qua insert_shreds_handle_duplicate (co ShredRecoveryContext): num_inserted = 1, num_recovered_inserted = 5, num_recovered_data_shreds = 5, num_recovered_coding_shreds = 0
+   SlotMeta: consumed = 64, received = 64, last_index = Some(63), is_full = true, parent_block_id = 3333333333333333...
+   5 shred dung lai trong Blockstore trung tung byte voi ban goc: true
+   get_block_id (sau chuyen doi, Merkle kep)      = c657a2d845ca9c8e57cd7bd08fb57d73e53bce1d8d5e8c6875abfbee3105830c  (bang phia lanh dao: true)
+   get_block_id (truoc chuyen doi, goc nhom cuoi) = 103def212c000475c3339eb6f59c5d85f730bf65c8b6edc25e20bbb9ec35c1fc  (bang goc nhom cuoi: true)
+   get_double_merkle_root(Original) = Some("c657a2d845ca9c8e")
+   get_slot_components_with_shred_info: ["BlockMarker", "EntryBatch(10 entry)"], dai shred = [0..32, 32..64], day = true
+   get_slot_entries: 10 entry; entry dau hash = d9f092d714bac85f..., entry cuoi num_hashes = 1
+
+== khoi Y: slot 1001, cha = slot 1000, block id cha = c657a2d845ca9c8e...
+so nhom FEC = 3, so shred = 192 (96 du lieu); byte du lieu moi nhom: {0: 54, 32: 30816, 64: 2792}
+co cua shred du lieu cuoi moi nhom: ["0x41", "0x01", "0xc1"]
+32 byte dau cua than shred du lieu 0 (block header): 0000000000000000010001290001e803000000000000c657a2d845ca9c8e57cd
+phia lanh dao (MerkleTree::try_new_with_len tren cac goc nhom + la cha):
+   la 0: c91e56a3c945d4e2197f14273bafd13a0da73a0e52b0460f7541dafb3a3f805a  (goc nhom FEC, dung nguyen)
+   la 1: c8116b1622748a4d2bf0d051a9e769be61289a855c9226d26a8d65890485ab65  (goc nhom FEC, dung nguyen)
+   la 2: 6721a976f3655fafe4874ba89997847b7388e5352f2bb54e16ca36a26c14d4c9  (goc nhom FEC, dung nguyen)
+   la 3: 53d4196ca07f5af0486b78d12a2949b5f8ee3248a72abce53ff30845bd27bfc7  = SHA-256(parent_slot || parent_block_id || fec_set_count)
+   so la = 4, goc Merkle kep = 6a0b5d0e2d8fb93d4cce6b4e7be44a6fd59ba0fcfcae61f94a466ac3b6c56db5
+chen 186 shred (thieu shred du lieu 67..71 va shred ma 95), khong co ngu canh khoi phuc:
+   SlotMeta: consumed = 67, received = 96, last_index = Some(95), parent_slot = Some(1000), is_full = false; so dai hoan chinh tra ve = 1
+   get_block_id (sau chuyen doi) = None
+chen shred ma 95 qua insert_shreds_handle_duplicate (co ShredRecoveryContext): num_inserted = 1, num_recovered_inserted = 5, num_recovered_data_shreds = 5, num_recovered_coding_shreds = 0
+   SlotMeta: consumed = 96, received = 96, last_index = Some(95), is_full = true, parent_block_id = c657a2d845ca9c8e...
+   5 shred dung lai trong Blockstore trung tung byte voi ban goc: true
+   get_block_id (sau chuyen doi, Merkle kep)      = 6a0b5d0e2d8fb93d4cce6b4e7be44a6fd59ba0fcfcae61f94a466ac3b6c56db5  (bang phia lanh dao: true)
+   get_block_id (truoc chuyen doi, goc nhom cuoi) = 6721a976f3655fafe4874ba89997847b7388e5352f2bb54e16ca36a26c14d4c9  (bang goc nhom cuoi: true)
+   get_double_merkle_root(Original) = Some("6a0b5d0e2d8fb93d")
+   get_slot_components_with_shred_info: ["BlockMarker", "EntryBatch(700 entry)"], dai shred = [0..32, 32..96], day = true
+   get_slot_entries: 700 entry; entry dau hash = f7d8d061e24e21aa..., entry cuoi num_hashes = 1
+
+== thieu 33 shred cua mot nhom (khoi Z, slot 1002): Blockstore khong dung lai duoc
+chen 95 shred (nhom cuoi con 15 du lieu + 16 ma = 31): num_recovered_inserted = 0, consumed = 47, received = 47, is_full = false, block id = None
+chen them 1 shred ma (du 32): num_recovered_inserted = 17, num_recovered_data_shreds = 17, num_recovered_coding_shreds = 15, consumed = 64, is_full = true, co block id = true

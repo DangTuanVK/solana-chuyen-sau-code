@@ -1,0 +1,32 @@
+# Reed-Solomon (Gamma, gamma) = (64, 32) tren GF(2^8): tham so cua nhom FEC tren mang chinh
+ma tran ma hoa 64 x 32; 32 hang dau la ma tran don vi; hang 32 (manh ma dau tien):
+  c4 05 7f 15 2b 49 f6 72 a9 d4 9f 24 e0 d7 69 93 73 80 36 a1 d3 a4 32 08 b0 4e 4b 99 ce ef 89 ea
+sha256 cua 32 hang ma (hang 32..63, moi hang 32 byte, noi lien) = e437cb10b16444c74497dca6acbc5775b66df8d34a3336cd642fdaffcf38626c
+
+du lieu tat dinh: 32 manh, moi manh 16 byte, manh i byte j = (131*i + 7*j + 1) mod 256
+  d0[0..8]  = 01 08 0f 16 1d 24 2b 32
+  d31[0..8] = de e5 ec f3 fa 01 08 0f
+  c0[0..16]  = 4b 24 51 d7 62 e4 b4 62 5c 16 19 27 f4 2b e8 08
+  c31[0..16] = 8a 18 a9 14 46 72 dd 98 c1 ec b9 80 52 fd 5e 0e
+  sha256(c0 || c1 || ... || c31) = ad6dfe8b63ecaae9cbb918688021de3c2ddc3f9dbc8a01f089f43bd21bd00672
+  mat ca 32 manh du lieu: khoi phuc dung ca 64 manh (dung manh 32..63)
+  mat ca 32 manh ma: khoi phuc dung ca 64 manh (dung manh 0..31)
+  mat 32 manh chi so chan: khoi phuc dung ca 64 manh (dung manh 1..63)
+  mat 16 manh du lieu dau va 16 manh ma cuoi: khoi phuc dung ca 64 manh (dung manh 16..47)
+  mat 32 manh ngau nhien (hat 7, lan 0): khoi phuc dung ca 64 manh (dung manh 0..61)
+  mat 32 manh ngau nhien (hat 7, lan 1): khoi phuc dung ca 64 manh (dung manh 0..63)
+  mat 32 manh ngau nhien (hat 7, lan 2): khoi phuc dung ca 64 manh (dung manh 0..59)
+  mat 33 manh ngau nhien: that bai (TooFewShardsPresent): con 31 manh < 32
+
+du lieu tat dinh: 32 manh, moi manh 987 byte, manh i byte j = (131*i + 7*j + 1) mod 256
+  d0[0..8]  = 01 08 0f 16 1d 24 2b 32
+  d31[0..8] = de e5 ec f3 fa 01 08 0f
+  c0[0..16]  = 4b 24 51 d7 62 e4 b4 62 5c 16 19 27 f4 2b e8 08
+  c31[0..16] = 8a 18 a9 14 46 72 dd 98 c1 ec b9 80 52 fd 5e 0e
+  sha256(c0 || c1 || ... || c31) = 00e07741738d82c5c3b07e9c47fb54f5017f2a5c566900ef6950143b3bcde013
+
+200 tap 32 hang ngau nhien (hat 11) cua ma tran ma hoa deu kha nghich
+
+# Bai tap 4: ma (96, 32), cung du lieu tat dinh 16 byte moi manh
+  mat 64 trong 96 manh (hat 13): khoi phuc dung; ti le mo rong 96/32 = 3 (bang thong gap 1,5 lan ma (64, 32))
+  sha256(c0 || ... || c63) = eac22012ee6bc04b76ee3c472b6430a903b43e61e1845b57578ee322ee5ccd73

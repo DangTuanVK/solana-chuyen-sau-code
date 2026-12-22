@@ -1,0 +1,64 @@
+# Cay Turbine voi do rong 200 (agave:turbine/src/cluster_nodes.rs:46)
+so lieu nut: ket-qua/co_phan.json, slot 484579249, epoch 1121, lay luc 22/12/2026 11:17 UTC
+
+## Vi tri 137 (bai toan 2)
+offset = (137 - 1) mod 200 = 136; anchor = 137 - 136 = 1; buoc = 200
+con dau = 1*200 + 136 + 1 = 337; cac con: 337, 537, 737, ..., 40137 (200 vi tri, cach nhau 200)
+cha cua 137: vi tri 0 (goc); tang 1
+  vi tri      0: tang 0, cha  None, con 1, 2, ..., 200
+  vi tri      1: tang 1, cha     0, con 201, 401, ..., 40001
+  vi tri    200: tang 1, cha     0, con 400, 600, ..., 40200
+  vi tri    201: tang 2, cha     1, con 40201, 40401, ..., 80001
+  vi tri    337: tang 2, cha   137, con 40337, 40537, ..., 80137
+  vi tri    400: tang 2, cha   200, con 40400, 40600, ..., 80200
+  vi tri    401: tang 2, cha     1, con 80201, 80401, ..., 120001
+  vi tri  40200: tang 2, cha   200, con 8000400, 8000600, ..., 8040200
+  vi tri  40201: tang 3, cha   201, con 8040201, 8040401, ..., 8080001
+suc chua: tang 0: 1; tang 1: 200; tang 2: 40.000; ba tang dau: 1 + 200 + 40.000 = 40.201 nut
+
+## So nut moi tang voi so nut cua mang chinh
+nut co co phan: 688; nut khong co phan co dia chi tvu trong gossip: 2.988 (goc nhin cua diem RPC; chua khu trung IP nhu dedup_tvu_addrs)
+day xao tron cua mot shred (bo lanh dao cua slot): N = 688 + 2.988 - 1 = 3.675
+so nut: tang 0: 1, tang 1: 200, tang 2: 3.474, tang 3: 0
+nut co co phan dung truoc nut khong co phan: 687 nut co co phan chiem vi tri 0..686: 1 goc, 200 o tang 1, 486 o tang 2; moi nut khong co phan o tang 2
+so chang toi da tu lanh dao: 3 (MAX_NUM_TURBINE_HOPS = 4)
+so goi mot nut tang 1 gui cho moi shred: toi da 200; voi N = 3.675: nut o vi tri 1 co 18 con, vi tri 200 co 17 con
+
+## Bai toan 2: mat goi doc lap p = 0,1 moi chang
+nut tang 0 (1 chang): P(khong nhan mot shred) = 1 - 0,9^1 = 0.1000; P(mat nhom) = P(X > 32), X ~ Bin(64, 0.100) = 7.539e-17
+nut tang 1 (2 chang): P(khong nhan mot shred) = 1 - 0,9^2 = 0.1900; P(mat nhom) = P(X > 32), X ~ Bin(64, 0.190) = 5.180e-09
+nut tang 2 (3 chang): P(khong nhan mot shred) = 1 - 0,9^3 = 0.2710; P(mat nhom) = P(X > 32), X ~ Bin(64, 0.271) = 2.857e-05
+gia dinh: 64 shred cua nhom di 64 cay doc lap (moi shred mot hat giong), bo qua shred khoi phuc duoc chuyen tiep lai
+va bo qua sua chua (repair); vi tri cua nut thay doi theo tung shred nen tang 2 la truong hop xau nhat cua nut co co phan nho.
+
+## Tan suat lam goc theo co phan (mo phong, hat 2026; 64.000 shred = 1.000 nhom FEC)
+gia dinh lanh dao la nut co co phan lon nhat (bi loai khoi day); con 687 nut, tong 396.926.432 SOL
+  hang   co phan    ty phan   ky vong/64.000   mo phong   ky vong moi nhom 64 shred
+     2   16.293.659 SOL   4.1050%        2627.2       2654     2.6272
+     3   11.068.163 SOL   2.7885%        1784.6       1727     1.7846
+     4   10.432.150 SOL   2.6282%        1682.1       1661     1.6821
+    11    6.237.806 SOL   1.5715%        1005.8       1045     1.0058
+    51    2.182.666 SOL   0.5499%         351.9        354     0.3519
+   201      289.059 SOL   0.0728%          46.6         56     0.0466
+   401      127.123 SOL   0.0320%          20.5         21     0.0205
+   688            0 SOL   0.0000%           0.0          0     0.0000
+P(nut i la goc cua mot shred) = co phan cua nut / tong co phan cua day (khong ke lanh dao): dung theo WeightedShuffle::first
+
+## Vi tri cua mot nut qua 2.000 shred (mo phong xao tron day du cac nut co co phan, hat 7)
+  hang   ty phan    goc      tang 1    tang 2   vi tri trung binh
+     2   4.1050%    3.95%   96.05%    0.00%       20.4
+    11   1.5715%    1.55%   98.45%    0.00%       43.3
+   101   0.2545%    0.35%   71.05%   28.60%      150.1
+   401   0.0320%    0.10%   15.80%   84.10%      365.7
+   688   0.0000%    0.00%    0.00%  100.00%      685.8
+
+## Bai tap 2: bon nut co phan 50, 30, 15, 5 (tinh chinh xac tren 24 hoan vi)
+  nut (co phan)   P(vi tri 0 = goc)  P(vi tri 1)  P(vi tri 2)  P(vi tri 3)
+  nut 0 (50%)         0.5000       0.3288       0.1456       0.0255
+  nut 1 (30%)         0.3000       0.3687       0.2613       0.0699
+  nut 2 (15%)         0.1500       0.2222       0.4197       0.2081
+  nut 3 ( 5%)         0.0500       0.0803       0.1733       0.6965
+  ky vong so shred trong 64 ma nut 5% lam goc = 64 x 0,05 = 3.2
+  P(nut 5% khong lam goc cua shred nao trong 64) = 0,95^64 = 0.0375
+  neu nut 50% la lanh dao cua slot (bi loai khoi day): P(goc) = 30/50 = 0.60, 15/50 = 0.30, 5/50 = 0.10; nut 5%: ky vong 6.4 shred trong 64
+  mo phong 64.000 shred (hat 4): so lan lam goc = nut 0: 32022, nut 1: 19234, nut 2: 9586, nut 3: 3158

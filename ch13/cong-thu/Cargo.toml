@@ -1,0 +1,24 @@
+# Ví dụ cổng tính năng của chương 13, sách "Solana chuyên sâu": chạy cùng một giao dịch trên SVM
+# của Agave v4.5.0 với hai tập cổng (mạng chính ngày 22/12/2026 và tập đó thêm một cổng chưa bật).
+# Dùng lại svm-thu (crate của chương 3–6) qua đường dẫn; không thêm gói nào ngoài Cargo.lock của svm-thu.
+[package]
+name = "cong-thu"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[workspace]
+
+[dependencies]
+svm-thu = { path = "../../svm-thu" }
+agave-feature-set = { path = "../../../code-solana/agave/feature-set", features = ["agave-unstable-api"] }
+solana-instruction = "4.0.0"
+solana-keypair = "4.0.0"
+solana-pubkey = "4.4.0"
+solana-signer = "4.0.0"
+solana-transaction = { version = "6.0.0", features = ["wincode"] }
+solana-program-runtime = { path = "../../../code-solana/agave/program-runtime", features = ["agave-unstable-api", "dev-context-only-utils"] }
+
+[profile.dev]
+debug = "line-tables-only"

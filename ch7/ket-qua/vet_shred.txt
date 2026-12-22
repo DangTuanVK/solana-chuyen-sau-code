@@ -1,0 +1,98 @@
+##### Phan 1: cat 30.817 byte thanh 2 nhom FEC (Shredder::make_shreds_from_data_slice)
+== diem dung 1, lan 1: merkle::make_shreds_from_data (ledger/src/shred/merkle.rs:1184)
+#0  solana_ledger::shred::merkle::make_shreds_from_data  [src/shred/merkle.rs:1184]
+#1  solana_ledger::shredder::Shredder::make_shreds_from_data_slice  [src/shredder.rs:104]
+#2  cat  [src/lib.rs:52]
+#3  vet_cat::main  [examples/vet_cat.rs:12]
+== diem dung 2, lan 1: finish_erasure_batch, truoc khi ghi header (merkle.rs:1341)
+#0  finish_erasure_batch  [src/shred/merkle.rs:1341]
+#1  solana_ledger::shred::merkle::make_shreds_from_data::{closure#3}  [src/shred/merkle.rs:1287]
+#3  solana_ledger::shred::merkle::make_shreds_from_data  [src/shred/merkle.rs:1286]
+#4  solana_ledger::shredder::Shredder::make_shreds_from_data_slice  [src/shredder.rs:104]
+#5  cat  [src/lib.rs:52]
+#6  vet_cat::main  [examples/vet_cat.rs:12]
+== diem dung 3, lan 1: ReedSolomon::encode (reed-solomon-erasure core.rs:602)
+#0  reed_solomon_erasure::core::ReedSolomon::encode  [reed-solomon-erasure-6.0.0/src/core.rs:602]
+#1  finish_erasure_batch  [src/shred/merkle.rs:1343]
+#2  solana_ledger::shred::merkle::make_shreds_from_data::{closure#3}  [src/shred/merkle.rs:1287]
+#4  solana_ledger::shred::merkle::make_shreds_from_data  [src/shred/merkle.rs:1286]
+#5  solana_ledger::shredder::Shredder::make_shreds_from_data_slice  [src/shredder.rs:104]
+#6  cat  [src/lib.rs:52]
+#7  vet_cat::main  [examples/vet_cat.rs:12]
+== diem dung 4, lan 1: dung cay Merkle: MerkleTree::try_new (merkle.rs:1355)
+#0  finish_erasure_batch  [src/shred/merkle.rs:1355]
+#1  solana_ledger::shred::merkle::make_shreds_from_data::{closure#3}  [src/shred/merkle.rs:1287]
+#3  solana_ledger::shred::merkle::make_shreds_from_data  [src/shred/merkle.rs:1286]
+#4  solana_ledger::shredder::Shredder::make_shreds_from_data_slice  [src/shredder.rs:104]
+#5  cat  [src/lib.rs:52]
+#6  vet_cat::main  [examples/vet_cat.rs:12]
+== diem dung 5, lan 1: join_nodes (merkle_tree.rs:113)
+#0  join_nodes  [src/shred/merkle_tree.rs:113]
+#1  solana_ledger::shred::merkle_tree::MerkleTree::try_new_with_len  [src/shred/merkle_tree.rs:69]
+#2  solana_ledger::shred::merkle_tree::MerkleTree::try_new  [src/shred/merkle_tree.rs:51]
+#3  finish_erasure_batch  [src/shred/merkle.rs:1355]
+#4  solana_ledger::shred::merkle::make_shreds_from_data::{closure#3}  [src/shred/merkle.rs:1287]
+#6  solana_ledger::shred::merkle::make_shreds_from_data  [src/shred/merkle.rs:1286]
+#7  solana_ledger::shredder::Shredder::make_shreds_from_data_slice  [src/shredder.rs:104]
+#8  cat  [src/lib.rs:52]
+#9  vet_cat::main  [examples/vet_cat.rs:12]
+== diem dung 6, lan 1: ky goc Merkle: keypair.sign_message (merkle.rs:1357)
+#0  finish_erasure_batch  [src/shred/merkle.rs:1357]
+#1  solana_ledger::shred::merkle::make_shreds_from_data::{closure#3}  [src/shred/merkle.rs:1287]
+#3  solana_ledger::shred::merkle::make_shreds_from_data  [src/shred/merkle.rs:1286]
+#4  solana_ledger::shredder::Shredder::make_shreds_from_data_slice  [src/shredder.rs:104]
+#5  cat  [src/lib.rs:52]
+#6  vet_cat::main  [examples/vet_cat.rs:12]
+   so shred = 128, so nhom = 2
+== so lan dung:
+  diem dung 1 (merkle::make_shreds_from_data): 1 lan
+  diem dung 2 (finish_erasure_batch, truoc khi ghi header): 2 lan
+  diem dung 3 (ReedSolomon::encode): 2 lan
+  diem dung 4 (dung cay Merkle: MerkleTree::try_new): 2 lan
+  diem dung 5 (join_nodes): 894 lan
+  diem dung 6 (ky goc Merkle: keypair.sign_message): 2 lan
+ghi chu: moi nhom FEC mot lan finish_erasure_batch, mot lan ma hoa RS, mot cay Merkle, mot chu ky.
+         MerkleTree::try_new va try_new_with_len la khung #2, #1 trong ngan xep cua join_nodes.
+         join_nodes: 2 x 63 lan khi dung hai cay 64 la (32 + 16 + 8 + 4 + 2 + 1 = 63 nut trong), va
+         2 x 64 x 6 = 768 lan trong debug_assert!(shred.verify(..)) cua ban dung debug (merkle.rs:1363: moi
+         shred tinh lai goc tu proof 6 muc); ban dung release khong co 768 lan nay.
+
+##### Phan 2: bo 5 shred du lieu cua mot nhom va khoi phuc (ShredRecoveryContext::recover)
+   bat dau khoi phuc
+== diem dung 2, lan 1: ShredRecoveryContext::rebuild_erasure_batch (ledger/src/shred/filter.rs:638)
+#0  solana_ledger::shred::filter::ShredRecoveryContext::rebuild_erasure_batch  [agave/ledger/src/shred/filter.rs:638]
+#1  solana_ledger::shred::filter::ShredRecoveryContext::recover  [agave/ledger/src/shred/filter.rs:617]
+#2  vet_cat::main  [examples/vet_cat.rs:25]
+== diem dung 3, lan 1: merkle::rebuild_erasure_batch_with_buffer (merkle.rs:852)
+#0  rebuild_erasure_batch_with_buffer  [src/shred/merkle.rs:852]
+#1  solana_ledger::shred::filter::ShredRecoveryContext::rebuild_erasure_batch  [agave/ledger/src/shred/filter.rs:646]
+#2  solana_ledger::shred::filter::ShredRecoveryContext::recover  [agave/ledger/src/shred/filter.rs:617]
+#3  vet_cat::main  [examples/vet_cat.rs:25]
+== diem dung 4, lan 1: REED_SOLOMON.reconstruct_data trong reconstruct_and_check_parity (merkle.rs:981)
+#0  reconstruct_and_check_parity  [src/shred/merkle.rs:981]
+#1  rebuild_erasure_batch_with_buffer  [src/shred/merkle.rs:893]
+#2  solana_ledger::shred::filter::ShredRecoveryContext::rebuild_erasure_batch  [agave/ledger/src/shred/filter.rs:646]
+#3  solana_ledger::shred::filter::ShredRecoveryContext::recover  [agave/ledger/src/shred/filter.rs:617]
+#4  vet_cat::main  [examples/vet_cat.rs:25]
+== diem dung 5, lan 1: REED_SOLOMON.encode_sep: ma hoa lai de so voi shred ma da nhan (merkle.rs:1010)
+#0  reconstruct_and_check_parity  [src/shred/merkle.rs:1010]
+#1  rebuild_erasure_batch_with_buffer  [src/shred/merkle.rs:893]
+#2  solana_ledger::shred::filter::ShredRecoveryContext::rebuild_erasure_batch  [agave/ledger/src/shred/filter.rs:646]
+#3  solana_ledger::shred::filter::ShredRecoveryContext::recover  [agave/ledger/src/shred/filter.rs:617]
+#4  vet_cat::main  [examples/vet_cat.rs:25]
+== diem dung 6, lan 1: so goc Merkle dung lai voi goc tham chieu (merkle.rs:931)
+#0  rebuild_erasure_batch_with_buffer  [src/shred/merkle.rs:931]
+#1  solana_ledger::shred::filter::ShredRecoveryContext::rebuild_erasure_batch  [agave/ledger/src/shred/filter.rs:646]
+#2  solana_ledger::shred::filter::ShredRecoveryContext::recover  [agave/ledger/src/shred/filter.rs:617]
+#3  vet_cat::main  [examples/vet_cat.rs:25]
+   ket qua = Ok(()), dung lai 5 shred
+== so lan dung:
+  diem dung 2 (ShredRecoveryContext::rebuild_erasure_batch): 1 lan
+  diem dung 3 (merkle::rebuild_erasure_batch_with_buffer): 1 lan
+  diem dung 4 (REED_SOLOMON.reconstruct_data trong reconstruct_and_check_parity): 1 lan
+  diem dung 5 (REED_SOLOMON.encode_sep: ma hoa lai de so voi shred ma da nhan): 1 lan
+  diem dung 6 (so goc Merkle dung lai voi goc tham chieu): 1 lan
+ghi chu: diem dung 1 la diem dung tam o examples/vet_cat.rs:24 (sau khi nhom mau da cat xong).
+         59 shred nhan duoc > 32 nen duong di qua reconstruct_and_check_parity (merkle.rs:972): dung lai
+         cac shred du lieu thieu, sau do ma hoa lai 32 manh ma va so voi cac shred ma da nhan;
+         khi chi co dung 32 shred, ham goi REED_SOLOMON.reconstruct (merkle.rs:898) va khong so.

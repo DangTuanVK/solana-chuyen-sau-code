@@ -1,0 +1,11 @@
+test blockstore_block_id_merkle_kep ... ok
+test cat_shred_so_nhom_va_co ... ok
+test chuoi_goc_va_chu_ky ... ok
+test hang_so_kich_thuoc ... ok
+test khoi_phuc_32_duoc_33_khong ... ok
+test loc_shred_cac_nhanh ... ok
+test reed_solomon_4_2_va_64_32 ... ok
+test turbine_11_nut_do_rong_2 ... ok
+test turbine_tan_suat_goc_theo_co_phan ... ok
+test turbine_vi_tri_137_do_rong_200 ... ok
+tong: 10/10 kiem thu dat

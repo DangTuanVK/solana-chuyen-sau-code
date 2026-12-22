@@ -1,0 +1,80 @@
+== rs_4_2.txt: ma (4,2) voi du lieu cua phan Python
+du lieu: d0 = 010280ff, d1 = 050653ca
+manh ma c0
+    python: 090a3b95
+    rust  : 090a3b95
+    khop  : true
+manh ma c1
+    python: 0d0ee8a0
+    rust  : 0d0ee8a0
+    khop  : true
+
+== rs_64_32.txt: ma tran ma hoa (64,32) va manh ma cua du lieu manh i byte j = (131 i + 7 j + 1) mod 256
+hang 32 cua ma tran ma hoa (he so cua manh ma dau)
+    python: c4057f152b49f672a9d49f24e0d76993738036a1d3a43208b04e4b99ceef89ea
+    rust  : c4057f152b49f672a9d49f24e0d76993738036a1d3a43208b04e4b99ceef89ea
+    khop  : true
+sha256 cua 32 hang ma
+    python: e437cb10b16444c74497dca6acbc5775b66df8d34a3336cd642fdaffcf38626c
+    rust  : e437cb10b16444c74497dca6acbc5775b66df8d34a3336cd642fdaffcf38626c
+    khop  : true
+manh ma c0 (16 byte)
+    python: 4b2451d762e4b4625c161927f42be808
+    rust  : 4b2451d762e4b4625c161927f42be808
+    khop  : true
+sha256(c0 || ... || c31)
+    python: ad6dfe8b63ecaae9cbb918688021de3c2ddc3f9dbc8a01f089f43bd21bd00672
+    rust  : ad6dfe8b63ecaae9cbb918688021de3c2ddc3f9dbc8a01f089f43bd21bd00672
+    khop  : true
+tong moi hang ma tren GF(2^8) (XOR 32 he so), hang 32..35: [01, 01, 01, 01]  (bang 1: manh ma cua 32 manh du lieu giong nhau bang chinh manh do)
+
+== merkle_4_la.txt: cay 4 la, la = manh (4 byte) || chained root 32 byte 0, bang MerkleTree::try_new_with_len
+goc r_0 cua cay 4 la
+    python: 9f71b08e7e5b7459c0c04ba35729c733b29e74f547af9a3e4fac6fa5949821e5
+    rust  : 9f71b08e7e5b7459c0c04ba35729c733b29e74f547af9a3e4fac6fa5949821e5
+    khop  : true
+proof cua la 2, muc 0
+    python: ff201c7495de6a4760ec6751466cb736c912e25c
+    rust  : ff201c7495de6a4760ec6751466cb736c912e25c
+    khop  : true
+proof cua la 2, muc 1
+    python: a7ed20aaf0908a1a45ae17d9582ffcae19a56c0b
+    rust  : a7ed20aaf0908a1a45ae17d9582ffcae19a56c0b
+    khop  : true
+verify_merkle_proof(la 2, chi so 2) = Ok(()); voi chi so 4 = Err(InvalidMerkleProof)
+
+== merkle_64_la.txt: nhom FEC 32 + 32 dung dinh dang byte, bang Shredder cua Agave
+tham so: slot 1, slot cha 0, version 1, reference tick 0, 2.500 byte (byte j = (7 j + 1) mod 256), is_last_in_slot = false, chained root 32 byte 0
+khoa cong khai lanh dao = GmaDrppBC7P5ARKV8g3djiwP89vz1jLK23V2GBjuAEGB
+goc Merkle cua nhom
+    python: 0b820e055d3351946acce89f94d3cd03db91c8d69e9ffa7cd1bbe7164a5f5c02
+    rust  : 0b820e055d3351946acce89f94d3cd03db91c8d69e9ffa7cd1bbe7164a5f5c02
+    khop  : true
+chu ky tren goc
+    python: 4a0a3e9348f3f4d192dc82cfc21b35af7820f8965fc0d8e6c066bdf15f1b63ee98bb98db24976dc44aa770a91c67562e55aa56d40b8227c69ea93b38bc89880c
+    rust  : 4a0a3e9348f3f4d192dc82cfc21b35af7820f8965fc0d8e6c066bdf15f1b63ee98bb98db24976dc44aa770a91c67562e55aa56d40b8227c69ea93b38bc89880c
+    khop  : true
+sha256 payload shred du lieu 0
+    python: 5a95b898daa7d42cf98fef2c59923ed061f959aea20288b6925b802d44eec337
+    rust  : 5a95b898daa7d42cf98fef2c59923ed061f959aea20288b6925b802d44eec337
+    khop  : true
+sha256 payload shred ma 0
+    python: b12fc6b3e594abe1575549abf35eabfa93a825409acef0f8319e877df1693e42
+    rust  : b12fc6b3e594abe1575549abf35eabfa93a825409acef0f8319e877df1693e42
+    khop  : true
+sha256 cua 64 payload noi lien
+    python: 4369245d4b23631a88365858153e97abffff10e4e1a085b70dffc2d6f13b926d
+    rust  : 4369245d4b23631a88365858153e97abffff10e4e1a085b70dffc2d6f13b926d
+    khop  : true
+
+== merkle_kep.txt: goc Merkle kep, bang MerkleTree::try_new_with_len nhu standard_broadcast_run.rs:505-518
+block id cua khoi 3 nhom (4 la)
+    python: 09fe5fa08eb8fd21cc0ce6b1cb9d5d99083c331a6688ef2ba90a31f2a92a97f4
+    rust  : 09fe5fa08eb8fd21cc0ce6b1cb9d5d99083c331a6688ef2ba90a31f2a92a97f4
+    khop  : true
+block id cua khoi 2 nhom (3 la)
+    python: 0552c9aab9f435fa85e8688f9f91ad5d5b3e53ba25144a3b02f9f4dbe378fc40
+    rust  : 0552c9aab9f435fa85e8688f9f91ad5d5b3e53ba25144a3b02f9f4dbe378fc40
+    khop  : true
+
+== tong ket: 16/16 gia tri cua phan Python trung voi ket qua cua ma Agave va crate reed-solomon-erasure

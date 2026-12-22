@@ -1,0 +1,14 @@
+# Token-2022 voi TransferFeeConfig tren SVM cua Agave v4.5.0
+# ELF: Token-2022 kem Agave (spl_token_2022-10.0.0.so) (506896 byte, SBPF v0)
+
+  [InitializeTransferFeeConfig] Ok CU=1192
+  [InitializeMint2] Ok CU=1692
+  do dai mint co TransferFeeConfig: 278 byte (ky vong 278)
+  do dai account co TransferFeeAmount: 178 byte (ky vong 178)
+
+## TransferChecked (phi tu tinh, giu o tai khoan dich)
+  chuyen 1001: Ok CU=2816 ; dich nhan=975 withheld(phi)=26 (ky vong 26)
+  chuyen 1000001: Ok CU=2815 ; dich nhan=995001 withheld(phi)=5000 (ky vong 5000)
+
+# Ghi chu: phi = min(ceil(amount*bps/10000), maximum_fee); giu o truong withheld cua
+# phan mo rong TransferFeeAmount tai tai khoan dich (byte 170..178).

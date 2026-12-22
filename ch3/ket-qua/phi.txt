@@ -1,0 +1,95 @@
+== 0. Hang so doc lai tu ma Agave v4.5.0
+MICRO_LAMPORTS_PER_LAMPORT                 = 1.000.000   agave/compute-budget/src/compute_budget_limits.rs:17
+DEFAULT_INSTRUCTION_COMPUTE_UNIT_LIMIT     =   200.000   agave/program-runtime/src/execution_budget.rs:31
+MAX_BUILTIN_ALLOCATION_COMPUTE_UNIT_LIMIT  =     3.000   agave/program-runtime/src/execution_budget.rs:34
+MAX_COMPUTE_UNIT_LIMIT                     = 1.400.000   agave/program-runtime/src/execution_budget.rs:26
+TRANSACTION_ACCOUNT_BASE_SIZE              =        64   agave/svm/src/account_loader.rs:41
+ADDRESS_LOOKUP_TABLE_BASE_SIZE             =     8.248   agave/svm/src/account_loader.rs:53
+lamports_per_signature                     =     5.000   solana-fee-structure-4.1.0/src/lib.rs:125
+MAX_LOADED_ACCOUNTS_DATA_SIZE_BYTES        = 67.108.864 = 64 x 1024 x 1024   agave/program-runtime/src/execution_budget.rs:40-41
+DEFAULT_BURN_PERCENT                       =        50   solana-fee-calculator-3.4.0/src/lib.rs:74
+
+== 1. Phi co ban = 5.000 x (chu ky giao dich + chu ky kiem bang precompile)
+1 chu ky                                                     ->   5.000 lamport
+2 chu ky                                                     ->  10.000 lamport
+1 chu ky + 1 lenh Ed25519 kiem 1 chu ky                      ->  10.000 lamport
+1 chu ky + Ed25519 kiem 3 chu ky + secp256k1 kiem 2 chu ky   ->  30.000 lamport
+12 chu ky (toi da cua V1)                                    ->  60.000 lamport
+
+== 2. Phi uu tien legacy/V0 = ceil(gia x gioi han CU / 10^6)
+  gia (micro-lamport/CU)  gioi han CU   gia x CU (micro-lamport)  phi (lamport)  chia het
+                     200      100.000                 20.000.000             20  co
+                       1            1                          1              1  khong, lam tron len
+                   1.500      300.000                450.000.000            450  co
+                  12.345    1.400.000             17.283.000.000         17.283  co
+                       3      333.333                    999.999              1  khong, lam tron len
+               2.000.000        1.000              2.000.000.000          2.000  co
+                       1      200.000                    200.000              1  khong, lam tron len
+                  10.000      203.000              2.030.000.000          2.030  co
+                       0    1.400.000                          0              0  co
+                       1    1.000.000                  1.000.000              1  co
+                       1    1.000.001                  1.000.001              2  khong, lam tron len
+doi chieu kiem thu test_new_with_compute_unit_price (compute_budget_limits.rs:83-106):
+  get_prioritization_fee(999999, 1) = 1
+  get_prioritization_fee(1000000, 1) = 1
+  get_prioritization_fee(1000001, 1) = 2
+  get_prioritization_fee(200, 100000) = 20
+  get_prioritization_fee(1000000, 18446744073709551615) = 18446744073709551615
+  get_prioritization_fee(18446744073709551615, 18446744073709551615) = 18446744073709551615
+  6 gia tri deu khop
+
+== 3. Gioi han CU cua giao dich legacy/V0
+1 lenh System (chuyen SOL)                                             ->     3.000 CU (mac dinh)
+SetComputeUnitPrice + 1 lenh System                                    ->     6.000 CU (mac dinh)
+1 lenh System + 1 lenh chuong trinh thuong                             ->   203.000 CU (mac dinh)
+SetComputeUnitPrice + 2 lenh chuong trinh thuong                       ->   403.000 CU (mac dinh)
+1 lenh chuong trinh thuong                                             ->   200.000 CU (mac dinh)
+1 lenh Vote (cong SIMD-0387 da bat)                                    ->   200.000 CU (mac dinh)
+1 lenh Stake (da chuyen sang BPF, khong con trong danh sach builtin)   ->   200.000 CU (mac dinh)
+7 lenh chuong trinh thuong                                             -> 1.400.000 CU (mac dinh)
+8 lenh chuong trinh thuong (1.600.000 bi chan)                         -> 1.400.000 CU (mac dinh)
+SetComputeUnitLimit(1.000) + SetComputeUnitPrice + System              ->     1.000 CU (theo lenh SetComputeUnitLimit)
+SetComputeUnitLimit(300.000) + 1 lenh thuong                           ->   300.000 CU (theo lenh SetComputeUnitLimit)
+SetComputeUnitLimit(2.000.000) + 1 lenh thuong                         -> 1.400.000 CU (theo lenh SetComputeUnitLimit)
+SetComputeUnitLimit(0) + 1 lenh thuong                                 ->         0 CU (theo lenh SetComputeUnitLimit)
+bai tap 4: gioi han mac dinh 203.000 CU, gia 10.000 -> phi uu tien 2.030 lamport
+vi du cua sach: chuyen SOL co SetComputeUnitLimit(1.000) va SetComputeUnitPrice(2.000.000): phi uu tien 2.000 lamport
+neu bo SetComputeUnitLimit, giu SetComputeUnitPrice(2.000.000): gioi han 6.000 CU, phi uu tien 12.000 lamport
+
+== 4. Bai toan co loi giai 1: giao dich legacy 2 chu ky, 1 lenh chuong trinh thuong
+khong co lenh ComputeBudget: phi co ban 10.000; gioi han CU 200.000; phi uu tien 0; tong 10.000; dot 5.000; nguoi nhan 5.000
+them SetComputeUnitPrice(1.500), SetComputeUnitLimit(300.000): gioi han CU 300.000; phi uu tien 450; tong 10.450; dot 5.000; nguoi nhan 5.450
+
+== 5. V1: phi uu tien la so lamport tuyet doi trong cau hinh
+khong co bit trong mat na: phi uu tien 0, gioi han CU 0, loaded accounts data size 0, heap 32.768 byte
+cau hinh phi uu tien 2.000 lamport, gioi han CU 1.000 -> thu 2.000 lamport; gia hieu dung de xep hang = 2.000 x 10^6 // 1.000 = 2.000.000 micro-lamport/CU
+cau hinh phi uu tien 2.000 lamport, gioi han CU 200.000 -> thu 2.000 lamport; gia hieu dung de xep hang = 2.000 x 10^6 // 200.000 = 10.000 micro-lamport/CU
+cau hinh phi uu tien 1 lamport, gioi han CU 1.400.000 -> thu 1 lamport; gia hieu dung de xep hang = 1 x 10^6 // 1.400.000 = 0 micro-lamport/CU
+cau hinh phi uu tien 5.000 lamport, gioi han CU 0 -> thu 5.000 lamport; gia hieu dung de xep hang = 5.000 x 10^6 // 0 = 0 micro-lamport/CU
+legacy gia 3, gioi han 333.333: phi 1 lamport -> gia hieu dung 3 (cao hon gia ghi trong lenh vi lam tron len)
+legacy gia 1, gioi han 1: phi 1 lamport -> gia hieu dung 1.000.000 (cao hon gia ghi trong lenh vi lam tron len)
+
+== 6. Loaded accounts data size (SIMD-0186)
+du lieu cua tai khoan builtin la ten chuong trinh (agave/runtime/src/bank.rs:6757): 'solana_system_program' 21 byte, 'compute_budget_program' 22 byte
+chuyen SOL, B chua ton tai                      : (64 + 0) + 0 + (64 + 21) = 149 byte
+chuyen SOL + 2 lenh ComputeBudget, B da ton tai : (64 + 0) + (64 + 0) + (64 + 21) + (64 + 22) = 299 byte
+chuyen SOL, B da ton tai                        : (64 + 0) + (64 + 0) + (64 + 21) = 213 byte
+gia tri do bang svm-thu (code/svm-thu/ket-qua/chuyen_sol.txt): [149, 299, 213]; tinh tay: [149, 299, 213]; khop: True
+bai toan co loi giai 2: 1 bang tra + 5 tai khoan tong 1.000 byte du lieu = 8.248 + 5 x 64 + 1.000 = 9.568 byte
+8.248 = 56 byte phan dau bang + 256 dia chi x 32 byte = 8248
+goi mot chuong trinh LoaderV3: nguoi tra phi (0 byte) + tai khoan token (165) + tai khoan chuong trinh (36) + ProgramData 100.000 byte = (64 + 0) + (64 + 165) + (64 + 36) + (64 + 100.000) = 100.457 byte
+gioi han: mac dinh va toi da 67.108.864 byte (64 MiB) voi legacy/V0; V1 mac dinh 0: tai khoan dau tien (nguoi tra phi, 64 byte) da vuot -> MaxLoadedAccountsDataSizeExceeded
+
+== 7. Chia phi cua mot slot: dot 50% tong phi co ban, phi uu tien ve nguoi nhan
+giao dich                                                    co ban  uu tien     tong  ket cuc
+chuyen SOL, 1 chu ky                                          5.000        0    5.000  thanh cong
+chuyen SOL co ngan sach (vi du cua sach)                      5.000    2.000    7.000  thanh cong
+2 chu ky, gia 1.500, gioi han 300.000                        10.000      450   10.450  thuc thi loi, van thu phi
+1 chu ky + Ed25519 kiem 1 chu ky, gia 3, gioi han 333.333    10.000        1   10.001  thanh cong
+giao dich V1, phi uu tien 777 lamport                         5.000      777    5.777  FeesOnly (loi nap tai khoan), van thu phi
+tong cua slot                                                35.000    3.228   38.228
+dot = 35.000 x 50 // 100 = 17.500; nguoi nhan = 3.228 + (35.000 - 17.500) = 20.728; dot + nguoi nhan = 38.228
+ti le nguoi nhan / tong phi = 54.22%
+phi co ban la boi cua 5.000 nen 50% luon la so nguyen: chia theo slot va chia theo tung giao dich cho cung ket qua.
+  dot tinh theo tung giao dich roi cong: 17.500; tinh tren tong: 17.500; bang nhau: True
+vi du gia dinh (phi moi chu ky le, khong co tren mang chinh): ba giao dich phi co ban [5001, 5001, 5001]: dot theo slot 7501, dot theo tung giao dich 7500

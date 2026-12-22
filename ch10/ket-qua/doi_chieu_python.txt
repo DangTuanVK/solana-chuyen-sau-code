@@ -1,0 +1,70 @@
+# doi_chieu: tep ket qua cua phan Python so voi ma that (Agave v4.5.0 va cac crate SDK Agave ghim)
+
+## kich_hoat.txt
+  trung | han muc a = 1000, c = 5000, e = 10000 | 180
+  trung | toc do cu 2500 bps | 500
+  trung | a = 1, c = 1.000.000, e = 1000 | 0
+  trung | nhan bao hoa a = e = 2^64 - 1, c = 1 | 18446744073709551615
+  5/5 trung | muc 2: (effective, activating) cua tai khoan 50 don vi o epoch 0..4
+  trung | day so nhan moi epoch | 22, 24, 4
+  5/5 trung | muc 3: (effective cua mang, X hieu dung, Y hieu dung) voi lich su tu dung
+  5/5 trung | muc 4 (bai tap 1): lamport con hieu luc
+
+## lam_phat.txt
+  13/13 trung | muc 1: rate(t) % (Inflation::full().total)
+  trung | t cham 1,5% | 10.3002
+  5/5 trung | muc 2: slots_per_year theo do dai slot (slot_params.rs)
+  trung | d (200 ms) | 0.0027379092633269355
+  trung | rate(5,9) | 0.03066631897782409
+  trung | I minh hoa (lamport) | 50376959280913
+  trung | taper 0,30 cham 1,5% (cach a) | 4.6933
+
+## lam_phat.csv
+  151/151 trung | cot rate (%) cua moi dong
+
+## lich_16_slot.txt
+  4/4 trung | epoch 0: (u, x, lanh dao) cua 4 lan lay mau
+  trung | epoch 0: lich 16 slot | CCCC AAAA AAAA DDDD
+  4/4 trung | epoch 1: (u, x, lanh dao) cua 4 lan lay mau
+  trung | epoch 1: lich 16 slot | CCCC BBBB BBBB CCCC
+  4/4 trung | epoch 2: (u, x, lanh dao) cua 4 lan lay mau
+  trung | epoch 2: lich 16 slot | AAAA EEEE CCCC BBBB
+  4/4 trung | epoch 3: (u, x, lanh dao) cua 4 lan lay mau
+  trung | epoch 3: lich 16 slot | DDDD AAAA BBBB AAAA
+  4/4 trung | epoch 1121: (u, x, lanh dao) cua 4 lan lay mau
+  trung | epoch 1121: lich 16 slot | DDDD AAAA AAAA BBBB
+  5/5 trung | muc 2: so slot cua tung nut trong epoch 1121 (432.000 slot)
+
+## phan_vung.txt
+  10/10 trung | muc 1: so khoi chia (cong thuc cua get_reward_distribution_num_blocks, da kiem voi Bank that o N = 5, 2.048, 2.049, 4.097)
+  4/4 trung | muc 1: (tai khoan moi khoi, so khoi voi N = 1.000.000) theo do dai slot
+  trung | N = 2.049 tren Bank that (num_partitions cua sysvar) | 2
+  3/3 trung | muc 3: (h, phan vung) cua dia chi mang chinh, p = 517
+
+## thuong_slot.txt
+  trung | nut 1%: phan nguoi bo phieu (credit cua X trong Bank) | 583066
+  trung | nut 1%: phan lanh dao (credit cua Y tru phan cua Y) | 583067
+  trung | nut 1%: reward moi slot | 1166133
+  trung | nut 1%: bo phieu du ca epoch (lamport) | 251884512000
+  5/5 trung | muc 2: (reward, nguoi bo phieu, phan lanh dao) cua A-E, do tu credit trong Bank that voi I minh hoa
+  trung | hoa hong 750 bps tren 1.000.003, ban giu lamport | 75.001; 925.002
+  trung | hoa hong 750 bps tren 1.000.003, ban TowerBFT | 75.000; 925.002
+  trung | muc 4: thuong tai khoan stake 1000 SOL (redeem_rewards) | 125942392
+  trung | muc 4: phan nguoi uy quyen | 116496712
+  trung | muc 4: phan tai khoan vote | 9445680
+  khong doi chieu | muc 5 (epoch_credits qua epoch chuyen doi): increment_credits la ham rieng cua vote_reward.rs, vi du nay khong dung Bank o epoch chuyen doi
+
+## vat.txt
+  trung | so du toi thieu cua tai khoan vote (Bank o epoch 1) | 810016750
+  trung | vi du thu nho: A-E, F, G, H, K, giu toi da 3 | 2
+  trung | vi du thu nho: tai khoan con lai | A, B
+  trung | khong co hoa: giu toi da 3 trong A-E | A, B, C
+  trung | khong cat: giu toi da 6 trong A-F | A, B, C, D, E, F
+  trung | bai tap 3: hoa o vi tri 1999..2003 | 1998
+  trung | doi chung: hoa o vi tri 2001..2003 | 2000
+  trung | 2001 tai khoan cung co phan | 0
+  5/5 trung | muc 3: VAT (SOL moi epoch) theo do dai slot
+
+tong: 269/269 gia tri trung
+tep thieu: khong
+khong doi chieu: hang_so.txt, bai_tap.txt, giai_ma_stake.txt, kinh_te_rpc.txt, thuong_epoch_rpc.txt (so lieu mang chinh va hang so doc tu ma, khong co gia tri tuong ung trong cac vi du Rust)

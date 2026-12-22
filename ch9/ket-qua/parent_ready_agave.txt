@@ -1,0 +1,83 @@
+ParentReadyTracker (agave:votor/src/consensus_pool/parent_ready_tracker.rs) qua ConsensusPool.
+Pool co goc slot 0, moc ban dau ParentReady(1, goc0). Chung chi do A, B, C ky va da qua verify_certificate.
+block_production_parent(s) la khoi cha ma lanh dao cua cua so bat dau o s dung.
+
+== 1. Vi du cua chuong: p o slot 7 co chung chi; slot 8..11 bi bo qua
+  truoc moi chung chi: cha cho slot 8 = ParentNotReady; cha cho slot 12 = ParentNotReady
+  + chung chi Notarize(p)            -> su kien [BlockNotarized(p), ParentReady{slot 8, cha p}]
+  cha cho slot 8 = Parent(p); cha cho slot 12 = ParentNotReady
+  + chung chi Skip(8)                -> su kien []
+  + chung chi Skip(9)                -> su kien []
+  + chung chi Skip(10)               -> su kien []
+  + chung chi Skip(11)               -> su kien [ParentReady{slot 12, cha p}]
+  cha cho slot 12 = Parent(p)
+
+== 2. Hai ung vien cha cho slot 12 (kich ban 3): b co chung chi notar-fallback, slot 8..11 co chung chi skip
+  + chung chi Notarize(p)            -> su kien [BlockNotarized(p), ParentReady{slot 8, cha p}]
+  + chung chi NotarizeFallback(b)    -> su kien [BlockNotarFallback(b)]
+  + chung chi Skip(9)                -> su kien []
+  + chung chi Skip(10)               -> su kien []
+  + chung chi Skip(11)               -> su kien [ParentReady{slot 12, cha b}]
+  cha cho slot 12 = Parent(b)
+  + chung chi Skip(8)                -> su kien [ParentReady{slot 12, cha p}]
+  cha cho slot 12 = Parent(p) (phan tu co slot nho nhat trong cac ung vien)
+  ca hai khoi b va b' cung co chung chi notar-fallback:
+  + chung chi NotarizeFallback(b')   -> su kien [BlockNotarFallback(b'), ParentReady{slot 12, cha b'}]
+  cha cho slot 12 = Parent(p)
+
+== 3. Thu tu den khac: skip 11, 10, 9, 8 truoc, chung chi cua p sau cung
+  + chung chi Skip(11)               -> su kien []
+  + chung chi Skip(10)               -> su kien []
+  + chung chi Skip(9)                -> su kien []
+  + chung chi Skip(8)                -> su kien []
+  cha cho slot 12 = ParentNotReady
+  + chung chi Notarize(p)            -> su kien [BlockNotarized(p), ParentReady{slot 8, cha p}, ParentReady{slot 12, cha p}]
+  cha cho slot 12 = Parent(p)
+
+== 4. Thieu mot chung chi skip: 8, 9, 11 co, 10 khong
+  + chung chi Notarize(p)            -> su kien [BlockNotarized(p), ParentReady{slot 8, cha p}]
+  + chung chi Skip(8)                -> su kien []
+  + chung chi Skip(9)                -> su kien []
+  + chung chi Skip(11)               -> su kien []
+  cha cho slot 12 = ParentNotReady
+  + chung chi Skip(10)               -> su kien [ParentReady{slot 12, cha p}]
+  cha cho slot 12 = Parent(p)
+
+== 5. Khoi giua cua so: b (slot 8), khoi thu 9 co chung chi; slot 10, 11 skip
+  + chung chi Notarize(p)            -> su kien [BlockNotarized(p), ParentReady{slot 8, cha p}]
+  + chung chi Notarize(b)            -> su kien [BlockNotarized(b)]
+  + chung chi Notarize(9:b910c2b0)   -> su kien [BlockNotarized(9:b910c2b0)]
+  + chung chi Skip(10)               -> su kien []
+  + chung chi Skip(11)               -> su kien [ParentReady{slot 12, cha 9:b910c2b0}]
+  cha cho slot 12 = Parent(9:b910c2b0); cha cho slot 8 = MissedWindow
+
+== 6. Cac ca theo kiem thu co san cua Agave (cung dau vao; goc la khoi goc0 thay cho Block::default())
+ basic (parent_ready_tracker.rs:316): chung chi cho khoi o slot 1..7, moi slot mot khoi
+  + chung chi NotarizeFallback(1:46660316) -> su kien [BlockNotarFallback(1:46660316)]
+  + chung chi NotarizeFallback(2:7103bf86) -> su kien [BlockNotarFallback(2:7103bf86)]
+  + chung chi NotarizeFallback(3:6d5df15e) -> su kien [BlockNotarFallback(3:6d5df15e), ParentReady{slot 4, cha 3:6d5df15e}]
+  + chung chi NotarizeFallback(4:ba02024d) -> su kien [BlockNotarFallback(4:ba02024d)]
+  + chung chi NotarizeFallback(5:407044fa) -> su kien [BlockNotarFallback(5:407044fa)]
+  + chung chi NotarizeFallback(6:bc1596b0) -> su kien [BlockNotarFallback(6:bc1596b0)]
+  + chung chi NotarizeFallback(7:3b48a7e8) -> su kien [BlockNotarFallback(7:3b48a7e8), ParentReady{slot 8, cha 7:3b48a7e8}]
+  cha cho slot 4 = MissedWindow; cha cho slot 8 = Parent(7:3b48a7e8)
+ skips (:345): khoi slot 1, skip 1, 2, 3
+  + chung chi NotarizeFallback(1:46660316) -> su kien [BlockNotarFallback(1:46660316)]
+  + chung chi Skip(1)                -> su kien []
+  + chung chi Skip(2)                -> su kien []
+  + chung chi Skip(3)                -> su kien [ParentReady{slot 4, cha 1:46660316}, ParentReady{slot 4, cha goc0}]
+  cha cho slot 4 = Parent(goc0)
+ out_of_order (:363): skip 3, skip 2, khoi slot 1, skip 1
+  + chung chi Skip(3)                -> su kien []
+  + chung chi Skip(2)                -> su kien []
+  + chung chi NotarizeFallback(1:46660316) -> su kien [BlockNotarFallback(1:46660316), ParentReady{slot 4, cha 1:46660316}]
+  cha cho slot 4 = Parent(1:46660316)
+  + chung chi Skip(1)                -> su kien [ParentReady{slot 4, cha goc0}]
+  cha cho slot 4 = Parent(goc0)
+ pick_more_skips (:512): voi moi slot 1..10 ca chung chi skip lan chung chi khoi; sau do skip 11
+  + chung chi Skip(11)               -> su kien [ParentReady{slot 12, cha 10:4d9c3089}, ParentReady{slot 12, cha 8:1fd5a9e7}, ParentReady{slot 12, cha 6:bc1596b0}, ParentReady{slot 12, cha 4:ba02024d}, ParentReady{slot 12, cha 2:7103bf86}, ParentReady{slot 12, cha goc0}, ParentReady{slot 12, cha 1:46660316}, ParentReady{slot 12, cha 3:6d5df15e}, ParentReady{slot 12, cha 5:407044fa}, ParentReady{slot 12, cha 7:3b48a7e8}, ParentReady{slot 12, cha 9:b910c2b0}]
+  22 su kien truoc do; skip 11 sinh 11 su kien ParentReady cho slot 12, cha o cac slot: goc0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+  cha cho slot 12 = Parent(goc0) (slot nho nhat)
+
+== 7. Qua nhieu khoi co chung chi trong mot slot (MAX_NOTAR_FALLBACK_BLOCKS = 4)
+  4 khoi khac nhau o slot 1: duoc nhan; khoi thu 5: panic (assert! status.notar_fallbacks.len() <= MAX_NOTAR_FALLBACK_BLOCKS)

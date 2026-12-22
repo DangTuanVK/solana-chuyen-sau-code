@@ -1,0 +1,120 @@
+# SO DO tu RPC cong khai cua mang chinh (chi doc), khong phai mo phong. Mot diem RPC, mot thoi diem.
+# nguon: https://api.mainnet-beta.solana.com; slot 484637926; epoch 1121 (slot thu 365.926 trong 432.000); lay tu 22/12/2026 14:49:41 UTC den 22/12/2026 14:51:21 UTC
+# phien ban nut RPC: 4.5.1; epoch duoc thuong E = 1120 (epoch chuyen doi la 1064: E la epoch Alpenglow thuan)
+# quy tac: agave:runtime/src/inflation_rewards/points.rs:146-169, :228-294; mod.rs:399-419; agave:runtime/src/block_component_processor/vote_reward.rs:484-507
+
+## 1. Tai khoan PDA ["vote_reward_account"] cua khoa cong alpenglow (slot doc 484.637.944)
+dia chi 3vJzniWALu2qGFJ1ZY6JD3Y2ZmA5zWqmVdDX7yBXHgu7 (bump 253); chu so huu 11111111111111111111111111111111; 49 byte; 455.775 lamport (tien giu cho cua 49 byte = 455.775)
+  current : epoch 1121, slots_per_epoch 432.000, max_possible_validator_reward 61.335.464.906.331 lamport (= 61,335.465 SOL)
+  prev    : epoch 1120, slots_per_epoch 432.000, max_possible_validator_reward 61.356.967.890.212 lamport (= 61,356.968 SOL)
+
+## 2. Tai khoan PDA ["reward_epoch_delegated_stakes"]
+dia chi CHfmHwNcskfxg1ZnLatbHbmVvYbA6rLDz3Xok5a3Ku8i (bump 254); chu so huu 11111111111111111111111111111111; 25.936 byte (= 16 + 40 x 648); 206.370.800 lamport
+  epoch 1120; 648 tai khoan vote; tong co phan 413.312.321.573.575.462 lamport (= 413,312,322 SOL); so muc co phan bang 0: 1
+  kich thuoc toi da cua tai khoan (2.000 muc) = 16 + 40 x 2000 = 80.016 byte; tien giu cho cua kich thuoc do = 206.370.800 lamport (so du doc duoc: 206.370.800)
+  nam tai khoan vote lon nhat: CcaHc2L4.. 16,693,080 SOL (4.04%); he1iusun.. 16,293,916 SOL (3.94%); 3N7s9zXM.. 11,080,303 SOL (2.68%); 51JBzSTU.. 10,425,377 SOL (2.52%); 8GbwASqd.. 9,986,984 SOL (2.42%)
+
+## 3. Sysvar EpochRewards va StakeHistory
+  EpochRewards: distribution_starting_block_height = 462.273.463, num_partitions = 517, parent_blockhash = 5LbnoN42XT3UpwYVoXsrXmT3nmd6sKvvj6EE9XAjNrXk, total_points = 0, total_rewards = 61.356.967.890.212, distributed_rewards = 61.312.328.266.938, active = False
+  StakeHistory: 16.392 byte, 512 muc; muc moi nhat (epoch, effective, activating, deactivating):
+    1120: 413.470.280.590.644.700  1.368.980.291.916.194  1.250.672.943.776.780
+    1119: 413.654.654.985.791.485  735.286.270.657.438  964.431.504.393.466
+    1118: 413.001.818.281.952.069  1.433.728.778.684.175  825.643.908.395.696
+
+## 4. Khoi dau epoch 1121 (slot 484.272.000, chieu cao 462.273.462, 21/12/2026 16:45:01 UTC)
+  cac khoa getBlock tra ve: ['blockHeight', 'blockTime', 'blockhash', 'numRewardPartitions', 'parentSlot', 'previousBlockhash']; numRewardPartitions = 517
+  Fee                    1 muc, tong 5.000 lamport (= 0.000 SOL)
+  VATDebit             648 muc, tong -518.400.000.000 lamport (= -518.400 SOL)
+  Voting               636 muc, tong 16.413.774.011.036 lamport (= 16,413.774 SOL)
+  VATDebit: 648 muc x 800.000.000 = 518.400.000.000; tong doc duoc 518.400.000.000: khop
+  vi du muc VATDebit: {'commission': None, 'lamports': -800000000, 'postBalance': 80629134560, 'pubkey': 'AZoCYB4VgoM9DR9f1ZFcBn8xPSbtbqoxZnKJR7tkvEoX', 'rewardType': 'VATDebit'}
+  vi du muc Voting  : {'commission': None, 'lamports': 0, 'postBalance': 30350540991, 'pubkey': 'GK9MfwWEK7BvMS8eQDaiEPnKcqMJoS7SKUiEBQY2pfxC', 'rewardType': 'Voting'}
+  tap dia chi VATDebit trung voi tap khoa cua tai khoan PDA co phan: True (648 va 648)
+  khoi chia thuong dau tien (slot 484.272.001, chieu cao 462.273.463; distribution_starting_block_height = 462.273.463):
+    DeactivatedStake       9 muc, tong 14.222.925 lamport
+    Fee                    1 muc, tong 17.702.837 lamport
+    Staking             1892 muc, tong 79.242.032.820 lamport
+  vi du muc DeactivatedStake: {'commission': None, 'lamports': 192711, 'postBalance': 1683489498, 'pubkey': '7SGNx2TPdxbqRPAHN6UeZ585ZXwJmiaUVTsTMA2hYJBQ', 'rewardType': 'DeactivatedStake'}
+  (chi phan thuong khac 0 duoc ghi vao danh sach rewards cua khoi: agave:runtime/src/bank/partitioned_epoch_rewards/distribution.rs:228-241)
+  so phan vung P = 517: so phan thuong N thoa ceil(N / 2048) = P nam trong (1.056.768; 1.058.816]; phan vung dau co 1901 tai khoan (trung binh ky vong N / P <= 2048); thoi gian chia = 517 khoi x 0,2 s = 103 s neu khong co slot trong
+
+## 5. Bai toan 1: tinh lai thuong epoch 1120 cua 6 tai khoan stake va so voi getInflationReward
+  stake_E = delegation.stake hien tai - thuong E (gia dinh tai khoan khong doi tu dau epoch hien tai);
+  thuong = floor(earned x stake_E / total); staker = floor(thuong x (10000 - bps) / 10000)
+  [1] stake 7LXo4axuoAAiiskvAMxcakCNuDLDpTE6UdKSZcjcbwPb
+      vote CcaHc2L43ZWjwCHART3oZoJvHLAe9hzT2DJNUpBzoTN1 (co phan epoch 1120: 16.693.079.799.926.466 lamport, hang 1/648); hoa hong 700 bps (trong tai khoan vote: 700); noi nhan hoa hong chinh tai khoan vote
+      epoch_credits (1120, 136.879.017.651.084, 134.402.111.791.282): earned = 2.476.905.859.802 lamport
+      delegation.stake hien tai 6.017.989.161.130; activation_epoch 942; deactivation_epoch u64::MAX; credits_observed 136.879.017.651.084 (= tong cuoi cua E)
+      stake_E = 6.017.158.837.390; thuong = floor(2.476.905.859.802 x 6.017.158.837.390 / 16.693.079.799.926.466) = 892.821.226; chia: voter 62.497.486, staker 830.323.740
+      getInflationReward: amount 830.323.740, effectiveSlot 484272001, postBalance 6.023.548.333.125, commission None; muc Staking trong khoi: 830.323.740
+      => du doan - so tren chuoi = 0 lamport (KHOP tung lamport)
+      neu dung nham delegation.stake hien tai (da gom thuong) thi ra 892.944.429, lech 123.203 lamport
+  [2] stake 5XN2HY5kfiBJJ8CmJ9aocmMM3VJgBmL5hwBieZabvqku
+      vote 26pV97Ce83ZQ6Kz9XT4td8tdoUFPTng8Fb8gPyc53dJx (co phan epoch 1120: 9.214.015.705.913.217 lamport, hang 6/648); hoa hong 700 bps (trong tai khoan vote: 700); noi nhan hoa hong chinh tai khoan vote
+      epoch_credits (1120, 75.989.752.766.723, 74.646.215.994.479): earned = 1.343.536.772.244 lamport
+      delegation.stake hien tai 1.444.054.852.634; activation_epoch 738; deactivation_epoch u64::MAX; credits_observed 75.989.752.766.723 (= tong cuoi cua E)
+      stake_E = 1.443.859.054.587; thuong = floor(1.343.536.772.244 x 1.443.859.054.587 / 9.214.015.705.913.217) = 210.535.535; chia: voter 14.737.488, staker 195.798.047
+      getInflationReward: amount 195.798.047, effectiveSlot 484272001, postBalance 1.453.019.452.694, commission None; muc Staking trong khoi: 195.798.047
+      => du doan - so tren chuoi = 0 lamport (KHOP tung lamport)
+      neu dung nham delegation.stake hien tai (da gom thuong) thi ra 210.564.086, lech 28.551 lamport
+  [3] stake C9E8pR4Sbxodaxh3e4EjZJ3nVwfLmxJ5br3GoUVdS9p8
+      vote CatzoSMUkTRidT5DwBxAC2pEtnwMBTpkCepHkFgZDiqb (co phan epoch 1120: 8.955.737.463.163.786 lamport, hang 7/648); hoa hong 500 bps (trong tai khoan vote: 500); noi nhan hoa hong chinh tai khoan vote
+      epoch_credits (1120, 78.098.659.878.282, 76.754.696.178.891): earned = 1.343.963.699.391 lamport
+      delegation.stake hien tai 5.332.567.846.882; activation_epoch 950; deactivation_epoch u64::MAX; credits_observed 78.098.659.878.282 (= tong cuoi cua E)
+      stake_E = 5.331.807.723.191; thuong = floor(1.343.963.699.391 x 5.331.807.723.191 / 8.955.737.463.163.786) = 800.130.202; chia: voter 40.006.511, staker 760.123.691
+      getInflationReward: amount 760.123.691, effectiveSlot 484272001, postBalance 5.335.242.575.270, commission None; muc Staking trong khoi: 760.123.691
+      => du doan - so tren chuoi = 0 lamport (KHOP tung lamport)
+      neu dung nham delegation.stake hien tai (da gom thuong) thi ra 800.244.272, lech 114.070 lamport
+  [4] stake 9bgdijXRwJaA8yJQ9Qh6ggCFwveAQf3WuvyJnCRai4zA
+      vote 9QU2QSxhb24FUX3Tu2FpczXjpK3VYrvRudywSZaM29mF (co phan epoch 1120: 8.065.415.066.362.044 lamport, hang 8/648); hoa hong 700 bps (trong tai khoan vote: 700); noi nhan hoa hong chinh tai khoan vote
+      epoch_credits (1120, 65.594.956.914.404, 64.378.392.261.057): earned = 1.216.564.653.347 lamport
+      delegation.stake hien tai 8.980.691.471.365; activation_epoch 1053; deactivation_epoch u64::MAX; credits_observed 65.594.956.914.404 (= tong cuoi cua E)
+      stake_E = 8.979.431.849.245; thuong = floor(1.216.564.653.347 x 8.979.431.849.245 / 8.065.415.066.362.044) = 1.354.432.388; chia: voter 94.810.268, staker 1.259.622.120
+      getInflationReward: amount 1.259.622.120, effectiveSlot 484272001, postBalance 8.980.693.137.605, commission None; muc Staking trong khoi: 1.259.622.120
+      => du doan - so tren chuoi = 0 lamport (KHOP tung lamport)
+      neu dung nham delegation.stake hien tai (da gom thuong) thi ra 1.354.622.386, lech 189.998 lamport
+  [5] stake 5T4kqf1ENTXy4WZ7g5Bj2pXTd4uFpZrZoG9gWL6x75Cj
+      vote FKsC411dik9ktS6xPADxs4Fk2SCENvAiuccQHLAPndvk (co phan epoch 1120: 4.224.093.801.541.917 lamport, hang 15/648); hoa hong 700 bps (trong tai khoan vote: 700); noi nhan hoa hong chinh tai khoan vote
+      epoch_credits (1120, 40.008.731.405.970, 39.383.613.464.481): earned = 625.117.941.489 lamport
+      delegation.stake hien tai 287.317.935.750.786; activation_epoch 649; deactivation_epoch u64::MAX; credits_observed 40.008.731.405.970 (= tong cuoi cua E)
+      stake_E = 287.278.397.784.336; thuong = floor(625.117.941.489 x 287.278.397.784.336 / 4.224.093.801.541.917) = 42.513.942.420; chia: voter 2.975.975.970, staker 39.537.966.450
+      getInflationReward: amount 39.537.966.450, effectiveSlot 484272001, postBalance 294.351.920.375.556, commission None; muc Staking trong khoi: 39.537.966.450
+      => du doan - so tren chuoi = 0 lamport (KHOP tung lamport)
+      neu dung nham delegation.stake hien tai (da gom thuong) thi ra 42.519.793.590, lech 5.851.170 lamport
+  [6] stake 4ApqrU1zmQ7EMsKjLjytkQxWTWFDF3z6avBHiCAykyo3
+      vote CvSb7wdQAFpHuSpTYTJnX5SYH4hCfQ9VuGnqrKaKwycB (co phan epoch 1120: 4.140.015.168.498.645 lamport, hang 16/648); hoa hong 500 bps (trong tai khoan vote: 500); noi nhan hoa hong chinh tai khoan vote
+      epoch_credits (1120, 51.775.176.519.022, 51.156.184.576.477): earned = 618.991.942.545 lamport
+      delegation.stake hien tai 287.744.331.188; activation_epoch 893; deactivation_epoch u64::MAX; credits_observed 51.775.176.519.022 (= tong cuoi cua E)
+      stake_E = 287.703.466.164; thuong = floor(618.991.942.545 x 287.703.466.164 / 4.140.015.168.498.645) = 43.015.815; chia: voter 2.150.791, staker 40.865.024
+      getInflationReward: amount 40.865.024, effectiveSlot 484272001, postBalance 288.298.587.220, commission None; muc Staking trong khoi: 40.865.024
+      => du doan - so tren chuoi = 0 lamport (KHOP tung lamport)
+      neu dung nham delegation.stake hien tai (da gom thuong) thi ra 43.021.925, lech 6.110 lamport
+  ket qua: 6/6 tai khoan khop tung lamport
+
+## 6. Tong hop epoch 1120
+  ngan sach I cua epoch 1120 (muc prev cua vote_reward_account): 61.356.967.890.212 lamport
+  tong earned cua 636/648 tai khoan vote co muc epoch_credits cua 1120: 61.312.328.778.448 lamport = 99.927% ngan sach
+  hoa hong tra o khoi dau epoch (Voting): 16.413.774.011.036 lamport = 26.771% cua tong earned
+  EpochRewards.total_rewards = 61.356.967.890.212 (bang ngan sach I); distributed_rewards = 61.312.328.266.938; total_points = 0
+  distributed_rewards / tong earned = 100.0000%; phan khong duoc duc so voi ngan sach: 44.639.623.274 lamport (0.073%)
+  loi suat tho cua nguoi uy quyen trong epoch 1120: tong earned / tong co phan = 0.01483% moi epoch (~ 5.418% moi nam, chua tru hoa hong, chua tinh lai kep)
+
+## 7. Thuong moi slot trong epoch 1121: muc tang epoch_credits qua mot khoang slot
+  hai lan doc (getMultipleAccounts, finalized): slot 484.638.038 (22/12/2026 14:50:07 UTC) va slot 484.638.250 (22/12/2026 14:50:52 UTC); khoang 212 slot
+  tap tai khoan vote cua epoch 1121 = 648 dia chi co muc VATDebit o khoi dau epoch 1120 (slot 483.840.000); 2 dia chi khong con trong tai khoan PDA (dung activatedStake hien tai)
+  trong so sigma_v cua epoch 1121 khong doc duoc qua RPC; dung lai GAN DUNG: co phan epoch 1120 (PDA) tru thuong epoch 1119 cua nguoi uy quyen (earned - hoa hong)
+  W dung lai = 413.267.378.485.276.757 lamport (tong PDA: 413.312.321.573.575.462); I cua epoch 1121 = 61.335.464.906.331
+  vote 3N7s9zXM.. (co phan 2.681%): tang 687.309.276 lamport trong 212 slot; so slot lam lanh dao trong khoang: 4
+      tang / so slot = 3242024.887; chia het cho so slot: False; du doan floor(floor(I sigma / (n W)) / 2) = 1.903.072 (theo trong so dung lai), 1.903.142 (theo PDA khong hieu chinh)
+  vote FiijvR2i.. (co phan 0.151%): tang 22.650.080 lamport trong 212 slot; so slot lam lanh dao trong khoang: 0
+      tang / so slot = 106840.000; chia het cho so slot: True; du doan floor(floor(I sigma / (n W)) / 2) = 106.840 (theo trong so dung lai), 106.843 (theo PDA khong hieu chinh)
+      => moi slot cong dung 106.840 lamport; lech so voi du doan: 0 lamport
+  vote NeodymeD.. (co phan 0.039%): tang 5.891.268 lamport trong 212 slot; so slot lam lanh dao trong khoang: 0
+      tang / so slot = 27789.000; chia het cho so slot: True; du doan floor(floor(I sigma / (n W)) / 2) = 27.789 (theo trong so dung lai), 27.790 (theo PDA khong hieu chinh)
+      => moi slot cong dung 27.789 lamport; lech so voi du doan: 0 lamport
+  ghi chu: slot khong co khoi thi chung chi thuong cua slot truoc do 8 slot khong duoc nop; lanh dao con nhan them phan lanh dao.
+
+## 8. Muc VATDebit o khoi dau cac epoch quanh luc bat cong alpenglow (slot 459.648.000)
+  epoch 1063 (slot 459.216.000): Voting 668 muc / 16.698.202.666.585 lamport; numRewardPartitions = 549
+  epoch 1064 (slot 459.648.000): Fee 1 muc / 6.177.236 lamport, VATDebit 657 muc / -525.600.000.000 lamport, Voting 656 muc / 16.720.340.429.643 lamport; numRewardPartitions = 545
+  epoch 1065 (slot 460.080.004): VATDebit 668 muc / -534.400.000.000 lamport, Voting 666 muc / 16.580.958.724.425 lamport; numRewardPartitions = 562

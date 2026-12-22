@@ -1,0 +1,47 @@
+# nguon: https://api.mainnet-beta.solana.com; slot 484522832; epoch 1121; lay luc 22/12/2026 07:54 UTC
+== 1. Cac nac gia lamports_per_byte (hang so trong agave/feature-set/src/lib.rs)
+trang thai cong: phan-tich/cong-tinh-nang.txt (lay luc slot 484308550 epoch 1121)
+cong                                gia  dong  trang thai tren mang chinh
+(gia goc truoc SIMD-0437)         6.960     -  DEFAULT_LAMPORTS_PER_BYTE
+set_lamports_per_byte_to_6333     6.333  1418  da bat o slot 444.096.000 = 1028 x 432.000 (dau epoch 1028)
+set_lamports_per_byte_to_5080     5.080  1424  da bat o slot 446.256.000 = 1033 x 432.000 (dau epoch 1033)
+set_lamports_per_byte_to_2575     2.575  1430  da bat o slot 479.520.000 = 1110 x 432.000 (dau epoch 1110)
+set_lamports_per_byte_to_1322     1.322  1436  chua dang ky (dia chi co lamport nhung chua la tai khoan Feature): chua bat, chua xep lich
+set_lamports_per_byte_to_696        696  1442  chua dang ky (dia chi co lamport nhung chua la tai khoan Feature): chua bat, chua xep lich
+set_lamports_per_byte_to_6960     6.960  1504  chua dang ky (dia chi co lamport nhung chua la tai khoan Feature): chua bat, chua xep lich
+gia suy tu cong bat gan nhat: 2.575 lamport moi byte
+
+== 2. So du toi thieu = (128 + n) x gia, don vi lamport
+  n (byte)          6.960          6.333          5.080          2.575          1.322            696  ghi chu
+         0        890.880        810.624        650.240        329.600        169.216         89.088  tai khoan he thong (vi)
+        80      1.447.680      1.317.264      1.056.640        535.600        274.976        144.768  tai khoan nonce
+       165      2.039.280      1.855.569      1.488.440        754.475        387.346        203.928  tai khoan token
+       200      2.282.880      2.077.224      1.666.240        844.600        433.616        228.288  bai tap 1
+10.485.760 72.981.780.480 66.407.128.704 53.268.311.040 27.001.161.600 13.862.343.936  7.298.178.048  toi da 10 MiB
+cung bang, don vi SOL (1 SOL = 10^9 lamport):
+         0    0.000890880    0.000810624    0.000650240    0.000329600    0.000169216    0.000089088
+        80    0.001447680    0.001317264    0.001056640    0.000535600    0.000274976    0.000144768
+       165    0.002039280    0.001855569    0.001488440    0.000754475    0.000387346    0.000203928
+       200    0.002282880    0.002077224    0.001666240    0.000844600    0.000433616    0.000228288
+10.485.760   72.981780480   66.407128704   53.268311040   27.001161600   13.862343936    7.298178048
+
+== 3. Sysvar Rent tren mang chinh
+dia chi SysvarRent111111111111111111111111111111111; doc o slot 484522833 (finalized)
+chu so huu: Sysvar1111111111111111111111111111111111111; lamports: 1.009.200; executable: False; rentEpoch: 18446744073709551615 (u64::MAX = 18446744073709551615: True)
+du lieu 17 byte: 0f0a000000000000000000000000f03f32
+  byte 0-7   lamports_per_byte   (u64 LE)  0f0a000000000000 = 2.575
+  byte 8-15  exemption_threshold (f64 LE)  000000000000f03f = 1.0
+  byte 16    burn_percent        (u8)      32 = 50
+so du cua chinh tai khoan sysvar (17 byte): 1.009.200; (128 + 17) x 2.575 = 373.375
+  1.009.200 = (128 + 17) x 6.960 + 0: so du nay tinh theo gia 6.960, khong giam khi gia giam
+gia doc tu mang trung voi gia suy tu cong: True
+
+== 4. getMinimumBalanceForRentExemption so voi cong thuc
+n =   0: RPC tra   329.600; (128 + 0) x 2.575 x 1.0 =   329.600; khop: True
+n =  80: RPC tra   535.600; (128 + 80) x 2.575 x 1.0 =   535.600; khop: True
+n = 165: RPC tra   754.475; (128 + 165) x 2.575 x 1.0 =   754.475; khop: True
+
+== 5. Con so cu va moi (gia 6.960 so voi gia tren mang)
+tai khoan he thong (vi)  n =   0:   890.880 ->   329.600 lamport (37.0% muc cu)
+tai khoan nonce          n =  80: 1.447.680 ->   535.600 lamport (37.0% muc cu)
+tai khoan token          n = 165: 2.039.280 ->   754.475 lamport (37.0% muc cu)

@@ -1,0 +1,152 @@
+# Doi chieu cong tinh nang Firedancer v26.11.3 <-> Agave v4.5.0. DOC TU MA, khong phai so do.
+# Firedancer: fd:src/flamenco/features/feature_map.json; Agave: agave:feature-set/src/lib.rs (bang FEATURE_NAMES).
+Firedancer: 309 muc; cac khoa xuat hien: ['cleaned_up', 'comment', 'hardcode_for_fuzzing', 'implemented', 'name', 'old', 'pubkey', 'reverted']
+  implemented: 1 -> 285 muc; 0 -> 24 muc
+  co khoa cleaned_up: 221 muc
+  co khoa hardcode_for_fuzzing: 237 muc
+  co khoa old: 17 muc
+  co khoa comment: 11 muc
+  co khoa reverted: 18 muc
+Agave: 302 cong
+chung dia chi: 293; chi co o Agave: 9; chi co o Firedancer: 16
+
+== chi co o Agave (ten | dia chi | agave dong | mo ta)
+disable_sbpf_v0_execution | TestFeature11111111111111111111111111111111 | 1191 | SIMD-0161: Disables execution of SBPFv0 programs
+early_instruction_trace_overflow_detection | 4nQLW3YLbGYpB4q5FHsG7q7HWin2JBJWkPcFdny8woc6 | 1550 | SIMD-0582: Early detection of instruction trace overflow
+unbound_loader_v3_instruction_data | 4HTm1B9tzg93rPyNdTBuaYXGE23zKuLQgaKKXbjYG3rf | 1554 | SIMD-0648: Unbound LoaderV3 Instruction Data
+pass_input_metadata_in_vm_r3_r5 | 3CUTmmop2yyFh4EEib8VPtefzjxmaytx1ZBgG8cNHyYw | 1558 | SIMD-0683: Pass ABIv1 input metadata via registers r3-r5
+single_program_runtime_environment | 5wHPF2JdpG8rW9JLJmahXRDWs3sf1xu1ckotLMWnWEQ1 | 1566 | SIMD-0688: Single Program Runtime Environment
+loader_v3_allow_prefunded_programdata | Dv7YVfbXb3FLm5s4nK2KgU1V39D5tCPU8QGLVfn1L599 | 1570 | SIMD-0684: Loader V3 Allow Prefunded ProgramData
+loader_v3_remove_extend_program | 646WmqJeuJ8HTPyt7dZ6nVsYPGm2ZtF7gC6K9WWdFtMY | 1578 | SIMD-0685: Loader V3 Remove ExtendProgram
+increase_tx_v1_account_lock_limit | 28mfE1G1NQXsPZCEFSUe2YdX35v3ZVSKvqZBKQfq7HFp | 1605 | SIMD-0596: Increase transaction v1 account lock limit to 96
+invoke_signed_v2 | GzNCNwQRTZdmHuhgfQ7PYFYX57Sd6Y2is1f5JeDDJTeZ | 1609 | SIMD-0670: ABIv1 invoke signed v2 syscall
+
+== chi co o Firedancer (ten | dia chi | implemented | dong | ghi chu)
+cap_accounts_data_len | capRxUrBjNkkCpjrJxPGfPaWijB7q3JoDfsWXAnt46r | 0 | 58 | 
+stake_redelegate_instruction | 2KKG3C6RBnxQo9jVVrbzsoSh41TDXLK7gBc9gduyxSzW | 0 | 64 | 
+stake_minimum_delegation_for_rewards | MinimumDe1egat1onForRewardsWi11BeDe1eted111 | 0 | 92 | 
+cap_accounts_data_size_per_block | qywiJyZmqTKspFg2LeuUHqcA5nNvBgobqb9UprywS9N | 0 | 105 | 
+increase_tx_account_lock_limit | 9LZdXeKGeBV6hRLdxS1rHbHoEUsKqesCC2ZAPTPKJAbK | 0 | 127 | 
+drop_merkle_shreds | 84zy5N23Q9vTZuLc9h1HWUtyM9yCFV2SCmyP9W9C3yHZ | 0 | 136 | 
+keep_merkle_shreds | HyNQzc7TMNmRhpVHXqDGjpsHzeQie82mDQXSF9hj7nAH | 0 | 137 | 
+bpf_account_data_direct_mapping | AjX3A4Nv2rzUuATEUWLP4rrBaBropyUnHxEvFDj1dKbx | 0 | 149 | 
+programify_feature_gate_program | 8GdovDzVwWU5edz2G697bbB7GZjrUc6aQZLWyNNAtHdg | 0 | 171 | 
+deprecate_executable_meta_update_in_bpf_loader | k6uR1J9VtKJnTukBV2Eo15BEy434MBg8bT6hHQgmU8v | 0 | 186 | 
+disable_sbpf_v0_execution | XTestFeature1111111111111111111111111111111 | 1 | 207 | IMPORTANT:NEED REKEY
+lift_cpi_caller_restriction | HcW8ZjBezYYgvcbxNJwqv1t484Y2556qJsfNDWvJGZRH | 0 | 220 | 
+enable_turbine_extended_fanout_experiments | turbRpTzBzDU6PJmWvRTbcJXXGxUs19CvQamUrRD9bN | 0 | 234 | 
+validator_location_registration | J3m2merEKoHdqJCqgg3cNZvMoBV7hrv6yew5S8hBaXGc | 1 | 302 | 
+enforce_validator_location_registration | 7bVyPfchi1xdtp895Hex45sDpMfYdq6y1vQjhsovHfYZ | 1 | 303 | 
+geo_aware_leader_schedule | 21gd9kB92xeCpdoMiyNkfgYGAPMEmEtFFPWxyWRZjDBe | 1 | 304 | 
+
+== cung dia chi, ten khac nhau: 4 (ten Agave | ten Firedancer | dia chi)
+full_inflation::devnet_and_testnet | devnet_and_testnet | DT4n6ABDqs6w4bnfwrXT9rsprcPf6cdDga1egctaPkLC
+full_inflation::mainnet::certusone::enable | full_inflation_enable | 7XRJcS5Ud5vxGB54JbK9N2vBZVwnwdBNeJW1ibRgD9gx
+full_inflation::mainnet::certusone::vote | full_inflation_vote | BzBBveUDymEYoYzcMWNQCx3cd4jQs7puaVFHLtsbB6fm
+relax_transaction_loading_constraints | enable_transaction_loading_failure_fees | PaymEPK2oqwT9TXAVfadjztH2H6KfLEB9Hhd5Q5frvP
+
+== cung ten, dia chi khac nhau (ID lech): 1 (ten | Firedancer | Agave)
+disable_sbpf_v0_execution | XTestFeature1111111111111111111111111111111 | TestFeature11111111111111111111111111111111
+
+== muc Firedancer co khoa old (dia chi cu cua cong da doi ID): 17 (ten | dia chi | old | old co trong Agave?)
+bpf_account_data_direct_mapping | AjX3A4Nv2rzUuATEUWLP4rrBaBropyUnHxEvFDj1dKbx | GJVDwRkUPNdk9QaK4VsU4g1N41QNxhy1hevjf8kz45Mq | khong
+timely_vote_credits | tvcF6b1TRz353zKuhBjinZkKzjmihXmBAHJdjNYw1sQ | 2oXpeh141pPZCTCFHBsvCwG2BtaHZZAtrVhwaxSy6brS | khong
+enable_secp256r1_precompile | srremy31J5Y25FrAApwVb9kZcfXbusYMMsvTK9aWv5q | sryYyFwxzJop1Bh9XpyiVWjZP4nfHExiqNp3Dh71W9i | khong
+remove_accounts_executable_flag_checks | FXs1zh47QbNnhXcnB6YiAQoJ4sGB91tKF3UFHLcKT7PM | FfgtauHUWKeXTzjXkua9Px4tNGBFHKZ9WaigM5VbbzFx | khong
+accounts_lt_hash | LTHasHQX6661DaDD4S6A2TFi6QBuiwXKv66fB1obfHq | LtHaSHHsUge7EWTPVrmpuexKz6uVHZXZL6cgJa7W7Zn | khong
+drop_unchained_merkle_shreds | 5KLGJSASDVxKPjLCDWNtnABLpZjsQSrYZ8HKwcEdAMC8 | 3A9WtMU4aHuryD3VN7SFKdfXto8HStLb1Jj6HjkgfnGL | khong
+enable_turbine_extended_fanout_experiments | turbRpTzBzDU6PJmWvRTbcJXXGxUs19CvQamUrRD9bN | BZn14Liea52wtBwrXUxTv6vojuTTmfc7XGEDTXrvMD7b | khong
+relax_intrabatch_account_locks | 4WeHX6QoXCCwqbSFgi6dxnB6QsPo6YApaNTH7P4MLQ99 | ENTRYnPAoT5Swwx73YDGzMp3XnNH1kxacyvLosRHza1i | khong
+bls_pubkey_management_in_vote_account | AnAP9zPV4KL7czAPQbFhpDKV2tx7g4UGNbK9wvXwjaRo | 2uxQgtKa2ECHGs67Zdj7dgmzn2w9HiqhdcedwCWfYzzq | khong
+limit_instruction_accounts | 6aHuNsUmwSzCEMjrBzBCYaxHAyAcQBjVES92JigHBDuC | DqbnFPASg7tHmZ6qfpdrt2M6MWoSeiicWPXxPhxqFCQ | khong
+discard_unexpected_data_complete_shreds | disCA4efguFL6Wqa4pGdG7jpjC7C5uiKzKnhEBqchBe | dcomRRWHXP1FVWPqi9Mm4oxJhF4ehC795SvAtUdA9os | khong
+set_lamports_per_byte_to_2575 | rntCigrTppP5JdZz7K8TyN9sMzLdAcXp8SejYpVpX6D | Ftxb3ZKq7aNqgxDBbP7EonvR2RszZk9ctjdsTX38kQaz | khong
+set_lamports_per_byte_to_1322 | 4FHGMQnBFgEQWE9YVqPQq1gdNUNJGWUC2xkHRgaiQGx6 | GsUBNYNDPdMLHPD37TToHzrzcNcjpC9w5n1EcJk5iTaM | khong
+set_lamports_per_byte_to_696 | 4u5Ax8mtSGzGSQsG1cX8XKpizhocnmUTTdZyuxUfKgME | mZdnRh9T2EbDNvqKjkCR3bvo5c816tJaojtE9Xs7iuY | khong
+set_lamports_per_byte_to_6960 | FKHykrPqQnrgc2NEmgRC3TTH62TAW7MkmHNmdcoL5CzM | 5AqsUgSb6cgLizSaNiFn3o9XB7VUtKDtDZfcKEjEDmni | khong
+double_disinflation_rate | 3jcLEDNBGKmoMcr92WadR7ZWKHqX52im2V7vRrrStz7v | 55oikhjJ2LUi1xdgJ17ueRyHFURZEw32asT3iAKfh7gg | khong
+alpenglow | A1pengvuM6JEcyNuTnMqepBKhwHE3N6PmUrdATGawhJS | A1PeNGc3D8SQmKwdYf4qj1XG7XgWVSuFQaiJSCQj775h | khong
+
+== 24 muc implemented: 0 (ten | dong | co trong Agave | trang thai mang chinh | ghi chu)
+   trang thai mang chinh la SO DO qua RPC: slot 484683504, epoch 1121, 22/12/2026 17:34 UTC
+blake3_syscall_enabled | 17 | co | chua-dang-ky | 
+cap_accounts_data_len | 58 | khong | - | 
+stake_redelegate_instruction | 64 | khong | - | 
+stake_raise_minimum_delegation_to_1_sol | 91 | co | khong-co-tai-khoan | 
+stake_minimum_delegation_for_rewards | 92 | khong | - | 
+cap_accounts_data_size_per_block | 105 | khong | - | 
+increase_tx_account_lock_limit | 127 | khong | - | 
+drop_merkle_shreds | 136 | khong | - | 
+keep_merkle_shreds | 137 | khong | - | 
+bpf_account_data_direct_mapping | 149 | khong | - | 
+include_loaded_accounts_data_size_in_fee_calculation | 154 | co | khong-co-tai-khoan | 
+remaining_compute_units_syscall_enabled | 166 | co | chua-dang-ky | 
+programify_feature_gate_program | 171 | khong | - | 
+enable_zk_transfer_with_fee | 178 | co | khong-co-tai-khoan | 
+deprecate_executable_meta_update_in_bpf_loader | 186 | khong | - | 
+enable_zk_proof_from_account | 187 | co | khong-co-tai-khoan | 
+chained_merkle_conflict_duplicate_proofs | 197 | co | chua-dang-ky | 
+lift_cpi_caller_restriction | 220 | khong | - | 
+enable_turbine_extended_fanout_experiments | 234 | khong | - | 
+vote_only_retransmitter_signed_fec_sets | 235 | co | chua-dang-ky | 
+enable_extend_program_checked | 240 | co | khong-co-tai-khoan | 
+alpenglow_fast_leader_handover | 296 | co | chua-dang-ky | 
+vote_account_initialize_v2 | 299 | co | khong-co-tai-khoan | 
+raise_cpi_nesting_limit_to_8 | 300 | co | chua-dang-ky | 
+
+cong DA BAT tren mang chinh ma Firedancer ghi implemented: 0: 0 []
+== 40 cong chua bat tren mang chinh, nhin tu Firedancer (ten | trang thai | Firedancer)
+full_inflation::devnet_and_testnet | khong-co-tai-khoan | implemented 1
+blake3_syscall_enabled | chua-dang-ky | implemented 0
+zk_token_sdk_enabled | chua-dang-ky | implemented 1
+libsecp256k1_fail_on_bad_count | chua-dang-ky | implemented 1
+stake_raise_minimum_delegation_to_1_sol | khong-co-tai-khoan | implemented 0
+enable_big_mod_exp_syscall | chua-dang-ky | implemented 1
+include_loaded_accounts_data_size_in_fee_calculation | khong-co-tai-khoan | implemented 0
+remaining_compute_units_syscall_enabled | chua-dang-ky | implemented 0
+enable_loader_v4 | khong-co-tai-khoan | implemented 1
+enable_zk_transfer_with_fee | khong-co-tai-khoan | implemented 0
+enable_zk_proof_from_account | khong-co-tai-khoan | implemented 0
+chained_merkle_conflict_duplicate_proofs | chua-dang-ky | implemented 0
+verify_retransmitter_signature | chua-dang-ky | implemented 1
+vote_only_retransmitter_signed_fec_sets | chua-dang-ky | implemented 0
+deprecate_legacy_vote_ixs | chua-dang-ky | implemented 1
+disable_sbpf_v0_execution | khong-co-tai-khoan | khong co muc
+reenable_sbpf_v0_execution | khong-co-tai-khoan | implemented 1 | for test only
+enable_extend_program_checked | khong-co-tai-khoan | implemented 0
+raise_cpi_nesting_limit_to_8 | chua-dang-ky | implemented 0
+stricter_shred_validation | chua-dang-ky | implemented 1 | no-op for firedancer
+set_lamports_per_byte_to_1322 | chua-dang-ky | implemented 1
+set_lamports_per_byte_to_696 | chua-dang-ky | implemented 1
+block_revenue_sharing | chua-dang-ky | implemented 1
+vote_account_initialize_v2 | khong-co-tai-khoan | implemented 0
+set_lamports_per_byte_to_6960 | chua-dang-ky | implemented 1
+alpenglow_fast_leader_handover | chua-dang-ky | implemented 0
+relax_fee_payer_constraint | chua-dang-ky | implemented 1
+double_disinflation_rate | chua-dang-ky | implemented 1
+early_instruction_trace_overflow_detection | chua-dang-ky | khong co muc
+unbound_loader_v3_instruction_data | chua-dang-ky | khong co muc
+pass_input_metadata_in_vm_r3_r5 | chua-dang-ky | khong co muc
+secp256r1_syscall_enabled | chua-dang-ky | implemented 1
+single_program_runtime_environment | chua-dang-ky | khong co muc
+loader_v3_allow_prefunded_programdata | chua-dang-ky | khong co muc
+core_bpf_hash_validation | chua-dang-ky | implemented 1 | firedancer assumes this feature gate is activated for all migrations, which is safe because of the feature-gate schedule ordering
+loader_v3_remove_extend_program | chua-dang-ky | khong co muc
+remove_runtime_float_ops | chua-dang-ky | implemented 1
+replace_ata_with_p_ata | chua-dang-ky | implemented 1 | core_bpf_hash_validation will be activated first
+increase_tx_v1_account_lock_limit | chua-dang-ky | khong co muc
+invoke_signed_v2 | chua-dang-ky | khong co muc
+tong: {'implemented 1': 19, 'implemented 0': 12, 'khong co muc': 9}
+
+== 11 muc co chu thich (ten | dong | implemented | chu thich)
+deplete_cu_meter_on_vm_failure | 148 | 1 | do not set hardcode_for_fuzzing for this - it significantly degrades vm fuzzing discovery
+simplify_alt_bn128_syscall_error_codes | 198 | 1 | only impl the activated path
+ed25519_precompile_verify_strict | 200 | 1 | only impl the activated path
+disable_sbpf_v0_execution | 207 | 1 | IMPORTANT:NEED REKEY
+reenable_sbpf_v0_execution | 208 | 1 | for test only
+relax_intrabatch_account_locks | 250 | 1 | sched supports this no need for feature gate
+alpenglow | 294 | 1 | the tower to alpenglow migration itself is not supported
+enforce_correct_proof_size | 297 | 1 | no-op for firedancer
+stricter_shred_validation | 306 | 1 | no-op for firedancer
+core_bpf_hash_validation | 308 | 1 | firedancer assumes this feature gate is activated for all migrations, which is safe because of the feature-gate schedule ordering
+replace_ata_with_p_ata | 309 | 1 | core_bpf_hash_validation will be activated first

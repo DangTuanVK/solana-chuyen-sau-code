@@ -1,0 +1,122 @@
+[1 chuyen, B chua ton tai] phep cong:
+    A              64 + 0 = 64
+    B              chua ton tai: 0
+    System         64 + 21 = 85
+    tong = 149
+[1 chuyen, B chua ton tai] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=149 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du: a=989995000 b=10000000
+[2 chuyen, B da ton tai] phep cong:
+    A              64 + 0 = 64
+    B              64 + 0 = 64
+    System         64 + 21 = 85
+    tong = 213
+[2 chuyen, B da ton tai] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=213 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du: a=979990000 b=20000000
+[3 chuyen + 2 lenh ngan sach] phep cong:
+    A              64 + 0 = 64
+    B              64 + 0 = 64
+    System         64 + 21 = 85
+    ComputeBudget  64 + 22 = 86
+    tong = 299
+[3 chuyen + 2 lenh ngan sach] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=450 phi_chu_ky=5000 phi_uu_tien=2000 tai_khoan_nap=299 byte
+  | Program ComputeBudget111111111111111111111111111111 invoke [1]
+  | Program ComputeBudget111111111111111111111111111111 success
+  | Program ComputeBudget111111111111111111111111111111 invoke [1]
+  | Program ComputeBudget111111111111111111111111111111 success
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du: a=969983000 b=30000000
+[4 gioi han nap 299 (vua du)] phep cong:
+    A              64 + 0 = 64
+    B              64 + 0 = 64
+    System         64 + 21 = 85
+    ComputeBudget  64 + 22 = 86
+    tong = 299
+[4 gioi han nap 299 (vua du)] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=300 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=299 byte
+  | Program ComputeBudget111111111111111111111111111111 invoke [1]
+  | Program ComputeBudget111111111111111111111111111111 success
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du: a=959978000 b=40000000
+[5 gioi han nap 298 (thieu 1)] phep cong:
+    A              64 + 0 = 64
+    B              64 + 0 = 64
+    System         64 + 21 = 85
+    ComputeBudget  64 + 22 = 86
+    tong = 299
+[5 gioi han nap 298 (thieu 1)] loai=chi-thu-phi trang_thai=Err(MaxLoadedAccountsDataSizeExceeded)
+  don_vi_tinh_toan=0 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=298 byte
+  so_du: a=959973000 b=40000000
+[6 gioi han nap 100] phep cong:
+    A              64 + 0 = 64
+    B              64 + 0 = 64
+    System         64 + 21 = 85
+    ComputeBudget  64 + 22 = 86
+    tong = 299
+[6 gioi han nap 100] loai=chi-thu-phi trang_thai=Err(MaxLoadedAccountsDataSizeExceeded)
+  don_vi_tinh_toan=0 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=100 byte
+  so_du: a=959968000 b=40000000
+[7 precompile Ed25519] phep cong:
+    A              64 + 0 = 64
+    Ed25519        64 + 0 = 64
+    tong = 128
+[7 precompile Ed25519] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=0 phi_chu_ky=10000 phi_uu_tien=0 tai_khoan_nap=128 byte
+  so_du: a=959958000 b=40000000
+v0: khoa tinh=2 bang tra=1 (ghi [0], doc []); tai khoan bang tra dai 120 byte
+v0: kich thuoc giao dich 220 byte
+[8 v0, B lay tu 1 bang tra] phep cong:
+    1 bang tra x 8248 = 8248
+    A              64 + 0 = 64
+    System         64 + 21 = 85
+    B              64 + 0 = 64
+    tong = 8461
+[8 v0, B lay tu 1 bang tra] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=150 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=8461 byte
+  | Program 11111111111111111111111111111111 invoke [1]
+  | Program 11111111111111111111111111111111 success
+  so_du: a=949953000 b=50000000
+9 goi toi_thieu: elf 808 byte
+[9 goi toi_thieu] phep cong:
+    A              64 + 0 = 64
+    toi_thieu      64 + 36 = 100
+      ProgramData  64 + 853 = 917
+    tong = 1081
+[9 goi toi_thieu] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=3 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=1081 byte
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN invoke [1]
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN consumed 3 of 200000 compute units
+  | Program cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN success
+  so_du: a=949948000 b=50000000
+10 goi pda_bam (lenh 255): elf 1896 byte
+[10 goi pda_bam (lenh 255)] phep cong:
+    A              64 + 0 = 64
+    pda_bam        64 + 36 = 100
+      ProgramData  64 + 1941 = 2005
+    tong = 2169
+[10 goi pda_bam (lenh 255)] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=13 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=2169 byte
+  | Program gBxS1f6uyyGPuW5MzGBukidSb71jdsCb5fZaoSzULE5 invoke [1]
+  | Program gBxS1f6uyyGPuW5MzGBukidSb71jdsCb5fZaoSzULE5 consumed 13 of 200000 compute units
+  | Program gBxS1f6uyyGPuW5MzGBukidSb71jdsCb5fZaoSzULE5 success
+  so_du: a=949943000 b=50000000
+== bang tong hop (byte)
+giao dich                          | tinh tay |    SVM | ket cuc     | loi
+1 chuyen, B chua ton tai           |      149 |    149 | thuc-thi    | -
+2 chuyen, B da ton tai             |      213 |    213 | thuc-thi    | -
+3 chuyen + 2 lenh ngan sach        |      299 |    299 | thuc-thi    | -
+4 gioi han nap 299 (vua du)        |      299 |    299 | thuc-thi    | -
+5 gioi han nap 298 (thieu 1)       |      299 |    298 | chi-thu-phi | MaxLoadedAccountsDataSizeExceeded
+6 gioi han nap 100                 |      299 |    100 | chi-thu-phi | MaxLoadedAccountsDataSizeExceeded
+7 precompile Ed25519               |      128 |    128 | thuc-thi    | -
+8 v0, B lay tu 1 bang tra          |     8461 |   8461 | thuc-thi    | -
+9 goi toi_thieu                    |     1081 |   1081 | thuc-thi    | -
+10 goi pda_bam (lenh 255)          |     2169 |   2169 | thuc-thi    | -

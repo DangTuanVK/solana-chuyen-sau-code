@@ -1,0 +1,33 @@
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test tao_tai_khoan ... ok
+test kich_thuoc_tai_khoan_nap ... ok
+test ba_dinh_dang ... ok
+test nguoi_tra_phi ... ok
+test so_du_sau_thuc_thi ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+test khoa_theo_luong ... ok
+test chi_phi_chuyen_sol ... ok
+test lo_cung_tai_khoan ... ok
+test gioi_han_khoi_va_tai_khoan ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.67s
+test nonce_ben_that_bai ... ok
+test goi_cheo_946_150 ... ok
+test ket_cuc_cua_lo ... ok
+test nguong_kich_thuoc_nap ... ok
+test ky_thay_bang_pda ... ok
+test do_sau_va_goi_lai ... ok
+test quyen_sua_tai_khoan ... ok
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+test nap_va_trien_khai_elf ... ok
+test tong_n_ma_hoa_va_cu ... ok
+test kiem_tra_tinh ... ok
+test phi_heap ... ok
+test loi_goi_noi_bo_va_chia ... ok
+test vi_pham_bo_nho ... ok
+test cu_cua_syscall ... ok
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+test tap_cong_mainnet ... ok
+test chuyen_sol_150_cu ... ok
+test precompile_ed25519 ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

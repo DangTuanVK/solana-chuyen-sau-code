@@ -1,0 +1,37 @@
+== 1. verify_ticks, khoi TowerBFT: Bank co ticks_per_slot = 2, hashes_per_tick = 4; MigrationStatus::default()
+bank slot 1: ticks_per_slot = 2, hashes_per_tick = Some(4), tick_height = 2, max_tick_height = 4
+  slot thu nho [2g,2t,4t] (g = entry co giao dich, t = tick), slot day: Ok
+  cung chuoi, slot chua day (slot_full = false): Err(InvalidLastTick)
+  bo tick cuoi [2g,2t], slot day: Err(TooFewTicks)
+  bo tick cuoi, slot chua day: Ok (chua du tick nhung khoi con tiep)
+  them tick thu ba [2g,2t,4t,4t]: Err(TooManyTicks)
+  entry giao dich dung sau tick cuoi [2t,4t,2g]: Err(TrailingEntry)
+  tick cuoi co num_hashes = 3 [2g,2t,3t]: Err(InvalidTickHashCount)
+  tick dau co num_hashes = 0 [2g,0t,4t]: Err(InvalidTickHashCount)
+  sua hash cua entry 0 (so bam van dung): Ok (verify_ticks chi dem, khong kiem chuoi bam)
+  khoi kieu Alpenglow [1t] dua vao Bank TowerBFT nay: Err(TooFewTicks)
+
+== 2. verify_ticks, khoi Alpenglow: Bank mac dinh, MigrationStatus::post_migration_status() (G = slot 0)
+bank slot 1: ticks_per_slot = 64, tick_height = 64, max_tick_height = 128; should_have_alpenglow_ticks(1) = true
+  truoc set_alpenglow_ticks, khoi mot tick [1t], slot day: Err(TooFewTicks)
+set_alpenglow_ticks voi trang thai truoc chuyen doi: tick_height = 64 (khong doi)
+set_alpenglow_ticks voi trang thai sau chuyen doi: tick_height = 127 = max_tick_height - 1
+  khoi mot tick [1t], slot day: Ok
+  khoi mot tick [1t], slot chua day: Err(InvalidLastTick)
+  khoi mot entry giao dich va alpentick [1g,1t]: Ok
+  chi entry giao dich, slot chua day [1g]: Ok
+  chi entry giao dich, khong co tick, slot day [1g]: Err(TooFewTicks)
+  tick co num_hashes = 2 [2t]: Err(InvalidTickHashCount)
+  entry giao dich co num_hashes = 2 [2g,1t]: Err(InvalidTickHashCount)
+  hai tick [1t,1t]: Err(TooManyTicks)
+  slot thu nho kieu TowerBFT [2g,2t,4t]: Err(TooManyTicks)
+  cung Bank (tick_height = max - 1) nhung trang thai truoc chuyen doi, khoi [1t]: Ok (hashes_per_tick = None: khong kiem so bam)
+
+== 3. PohRecorder::enable_alpenglow va tick_alpenglow
+PohConfig::default().hashes_per_tick = None; bank.hashes_per_tick() = None
+bank slot 0: tick_height = 63 (dat bang max - 1), max_tick_height = 64
+truoc tick_alpenglow: recorder.tick_height() = 0, has_bank = true
+tick_alpenglow(max_tick_height = 64) -> Ok
+  thong diep 1: Marker (chan khoi), tick_height = 63; chua bank_hash cua Bank da dong bang: true
+  thong diep 2: Entry, tick_height = 64, num_hashes = 1, so giao dich = 0, hash == SHA-256(blockhash cu): true, hash == bank.last_blockhash(): true
+sau tick_alpenglow: bank.tick_height() = 64, bank.is_frozen() = true, recorder.has_bank() = false, recorder.tick_height() = 64

@@ -1,0 +1,18 @@
+# Chương trình trên chuỗi gọi thẳng ba syscall: sol_try_find_program_address,
+# sol_create_program_address và sol_sha256. Không dùng thư viện nào (no_std).
+[package]
+name = "pda-bam"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+
+[workspace]

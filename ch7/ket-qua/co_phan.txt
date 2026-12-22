@@ -1,0 +1,33 @@
+# nguon: https://api.mainnet-beta.solana.com; slot 484579249; epoch 1121 (slot thu 307.249 trong 432.000); lay luc 22/12/2026 11:17 UTC
+# Tai khoan bo phieu (getVoteAccounts)
+tai khoan dang hoat dong (current): 641, co phan 413.479.939 SOL
+tai khoan cham tre (delinquent):    47, co phan 152.297 SOL (0.04% tong)
+so nut (danh tinh) co co phan > 0: 688; tong co phan 413.632.236 SOL
+
+# 10 nut co co phan lon nhat (dia chi rut gon)
+   1. Agas..zXzZ    16.705.804 SOL   4.04%  luy ke  4.04%
+   2. HEL1..e2TU    16.293.659 SOL   3.94%  luy ke  7.98%
+   3. DRpb..21hy    11.068.163 SOL   2.68%  luy ke 10.65%
+   4. 7jtW..dhT4    10.432.150 SOL   2.52%  luy ke 13.18%
+   5. E1r4..dxHL     9.988.495 SOL   2.41%  luy ke 15.59%
+   6. E8fR..bNTE     9.239.144 SOL   2.23%  luy ke 17.82%
+   7. JUPi..fhkr     8.932.400 SOL   2.16%  luy ke 19.98%
+   8. EvnR..qDo4     8.104.878 SOL   1.96%  luy ke 21.94%
+   9. Awes..vpLM     6.939.400 SOL   1.68%  luy ke 23.62%
+  10. 5pPR..HzSm     6.563.334 SOL   1.59%  luy ke 25.21%
+
+# Phan bo
+so nut lon nhat gop lai vuot 33.33% co phan: 18
+so nut lon nhat gop lai vuot 50.00% co phan: 40
+so nut lon nhat gop lai vuot 66.67% co phan: 75
+so nut lon nhat gop lai vuot 80.00% co phan: 131
+so nut lon nhat gop lai vuot 90.00% co phan: 253
+so nut lon nhat gop lai vuot 99.00% co phan: 534
+co phan trung vi cua mot nut: 155.848 SOL; nho nhat 0.01 SOL
+so nut co phan >= 1/200 tong (ky vong lam goc it nhat 1 lan moi 200 shred): 53
+
+# Nut trong gossip (getClusterNodes cua mot diem RPC: la goc nhin cua nut do)
+so nut: 3.764; co dia chi tvu: 3.638; so IP tvu khac nhau: 3.538; co dia chi rpc: 168
+so nut co co phan va co dia chi tvu: 650 / 688
+shred version cac nut cong bo: [50093]
+phien ban phan mem pho bien nhat: 4.5.1 (1264), 4.5.0 (936), 4.4.2 (262), 4.4.1 (259), 2.3.8 (191)

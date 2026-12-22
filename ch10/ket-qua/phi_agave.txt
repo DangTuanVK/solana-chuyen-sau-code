@@ -1,0 +1,21 @@
+# phi
+## 1. calculate_reward_and_burn_fee_details(tong phi co ban, tong phi uu tien) -> (gui cho nguoi nhan; dot)
+phi co ban | phi uu tien | gui | dot
+5.000 | 0 | 2.500 | 2.500
+5.000 | 2.000 | 4.500 | 2.500
+10.000 | 123.456 | 128.456 | 5.000
+5.001 | 0 | 2.501 | 2.500
+1 | 0 | 1 | 0
+0 | 777 | 777 | 0
+15.000 | 2.000 | 9.500 | 7.500
+DEFAULT_BURN_PERCENT = 50
+
+## 2. Ba giao dich that trong mot khoi (slot 432.001, lanh dao B, phi 5.000 lamport moi chu ky)
+chuyen 1 SOL, 1 chu ky: Ok(()); phi da tru = 5.000 lamport
+chuyen 1 SOL, 1 chu ky, gioi han 1.000 CU, gia 2.000.000 micro-lamport moi CU: Ok(()); phi da tru = 7.000 lamport
+chuyen 1 SOL roi chuyen 0,5 SOL tiep, 2 chu ky: Ok(()); phi da tru = 10.000 lamport
+tong phi cua khoi = 22.000 lamport; truoc freeze: so du nut B = 500.000.000.000, capitalization = 599.999.996.656.662.230
+sau freeze: so du nut B = 500.000.012.000 (12.000), so du vote B thay doi 0, capitalization = 599.999.996.656.652.230 (-10.000)
+muc thuong: Fee | nut B | lamports = 12.000 | post_balance = 500.000.012.000
+doi chieu: phi co ban 4 chu ky x 5.000 = 20.000, phi uu tien 1.000 CU x 2 lamport = 2.000 -> gui 12.000, dot 10.000
+nguoi nhan la block_revenue_collector cua tai khoan vote cua lanh dao (o day la dia chi nut B); cong custom_commission_collector: true, block_revenue_sharing: false

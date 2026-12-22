@@ -1,0 +1,102 @@
+chuong trinh K = 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu (ky_thay.so, 3624 byte)
+nguoi dung U = C6GtRW31n8wstWEtkE84ba7tjo6vA75XfaYrLgELX3La
+kho cua U = PDA(["kho", U], K) = 6f3DXzgrwdJhzKQwc3xR68kfaSwxjZuUSLGs9HP2fegG, bump = 254
+nguoi dung V = EdmxWPmx2WH6WgFfTdu9xfkYf3k1g5wD1zccTVySEEh1
+kho cua V = PDA(["kho", V], K) = EcDpqnj1hgFou1kkmqzSMDsNKcRR9bE8HY4kmBrcTubC, bump = 255
+nguoi nhan B = 9hSR6S7WPtxmTojgo6GG3k4yDPecgJY292j7xrsUGWBu
+  khop voi solders (code/ch5/ket-qua/pda.txt): 6f3DXzgrwdJhzKQwc3xR68kfaSwxjZuUSLGs9HP2fegG, bump 254
+chuong trinh K2 = 4omWrbMcmzY4txyFRYvAsSLyFZYfMG2xQDN94Xci1tRM (cung ELF); PDA(["kho", U], K2) = HEAFXu7yNvjh2brJGaJcy4Js4MP3aWAJfQCju2eQ5SG2, bump = 254
+bump 251 -> 9JhA38dGFyvYnkKNxfh6QkgvikshCewA57dUTpJe4XBr (PDA khac); bump 255 -> InvalidSeeds
+hat giong ["khO", U, 254] -> Ok(4c4FTUpR1PWecY9V2PuF5UzYvNUvfoR1Lx2Y58efNsaY)
+[1 hat giong dung] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=1351 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=4046 byte
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu invoke [1]
+  | Program 11111111111111111111111111111111 invoke [2]
+  | Program 11111111111111111111111111111111 success
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu consumed 1351 of 200000 compute units
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu success
+  so_du: kho_U=99000000 kho_V=100000000 b=1000000
+  tach CU: 1351 = 946 (CPI) + 150 (System Program) + 255 (lenh may ao cua ky-thay)
+[2 bump sai (PDA khac)] loai=thuc-thi trang_thai=Err(InstructionError(0, PrivilegeEscalation))
+  don_vi_tinh_toan=1199 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=4110 byte
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu invoke [1]
+  | 6f3DXzgrwdJhzKQwc3xR68kfaSwxjZuUSLGs9HP2fegG's signer privilege escalated
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu consumed 1199 of 200000 compute units
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu failed: Cross-program invocation with unauthorized signer or writable account
+  so_du: kho_U=99000000 kho_V=100000000 b=1000000
+[3 bump sai (diem tren duong cong)] loai=thuc-thi trang_thai=Err(InstructionError(0, ProgramFailedToComplete))
+  don_vi_tinh_toan=1199 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=4110 byte
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu invoke [1]
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu consumed 1199 of 200000 compute units
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu failed: Could not create program address with signer seeds: Provided seeds do not result in a valid address
+  so_du: kho_U=99000000 kho_V=100000000 b=1000000
+[4 hat giong dau sai ("khO")] loai=thuc-thi trang_thai=Err(InstructionError(0, PrivilegeEscalation))
+  don_vi_tinh_toan=1198 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=4110 byte
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu invoke [1]
+  | 6f3DXzgrwdJhzKQwc3xR68kfaSwxjZuUSLGs9HP2fegG's signer privilege escalated
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu consumed 1198 of 200000 compute units
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu failed: Cross-program invocation with unauthorized signer or writable account
+  so_du: kho_U=99000000 kho_V=100000000 b=1000000
+[5 mot bo 17 hat giong] loai=thuc-thi trang_thai=Err(InstructionError(0, MaxSeedLengthExceeded))
+  don_vi_tinh_toan=1198 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=4110 byte
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu invoke [1]
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu consumed 1198 of 200000 compute units
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu failed: Length of the seed is too long for address generation
+  so_du: kho_U=99000000 kho_V=100000000 b=1000000
+[6 17 bo hat giong] loai=thuc-thi trang_thai=Err(InstructionError(0, ProgramFailedToComplete))
+  don_vi_tinh_toan=1198 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=4110 byte
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu invoke [1]
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu consumed 1198 of 200000 compute units
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu failed: Too many signers
+  so_du: kho_U=99000000 kho_V=100000000 b=1000000
+[7 khong co bo hat giong] loai=thuc-thi trang_thai=Err(InstructionError(0, PrivilegeEscalation))
+  don_vi_tinh_toan=1200 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=4110 byte
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu invoke [1]
+  | 6f3DXzgrwdJhzKQwc3xR68kfaSwxjZuUSLGs9HP2fegG's signer privilege escalated
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu consumed 1200 of 200000 compute units
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu failed: Cross-program invocation with unauthorized signer or writable account
+  so_du: kho_U=99000000 kho_V=100000000 b=1000000
+[8 kho cua V, hat giong cua U] loai=thuc-thi trang_thai=Err(InstructionError(0, PrivilegeEscalation))
+  don_vi_tinh_toan=1199 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=4110 byte
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu invoke [1]
+  | EcDpqnj1hgFou1kkmqzSMDsNKcRR9bE8HY4kmBrcTubC's signer privilege escalated
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu consumed 1199 of 200000 compute units
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu failed: Cross-program invocation with unauthorized signer or writable account
+  so_du: kho_U=99000000 kho_V=100000000 b=1000000
+[9 kho cua V, hat giong va bump cua V] loai=thuc-thi trang_thai=Ok(())
+  don_vi_tinh_toan=1351 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=4110 byte
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu invoke [1]
+  | Program 11111111111111111111111111111111 invoke [2]
+  | Program 11111111111111111111111111111111 success
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu consumed 1351 of 200000 compute units
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu success
+  so_du: kho_U=99000000 kho_V=99000000 b=2000000
+[10 chuyen qua so du cua kho] loai=thuc-thi trang_thai=Err(InstructionError(0, Custom(1)))
+  don_vi_tinh_toan=1349 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=4110 byte
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu invoke [1]
+  | Program 11111111111111111111111111111111 invoke [2]
+  | Transfer: insufficient lamports 99000000, need 1000000000
+  | Program 11111111111111111111111111111111 failed: custom program error: 0x1
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu consumed 1349 of 200000 compute units
+  | Program 8LLShcWKdqrZDHNghehjf19MDvfSQ1b1Z2s6gQoShsQu failed: custom program error: 0x1
+  so_du: kho_U=99000000 kho_V=99000000 b=2000000
+[11 chuong trinh K2 ky cho kho cua K] loai=thuc-thi trang_thai=Err(InstructionError(0, PrivilegeEscalation))
+  don_vi_tinh_toan=1199 phi_chu_ky=5000 phi_uu_tien=0 tai_khoan_nap=4110 byte
+  | Program 4omWrbMcmzY4txyFRYvAsSLyFZYfMG2xQDN94Xci1tRM invoke [1]
+  | 6f3DXzgrwdJhzKQwc3xR68kfaSwxjZuUSLGs9HP2fegG's signer privilege escalated
+  | Program 4omWrbMcmzY4txyFRYvAsSLyFZYfMG2xQDN94Xci1tRM consumed 1199 of 200000 compute units
+  | Program 4omWrbMcmzY4txyFRYvAsSLyFZYfMG2xQDN94Xci1tRM failed: Cross-program invocation with unauthorized signer or writable account
+  so_du: kho_U=99000000 kho_V=99000000 b=2000000
+== bang tong hop
+truong hop                                  | ket qua                                       |     CU
+1 hat giong dung                            | Ok                                            |   1351
+2 bump sai (PDA khac)                       | InstructionError(0, PrivilegeEscalation)      |   1199
+3 bump sai (diem tren duong cong)           | InstructionError(0, ProgramFailedToComplete)  |   1199
+4 hat giong dau sai ("khO")                 | InstructionError(0, PrivilegeEscalation)      |   1198
+5 mot bo 17 hat giong                       | InstructionError(0, MaxSeedLengthExceeded)    |   1198
+6 17 bo hat giong                           | InstructionError(0, ProgramFailedToComplete)  |   1198
+7 khong co bo hat giong                     | InstructionError(0, PrivilegeEscalation)      |   1200
+8 kho cua V, hat giong cua U                | InstructionError(0, PrivilegeEscalation)      |   1199
+9 kho cua V, hat giong va bump cua V        | Ok                                            |   1351
+10 chuyen qua so du cua kho                 | InstructionError(0, Custom(1))                |   1349
+11 chuong trinh K2 ky cho kho cua K         | InstructionError(0, PrivilegeEscalation)      |   1199
